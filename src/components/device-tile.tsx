@@ -1,13 +1,19 @@
 import {
   Antenna,
   BatteryCharging,
+  BatteryFull,
   Cable,
+  Cctv,
+  Fingerprint,
+  HardDrive,
   Network,
   RadioTower,
   Router,
   Smartphone,
+  Sun,
   Wifi,
   WifiHigh,
+  Zap,
 } from "lucide-react";
 import type { Product } from "@/data/catalog";
 import { cn } from "@/lib/utils";
@@ -22,6 +28,12 @@ const icons = {
   power: BatteryCharging,
   cable: Cable,
   mount: Antenna,
+  camera: Cctv,
+  recorder: HardDrive,
+  biometric: Fingerprint,
+  inverter: Zap,
+  battery: BatteryFull,
+  solar: Sun,
 };
 
 export function DeviceTile({

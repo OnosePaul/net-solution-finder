@@ -2,8 +2,10 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
+import { SafetyNotices } from "@/components/safety-notices";
 import {
   categoryBySlug,
+  departmentForGroup,
   effectivePrice,
   filterFacets,
   productsInCategory,
@@ -52,6 +54,7 @@ function CategoryPage() {
   }, [category.slug]);
 
   const facets = filterFacets[category.group] ?? [];
+  const dept = departmentForGroup(category.group);
 
   const list = useMemo<Product[]>(() => {
     let items = productsInCategory(category.slug);
@@ -74,10 +77,15 @@ function CategoryPage() {
         <Link to="/shop" className="hover:text-foreground">
           Shop
         </Link>{" "}
+        /{" "}
+        <Link to={`/${dept.slug}`} className="hover:text-foreground">
+          {dept.name}
+        </Link>{" "}
         / <span className="text-foreground">{category.name}</span>
       </nav>
       <h1 className="mt-3 font-display text-3xl font-bold md:text-4xl">{category.name}</h1>
       <p className="mt-2 max-w-2xl text-muted-foreground">{category.intro}</p>
+      <SafetyNotices group={category.group} className="mt-4 max-w-3xl" />
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
         {facets.map((f) => {

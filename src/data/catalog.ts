@@ -1,10 +1,25 @@
+import { securityPowerProducts } from "./products-security-power";
+
 /**
  * Sample catalogue for WiFi Store (wifistore.ng).
  * Replace products/prices with the real list when available — the shape below
  * mirrors the agreed product data model.
  */
 
-export type CategoryGroup = "home" | "business" | "starlink";
+export type CategoryGroup = "home" | "business" | "starlink" | "security" | "power";
+
+export type DepartmentId = "networking" | "security" | "power";
+
+export type Department = {
+  id: DepartmentId;
+  slug: "internet-networking" | "security-surveillance" | "solar-backup-power";
+  name: string;
+  short: string;
+  tagline: string;
+  intro: string;
+  groups: CategoryGroup[];
+  notices: string[];
+};
 
 export type Category = {
   slug: string;
@@ -21,6 +36,7 @@ export type Product = {
   model: string;
   sku: string;
   category: string; // category slug
+  alsoIn?: string[]; // extra category slugs (e.g. every camera also lists under CCTV cameras)
   price: number;
   discountPrice?: number;
   inStock: boolean;
@@ -39,9 +55,69 @@ export type Product = {
   alternatives: string[];
   installationAvailable: boolean;
   tags: string[]; // filter + search tags
-  icon: "router" | "mifi" | "mesh" | "extender" | "switch" | "ap" | "power" | "cable" | "mount";
+  icon:
+    | "router"
+    | "mifi"
+    | "mesh"
+    | "extender"
+    | "switch"
+    | "ap"
+    | "power"
+    | "cable"
+    | "mount"
+    | "camera"
+    | "recorder"
+    | "biometric"
+    | "inverter"
+    | "battery"
+    | "solar";
   accent: 1 | 2 | 3;
 };
+
+export const SOLAR_DISCLAIMER =
+  "Actual solar performance depends on equipment consumption, battery condition, sunlight, temperature, cable losses and installation quality. Runtime is an estimate until a site survey confirms your load.";
+export const INSTALLER_NOTICE = "Security products should be installed by qualified technicians.";
+export const PRIVACY_NOTICE =
+  "Customers must comply with applicable privacy and surveillance laws when monitoring people or property.";
+
+export const departments: Department[] = [
+  {
+    id: "networking",
+    slug: "internet-networking",
+    name: "Internet & Networking",
+    short: "Internet",
+    tagline: "Routers, MiFi, mesh WiFi, Starlink and office networking",
+    intro:
+      "Get online and spread the connection properly — from one pocket MiFi to access points and switches for a whole office.",
+    groups: ["home", "business", "starlink"],
+    notices: [],
+  },
+  {
+    id: "security",
+    slug: "security-surveillance",
+    name: "Security & Surveillance",
+    short: "Security",
+    tagline: "CCTV, IP and 4G cameras, recorders and access control",
+    intro:
+      "Cameras, recorders and access control for homes, shops, offices, warehouses and remote sites — sized to what you actually need to see.",
+    groups: ["security"],
+    notices: [INSTALLER_NOTICE, PRIVACY_NOTICE],
+  },
+  {
+    id: "power",
+    slug: "solar-backup-power",
+    name: "Solar & Backup Power",
+    short: "Solar & Power",
+    tagline: "Inverters, batteries, solar panels and router UPS",
+    intro:
+      "Keep your internet, cameras and essentials running through outages — from a router mini UPS to a full solar and inverter system.",
+    groups: ["power"],
+    notices: [SOLAR_DISCLAIMER],
+  },
+];
+
+export const departmentForGroup = (g: CategoryGroup) =>
+  departments.find((d) => d.groups.includes(g))!;
 
 export const categories: Category[] = [
   {
@@ -90,13 +166,6 @@ export const categories: Category[] = [
       "Cheapest way to push signal a little further. Halves speed in most cases — mesh is better for whole homes.",
   },
   {
-    slug: "router-ups",
-    name: "Router Backup Power",
-    group: "home",
-    tagline: "Stay online through power cuts",
-    intro: "Mini UPS units keep a router or ONT running for hours during an outage.",
-  },
-  {
     slug: "ethernet-cables",
     name: "Ethernet Cables",
     group: "home",
@@ -132,12 +201,102 @@ export const categories: Category[] = [
     intro:
       "Starlink gives you the internet; these parts get it onto your roof and through your whole building.",
   },
+  // Security & surveillance
+  {
+    slug: "cctv-cameras",
+    name: "CCTV Cameras",
+    group: "security",
+    tagline: "Every camera we stock, indoor and outdoor",
+    intro:
+      "IP, WiFi, 4G and solar cameras in one place. Higher resolution helps, but lens, lighting and mounting position decide whether you can identify a face.",
+  },
+  {
+    slug: "ip-cameras",
+    name: "IP Cameras",
+    group: "security",
+    tagline: "Wired PoE cameras for reliable recording",
+    intro: "Network cameras powered and connected over one Ethernet cable, recorded on an NVR.",
+  },
+  {
+    slug: "4g-cctv-cameras",
+    name: "4G CCTV Cameras",
+    group: "security",
+    tagline: "Cameras that work where there is no WiFi",
+    intro: "A data SIM inside the camera sends video to your phone — for sites without internet.",
+  },
+  {
+    slug: "solar-cctv",
+    name: "Solar CCTV",
+    group: "security",
+    tagline: "Surveillance without mains electricity",
+    intro:
+      "Camera, solar panel and battery in one kit for farms, construction sites and remote yards.",
+  },
+  {
+    slug: "nvrs",
+    name: "NVRs & Storage",
+    group: "security",
+    tagline: "Record IP cameras for days or weeks",
+    intro: "Network video recorders and surveillance-grade hard drives for IP camera systems.",
+  },
+  {
+    slug: "dvrs",
+    name: "DVRs",
+    group: "security",
+    tagline: "Recorders for coaxial (analogue) cameras",
+    intro: "For upgrading or expanding older coax CCTV systems without re-cabling.",
+  },
+  {
+    slug: "access-control",
+    name: "Access Control & Attendance",
+    group: "security",
+    tagline: "Fingerprint, face and card entry",
+    intro: "Biometric attendance terminals and door access control for offices, schools and branches.",
+  },
+  // Solar & backup power
+  {
+    slug: "inverters",
+    name: "Inverters",
+    group: "power",
+    tagline: "Hybrid and standard inverters",
+    intro: "Convert battery and solar power to run your home or office when the grid is off.",
+  },
+  {
+    slug: "solar-batteries",
+    name: "Solar Batteries",
+    group: "power",
+    tagline: "Lithium and tubular storage",
+    intro: "Battery capacity decides how long you last through the night. Usable capacity is less than the label.",
+  },
+  {
+    slug: "solar-panels",
+    name: "Solar Panels",
+    group: "power",
+    tagline: "Monocrystalline panels for daily charging",
+    intro: "Panels recharge your batteries during the day. Output drops with cloud, heat and shade.",
+  },
+  {
+    slug: "portable-power-stations",
+    name: "Portable Power Stations",
+    group: "power",
+    tagline: "Plug-and-play backup, no installation",
+    intro: "Battery, inverter and charger in one box for Starlink, laptops, routers and small loads.",
+  },
+  {
+    slug: "router-ups",
+    name: "Router UPS",
+    group: "power",
+    tagline: "Stay online through power cuts",
+    intro: "Mini DC UPS units keep a router or ONT running for hours during an outage.",
+  },
 ];
 
 export const categoryGroups: { id: CategoryGroup; name: string; blurb: string }[] = [
-  { id: "home", name: "Home Networking", blurb: "Routers, MiFi, mesh systems and backup power for homes." },
+  { id: "home", name: "Home Networking", blurb: "Routers, MiFi, mesh systems and cables for homes." },
   { id: "business", name: "Business Networking", blurb: "Access points, switches and gateways for offices." },
   { id: "starlink", name: "Starlink", blurb: "Mounting, cabling and WiFi extension for Starlink users." },
+  { id: "security", name: "Security & Surveillance", blurb: "CCTV, IP and 4G cameras, recorders and access control." },
+  { id: "power", name: "Solar & Backup Power", blurb: "Inverters, batteries, solar panels and router UPS." },
 ];
 
 const naira = (n: number) => n;
@@ -606,11 +765,13 @@ export const products: Product[] = [
     icon: "cable",
     accent: 1,
   },
+  ...securityPowerProducts,
 ];
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
-export const productsInCategory = (slug: string) => products.filter((p) => p.category === slug);
+export const productsInCategory = (slug: string) =>
+  products.filter((p) => p.category === slug || p.alsoIn?.includes(slug));
 export const effectivePrice = (p: Product) => p.discountPrice ?? p.price;
 
 export const formatNaira = (n: number) =>
@@ -618,6 +779,21 @@ export const formatNaira = (n: number) =>
 
 /** Search synonyms → tags/categories, per the agreed mapping. */
 const synonyms: Record<string, string[]> = {
+  "cctv camera": ["camera", "cctv", "ip camera", "wifi camera"],
+  cctv: ["camera", "cctv", "nvr", "dvr"],
+  camera: ["camera", "cctv"],
+  "solar cctv": ["solar cctv", "solar"],
+  "router ups": ["ups", "power"],
+  "fingerprint machine": ["biometric", "attendance", "fingerprint machine"],
+  fingerprint: ["biometric", "attendance"],
+  attendance: ["biometric", "attendance"],
+  inverter: ["inverter", "power station", "battery", "backup"],
+  "solar generator": ["power station", "solar generator"],
+  "power station": ["power station"],
+  battery: ["battery", "lithium"],
+  solar: ["solar", "solar panel", "inverter"],
+  nvr: ["nvr", "recorder"],
+  dvr: ["dvr", "recorder"],
   mifi: ["mifi", "pocket wifi", "hotspot"],
   "pocket wifi": ["mifi", "pocket wifi", "hotspot"],
   hotspot: ["mifi", "hotspot"],
@@ -704,6 +880,22 @@ export const filterFacets: Record<string, { label: string; tag: string }[]> = {
     { label: "Ceiling mount", tag: "ceiling" },
     { label: "WiFi 6", tag: "wifi6" },
     { label: "Office", tag: "office" },
+  ],
+  security: [
+    { label: "Outdoor", tag: "outdoor" },
+    { label: "Indoor", tag: "indoor" },
+    { label: "PoE", tag: "poe" },
+    { label: "4G / SIM", tag: "sim" },
+    { label: "Solar", tag: "solar" },
+    { label: "Night vision", tag: "night vision" },
+    { label: "Remote viewing", tag: "remote viewing" },
+  ],
+  power: [
+    { label: "Solar", tag: "solar" },
+    { label: "Lithium", tag: "lithium" },
+    { label: "Portable", tag: "portable" },
+    { label: "Works with Starlink", tag: "starlink" },
+    { label: "Power outage backup", tag: "power outage" },
   ],
   starlink: [
     { label: "Outdoor", tag: "outdoor" },

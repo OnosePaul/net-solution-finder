@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { DeviceTile } from "@/components/device-tile";
 import { ProductCard } from "@/components/product-card";
+import { SafetyNotices } from "@/components/safety-notices";
 import {
   categoryBySlug,
   effectivePrice,
@@ -244,6 +245,9 @@ function ProductPage() {
             ))}
           </ul>
         </section>
+      </div>
+      {category && <SafetyNotices group={category.group} className="mt-5" />}
+      <div>
       </div>
 
       {/* Specs and details */}

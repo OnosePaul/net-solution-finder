@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { MessageCircle, Wifi } from "lucide-react";
-import { categories, categoryGroups } from "@/data/catalog";
+import { categories, departments } from "@/data/catalog";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/whatsapp";
 
 export function SiteFooter() {
@@ -13,8 +13,8 @@ export function SiteFooter() {
             <span className="font-display text-lg font-bold">WiFi Store</span>
           </div>
           <p className="text-sm text-ink-muted">
-            Routers, MiFi, Starlink accessories, mesh WiFi and professional networking equipment in
-            Nigeria — with honest guidance on what will actually fix your connection.
+            Internet, security and power solutions for homes, businesses and remote sites — with honest
+            guidance on what will actually solve the problem.
           </p>
           <a
             href={whatsappLink("Hello WiFi Store, I have a question.")}
@@ -26,12 +26,15 @@ export function SiteFooter() {
           </a>
         </div>
 
-        {categoryGroups.map((group) => (
-          <div key={group.id}>
-            <p className="eyebrow mb-3 text-signal">{group.name}</p>
+        {departments.map((d) => (
+          <div key={d.id}>
+            <Link to={`/${d.slug}`} className="eyebrow mb-3 block text-signal">
+              {d.name}
+            </Link>
             <ul className="space-y-2 text-sm text-ink-muted">
               {categories
-                .filter((c) => c.group === group.id)
+                .filter((c) => d.groups.includes(c.group))
+                .slice(0, 8)
                 .map((c) => (
                   <li key={c.slug}>
                     <Link
@@ -43,7 +46,7 @@ export function SiteFooter() {
                     </Link>
                   </li>
                 ))}
-              {group.id === "starlink" && (
+              {d.id === "power" && (
                 <>
                   <li>
                     <Link to="/installation" className="transition-colors hover:text-ink-foreground">

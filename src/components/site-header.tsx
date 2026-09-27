@@ -9,6 +9,9 @@ import { whatsappLink } from "@/lib/whatsapp";
 
 const navLinks = [
   { to: "/shop", label: "Shop" },
+  { to: "/internet-networking", label: "Internet" },
+  { to: "/security-surveillance", label: "Security" },
+  { to: "/solar-backup-power", label: "Solar & Power" },
   { to: "/installation", label: "Installation" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -45,7 +48,7 @@ export function SiteHeader() {
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search: 4G router, MiFi, WiFi booster…"
+            placeholder="Search: 4G router, CCTV, inverter…"
             aria-label="Search products"
             className="pl-9"
           />
@@ -67,7 +70,7 @@ export function SiteHeader() {
           )}
         </form>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0.5 xl:flex">
           {navLinks.map((l) => (
             <Link
               key={l.to}
@@ -104,7 +107,7 @@ export function SiteHeader() {
           <Button
             variant="ghost"
             size="icon"
-            className="lg:hidden"
+            className="xl:hidden"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Menu"
           >
@@ -114,7 +117,7 @@ export function SiteHeader() {
       </div>
 
       {menuOpen && (
-        <div className="border-t bg-background lg:hidden">
+        <div className="max-h-[80vh] overflow-y-auto border-t bg-background xl:hidden">
           <div className="container-page space-y-5 py-4">
             <form onSubmit={submit} className="relative md:hidden">
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
