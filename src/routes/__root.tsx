@@ -15,6 +15,8 @@ import { CartProvider } from "@/lib/cart";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
+import { CountryProvider } from "@/lib/country";
+import { FloatingWhatsApp } from "@/components/wa-button";
 
 function NotFoundComponent() {
   return (
@@ -87,11 +89,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "WiFi Store — Internet devices for home and business in Nigeria" },
+      { title: "WiFi Store — Internet, security and power solutions" },
       {
         name: "description",
         content:
-          "Routers, MiFi, mesh WiFi, Starlink accessories and business networking equipment, with guidance on what actually fixes your connection.",
+          "Routers, WiFi, CCTV, solar and backup power, plus installation, for homes, businesses and remote sites across Africa.",
       },
       { property: "og:site_name", content: "WiFi Store" },
       { property: "og:type", content: "website" },
@@ -133,6 +135,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <CountryProvider>
       <CartProvider>
         <div className="flex min-h-screen flex-col">
           <SiteHeader />
@@ -142,8 +145,10 @@ function RootComponent() {
           </main>
           <SiteFooter />
         </div>
+        <FloatingWhatsApp />
         <Toaster />
       </CartProvider>
+      </CountryProvider>
     </QueryClientProvider>
   );
 }

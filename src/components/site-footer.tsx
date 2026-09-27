@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { departments, categoriesInDepartment } from "@/data/catalog";
+import { departments, categoriesInDepartment, deptRoute } from "@/data/catalog";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/whatsapp";
 import { Logo } from "@/components/site-header";
 
@@ -19,7 +19,7 @@ export function SiteFooter() {
         </div>
         {departments.map((d) => (
           <div key={d.id}>
-            <Link to={`/${d.slug}`} className="font-display text-sm font-semibold">{d.name}</Link>
+            <Link to={deptRoute[d.slug]} className="font-display text-sm font-semibold">{d.name}</Link>
             <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
               {categoriesInDepartment(d).filter((c) => !c.canonical).slice(0, 7).map((c) => (
                 <li key={c.slug}>

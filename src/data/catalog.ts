@@ -368,3 +368,9 @@ export const filterFacets: Record<FacetSet, { heading: string; options: { label:
   ],
   basic: [],
 };
+
+export const deptRoute = {
+  "internet-networking": "/internet-networking",
+  "security-surveillance": "/security-surveillance",
+  "solar-backup-power": "/solar-backup-power",
+} as const;
