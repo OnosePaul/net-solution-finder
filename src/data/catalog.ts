@@ -2,7 +2,7 @@ import type { CountryCode } from "./countries";
 import { sampleProducts } from "./products";
 import { connectivityProducts } from "./products-connectivity";
 import { sheetProducts } from "./products-sheet";
-import { paykoboProducts } from "./products-paykobo";
+import { networkingProducts } from "./products-networking";
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
 /**
@@ -294,7 +294,7 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
     return { ...rest, price };
   })
   .concat(sheetProducts)
-  .concat(paykoboProducts);
+  .concat(networkingProducts);
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);

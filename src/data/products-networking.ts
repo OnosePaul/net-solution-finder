@@ -1,8 +1,8 @@
 import type { IconKey, Product, ProductLabel } from "./catalog";
-import { paykoboRows } from "./paykobo-catalogue";
+import { networkingRows } from "./networking-catalogue";
 
 /**
- * Networking range imported from the Paykobo listing (Sept 2026). The sheet carries name,
+ * Networking range imported from the supplier catalogue (Sept 2026). The sheet carries name,
  * model and price only, so copy stays cautious and exact specs are confirmed before payment.
  * Each product gets answer-style FAQs (price, fit, installation) for search and AI answers.
  */
@@ -59,7 +59,7 @@ function specsFromName(name: string) {
   return s;
 }
 
-export const paykoboProducts: Product[] = paykoboRows.map(([brand, slug, name, model, category, price, quote]) => {
+export const networkingProducts: Product[] = networkingRows.map(([brand, slug, name, model, category, price, quote]) => {
   const t = tpl[category] ?? tpl["network-accessories"]!;
   const pro = PRO.has(brand) || price > 400000;
   const labels: ProductLabel[] = [...(t.labels ?? [])];
