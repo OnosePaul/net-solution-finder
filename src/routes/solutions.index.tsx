@@ -5,7 +5,7 @@ import { WaButton } from "@/components/wa-button";
 import { problemPrompts, solutionTopics } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
 
-export const Route = createFileRoute("/solutions")({
+export const Route = createFileRoute("/solutions/")({
   head: () => pageHead(
     "Find My Solution — internet, CCTV and power problems solved | WiFi Store",
     "Start from your problem: weak WiFi, internet backup, CCTV without power, office networks, Starlink power and more.",

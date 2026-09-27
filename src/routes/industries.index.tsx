@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Crumbs, pageHead } from "@/components/page-bits";
 import { industries } from "@/data/site";
 
-export const Route = createFileRoute("/industries")({
+export const Route = createFileRoute("/industries/")({
   head: () => pageHead(
     "Industry solutions — connectivity, security and power for enterprises | WiFi Store",
     "Networks, surveillance and backup power for telecoms, banks, energy, logistics, retail, hotels, healthcare, schools, construction, farms and NGOs.",
