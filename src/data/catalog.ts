@@ -4,6 +4,8 @@ import { connectivityProducts } from "./products-connectivity";
 import { sheetProducts } from "./products-sheet";
 import { networkingProducts } from "./products-networking";
 import { securityProducts } from "./products-security";
+import { powerProducts } from "./products-power";
+
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
 /**
@@ -292,14 +294,20 @@ export const categories: Category[] = [
   // device backup
   c("portable-power-stations", "Portable Power Stations", "power", "device", "power", "Plug-and-play backup, no installation"),
   c("power-banks", "Power Banks", "power", "device", "basic", "Pocket batteries for phones and MiFi"),
+  c("ups-systems", "UPS Systems", "power", "device", "power", "Minutes of backup for computers, routers and recorders"),
   c("dc-ups", "DC UPS Systems", "power", "device", "power", "Direct DC backup for network gear"),
   c("cctv-backup-power", "CCTV Backup Power", "power", "device", "power", "Keep recorders and cameras on"),
   c("dc-lighting", "DC Lighting", "power", "device", "basic", "Low-draw 12V lighting"),
+  c("generators", "Generators", "power", "storage", "power", "Petrol and diesel sets for longer outages"),
   // protection
   c("fuses-breakers", "Fuses & Breakers", "power", "protection", "basic", "DC and AC protection"),
   c("surge-protection", "Surge Protection", "power", "protection", "basic", "Protect equipment from spikes"),
   c("distribution-boards", "Distribution Boards", "power", "protection", "basic", "Changeover and DB enclosures"),
+  c("rack-pdus", "Rack PDUs", "power", "protection", "basic", "Tidy power distribution inside cabinets"),
+  c("power-supplies", "Power Supplies & Chargers", "power", "protection", "basic", "Matched adapters and chargers for equipment"),
+  c("power-cables", "Power Cables & Leads", "power", "protection", "basic", "Mains leads, extensions and connectors"),
 ];
+
 
 export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .map((p): Product => {
@@ -310,7 +318,9 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   })
   .concat(sheetProducts)
   .concat(networkingProducts)
-  .concat(securityProducts);
+  .concat(securityProducts)
+  .concat(powerProducts);
+
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
@@ -332,7 +342,10 @@ export const searchSynonyms: { terms: string[]; categories: string[] }[] = [
   { terms: ["modem", "dongle"], categories: ["4g-routers", "5g-routers", "usb-modems"] },
   { terms: ["cctv camera", "cctv", "camera", "security camera"], categories: ["cctv-cameras", "ip-cameras", "wifi-cameras"] },
   { terms: ["solar cctv", "solar camera"], categories: ["solar-cctv"] },
-  { terms: ["router ups", "mini ups", "ups"], categories: ["router-ups", "dc-ups"] },
+  { terms: ["router ups", "mini ups", "ups"], categories: ["router-ups", "dc-ups", "ups-systems"] },
+  { terms: ["generator", "gen", "diesel generator", "petrol generator"], categories: ["generators", "solar-generators"] },
+  { terms: ["pdu", "power strip", "extension", "power cable"], categories: ["rack-pdus", "surge-protection", "power-cables"] },
+  { terms: ["charger", "adapter", "power supply", "psu"], categories: ["power-supplies", "network-accessories"] },
   { terms: ["fingerprint machine", "fingerprint", "attendance", "biometric"], categories: ["biometric-attendance"] },
   { terms: ["inverter"], categories: ["inverters", "hybrid-inverters", "portable-power-stations"] },
   { terms: ["internet backup", "backup internet", "nepa", "light off"], categories: ["router-ups", "4g-routers", "portable-power-stations"] },
