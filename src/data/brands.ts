@@ -252,6 +252,9 @@ export const brands: Brand[] = [
     ["id-tech", "ID Tech", 2, "Card and credential readers", ["card-readers"]],
     ["dri-mark", "Dri-Mark", 1, "Counterfeit-detection tools", ["counterfeit-detectors"]],
     ["star-micronics", "Star Micronics", 2, "Point-of-sale cash drawers", ["security-cash-drawers"]],
+    ["vdo360", "VDO360", 2, "USB PTZ cameras", ["ptz-cameras"]],
+    ["defender", "Defender", 1, "Visible security deterrents", ["dummy-cameras"]],
+    ["rear-view-safety", "Rear View Safety", 2, "Vehicle camera systems", ["vehicle-cameras"]],
   ] as const).map(([slug, name, tier, positioning, cats]) => b({
     slug, name, tier, dept: ["security"], positioning, categories: [...cats],
     intro: `${name} products for physical security, safety and authorised identity workflows. Exact model compatibility and current availability are confirmed before payment.`,
