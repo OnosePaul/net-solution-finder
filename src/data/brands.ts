@@ -188,7 +188,7 @@ export const brands: Brand[] = [
     ["teltonika", "Teltonika", 2, "Industrial 4G/5G routers", ["4g-routers", "business-routers"], "Teltonika RUT routers are rugged cellular routers for sites, ATMs and remote monitoring.", null],
     ["draytek", "DrayTek", 2, "VPN and DSL business routers", ["business-routers", "access-points"], "DrayTek Vigor routers for VPN, load balancing and DSL.", null],
     ["starlink", "Starlink", 1, "Satellite internet kits and accessories", ["starlink-accessories"], "Official Starlink kits, mesh routers, mounts and cables. The Starlink subscription is paid directly to Starlink.", ["Starlink"]],
-    ["apc", "APC", 2, "UPS management cards and power protection", ["network-monitoring"], "APC by Schneider Electric network management cards and UPS accessories.", null],
+    ["apc", "APC", 2, "UPS systems, surge protection and power management", ["ups-systems", "surge-protection", "rack-pdus", "network-monitoring"], "APC by Schneider Electric supplies Back-UPS units for homes and small offices and Smart-UPS systems for comms rooms, plus surge protection and rack power distribution. Larger online and modular systems are supplied by quotation.", null],
     ["wd", "WD", 1, "My Cloud network storage", ["nas-storage"], "Western Digital My Cloud NAS for home and small-office storage.", null],
   ] as const).map(([slug, name, tier, positioning, cats, intro, match]) => b({
     slug, name, tier, dept: ["networking"], positioning, categories: [...cats], intro,
@@ -199,6 +199,7 @@ export const brands: Brand[] = [
   })),
   ...([
     ["extreme-networks", "Extreme Networks", "Enterprise switching and wireless", ["managed-switches", "access-points"]],
+    ["extron", "Extron", "Enterprise AV distribution and cabling", ["network-accessories"]],
     ["crestron", "Crestron", "Enterprise AV and control", ["network-accessories"]],
   ] as const).map(([slug, name, positioning, cats]) => b({
     slug, name, tier: 3, dept: ["networking"], positioning, categories: [...cats],
@@ -289,7 +290,6 @@ export const brands: Brand[] = [
     ["kmc", "KMC", 1, ["power"], "Surge-protected power strips", ["surge-protection"]],
     ["bayco", "Bayco", 1, ["power"], "Extension cord reels and work power", ["power-cables"]],
     ["lms-data", "LMS Data", 2, ["power"], "Rackmount power distribution units", ["rack-pdus"]],
-    ["mean-well-power", "Mean Well", 2, ["power"], "Industrial 12V and 24V power supplies", ["power-supplies"]],
   ] as const).map(([slug, name, tier, dept, positioning, cats]) => b({
     slug, name, tier, dept: [...dept], positioning, categories: [...cats],
     intro: `${name} power products supplied with the ratings, warranty terms and availability confirmed before payment. Size any backup on your real load in watts.`,
@@ -312,7 +312,6 @@ export const brands: Brand[] = [
   ...([
     ["dell", "Dell", 2, "Docking stations and laptop power", ["network-accessories", "power-supplies"]],
     ["hp-power", "HP", 2, "Docking and power accessories", ["network-accessories", "power-supplies"]],
-    ["lenovo", "Lenovo", 2, "Docking and power accessories", ["network-accessories"]],
     ["logitech", "Logitech", 1, "Conference room cables and accessories", ["network-accessories"]],
     ["plantronics", "Plantronics", 2, "Headset cables and adapters", ["network-accessories"]],
     ["poly", "Poly", 2, "Conference phone power kits and accessories", ["power-supplies", "network-accessories"]],
@@ -336,7 +335,6 @@ export const brands: Brand[] = [
     ["dtech", "DTech", 1, "Display and monitor cables", ["network-accessories"]],
     ["gls-audio", "GLS Audio", 1, "Speaker and audio cables", ["network-accessories"]],
     ["cables-to-go", "Cables To Go", 2, "Cable testers and connectivity", ["network-tools", "network-accessories"]],
-    ["zebra-power", "Zebra", 2, "Device power supplies", ["power-supplies"]],
     ["fixed", "Fixed", 1, "Magnetic power banks", ["power-banks"]],
   ] as const).map(([slug, name, tier, positioning, cats]) => b({
     slug, name, tier, dept: ["networking"], positioning, categories: [...cats],
