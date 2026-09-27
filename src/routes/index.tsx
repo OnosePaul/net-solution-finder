@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
 import { SectionHead, pageHead } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
-import { categoryBySlug, productBySlug, products, type Product } from "@/data/catalog";
+import { categoryBySlug, productBySlug, type Product } from "@/data/catalog";
 import { guideTopics, industries, problemPrompts, reviews, services } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
 
@@ -279,5 +279,3 @@ function EnterpriseCta() {
   );
 }
 
-// keep product list referenced for tree-shaking clarity
-void products;

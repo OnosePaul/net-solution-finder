@@ -28,7 +28,7 @@ export type Category = {
   sub: string;
   tagline: string;
   /** e.g. /pocket-wifi is the same range as /mifi — canonical points there */
-  canonical?: string;
+  canonical?: string | undefined;
   facets: FacetSet;
 };
 

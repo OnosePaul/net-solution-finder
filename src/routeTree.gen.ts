@@ -11,11 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CategoryRouteImport } from './routes/$category'
+import { Route as BusinessEnquiriesRouteImport } from './routes/business-enquiries'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as IndustriesRouteImport } from './routes/industries'
+import { Route as InstallationServicesRouteImport } from './routes/installation-services'
 import { Route as InternetNetworkingRouteImport } from './routes/internet-networking'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SecuritySurveillanceRouteImport } from './routes/security-surveillance'
@@ -32,6 +34,11 @@ const IndexRoute = IndexRouteImport.update({
 const CategoryRoute = CategoryRouteImport.update({
   id: '/$category',
   path: '/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessEnquiriesRoute = BusinessEnquiriesRouteImport.update({
+  id: '/business-enquiries',
+  path: '/business-enquiries',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CartRoute = CartRouteImport.update({
@@ -57,6 +64,11 @@ const GuidesRoute = GuidesRouteImport.update({
 const IndustriesRoute = IndustriesRouteImport.update({
   id: '/industries',
   path: '/industries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstallationServicesRoute = InstallationServicesRouteImport.update({
+  id: '/installation-services',
+  path: '/installation-services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InternetNetworkingRoute = InternetNetworkingRouteImport.update({
@@ -98,11 +110,13 @@ const ProductSlugRoute = ProductSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$category': typeof CategoryRoute
+  '/business-enquiries': typeof BusinessEnquiriesRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/guides': typeof GuidesRoute
   '/industries': typeof IndustriesRoute
+  '/installation-services': typeof InstallationServicesRoute
   '/internet-networking': typeof InternetNetworkingRoute
   '/search': typeof SearchRoute
   '/security-surveillance': typeof SecuritySurveillanceRoute
@@ -114,11 +128,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$category': typeof CategoryRoute
+  '/business-enquiries': typeof BusinessEnquiriesRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/guides': typeof GuidesRoute
   '/industries': typeof IndustriesRoute
+  '/installation-services': typeof InstallationServicesRoute
   '/internet-networking': typeof InternetNetworkingRoute
   '/search': typeof SearchRoute
   '/security-surveillance': typeof SecuritySurveillanceRoute
@@ -131,11 +147,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$category': typeof CategoryRoute
+  '/business-enquiries': typeof BusinessEnquiriesRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/guides': typeof GuidesRoute
   '/industries': typeof IndustriesRoute
+  '/installation-services': typeof InstallationServicesRoute
   '/internet-networking': typeof InternetNetworkingRoute
   '/search': typeof SearchRoute
   '/security-surveillance': typeof SecuritySurveillanceRoute
@@ -149,11 +167,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$category'
+    | '/business-enquiries'
     | '/cart'
     | '/checkout'
     | '/contact'
     | '/guides'
     | '/industries'
+    | '/installation-services'
     | '/internet-networking'
     | '/search'
     | '/security-surveillance'
@@ -165,11 +185,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$category'
+    | '/business-enquiries'
     | '/cart'
     | '/checkout'
     | '/contact'
     | '/guides'
     | '/industries'
+    | '/installation-services'
     | '/internet-networking'
     | '/search'
     | '/security-surveillance'
@@ -181,11 +203,13 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$category'
+    | '/business-enquiries'
     | '/cart'
     | '/checkout'
     | '/contact'
     | '/guides'
     | '/industries'
+    | '/installation-services'
     | '/internet-networking'
     | '/search'
     | '/security-surveillance'
@@ -198,11 +222,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CategoryRoute: typeof CategoryRoute
+  BusinessEnquiriesRoute: typeof BusinessEnquiriesRoute
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   GuidesRoute: typeof GuidesRoute
   IndustriesRoute: typeof IndustriesRoute
+  InstallationServicesRoute: typeof InstallationServicesRoute
   InternetNetworkingRoute: typeof InternetNetworkingRoute
   SearchRoute: typeof SearchRoute
   SecuritySurveillanceRoute: typeof SecuritySurveillanceRoute
@@ -226,6 +252,13 @@ declare module '@tanstack/react-router' {
       path: '/$category'
       fullPath: '/$category'
       preLoaderRoute: typeof CategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/business-enquiries': {
+      id: '/business-enquiries'
+      path: '/business-enquiries'
+      fullPath: '/business-enquiries'
+      preLoaderRoute: typeof BusinessEnquiriesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cart': {
@@ -261,6 +294,13 @@ declare module '@tanstack/react-router' {
       path: '/industries'
       fullPath: '/industries'
       preLoaderRoute: typeof IndustriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/installation-services': {
+      id: '/installation-services'
+      path: '/installation-services'
+      fullPath: '/installation-services'
+      preLoaderRoute: typeof InstallationServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/internet-networking': {
@@ -318,11 +358,13 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CategoryRoute: CategoryRoute,
+  BusinessEnquiriesRoute: BusinessEnquiriesRoute,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   GuidesRoute: GuidesRoute,
   IndustriesRoute: IndustriesRoute,
+  InstallationServicesRoute: InstallationServicesRoute,
   InternetNetworkingRoute: InternetNetworkingRoute,
   SearchRoute: SearchRoute,
   SecuritySurveillanceRoute: SecuritySurveillanceRoute,

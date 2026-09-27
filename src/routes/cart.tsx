@@ -54,7 +54,7 @@ function CartPage() {
                   <p className="text-sm text-muted-foreground">
                     {formatNaira(effectivePrice(product))} each
                   </p>
-                  {product.installationAvailable && (
+                  {product.installation !== "not needed" && (
                     <label className="mt-2 flex items-center gap-2 text-sm">
                       <input
                         type="checkbox"
