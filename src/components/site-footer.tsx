@@ -1,73 +1,42 @@
 import { Link } from "@tanstack/react-router";
-import { MessageCircle, Wifi } from "lucide-react";
-import { categories, departments } from "@/data/catalog";
+import { departments, categoriesInDepartment } from "@/data/catalog";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/whatsapp";
+import { Logo } from "@/components/site-header";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 surface-ink">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-4">
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <Wifi className="size-5" />
-            <span className="font-display text-lg font-bold">WiFi Store</span>
-          </div>
-          <p className="text-sm text-ink-muted">
-            Internet, security and power solutions for homes, businesses and remote sites — with honest
-            guidance on what will actually solve the problem.
+    <footer className="mt-20 border-t bg-card">
+      <div className="container-page grid gap-10 py-12 md:grid-cols-5">
+        <div className="md:col-span-2">
+          <Logo />
+          <p className="mt-3 max-w-sm text-sm text-muted-foreground">
+            Internet, security and power solutions for homes, businesses and remote sites across Africa. Starting in Nigeria.
           </p>
-          <a
-            href={whatsappLink("Hello WiFi Store, I have a question.")}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium text-signal"
-          >
-            <MessageCircle className="size-4" /> WhatsApp {WHATSAPP_DISPLAY}
+          <a href={whatsappLink("Hello WiFi Store")} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-semibold text-whatsapp">
+            WhatsApp {WHATSAPP_DISPLAY}
           </a>
+          <p className="mt-2 text-xs text-muted-foreground">Payment by bank transfer, confirmed on WhatsApp.</p>
         </div>
-
         {departments.map((d) => (
           <div key={d.id}>
-            <Link to={`/${d.slug}`} className="eyebrow mb-3 block text-signal">
-              {d.name}
-            </Link>
-            <ul className="space-y-2 text-sm text-ink-muted">
-              {categories
-                .filter((c) => d.groups.includes(c.group))
-                .slice(0, 8)
-                .map((c) => (
-                  <li key={c.slug}>
-                    <Link
-                      to="/$category"
-                      params={{ category: c.slug }}
-                      className="transition-colors hover:text-ink-foreground"
-                    >
-                      {c.name}
-                    </Link>
-                  </li>
-                ))}
-              {d.id === "power" && (
-                <>
-                  <li>
-                    <Link to="/installation" className="transition-colors hover:text-ink-foreground">
-                      Installation services
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/contact" className="transition-colors hover:text-ink-foreground">
-                      Contact us
-                    </Link>
-                  </li>
-                </>
-              )}
+            <Link to={`/${d.slug}`} className="font-display text-sm font-semibold">{d.name}</Link>
+            <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
+              {categoriesInDepartment(d).filter((c) => !c.canonical).slice(0, 7).map((c) => (
+                <li key={c.slug}>
+                  <Link to="/$category" params={{ category: c.slug }} className="hover:text-foreground">{c.name}</Link>
+                </li>
+              ))}
             </ul>
           </div>
         ))}
       </div>
-      <div className="border-t border-white/10">
-        <div className="container-page flex flex-wrap items-center justify-between gap-2 py-5 text-xs text-ink-muted">
-          <span>© {new Date().getFullYear()} WiFi Store. Prices in Nigerian naira.</span>
-          <span>Delivery nationwide · Installation in Lagos</span>
+      <div className="border-t">
+        <div className="container-page flex flex-wrap gap-x-5 gap-y-2 py-5 text-xs text-muted-foreground">
+          <span>© {new Date().getFullYear()} WiFi Store</span>
+          <Link to="/installation-services" className="hover:text-foreground">Installation</Link>
+          <Link to="/business-enquiries" className="hover:text-foreground">Business enquiries</Link>
+          <Link to="/guides" className="hover:text-foreground">Guides</Link>
+          <Link to="/contact" className="hover:text-foreground">Contact</Link>
         </div>
       </div>
     </footer>
