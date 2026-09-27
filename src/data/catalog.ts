@@ -2,6 +2,7 @@ import type { CountryCode } from "./countries";
 import { sampleProducts } from "./products";
 import { connectivityProducts } from "./products-connectivity";
 import { sheetProducts } from "./products-sheet";
+import { paykoboProducts } from "./products-paykobo";
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
 /**
@@ -204,6 +205,9 @@ export const categories: Category[] = [
   c("managed-switches", "Managed Switches", "networking", "business", "enterprise", "VLANs and control for larger networks"),
   c("business-routers", "Business Routers", "networking", "business", "enterprise", "Dual-WAN, failover and more users"),
   c("firewalls", "Firewalls", "networking", "business", "enterprise", "Protect and segment business networks"),
+  c("nas-storage", "NAS & Network Storage", "networking", "business", "enterprise", "Shared files, backups and CCTV storage"),
+  c("network-licences", "Network Licences & Subscriptions", "networking", "business", "enterprise", "Firewall security and support renewals"),
+  c("network-accessories", "Network & AV Accessories", "networking", "business", "basic", "KVM, HDMI switchers and installation parts"),
   c("vpn-routers", "VPN Routers", "networking", "business", "enterprise", "Secure links between branches"),
   c("network-monitoring", "Network Monitoring", "networking", "business", "enterprise", "See uptime and usage across sites"),
   c("outdoor-wireless", "Outdoor Wireless", "networking", "business", "enterprise", "Outdoor APs, CPE and point-to-point links", "/outdoor-access-points"),
@@ -289,7 +293,8 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
     const { discountPrice: _d, ...rest } = p;
     return { ...rest, price };
   })
-  .concat(sheetProducts);
+  .concat(sheetProducts)
+  .concat(paykoboProducts);
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
