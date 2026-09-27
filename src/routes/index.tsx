@@ -80,7 +80,7 @@ function Hero() {
             Shop routers, WiFi devices, CCTV, solar systems and professional networking equipment for homes, businesses and remote sites across Africa.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="bg-signal text-signal-foreground hover:bg-signal/90"><Link to="/solutions">Find My Solution <ArrowRight /></Link></Button>
+            <Button asChild size="lg" className="bg-signal text-signal-foreground hover:bg-signal/90"><Link to="/find-my-solution">Find My Solution <ArrowRight /></Link></Button>
             <Button asChild size="lg" variant="outline" className="border-ink-foreground/30 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"><Link to="/shop">Shop Products</Link></Button>
           </div>
           <div className="mt-4 flex flex-wrap gap-4 text-sm">
