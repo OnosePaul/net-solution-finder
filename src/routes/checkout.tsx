@@ -1,0 +1,198 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Landmark, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { effectivePrice, formatNaira, productBySlug } from "@/data/catalog";
+import { INSTALLATION_FEE, useCart } from "@/lib/cart";
+import { trackEvent } from "@/lib/analytics";
+import { whatsappLink } from "@/lib/whatsapp";
+
+export const Route = createFileRoute("/checkout")({
+  head: () => ({
+    meta: [
+      { title: "Checkout | WiFi Store" },
+      { name: "description", content: "Complete your order by bank transfer and WhatsApp confirmation." },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: Checkout,
+});
+
+function Checkout() {
+  const cart = useCart();
+  const [placed, setPlaced] = useState<string | null>(null);
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    whatsapp: "",
+    address: "",
+    city: "",
+    state: "Lagos",
+    notes: "",
+  });
+
+  useEffect(() => {
+    if (cart.lines.length) trackEvent("checkout_started", { items: cart.lines.length });
+  }, [cart.lines.length]);
+
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const orderText = () => {
+    const lines = cart.lines
+      .map((l) => {
+        const p = productBySlug(l.slug);
+        if (!p) return "";
+        return `• ${p.name} ×${l.qty} — ${formatNaira(effectivePrice(p) * l.qty)}${
+          l.installation ? ` + installation (${formatNaira(INSTALLATION_FEE)})` : ""
+        }`;
+      })
+      .filter(Boolean)
+      .join("\n");
+    return [
+      "New WiFi Store order",
+      lines,
+      `Total: ${formatNaira(cart.total)}`,
+      "",
+      `Name: ${form.name}`,
+      `Phone: ${form.phone}`,
+      `WhatsApp: ${form.whatsapp || form.phone}`,
+      `Address: ${form.address}, ${form.city}, ${form.state}`,
+      form.notes ? `Notes: ${form.notes}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+  };
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const ref = `WS-${Date.now().toString().slice(-6)}`;
+    const message = orderText();
+    trackEvent("order_submitted", { ref, total: cart.total });
+    setPlaced(ref);
+    window.open(whatsappLink(`${message}\nReference: ${ref}`), "_blank", "noopener");
+    cart.clear();
+  };
+
+  if (placed) {
+    return (
+      <div className="container-page py-16">
+        <div className="mx-auto max-w-xl rounded-2xl border bg-card p-8 text-center shadow-card">
+          <h1 className="font-display text-2xl font-bold">Order received</h1>
+          <p className="mt-2 text-muted-foreground">
+            Your reference is <strong>{placed}</strong>. We've opened WhatsApp with your order details —
+            send that message and we'll reply with transfer details and confirm delivery.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Button asChild className="bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90">
+              <a
+                href={whatsappLink(`Hello WiFi Store, my order reference is ${placed}.`)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MessageCircle /> Open WhatsApp again
+              </a>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/shop">Continue shopping</Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (cart.lines.length === 0) {
+    return (
+      <div className="container-page py-20 text-center">
+        <h1 className="font-display text-2xl font-bold">Nothing to check out</h1>
+        <Button asChild className="mt-6">
+          <Link to="/shop">Shop devices</Link>
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container-page py-10">
+      <h1 className="font-display text-3xl font-bold">Checkout</h1>
+      <p className="mt-2 max-w-xl text-muted-foreground">
+        Fill in your delivery details. We pay-on-transfer: after you submit, we send bank account
+        details on WhatsApp and confirm dispatch.
+      </p>
+
+      <form onSubmit={submit} className="mt-8 grid gap-8 lg:grid-cols-[1fr_20rem]">
+        <div className="space-y-4 rounded-2xl border bg-card p-6 shadow-card">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="name">Full name</Label>
+              <Input id="name" required value={form.name} onChange={set("name")} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="phone">Phone number</Label>
+              <Input id="phone" required inputMode="tel" value={form.phone} onChange={set("phone")} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="whatsapp">WhatsApp number (if different)</Label>
+              <Input id="whatsapp" inputMode="tel" value={form.whatsapp} onChange={set("whatsapp")} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="city">City / area</Label>
+              <Input id="city" required value={form.city} onChange={set("city")} />
+            </div>
+            <div className="space-y-1.5 sm:col-span-2">
+              <Label htmlFor="address">Delivery address</Label>
+              <Input id="address" required value={form.address} onChange={set("address")} />
+            </div>
+            <div className="space-y-1.5 sm:col-span-2">
+              <Label htmlFor="notes">Anything we should know?</Label>
+              <Textarea id="notes" rows={3} value={form.notes} onChange={set("notes")} />
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3 rounded-xl bg-secondary p-4 text-sm">
+            <Landmark className="mt-0.5 size-4 shrink-0 text-primary" />
+            <p>
+              <strong>Payment:</strong> bank transfer. We send account details on WhatsApp as soon as
+              your order comes in, and only dispatch after payment is confirmed.
+            </p>
+          </div>
+        </div>
+
+        <aside className="h-fit rounded-2xl border bg-card p-6 shadow-card">
+          <h2 className="font-display text-lg font-semibold">Order summary</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            {cart.lines.map((l) => {
+              const p = productBySlug(l.slug);
+              if (!p) return null;
+              return (
+                <li key={l.slug} className="flex justify-between gap-3">
+                  <span className="text-muted-foreground">
+                    {p.name} ×{l.qty}
+                  </span>
+                  <span>{formatNaira(effectivePrice(p) * l.qty)}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <dl className="mt-4 space-y-2 border-t pt-4 text-sm">
+            <div className="flex justify-between">
+              <dt className="text-muted-foreground">Installation</dt>
+              <dd>{formatNaira(cart.installationTotal)}</dd>
+            </div>
+            <div className="flex justify-between font-display text-lg font-semibold">
+              <dt>Total</dt>
+              <dd>{formatNaira(cart.total)}</dd>
+            </div>
+          </dl>
+          <Button type="submit" size="lg" className="mt-5 w-full">
+            Place order
+          </Button>
+        </aside>
+      </form>
+    </div>
+  );
+}
