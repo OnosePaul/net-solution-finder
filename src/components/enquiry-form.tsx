@@ -7,6 +7,7 @@ import { countries } from "@/data/countries";
 import { industries } from "@/data/site";
 import { whatsappLink } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
+import { submitLead } from "@/lib/leads";
 
 export type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "number" | "date" | "textarea" | "select"; options?: string[]; required?: boolean };
 
@@ -40,6 +41,10 @@ export function EnquiryForm({ fields, kind, prefix }: { fields: Field[]; kind: s
     const lines = fields.map((f) => `${f.label}: ${String(data.get(f.name) ?? "").trim() || "—"}`);
     const msg = `Hello WiFi Store — ${kind} ${r}\n\n${lines.join("\n")}\n\nI'll send photos, drawings or documents in this chat.`;
     trackEvent(prefix === "INS" ? "installation_request_submitted" : "quote_requested", { ref: r, country: data.get("country"), industry: data.get("industry") });
+    const obj: Record<string, string> = {};
+    fields.forEach((f) => { obj[f.name] = String(data.get(f.name) ?? "").trim(); });
+    const service = obj["service"] ?? "";
+    void submitLead(prefix === "INS" ? "installation" : /survey/i.test(service) ? "survey" : "quote", r, obj);
     setRef(r);
     window.open(whatsappLink(msg), "_blank", "noopener");
   };
@@ -49,7 +54,7 @@ export function EnquiryForm({ fields, kind, prefix }: { fields: Field[]; kind: s
       <div className="rounded-xl border bg-card p-8">
         <h2 className="font-display text-xl font-semibold">Request {ref} prepared</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          We opened WhatsApp with your details. Press send there, and attach any photos, drawings or documents. A specialist will contact you — every quotation is prepared by our team, not generated automatically.
+          Your request is saved with our sales team, and we opened WhatsApp with your details. Press send there, and attach any photos, drawings or documents. A specialist will contact you — every quotation is prepared by our team, not generated automatically.
         </p>
         <Button className="mt-5" variant="outline" onClick={() => setRef(null)}>Send another request</Button>
       </div>
