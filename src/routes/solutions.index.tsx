@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Crumbs, pageHead } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
-import { problemPrompts, solutionTopics } from "@/data/site";
+import { problemPrompts } from "@/data/site";
+import { solutions } from "@/data/solutions";
 import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/solutions/")({
@@ -29,12 +30,12 @@ function Solutions() {
       </div>
 
       <h2 className="mt-14 font-display text-2xl font-bold">Detailed solution guides</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Full pages with causes, costs, limits and FAQs are being written. Ask us any of these today.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Causes, recommended products, costs, limits and FAQs for each problem. Or try <Link className="underline" to="/find-my-solution">Find My Solution</Link>, the <Link className="underline" to="/cctv-builder">CCTV builder</Link> or the <Link className="underline" to="/solar-calculator">solar calculator</Link>.</p>
       <div className="mt-6 grid gap-6 md:grid-cols-4">
-        {solutionTopics.map((g) => (
-          <div key={g.group}>
-            <p className="eyebrow text-muted-foreground">{g.group}</p>
-            <ul className="mt-2 space-y-1.5 text-sm">{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
+        {(["Home", "Business", "Security", "Solar & backup"] as const).map((g) => (
+          <div key={g}>
+            <p className="eyebrow text-muted-foreground">{g}</p>
+            <ul className="mt-2 space-y-1.5 text-sm">{solutions.filter((x) => x.group === g).map((x) => <li key={x.slug}><Link className="underline underline-offset-4" to="/solutions/$slug" params={{ slug: x.slug }}>{x.title}</Link></li>)}</ul>
           </div>
         ))}
       </div>
