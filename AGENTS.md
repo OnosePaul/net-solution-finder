@@ -23,3 +23,5 @@
 - Find My Solution, CCTV builder and solar calculator are rule-based client tools (no AI) — per brief, until customer data exists.
 - Brands live in `src/data/brands.ts` with tier 1 consumer / 2 professional / 3 enterprise; tier-3 and `quoteOnly` products never go through retail checkout — keeps enterprise sales in the quote workflow.
 - Imported ranges use neutral catalogue/builder modules with FAQs. Never expose supplier identities; hide unverified stock and quote missing prices.
+
+- Power range: `src/data/power-catalogue.ts` (generated rows) + `src/data/products-power.ts` (templated descriptions, buying warnings, 4 AEO FAQs) — keeps supplier data neutral and stock omitted.
