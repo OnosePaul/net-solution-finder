@@ -3,6 +3,7 @@ import { sampleProducts } from "./products";
 import { connectivityProducts } from "./products-connectivity";
 import { sheetProducts } from "./products-sheet";
 import { networkingProducts } from "./products-networking";
+import { securityProducts } from "./products-security";
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
 /**
@@ -80,7 +81,8 @@ export type Product = {
   /** enterprise/project items: no retail checkout, sold by quotation */
   quoteOnly?: boolean;
   difficulty?: Difficulty;
-  stock: number;
+  /** Verified quantity when known; omitted when availability must be confirmed. */
+  stock?: number;
   warranty: string;
   delivery: string;
   countries: CountryCode[];
@@ -258,6 +260,19 @@ export const categories: Category[] = [
   c("junction-boxes", "Junction Boxes", "security", "cctv-acc", "basic", "Weatherproof cable enclosures"),
   c("cctv-cables", "CCTV Cables", "security", "cctv-acc", "basic", "Coax, siamese and Cat6"),
   c("camera-power-supplies", "Camera Power Supplies", "security", "cctv-acc", "basic", "12V adaptors and PSU boxes"),
+  c("smoke-alarms", "Smoke Alarms", "security", "alarms", "basic", "Early warning for smoke and possible fire"),
+  c("laptop-locks", "Laptop Locks", "security", "access", "basic", "Cable locks for laptops in shared spaces"),
+  c("security-safes", "Security Safes", "security", "access", "basic", "Lockable storage for documents and valuables"),
+  c("card-readers", "Card Readers & Encoders", "security", "access", "basic", "Credential readers for authorised systems"),
+  c("fingerprint-scanners", "Fingerprint Scanners", "security", "access", "basic", "Biometric enrolment and verification hardware"),
+  c("card-printers", "ID Card Printers", "security", "access", "basic", "Print staff, visitor and membership cards"),
+  c("counterfeit-detectors", "Counterfeit Detectors", "security", "access", "basic", "Tools that support manual cash checks"),
+  c("security-cash-drawers", "Security Cash Drawers", "security", "access", "basic", "Controlled cash storage for tills"),
+  c("baby-monitor-cameras", "Baby Monitor Cameras", "security", "cameras", "camera", "Add-on cameras for compatible baby monitors"),
+  c("hidden-cameras", "Specialist Concealed Cameras", "security", "cameras", "camera", "Lawful, authorised loss-prevention monitoring"),
+  c("dummy-cameras", "Imitation Security Cameras", "security", "cameras", "camera", "Visible deterrents that do not record"),
+  c("vehicle-cameras", "Vehicle Camera Systems", "security", "cameras", "camera", "Rear-view and fleet camera systems"),
+  c("security-accessories", "Security Accessories", "security", "cctv-acc", "basic", "Specialist accessories for compatible systems"),
 
   // Power — solar
   c("solar-panels", "Solar Panels", "power", "solar", "power", "Mono panels for home and site systems"),
@@ -294,7 +309,8 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
     return { ...rest, price };
   })
   .concat(sheetProducts)
-  .concat(networkingProducts);
+  .concat(networkingProducts)
+  .concat(securityProducts);
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);

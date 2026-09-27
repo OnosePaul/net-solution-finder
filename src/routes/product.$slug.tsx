@@ -34,7 +34,7 @@ export const Route = createFileRoute("/product/$slug")({
         children: JSON.stringify({
           "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.sku, brand: { "@type": "Brand", name: p.brand },
           description: p.benefit, category: c.name,
-          offers: { "@type": "Offer", priceCurrency: "NGN", price: effectivePrice(p), availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" },
+          offers: { "@type": "Offer", priceCurrency: "NGN", price: effectivePrice(p), ...(p.stock == null ? {} : { availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" }) },
         }),
       },
       breadcrumbLd([{ name: "Home", path: "/" }, { name: c.name, path: `/${c.slug}` }, { name: p.name, path: `/product/${p.slug}` }]),
@@ -65,7 +65,7 @@ function ProductPage() {
   const navigate = useNavigate();
   const [install, setInstall] = useState(p.installation === "required");
   const available = p.countries.includes(country.code);
-  const inStock = p.stock > 0;
+  const inStock = p.stock == null || p.stock > 0;
 
   useEffect(() => { trackEvent("product_viewed", { slug: p.slug }); setInstall(p.installation === "required"); }, [p.slug, p.installation]);
 
@@ -108,7 +108,7 @@ function ProductPage() {
             {p.discountPrice != null && <span className="text-muted-foreground line-through">{formatNaira(p.price)}</span>}
           </div>
           <p className={`mt-1 text-sm font-medium ${available && inStock ? "text-success" : "text-warning"}`}>
-            {p.quoteOnly ? "Enterprise item — sourced for approved projects with the right licensing and support" : !available ? `Not yet available in ${country.name} — enquire on WhatsApp` : inStock ? `In stock (${p.stock}) · ${p.delivery}` : "Out of stock"}
+            {p.quoteOnly ? "Enterprise item — sourced for approved projects with the right licensing and support" : !available ? `Not yet available in ${country.name} — enquire on WhatsApp` : p.stock == null ? p.delivery : inStock ? `In stock (${p.stock}) · ${p.delivery}` : "Out of stock"}
           </p>
 
           {p.installation !== "not needed" && available && !p.quoteOnly && (
