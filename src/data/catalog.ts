@@ -1,3 +1,5 @@
+import { securityPowerProducts } from "./products-security-power";
+
 /**
  * Sample catalogue for WiFi Store (wifistore.ng).
  * Replace products/prices with the real list when available — the shape below
@@ -296,8 +298,6 @@ export const categoryGroups: { id: CategoryGroup; name: string; blurb: string }[
   { id: "security", name: "Security & Surveillance", blurb: "CCTV, IP and 4G cameras, recorders and access control." },
   { id: "power", name: "Solar & Backup Power", blurb: "Inverters, batteries, solar panels and router UPS." },
 ];
-
-import { securityPowerProducts } from "./products-security-power";
 
 const naira = (n: number) => n;
 
