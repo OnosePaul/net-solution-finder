@@ -1,0 +1,98 @@
+import type { IconKey, Product, ProductLabel } from "./catalog";
+import { paykoboRows } from "./paykobo-catalogue";
+
+/**
+ * Networking range imported from the Paykobo listing (Sept 2026). The sheet carries name,
+ * model and price only, so copy stays cautious and exact specs are confirmed before payment.
+ * Each product gets answer-style FAQs (price, fit, installation) for search and AI answers.
+ */
+const LAGOS = "Lagos 1–3 working days · rest of Nigeria 3–7 working days (subject to supplier stock)";
+const CONFIRM = "Exact model version, region and warranty are confirmed on WhatsApp before payment.";
+const SPEED = "Advertised WiFi speeds are combined radio maximums — real speed depends on your internet plan, walls and devices.";
+
+type T = {
+  icon: IconKey; tags: string[]; kind: string; benefit: string; problem: string; who: string;
+  best: string[]; notFor: string[]; before: string[]; install: Product["installation"]; labels?: ProductLabel[];
+};
+
+const tpl: Record<string, T> = {
+  "wifi-routers": { icon: "router", kind: "WiFi router", tags: ["wifi", "fibre", "home", "indoor"], benefit: "WiFi router for fibre, cable or Starlink internet.", problem: "Your provider's router is slow or doesn't reach every room.", who: "Homes and small offices on a wired or Starlink connection.", best: ["Flats and single-floor homes", "Small offices"], notFor: ["SIM internet — no SIM slot", "Large multi-floor homes on one unit"], before: ["Needs an existing internet line (fibre ONT, modem or Starlink).", SPEED], install: "not needed" },
+  "mesh-wifi": { icon: "mesh", kind: "mesh WiFi system", tags: ["mesh", "wifi", "home", "indoor"], benefit: "Several units working as one WiFi network across a larger home.", problem: "Dead spots in bedrooms, upstairs or the boys' quarters.", who: "Larger homes and duplexes.", best: ["Duplexes", "Multi-room homes"], notFor: ["One-room apartments"], before: ["Coverage depends on walls, floors and unit placement.", SPEED], install: "optional" },
+  "wifi-extenders": { icon: "extender", kind: "WiFi extender", tags: ["wifi", "home"], benefit: "Pushes existing WiFi into one or two weak rooms.", problem: "One room has poor WiFi.", who: "Homes with a single weak spot.", best: ["One weak room"], notFor: ["Whole-house coverage"], before: ["Speed through an extender is lower than at the main router."], install: "not needed" },
+  "wifi-adapters": { icon: "router", kind: "WiFi adapter", tags: ["wifi", "usb"], benefit: "Adds or upgrades WiFi on a desktop or laptop.", problem: "Your computer has old or no WiFi.", who: "PC and laptop users.", best: ["Desktop PCs"], notFor: ["Sharing internet with other devices"], before: ["Check drivers for your operating system."], install: "not needed" },
+  "4g-routers": { icon: "router", kind: "4G LTE router", tags: ["4g", "sim", "mtn", "airtel", "glo", "9mobile"], benefit: "SIM-powered router that shares 4G internet over WiFi and Ethernet.", problem: "No fibre at your address.", who: "Homes, shops and sites on SIM internet.", best: ["Homes without fibre", "Backup internet"], notFor: ["Areas with weak 4G signal"], before: ["Check 4G signal where the router will sit.", "Confirm it is unlocked for Nigerian networks."], install: "not needed" },
+  "5g-routers": { icon: "router", kind: "5G router", tags: ["5g", "4g", "sim"], benefit: "5G SIM router for faster fixed wireless internet.", problem: "4G is too slow and there's no fibre.", who: "Homes and offices inside 5G coverage.", best: ["Remote work", "Streaming"], notFor: ["Areas without 5G — it falls back to 4G"], before: ["Check 5G coverage at your exact address.", "Confirm Nigerian 5G band support."], install: "not needed" },
+  mifi: { icon: "mifi", kind: "portable router", tags: ["4g", "portable", "travel"], benefit: "Portable router or hotspot you can carry.", problem: "You need internet on the move.", who: "Travellers and field staff.", best: ["A few devices on the go"], notFor: ["Whole-office internet"], before: ["Battery life depends on use and signal."], install: "not needed", labels: ["Portable"] },
+  "business-routers": { icon: "router", kind: "business router", tags: ["business", "vpn", "dual-wan"], benefit: "Router with business features such as VPN, dual-WAN or DSL.", problem: "A consumer router can't handle your office users or branches.", who: "Offices, branches and IT teams.", best: ["Small and medium offices", "Branch links"], notFor: ["Simple home use"], before: ["Configuration needs networking knowledge.", "Check the modem type (DSL/cable) matches your line."], install: "recommended" },
+  firewalls: { icon: "firewall", kind: "firewall", tags: ["security", "business", "utm"], benefit: "Network firewall that protects and controls business internet traffic.", problem: "Your office network is exposed to threats and uncontrolled browsing.", who: "Offices, schools, banks and multi-branch companies.", best: ["Offices", "Branch security"], notFor: ["Homes with a single router"], before: ["Most security features need an active subscription licence.", "Should be configured by a certified engineer."], install: "recommended", labels: ["Best for business"] },
+  "network-licences": { icon: "firewall", kind: "licence / subscription", tags: ["licence", "subscription", "business"], benefit: "Software licence or subscription that activates features on existing network hardware.", problem: "Your appliance's security or support subscription has expired.", who: "IT teams renewing firewall or network services.", best: ["Renewals", "Adding security services"], notFor: ["Buying hardware — this is software only"], before: ["Send us the serial number of your device so we match the right licence.", "Licences are non-refundable once activated."], install: "not needed" },
+  "access-points": { icon: "ap", kind: "wireless access point", tags: ["business", "wifi", "poe", "indoor"], benefit: "Ceiling or wall WiFi access point for offices and larger homes.", problem: "One router can't cover your office or users.", who: "Offices, hotels, schools and large homes.", best: ["Offices", "Hotels"], notFor: ["Use without a router or controller"], before: ["Needs PoE power (injector or PoE switch) unless stated.", "Several units may be needed — ask for a coverage plan."], install: "recommended" },
+  "outdoor-access-points": { icon: "ap", kind: "outdoor wireless unit", tags: ["outdoor", "business", "point-to-point"], benefit: "Weatherproof WiFi or point-to-point link between buildings.", problem: "You need WiFi outdoors or a link to another building.", who: "Estates, campuses, farms and ISPs.", best: ["Outdoor areas", "Building-to-building links"], notFor: ["Links without clear line of sight"], before: ["Point-to-point links need clear line of sight.", "Mounting and alignment by a technician is recommended."], install: "required", labels: ["Requires installation"] },
+  "network-switches": { icon: "switch", kind: "network switch", tags: ["ethernet", "business"], benefit: "Adds more wired Ethernet ports for computers, TVs and printers.", problem: "Your router doesn't have enough ports.", who: "Homes and offices.", best: ["Plug-and-play expansion"], notFor: ["VLANs — unmanaged switches have none"], before: ["Check port speed (10/100 vs Gigabit) matches your needs."], install: "not needed" },
+  "managed-switches": { icon: "switch", kind: "managed switch", tags: ["managed", "vlan", "business"], benefit: "Managed switch with VLANs and control for larger networks.", problem: "Your network needs separation, monitoring or more control.", who: "Offices, schools and data rooms.", best: ["VLANs", "Structured networks"], notFor: ["Home users who want plug-and-play"], before: ["Setup needs networking knowledge.", "Rack-mount ears may be sold separately."], install: "recommended", labels: ["Best for offices"] },
+  "poe-switches": { icon: "switch", kind: "PoE switch or injector", tags: ["poe", "cctv", "business"], benefit: "Powers cameras, phones and access points over the network cable.", problem: "You don't want a power socket at every camera or AP.", who: "CCTV and WiFi installations.", best: ["IP cameras", "Access points"], notFor: ["Devices that aren't PoE powered"], before: ["Check the total PoE budget covers all connected devices."], install: "optional" },
+  "sfp-modules": { icon: "fibre", kind: "SFP transceiver", tags: ["sfp", "fibre", "business"], benefit: "Fibre or copper module for switch and router uplinks.", problem: "You need a fibre uplink between switches or buildings.", who: "Network engineers and data rooms.", best: ["Switch uplinks"], notFor: ["Switches without SFP ports"], before: ["Check compatibility with your switch brand — many are vendor-locked.", "Match fibre type (single/multi-mode) and distance."], install: "recommended" },
+  "nas-storage": { icon: "drive", kind: "NAS / network storage", tags: ["nas", "storage", "backup", "business"], benefit: "Network storage for shared files, backups and CCTV recordings.", problem: "Files and backups are scattered across laptops and flash drives.", who: "Offices, creatives and homes that need central backup.", best: ["File sharing", "Backups"], notFor: ["A single backup copy only — keep an off-site copy too"], before: ["Most units are sold diskless — hard drives are extra unless stated.", "Use a UPS to protect against power cuts."], install: "optional" },
+  "network-accessories": { icon: "cable", kind: "network / AV accessory", tags: ["accessory", "av", "business"], benefit: "Accessory for network, AV or server-room installations.", problem: "Your installation needs a specific connector, switcher or adapter.", who: "Installers and IT teams.", best: ["Installations"], notFor: ["General home use"], before: ["Check compatibility with your existing equipment."], install: "optional" },
+  "starlink-accessories": { icon: "mount", kind: "Starlink product", tags: ["starlink", "satellite"], benefit: "Starlink kit or accessory for satellite internet.", problem: "You need reliable internet where fibre and 4G don't reach.", who: "Homes, estates, farms and remote sites.", best: ["Remote sites", "Backup internet"], notFor: ["Sites with blocked sky view"], before: ["Starlink needs a clear view of the sky.", "A Starlink service plan is billed separately by Starlink."], install: "optional", labels: ["Compatible with Starlink"] },
+  "network-antennas": { icon: "ap", kind: "antenna", tags: ["antenna"], benefit: "Antenna for better WiFi or 4G signal.", problem: "Weak signal.", who: "Homes and sites.", best: ["Weak signal areas"], notFor: ["No signal at all"], before: ["Check connector type."], install: "recommended" },
+  "ethernet-cables": { icon: "cable", kind: "cabling accessory", tags: ["cable", "cat6"], benefit: "Cabling or connectors for wired networks.", problem: "You need reliable wired links.", who: "Installers and offices.", best: ["Structured cabling"], notFor: ["Outdoor runs unless rated"], before: ["Check category (Cat5e/6/6A) and length."], install: "optional" },
+  "network-racks": { icon: "rack", kind: "network rack", tags: ["rack", "cabinet"], benefit: "Rack or cabinet to organise network equipment.", problem: "Equipment is loose and hard to manage.", who: "Offices and server rooms.", best: ["Server rooms"], notFor: ["Home use"], before: ["Check depth fits your equipment."], install: "recommended" },
+  "network-monitoring": { icon: "monitor", kind: "monitoring accessory", tags: ["monitoring", "ups"], benefit: "Remote monitoring for UPS or network equipment.", problem: "You can't see equipment status remotely.", who: "IT teams.", best: ["Server rooms"], notFor: ["Home use"], before: ["Check compatibility with your UPS model."], install: "recommended", labels: ["Supports remote monitoring"] },
+};
+
+const PRO = new Set(["Cisco", "Fortinet", "Sophos", "WatchGuard", "SonicWall", "Extreme Networks", "Crestron", "Juniper", "HPE Aruba", "Zyxel", "DrayTek", "Teltonika", "Synology", "QNAP", "MikroTik", "Ubiquiti"]);
+const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
+
+function specsFromName(name: string) {
+  const s: { label: string; value: string }[] = [];
+  const wifi = name.match(/Wi-?Fi\s?(7|6E|6|5)|802\.11(ax|ac|be|n)|\b(BE|AXE|AX|AC)(\d{3,5})\b/i);
+  if (wifi) s.push({ label: "WiFi", value: wifi[0] });
+  const ports = name.match(/(\d{1,2})[- ]Port/i);
+  if (ports) s.push({ label: "Ports", value: `${ports[1]} ports` });
+  const bays = name.match(/(\d{1,2})[- ]Bay/i);
+  if (bays) s.push({ label: "Drive bays", value: `${bays[1]} bays` });
+  if (/gigabit/i.test(name)) s.push({ label: "Ethernet", value: "Gigabit" });
+  if (/10G|10-Gigabit|multi-gig/i.test(name)) s.push({ label: "Uplink", value: "10G / multi-gig" });
+  if (/poe/i.test(name)) s.push({ label: "PoE", value: "Yes" });
+  if (/rack/i.test(name)) s.push({ label: "Form factor", value: "Rack-mount" });
+  return s;
+}
+
+export const paykoboProducts: Product[] = paykoboRows.map(([brand, slug, name, model, category, price, quote]) => {
+  const t = tpl[category] ?? tpl["network-accessories"]!;
+  const pro = PRO.has(brand) || price > 400000;
+  const labels: ProductLabel[] = [...(t.labels ?? [])];
+  if (quote) labels.unshift("Available by quotation");
+  if (pro && !quote && !labels.includes("Best for business")) labels.push("Best for business");
+  if (!pro && price > 0 && price < 60000) labels.push("Best budget option");
+  if (/wi-?fi 7|\bBE\d{4,5}\b/i.test(name)) labels.push("Premium");
+  const priceText = quote ? "on quotation" : naira(price);
+  const diff: Product["difficulty"] | null = brand === "MikroTik" || brand === "Ubiquiti"
+    ? (t.install === "required" || price > 300000 ? "Professional installation recommended" : "Intermediate")
+    : null;
+  const faqs = [
+    { q: `How much is the ${name} in Nigeria?`, a: quote ? `The ${brand} ${model} is priced on quotation because licensing, support and exact configuration vary. Send your requirements on WhatsApp for a quote.` : `The ${brand} ${model} costs ${priceText} at WiFi Store, with delivery across Nigeria. The final price is confirmed on WhatsApp before you pay by bank transfer.` },
+    { q: `Who is the ${brand} ${model} for?`, a: `${t.who} It's best for ${t.best.join(" and ").toLowerCase()}, and not ideal for ${t.notFor.join(" or ").toLowerCase()}.` },
+    { q: `Does the ${brand} ${model} need installation?`, a: t.install === "not needed" ? "Most customers set it up themselves using the quick guide. Our team can help on WhatsApp." : t.install === "required" ? "Yes — professional installation is required. We can arrange it in Lagos and quote for other cities." : "Installation is optional but recommended for the best result; we can configure it for you." },
+    { q: `What should I check before buying this ${t.kind}?`, a: [...t.before, CONFIRM].join(" ") },
+  ];
+  return {
+    slug, name, brand, model,
+    sku: `WS-PK-${brand.replace(/[^A-Za-z]/g, "").slice(0, 4).toUpperCase()}-${model.replace(/[^A-Za-z0-9]/g, "").slice(0, 14).toUpperCase()}`,
+    category, price,
+    ...(quote ? { quoteOnly: true } : {}),
+    ...(diff ? { difficulty: diff } : {}),
+    stock: quote ? 0 : 8,
+    warranty: "Manufacturer warranty via supplier (period confirmed per model)", delivery: LAGOS, countries: ["NG"],
+    benefit: `${t.benefit}`, problemSolved: t.problem, whoFor: t.who, bestFor: t.best, notIdealFor: t.notFor,
+    beforeYouBuy: [...t.before, CONFIRM],
+    users: "Depends on model and use — ask a specialist", coverage: "Depends on layout and installation", powerBackup: "—",
+    supportedNetworks: [], compatibleWith: [], voltage: "As supplied by the manufacturer",
+    requiredAccessories: [], recommendedAccessories: [], installation: t.install,
+    labels, useCase: `${brand} ${t.kind} for ${t.best[0]!.toLowerCase()}.`,
+    specs: [{ label: "Brand", value: brand }, { label: "Model", value: model }, { label: "Type", value: t.kind }, ...specsFromName(name)],
+    inBox: ["Unit", "Accessories as supplied by the manufacturer"], alternatives: [], faqs, relatedGuides: [],
+    tags: [...t.tags, brand.toLowerCase(), pro ? "business" : "home"], icon: t.icon, accent: pro ? 2 : 1,
+  };
+});

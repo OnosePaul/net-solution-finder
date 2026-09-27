@@ -55,7 +55,7 @@ export const brands: Brand[] = [
     intro: "Mercusys (a TP-Link sister brand) makes simple, low-cost routers, extenders and USB adapters.",
     customers: ["Students", "Renters", "Price-sensitive homes"], categories: ["wifi-routers", "wifi-extenders", "mesh-wifi"],
     warranty: STD_WARRANTY, installation: "Not needed.", solutions: ["weak-wifi"] }),
-  b({ slug: "d-link", name: "D-Link", tier: 1, dept: ["networking"], positioning: "Routers, switches and cabling", launch: false,
+  b({ slug: "d-link", name: "D-Link", tier: 1, dept: ["networking"], positioning: "Routers, switches and cabling",
     intro: "D-Link routers, switches and structured cabling for homes and small offices.", customers: ["Homes", "Small offices"],
     categories: ["wifi-routers", "network-switches", "ethernet-cables"], warranty: STD_WARRANTY, installation: "Optional.", solutions: ["office-network"] }),
   b({ slug: "huawei", name: "Huawei", tier: 1, dept: ["networking"], positioning: "Mobile broadband, 5G CPE and fibre ONTs",
@@ -170,6 +170,40 @@ export const brands: Brand[] = [
     warranty: "Per manufacturer and support contract, agreed in the quotation.", installation: Q,
     solutions: dept[0] === "security" ? ["warehouse-surveillance"] : dept[0] === "power" ? ["remote-site-connectivity"] : ["office-network", "connect-multiple-buildings"],
     launch: !["fiberhome", "nokia", "huawei-solar", "goodwe", "canadian-solar", "trina-solar"].includes(slug),
+  })),
+
+  // Paykobo networking range
+  ...([
+    ["fortinet", "Fortinet", 2, "FortiGate firewalls, FortiAP and security licences", ["firewalls", "network-licences", "access-points"], "Fortinet FortiGate firewalls protect office and branch networks; FortiGuard subscriptions add web filtering, IPS and antivirus.", ["Fortinet", "FortiGate"]],
+    ["netgear", "NETGEAR", 1, "Nighthawk routers, Orbi mesh and business switches", ["wifi-routers", "mesh-wifi", "network-switches"], "NETGEAR makes Nighthawk gaming routers, Orbi mesh systems and plug-and-play switches for homes and small offices.", null],
+    ["asus", "ASUS", 1, "Gaming routers and ZenWiFi mesh", ["wifi-routers", "mesh-wifi", "wifi-adapters"], "ASUS routers and ZenWiFi mesh systems, including ROG gaming models and DSL modem routers.", null],
+    ["synology", "Synology", 2, "NAS storage for offices and homes", ["nas-storage"], "Synology DiskStation and RackStation NAS units centralise files, backups and CCTV recording with easy management software.", null],
+    ["qnap", "QNAP", 2, "NAS and network storage", ["nas-storage"], "QNAP NAS systems for file sharing, virtualisation and backups.", null],
+    ["asustor", "Asustor", 2, "Affordable NAS storage", ["nas-storage"], "Asustor NAS units for home media and small-office backups.", null],
+    ["zyxel", "Zyxel", 2, "Business firewalls, switches and routers", ["firewalls", "managed-switches", "business-routers"], "Zyxel USG firewalls, Nebula switches and routers for SMEs.", null],
+    ["linksys", "Linksys", 1, "Home routers and Velop mesh", ["wifi-routers", "mesh-wifi"], "Linksys routers and Velop mesh for homes.", null],
+    ["sophos", "Sophos", 2, "XGS firewalls and security", ["firewalls", "network-licences"], "Sophos firewalls with synchronised security for offices.", null],
+    ["watchguard", "WatchGuard", 2, "Firebox firewalls", ["firewalls", "network-licences"], "WatchGuard Firebox appliances and security subscriptions.", null],
+    ["sonicwall", "SonicWall", 2, "Business firewalls", ["firewalls"], "SonicWall TZ and NSa firewalls for SMEs and branches.", null],
+    ["teltonika", "Teltonika", 2, "Industrial 4G/5G routers", ["4g-routers", "business-routers"], "Teltonika RUT routers are rugged cellular routers for sites, ATMs and remote monitoring.", null],
+    ["draytek", "DrayTek", 2, "VPN and DSL business routers", ["business-routers", "access-points"], "DrayTek Vigor routers for VPN, load balancing and DSL.", null],
+    ["starlink", "Starlink", 1, "Satellite internet kits and accessories", ["starlink-accessories"], "Official Starlink kits, mesh routers, mounts and cables. The Starlink subscription is paid directly to Starlink.", ["Starlink"]],
+    ["apc", "APC", 2, "UPS management cards and power protection", ["network-monitoring"], "APC by Schneider Electric network management cards and UPS accessories.", null],
+    ["wd", "WD", 1, "My Cloud network storage", ["nas-storage"], "Western Digital My Cloud NAS for home and small-office storage.", null],
+  ] as const).map(([slug, name, tier, positioning, cats, intro, match]) => b({
+    slug, name, tier, dept: ["networking"], positioning, categories: [...cats], intro,
+    ...(match ? { match: [...match] } : {}),
+    customers: tier === 1 ? ["Homes", "Home offices", "Small offices"] : ["SMEs", "Offices", "Schools", "Multi-branch companies"],
+    warranty: STD_WARRANTY, installation: tier === 1 ? "Optional — most customers set up themselves." : "Configuration by our engineers is recommended.",
+    solutions: ["office-network"],
+  })),
+  ...([
+    ["extreme-networks", "Extreme Networks", "Enterprise switching and wireless", ["managed-switches", "access-points"]],
+    ["crestron", "Crestron", "Enterprise AV and control", ["network-accessories"]],
+  ] as const).map(([slug, name, positioning, cats]) => b({
+    slug, name, tier: 3, dept: ["networking"], positioning, categories: [...cats],
+    intro: `${name} equipment is supplied for approved projects. Our sales team sources the exact model, licensing and support terms for your quotation.`,
+    customers: ["Banks & fintech", "Government", "Universities", "Large offices"], warranty: "Per manufacturer and support contract, agreed in the quotation.", installation: Q, solutions: ["office-network"],
   })),
 
   // Added brands
