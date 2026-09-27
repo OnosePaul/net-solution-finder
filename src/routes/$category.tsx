@@ -35,18 +35,23 @@ function CategoryPage() {
   const facets = filterFacets[category.facets];
   const [active, setActive] = useState<string[]>([]);
   const [sort, setSort] = useState("recommended");
+  const [brandSel, setBrandSel] = useState<string[]>([]);
+  const [level, setLevel] = useState<"" | "home" | "pro">("");
+  const brandNames = [...new Set(all.map((p) => p.brand))].sort();
 
   useEffect(() => {
     trackEvent("category_viewed", { category: category.slug });
-    setActive([]);
+    setActive([]); setBrandSel([]); setLevel("");
   }, [category.slug]);
 
   const list = useMemo(() => {
-    const f = all.filter((p) => active.every((t) => p.tags.includes(t)));
+    const f = all.filter((p) => active.every((t) => p.tags.includes(t))
+      && (!brandSel.length || brandSel.includes(p.brand))
+      && (!level || (level === "pro") === (p.quoteOnly || p.labels.some((l) => ["Enterprise-grade", "Best for offices", "Best for small business", "Installer favourite"].includes(l)))));
     if (sort === "low") return [...f].sort((a, b) => effectivePrice(a) - effectivePrice(b));
     if (sort === "high") return [...f].sort((a, b) => effectivePrice(b) - effectivePrice(a));
     return f;
-  }, [all, active, sort]);
+  }, [all, active, sort, brandSel, level]);
 
   const toggle = (t: string) => setActive((a) => (a.includes(t) ? a.filter((x) => x !== t) : [...a, t]));
   const usable = facets.map((g) => ({ ...g, options: g.options.filter((o) => all.some((p) => p.tags.includes(o.tag))) })).filter((g) => g.options.length);
@@ -71,6 +76,26 @@ function CategoryPage() {
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[220px_1fr]">
           <aside className="space-y-5">
+            {brandNames.length > 1 && (
+              <div>
+                <p className="eyebrow text-muted-foreground">Brand</p>
+                <div className="mt-2 flex flex-wrap gap-1.5 lg:flex-col lg:items-start">
+                  {brandNames.map((b) => (
+                    <button key={b} aria-pressed={brandSel.includes(b)} onClick={() => setBrandSel((x) => x.includes(b) ? x.filter((y) => y !== b) : [...x, b])}
+                      className={`rounded-full border px-3 py-1 text-sm ${brandSel.includes(b) ? "border-foreground bg-foreground text-background" : "bg-card hover:border-foreground"}`}>{b}</button>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div>
+              <p className="eyebrow text-muted-foreground">For</p>
+              <div className="mt-2 flex flex-wrap gap-1.5 lg:flex-col lg:items-start">
+                {([["home", "Home & personal"], ["pro", "Business & enterprise"]] as const).map(([v, l]) => (
+                  <button key={v} aria-pressed={level === v} onClick={() => setLevel(level === v ? "" : v)}
+                    className={`rounded-full border px-3 py-1 text-sm ${level === v ? "border-foreground bg-foreground text-background" : "bg-card hover:border-foreground"}`}>{l}</button>
+                ))}
+              </div>
+            </div>
             {usable.map((g) => (
               <div key={g.heading}>
                 <p className="eyebrow text-muted-foreground">{g.heading}</p>
@@ -88,7 +113,7 @@ function CategoryPage() {
                 </div>
               </div>
             ))}
-            {active.length > 0 && <button onClick={() => setActive([])} className="text-sm underline">Clear filters</button>}
+            {(active.length > 0 || brandSel.length > 0 || level) && <button onClick={() => { setActive([]); setBrandSel([]); setLevel(""); }} className="text-sm underline">Clear filters</button>}
           </aside>
           <div>
             <div className="mb-4 flex items-center justify-between text-sm">

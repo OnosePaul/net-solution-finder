@@ -27,6 +27,8 @@ import { Route as SecuritySurveillanceRouteImport } from './routes/security-surv
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SolarBackupPowerRouteImport } from './routes/solar-backup-power'
 import { Route as SolarCalculatorRouteImport } from './routes/solar-calculator'
+import { Route as BrandsIndexRouteImport } from './routes/brands.index'
+import { Route as BrandsSlugRouteImport } from './routes/brands.$slug'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
@@ -125,6 +127,16 @@ const SolarCalculatorRoute = SolarCalculatorRouteImport.update({
   path: '/solar-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrandsIndexRoute = BrandsIndexRouteImport.update({
+  id: '/brands/',
+  path: '/brands/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandsSlugRoute = BrandsSlugRouteImport.update({
+  id: '/brands/$slug',
+  path: '/brands/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuidesIndexRoute = GuidesIndexRouteImport.update({
   id: '/guides/',
   path: '/guides/',
@@ -180,10 +192,12 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
+  '/brands/$slug': typeof BrandsSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/brands/': typeof BrandsIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
@@ -207,10 +221,12 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
+  '/brands/$slug': typeof BrandsSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/brands': typeof BrandsIndexRoute
   '/guides': typeof GuidesIndexRoute
   '/industries': typeof IndustriesIndexRoute
   '/solutions': typeof SolutionsIndexRoute
@@ -235,10 +251,12 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
+  '/brands/$slug': typeof BrandsSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/brands/': typeof BrandsIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
@@ -264,10 +282,12 @@ export interface FileRouteTypes {
     | '/shop'
     | '/solar-backup-power'
     | '/solar-calculator'
+    | '/brands/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
     | '/product/$slug'
     | '/solutions/$slug'
+    | '/brands/'
     | '/guides/'
     | '/industries/'
     | '/solutions/'
@@ -291,10 +311,12 @@ export interface FileRouteTypes {
     | '/shop'
     | '/solar-backup-power'
     | '/solar-calculator'
+    | '/brands/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
     | '/product/$slug'
     | '/solutions/$slug'
+    | '/brands'
     | '/guides'
     | '/industries'
     | '/solutions'
@@ -318,10 +340,12 @@ export interface FileRouteTypes {
     | '/shop'
     | '/solar-backup-power'
     | '/solar-calculator'
+    | '/brands/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
     | '/product/$slug'
     | '/solutions/$slug'
+    | '/brands/'
     | '/guides/'
     | '/industries/'
     | '/solutions/'
@@ -346,10 +370,12 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   SolarBackupPowerRoute: typeof SolarBackupPowerRoute
   SolarCalculatorRoute: typeof SolarCalculatorRoute
+  BrandsSlugRoute: typeof BrandsSlugRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   IndustriesSlugRoute: typeof IndustriesSlugRoute
   ProductSlugRoute: typeof ProductSlugRoute
   SolutionsSlugRoute: typeof SolutionsSlugRoute
+  BrandsIndexRoute: typeof BrandsIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
   SolutionsIndexRoute: typeof SolutionsIndexRoute
@@ -483,6 +509,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolarCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/brands/': {
+      id: '/brands/'
+      path: '/brands'
+      fullPath: '/brands/'
+      preLoaderRoute: typeof BrandsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brands/$slug': {
+      id: '/brands/$slug'
+      path: '/brands/$slug'
+      fullPath: '/brands/$slug'
+      preLoaderRoute: typeof BrandsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides/': {
       id: '/guides/'
       path: '/guides'
@@ -554,10 +594,12 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   SolarBackupPowerRoute: SolarBackupPowerRoute,
   SolarCalculatorRoute: SolarCalculatorRoute,
+  BrandsSlugRoute: BrandsSlugRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   IndustriesSlugRoute: IndustriesSlugRoute,
   ProductSlugRoute: ProductSlugRoute,
   SolutionsSlugRoute: SolutionsSlugRoute,
+  BrandsIndexRoute: BrandsIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
   SolutionsIndexRoute: SolutionsIndexRoute,
