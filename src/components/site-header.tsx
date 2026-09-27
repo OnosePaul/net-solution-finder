@@ -95,7 +95,7 @@ export function SiteHeader() {
         <div className="hidden flex-1 md:block">{searchBox}</div>
         <div className="ml-auto flex items-center gap-1 md:ml-0">
           <Button asChild size="sm" className="hidden bg-signal text-signal-foreground hover:bg-signal/90 sm:inline-flex">
-            <Link to="/solutions">Find My Solution</Link>
+            <Link to="/find-my-solution">Find My Solution</Link>
           </Button>
           <Button asChild variant="ghost" size="icon" className="relative">
             <Link to="/cart" aria-label="Cart">
@@ -134,7 +134,7 @@ export function SiteHeader() {
               ))}
             </div>
             <Button asChild className="w-full bg-signal text-signal-foreground hover:bg-signal/90">
-              <Link to="/solutions" onClick={() => setOpen(false)}>Find My Solution</Link>
+              <Link to="/find-my-solution" onClick={() => setOpen(false)}>Find My Solution</Link>
             </Button>
           </div>
         </div>
