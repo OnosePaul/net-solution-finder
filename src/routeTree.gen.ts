@@ -14,7 +14,6 @@ import { Route as CategoryRouteImport } from './routes/$category'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as InstallationRouteImport } from './routes/installation'
 import { Route as InternetNetworkingRouteImport } from './routes/internet-networking'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SecuritySurveillanceRouteImport } from './routes/security-surveillance'
@@ -45,11 +44,6 @@ const CheckoutRoute = CheckoutRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InstallationRoute = InstallationRouteImport.update({
-  id: '/installation',
-  path: '/installation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InternetNetworkingRoute = InternetNetworkingRouteImport.update({
@@ -89,7 +83,6 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/installation': typeof InstallationRoute
   '/internet-networking': typeof InternetNetworkingRoute
   '/search': typeof SearchRoute
   '/security-surveillance': typeof SecuritySurveillanceRoute
@@ -103,7 +96,6 @@ export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/installation': typeof InstallationRoute
   '/internet-networking': typeof InternetNetworkingRoute
   '/search': typeof SearchRoute
   '/security-surveillance': typeof SecuritySurveillanceRoute
@@ -118,7 +110,6 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/installation': typeof InstallationRoute
   '/internet-networking': typeof InternetNetworkingRoute
   '/search': typeof SearchRoute
   '/security-surveillance': typeof SecuritySurveillanceRoute
@@ -134,7 +125,6 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/contact'
-    | '/installation'
     | '/internet-networking'
     | '/search'
     | '/security-surveillance'
@@ -148,7 +138,6 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/contact'
-    | '/installation'
     | '/internet-networking'
     | '/search'
     | '/security-surveillance'
@@ -162,7 +151,6 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/contact'
-    | '/installation'
     | '/internet-networking'
     | '/search'
     | '/security-surveillance'
@@ -177,7 +165,6 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
-  InstallationRoute: typeof InstallationRoute
   InternetNetworkingRoute: typeof InternetNetworkingRoute
   SearchRoute: typeof SearchRoute
   SecuritySurveillanceRoute: typeof SecuritySurveillanceRoute
@@ -221,13 +208,6 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/installation': {
-      id: '/installation'
-      path: '/installation'
-      fullPath: '/installation'
-      preLoaderRoute: typeof InstallationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/internet-networking': {
@@ -281,7 +261,6 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
-  InstallationRoute: InstallationRoute,
   InternetNetworkingRoute: InternetNetworkingRoute,
   SearchRoute: SearchRoute,
   SecuritySurveillanceRoute: SecuritySurveillanceRoute,
