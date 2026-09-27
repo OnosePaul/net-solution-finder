@@ -10,7 +10,7 @@ import { SafetyNotices } from "@/components/safety-notices";
 import { WaButton } from "@/components/wa-button";
 import { breadcrumbLd, pageHead } from "@/components/page-bits";
 import {
-  categoryBySlug, departmentById, deptRoute, effectivePrice, formatNaira, productBySlug, productsInCategory, PRICE_NOTE, type Product,
+  categoryBySlug, departmentById, deptRoute, effectivePrice, formatNaira, productBySlug, productsInCategory, type Product,
 } from "@/data/catalog";
 import { brandForProduct } from "@/data/brands";
 import { INSTALLATION_FEE, useCart } from "@/lib/cart";
@@ -107,7 +107,6 @@ function ProductPage() {
             <span className="font-display text-3xl font-bold">{p.quoteOnly ? "Price on quotation" : formatNaira(effectivePrice(p))}</span>
             {p.discountPrice != null && <span className="text-muted-foreground line-through">{formatNaira(p.price)}</span>}
           </div>
-          {!p.quoteOnly && <p className="mt-1 text-xs text-muted-foreground">{PRICE_NOTE}</p>}
           <p className={`mt-1 text-sm font-medium ${available && inStock ? "text-success" : "text-warning"}`}>
             {p.quoteOnly ? "Enterprise item — sourced for approved projects with the right licensing and support" : !available ? `Not yet available in ${country.name} — enquire on WhatsApp` : inStock ? `In stock (${p.stock}) · ${p.delivery}` : "Out of stock"}
           </p>
