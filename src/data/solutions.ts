@@ -141,7 +141,7 @@ export const solutions: Solution[] = [
     problem: "Cameras stop recording during power cuts.",
     causes: ["NVR, cameras and PoE switch have no backup"],
     solution: "An inverter with battery sized to the CCTV load, optionally with solar panels.",
-    required: ["sunvolt-inverter-2-5kva", "tubular-200ah"], optional: ["sunvolt-mono-450w", "guardline-surge-protector"],
+    required: ["sunvolt-inverter-2-5kva", "sunvolt-lithium-24v-100ah"], optional: ["sunvolt-mono-450w", "guardline-surge-protector"],
     installation: "Required by a qualified installer.", limits: ["Use the solar calculator for an estimate; exact runtime needs a site survey"],
     categories: ["inverters", "tubular-batteries"], faqs: [f("Can I use my home inverter?", "Often yes, if it has spare capacity.")] },
   { slug: "solar-for-starlink", group: "Solar & backup", title: "Solar for Starlink",

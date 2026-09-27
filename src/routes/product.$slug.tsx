@@ -10,8 +10,9 @@ import { SafetyNotices } from "@/components/safety-notices";
 import { WaButton } from "@/components/wa-button";
 import { breadcrumbLd, pageHead } from "@/components/page-bits";
 import {
-  categoryBySlug, departmentById, deptRoute, effectivePrice, formatNaira, productBySlug, productsInCategory, type Product,
+  categoryBySlug, departmentById, deptRoute, effectivePrice, formatNaira, productBySlug, productsInCategory, PRICE_NOTE, type Product,
 } from "@/data/catalog";
+import { brandForProduct } from "@/data/brands";
 import { INSTALLATION_FEE, useCart } from "@/lib/cart";
 import { useCountry } from "@/lib/country";
 import { trackEvent } from "@/lib/analytics";
@@ -58,6 +59,7 @@ function ProductPage() {
   const { product: p } = Route.useLoaderData();
   const category = categoryBySlug(p.category)!;
   const dept = departmentById(category.dept);
+  const brand = brandForProduct(p);
   const { add } = useCart();
   const { country } = useCountry();
   const navigate = useNavigate();
@@ -91,7 +93,7 @@ function ProductPage() {
       <div className="mt-5 grid gap-8 lg:grid-cols-2">
         <DeviceTile product={p} size="lg" className="aspect-square w-full lg:sticky lg:top-40 lg:self-start" />
         <div>
-          <p className="eyebrow text-muted-foreground">{p.brand} · {p.model} · SKU {p.sku}</p>
+          <p className="eyebrow text-muted-foreground">{brand ? <Link to="/brands/$slug" params={{ slug: brand.slug }} className="underline">{p.brand}</Link> : p.brand} · {p.model} · SKU {p.sku}</p>
           <h1 className="mt-2 font-display text-3xl font-bold md:text-4xl">{p.name}</h1>
           <p className="mt-3 text-lg">{p.benefit}</p>
           {p.labels.length > 0 && (
@@ -100,15 +102,17 @@ function ProductPage() {
             </div>
           )}
 
+          {p.difficulty && <p className="mt-3 text-sm"><strong>Setup difficulty:</strong> {p.difficulty}</p>}
           <div className="mt-5 flex items-baseline gap-3">
-            <span className="font-display text-3xl font-bold">{formatNaira(effectivePrice(p))}</span>
+            <span className="font-display text-3xl font-bold">{p.quoteOnly ? "Price on quotation" : formatNaira(effectivePrice(p))}</span>
             {p.discountPrice != null && <span className="text-muted-foreground line-through">{formatNaira(p.price)}</span>}
           </div>
+          {!p.quoteOnly && <p className="mt-1 text-xs text-muted-foreground">{PRICE_NOTE}</p>}
           <p className={`mt-1 text-sm font-medium ${available && inStock ? "text-success" : "text-warning"}`}>
-            {!available ? `Not yet available in ${country.name} — enquire on WhatsApp` : inStock ? `In stock (${p.stock}) · ${p.delivery}` : "Out of stock"}
+            {p.quoteOnly ? "Enterprise item — sourced for approved projects with the right licensing and support" : !available ? `Not yet available in ${country.name} — enquire on WhatsApp` : inStock ? `In stock (${p.stock}) · ${p.delivery}` : "Out of stock"}
           </p>
 
-          {p.installation !== "not needed" && available && (
+          {p.installation !== "not needed" && available && !p.quoteOnly && (
             <label className="mt-4 flex items-start gap-3 rounded-lg border bg-card p-3 text-sm">
               <input type="checkbox" checked={install} disabled={p.installation === "required"} onChange={(e) => setInstall(e.target.checked)} className="mt-0.5 size-4 accent-foreground" />
               <span><strong>Add installation in Lagos</strong> (+{formatNaira(INSTALLATION_FEE)} estimate). {installCopy[p.installation]} Final cost is confirmed after we see the site.</span>
@@ -116,8 +120,12 @@ function ProductPage() {
           )}
 
           <div className="mt-4 flex flex-wrap gap-2">
-            <Button size="lg" disabled={!available || !inStock} onClick={() => addToCart(false)}><ShoppingCart /> Add to cart</Button>
-            <Button size="lg" variant="outline" disabled={!available || !inStock} onClick={() => addToCart(true)}>Buy now</Button>
+            {p.quoteOnly ? (
+              <Button size="lg" asChild><Link to="/business-enquiries">Request a quotation</Link></Button>
+            ) : (<>
+              <Button size="lg" disabled={!available || !inStock} onClick={() => addToCart(false)}><ShoppingCart /> Add to cart</Button>
+              <Button size="lg" variant="outline" disabled={!available || !inStock} onClick={() => addToCart(true)}>Buy now</Button>
+            </>)}
             <WaButton size="lg" place="product" message={`Hello WiFi Store, I have a question about ${p.name} (${p.sku}).`}>Ask a specialist</WaButton>
           </div>
 

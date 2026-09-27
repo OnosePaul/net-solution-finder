@@ -17,6 +17,7 @@ export const mainNav = [
   { to: "/security-surveillance", label: "Security & Surveillance" },
   { to: "/solar-backup-power", label: "Solar & Backup Power" },
   { to: "/installation-services", label: "Installation Services" },
+  { to: "/brands", label: "Brands" },
   { to: "/guides", label: "Guides" },
 ] as const;
 

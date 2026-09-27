@@ -45,7 +45,22 @@ export type ProductLabel =
   | "MTN-compatible"
   | "Airtel-compatible"
   | "Solar-compatible"
-  | "Enterprise-grade";
+  | "Enterprise-grade"
+  | "Best budget option"
+  | "Best for students"
+  | "Best for small business"
+  | "Best for offices"
+  | "Installer favourite"
+  | "Premium"
+  | "Africa-ready"
+  | "Available by quotation"
+  | "Compatible with Starlink"
+  | "Supports remote monitoring";
+
+export type Difficulty = "Beginner" | "Intermediate" | "Advanced" | "Professional installation recommended";
+
+/** Shown next to every price until supplier pricing is connected. */
+export const PRICE_NOTE = "Guide price based on current Nigerian online listings. Final price is confirmed on WhatsApp before payment.";
 
 export type Product = {
   // general
@@ -59,6 +74,9 @@ export type Product = {
   videoUrl?: string;
   price: number;
   discountPrice?: number;
+  /** enterprise/project items: no retail checkout, sold by quotation */
+  quoteOnly?: boolean;
+  difficulty?: Difficulty;
   stock: number;
   warranty: string;
   delivery: string;
