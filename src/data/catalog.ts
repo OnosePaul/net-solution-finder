@@ -283,7 +283,12 @@ export const categories: Category[] = [
 ];
 
 export const products: Product[] = [...sampleProducts, ...connectivityProducts]
-  .map((p) => (sheetPriceBySlug[p.slug] != null ? { ...p, price: sheetPriceBySlug[p.slug]!, discountPrice: undefined } : p))
+  .map((p): Product => {
+    const price = sheetPriceBySlug[p.slug];
+    if (price == null) return p;
+    const { discountPrice: _d, ...rest } = p;
+    return { ...rest, price };
+  })
   .concat(sheetProducts);
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);

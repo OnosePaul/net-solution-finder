@@ -51,15 +51,15 @@ export const sheetProducts: Product[] = sheetRows.map(([brand, slug, model, cate
   if (quote) { labels.unshift("Available by quotation"); quotes.add(slug); }
   if (!pro && price < 40000 && !labels.includes("Best budget option")) labels.push("Best budget option");
   const name = `${brand === "TP-Link Omada" ? "TP-Link Omada" : brand} ${model}`;
-  const diff = brand === "MikroTik" || brand === "Ubiquiti"
+  const diff: Product["difficulty"] | null = brand === "MikroTik" || brand === "Ubiquiti"
     ? (t.install === "required" || price > 300000 ? "Professional installation recommended" : "Intermediate")
-    : undefined;
+    : null;
   return {
     slug, name, brand, model,
     sku: `WS-${brand.replace(/[^A-Za-z]/g, "").slice(0, 4).toUpperCase()}-${model.replace(/[^A-Za-z0-9]/g, "").toUpperCase()}`,
     category, price,
     ...(quote ? { quoteOnly: true } : {}),
-    ...(diff ? { difficulty: diff as Product["difficulty"] } : {}),
+    ...(diff ? { difficulty: diff } : {}),
     stock: quote ? 0 : 8,
     warranty: "12 months (manufacturer, via supplier)", delivery: LAGOS, countries: ["NG"],
     benefit: t.benefit, problemSolved: t.problem, whoFor: t.who, bestFor: t.best, notIdealFor: t.notFor,
