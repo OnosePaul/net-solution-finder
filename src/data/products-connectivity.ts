@@ -186,7 +186,6 @@ export const connectivityProducts: Product[] = [
     benefit: "Powers up to 4 IP cameras over network cable.", problem: "Small camera setup needs power and data.",
     who: "Shops and homes with 2–4 IP cameras.", best: ["Small CCTV setups"], notFor: ["Gigabit links — ports are 100 Mbps"],
     before: ["Fast Ethernet (100 Mbps) ports.", "Check total camera draw vs 58 W budget."], specs: [["Ports", "4 × PoE + 1 uplink (10/100)"], ["PoE budget", "58 W"]],
-    alsoIn: ["cctv-backup-power"].slice(0, 0),
   }),
   tn("tenda-u9", "Tenda U9 AC650 USB WiFi Adapter", "U9", {
     cat: "wifi-extenders", price: 7500, icon: "extender", tags: ["wifi5", "home"],

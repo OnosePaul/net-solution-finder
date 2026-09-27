@@ -1,5 +1,6 @@
 import type { CountryCode } from "./countries";
 import { sampleProducts } from "./products";
+import { connectivityProducts } from "./products-connectivity";
 
 /**
  * WiFi Store catalogue — single source of truth until a database backs the store.
@@ -201,7 +202,10 @@ export const categories: Category[] = [
   c("firewalls", "Firewalls", "networking", "business", "enterprise", "Protect and segment business networks"),
   c("vpn-routers", "VPN Routers", "networking", "business", "enterprise", "Secure links between branches"),
   c("network-monitoring", "Network Monitoring", "networking", "business", "enterprise", "See uptime and usage across sites"),
+  c("outdoor-wireless", "Outdoor Wireless", "networking", "business", "enterprise", "Outdoor APs, CPE and point-to-point links", "/outdoor-access-points"),
+  c("network-antennas", "Network Antennas", "networking", "home", "router", "WiFi and 4G/5G antennas for better signal"),
   // fibre & cabling
+  c("fibre-equipment", "Fibre Equipment", "networking", "fibre", "enterprise", "ONTs, GPON and fibre gear", "/fibre-gpon"),
   c("fibre-gpon", "Fibre & GPON Equipment", "networking", "fibre", "enterprise", "ONTs, OLTs and splitters"),
   c("sfp-modules", "SFP Modules", "networking", "fibre", "enterprise", "Fibre and copper transceivers"),
   c("network-racks", "Network Racks", "networking", "fibre", "basic", "Wall and floor cabinets"),
@@ -273,7 +277,7 @@ export const categories: Category[] = [
   c("distribution-boards", "Distribution Boards", "power", "protection", "basic", "Changeover and DB enclosures"),
 ];
 
-export const products: Product[] = sampleProducts;
+export const products: Product[] = [...sampleProducts, ...connectivityProducts];
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
