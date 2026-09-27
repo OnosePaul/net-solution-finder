@@ -72,7 +72,7 @@ function Admin() {
     );
 
   const events = readEvents();
-  const noResults = Object.entries(events.filter((e) => e.event === "search_no_results").reduce<Record<string, number>>((m, e) => { const q = String(e["query"] ?? "").toLowerCase(); m[q] = (m[q] ?? 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const noResults = Object.entries(events.filter((e) => e["event"] === "search_no_results").reduce<Record<string, number>>((m, e) => { const q = String(e["query"] ?? "").toLowerCase(); m[q] = (m[q] ?? 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 8);
 
   return (
     <div className="container-page py-10">
