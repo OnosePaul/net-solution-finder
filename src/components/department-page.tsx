@@ -22,7 +22,7 @@ export function DepartmentPage({ id }: { id: DepartmentId }) {
       </nav>
       <h1 className="mt-3 font-display text-3xl font-bold md:text-4xl">{dept.name}</h1>
       <p className="mt-2 max-w-2xl text-muted-foreground">{dept.intro}</p>
-      <SafetyNotices group={dept.groups[0]} className="mt-5 max-w-3xl" />
+      <SafetyNotices group={dept.groups[0]!} className="mt-5 max-w-3xl" />
 
       {groups.map((group) => (
         <section key={group.id} className="mt-10">
