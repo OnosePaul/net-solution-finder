@@ -9,6 +9,7 @@ import { effectivePrice, formatNaira, productBySlug } from "@/data/catalog";
 import { INSTALLATION_FEE, useCart } from "@/lib/cart";
 import { trackEvent } from "@/lib/analytics";
 import { whatsappLink } from "@/lib/whatsapp";
+import { submitLead } from "@/lib/leads";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -72,6 +73,7 @@ function Checkout() {
     const ref = `WS-${Date.now().toString().slice(-6)}`;
     const message = orderText();
     trackEvent("order_submitted", { ref, total: cart.total });
+    void submitLead("order", ref, { name: form.name, phone: form.phone, whatsapp: form.whatsapp, city: form.city, address: `${form.address}, ${form.city}, ${form.state}`, notes: form.notes, total: String(cart.total), order: message });
     setPlaced(ref);
     window.open(whatsappLink(`${message}\nReference: ${ref}`), "_blank", "noopener");
     cart.clear();
