@@ -297,6 +297,8 @@ export const categoryGroups: { id: CategoryGroup; name: string; blurb: string }[
   { id: "power", name: "Solar & Backup Power", blurb: "Inverters, batteries, solar panels and router UPS." },
 ];
 
+import { securityPowerProducts } from "./products-security-power";
+
 const naira = (n: number) => n;
 
 export const products: Product[] = [
@@ -763,11 +765,13 @@ export const products: Product[] = [
     icon: "cable",
     accent: 1,
   },
+  ...securityPowerProducts,
 ];
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
-export const productsInCategory = (slug: string) => products.filter((p) => p.category === slug);
+export const productsInCategory = (slug: string) =>
+  products.filter((p) => p.category === slug || p.alsoIn?.includes(slug));
 export const effectivePrice = (p: Product) => p.discountPrice ?? p.price;
 
 export const formatNaira = (n: number) =>
@@ -775,6 +779,21 @@ export const formatNaira = (n: number) =>
 
 /** Search synonyms → tags/categories, per the agreed mapping. */
 const synonyms: Record<string, string[]> = {
+  "cctv camera": ["camera", "cctv", "ip camera", "wifi camera"],
+  cctv: ["camera", "cctv", "nvr", "dvr"],
+  camera: ["camera", "cctv"],
+  "solar cctv": ["solar cctv", "solar"],
+  "router ups": ["ups", "power"],
+  "fingerprint machine": ["biometric", "attendance", "fingerprint machine"],
+  fingerprint: ["biometric", "attendance"],
+  attendance: ["biometric", "attendance"],
+  inverter: ["inverter", "power station", "battery", "backup"],
+  "solar generator": ["power station", "solar generator"],
+  "power station": ["power station"],
+  battery: ["battery", "lithium"],
+  solar: ["solar", "solar panel", "inverter"],
+  nvr: ["nvr", "recorder"],
+  dvr: ["dvr", "recorder"],
   mifi: ["mifi", "pocket wifi", "hotspot"],
   "pocket wifi": ["mifi", "pocket wifi", "hotspot"],
   hotspot: ["mifi", "hotspot"],
@@ -861,6 +880,22 @@ export const filterFacets: Record<string, { label: string; tag: string }[]> = {
     { label: "Ceiling mount", tag: "ceiling" },
     { label: "WiFi 6", tag: "wifi6" },
     { label: "Office", tag: "office" },
+  ],
+  security: [
+    { label: "Outdoor", tag: "outdoor" },
+    { label: "Indoor", tag: "indoor" },
+    { label: "PoE", tag: "poe" },
+    { label: "4G / SIM", tag: "sim" },
+    { label: "Solar", tag: "solar" },
+    { label: "Night vision", tag: "night vision" },
+    { label: "Remote viewing", tag: "remote viewing" },
+  ],
+  power: [
+    { label: "Solar", tag: "solar" },
+    { label: "Lithium", tag: "lithium" },
+    { label: "Portable", tag: "portable" },
+    { label: "Works with Starlink", tag: "starlink" },
+    { label: "Power outage backup", tag: "power outage" },
   ],
   starlink: [
     { label: "Outdoor", tag: "outdoor" },
