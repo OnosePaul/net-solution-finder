@@ -25,3 +25,4 @@
 - Imported ranges use neutral catalogue/builder modules with FAQs. Never expose supplier identities; hide unverified stock and quote missing prices.
 
 - Power range: `src/data/power-catalogue.ts` (generated rows) + `src/data/products-power.ts` (templated descriptions, buying warnings, 4 AEO FAQs) — keeps supplier data neutral and stock omitted.
+- Pricing: all prices round to the nearest ₦1,000 in `src/data/catalog.ts`; live-reviewed prices (3% below highest trusted Nigerian listing) live in `src/data/price-review.ts` and override source rows — one place to refresh market prices.
