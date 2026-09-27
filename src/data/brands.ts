@@ -171,6 +171,32 @@ export const brands: Brand[] = [
     solutions: dept[0] === "security" ? ["warehouse-surveillance"] : dept[0] === "power" ? ["remote-site-connectivity"] : ["office-network", "connect-multiple-buildings"],
     launch: !["fiberhome", "nokia", "huawei-solar", "goodwe", "canadian-solar", "trina-solar"].includes(slug),
   })),
+
+  // Added brands
+  b({ slug: "honeywell", name: "Honeywell", tier: 2, dept: ["security"], positioning: "Professional intruder alarms and sensors",
+    intro: "Honeywell (now sold under Honeywell Home / Resideo for security) makes professional alarm panels and detectors used by installers worldwide.",
+    customers: ["Homes", "Shops", "Offices", "Estates"], categories: ["alarm-systems", "motion-sensors", "door-sensors", "sirens"],
+    warranty: STD_WARRANTY, installation: "Alarm panels need programming by a trained installer.", solutions: ["home-security", "shop-security", "office-cctv"] }),
+  b({ slug: "allied-telesis", name: "Allied Telesis", tier: 2, dept: ["networking"], positioning: "Managed and PoE switches for offices and campuses",
+    intro: "Allied Telesis builds managed switches used in hospitals, schools and corporate networks. Smart switches can be bought online; Layer 3 and core switches are supplied by quotation.",
+    customers: ["Offices", "Hospitals", "Schools", "Banks"], categories: ["managed-switches", "poe-switches", "network-switches", "sfp-modules"],
+    warranty: STD_WARRANTY, installation: "Configuration by our network engineers recommended.", solutions: ["office-network", "office-cctv"] }),
+  b({ slug: "valrack-netrack", name: "Valrack / Netrack", tier: 2, dept: ["networking"], positioning: "Wall and floor network cabinets", match: ["Valrack", "Netrack"],
+    intro: "Valrack and Netrack are widely used rack brands for wall cabinets and floor-standing server cabinets in Nigerian offices and comms rooms.",
+    customers: ["Shops", "Offices", "Schools", "Server rooms"], categories: ["network-racks", "patch-panels"],
+    warranty: STD_WARRANTY, installation: "Wall cabinets should be fixed to solid masonry; floor cabinets need delivery and positioning.", solutions: ["office-network", "office-cctv"] }),
+  b({ slug: "commscope", name: "CommScope", tier: 2, dept: ["networking"], positioning: "SYSTIMAX structured cabling",
+    intro: "CommScope (SYSTIMAX) supplies structured cabling — copper and fibre cable, patch panels and connectivity — for offices and data rooms.",
+    customers: ["Offices", "Banks", "Data rooms", "Installers"], categories: ["ethernet-cables", "patch-panels", "fibre-cables", "rj45-connectors"],
+    warranty: "Extended system warranty only applies to certified installations.", installation: "Structured cabling should be installed and tested by our team.", solutions: ["office-network", "connect-multiple-buildings"] }),
+  b({ slug: "molex", name: "Molex", tier: 2, dept: ["networking"], positioning: "Copper and fibre structured cabling",
+    intro: "Molex premise networks supplies Cat6 cable, patch panels and fibre connectivity for commercial cabling projects.",
+    customers: ["Offices", "Estates", "Installers"], categories: ["ethernet-cables", "patch-panels", "fibre-cables", "rj45-connectors"],
+    warranty: STD_WARRANTY, installation: "Recommended for tested, labelled installations.", solutions: ["office-network", "office-cctv"] }),
+  b({ slug: "mean-well", name: "Mean Well", tier: 2, dept: ["security", "power"], positioning: "Reliable 12V/24V power supplies", match: ["Mean Well"],
+    intro: "Mean Well makes industrial power supplies used to power CCTV, access control, alarms and LED lighting.",
+    customers: ["CCTV installers", "Access control installers", "Lighting projects"], categories: ["camera-power-supplies", "dc-lighting"],
+    warranty: "3-year Mean Well warranty handled through our supplier.", installation: "Open-frame and DIN-rail units must be fitted in an enclosure by a technician.", solutions: ["office-cctv", "cctv-backup-power"] }),
 ];
 
 export const brandBySlug = (slug: string) => brands.find((x) => x.slug === slug);
