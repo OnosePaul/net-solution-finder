@@ -20,3 +20,8 @@ export function trackEvent(event: StoreEvent, payload: Record<string, unknown> =
     /* ignore */
   }
 }
+
+export function readEvents(): Record<string, unknown>[] & { event?: string }[] {
+  if (typeof window === "undefined") return [];
+  try { return JSON.parse(localStorage.getItem(KEY) ?? "[]") as Record<string, unknown>[]; } catch { return []; }
+}

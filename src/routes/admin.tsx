@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -101,8 +101,8 @@ function Admin() {
           <tbody>
             {shown.length === 0 && <tr><td colSpan={9} className="p-6 text-center text-muted-foreground">No leads here yet.</td></tr>}
             {shown.map((l) => (
-              <>
-                <tr key={l.id} className="cursor-pointer border-b hover:bg-muted/50" onClick={() => setOpen(open === l.id ? null : l.id)}>
+              <Fragment key={l.id}>
+                <tr className="cursor-pointer border-b hover:bg-muted/50" onClick={() => setOpen(open === l.id ? null : l.id)}>
                   <td className="p-3 font-mono">{l.ref}</td><td className="p-3">{label(l.kind)}</td>
                   <td className="p-3">{l.company || l.name}<br /><span className="text-muted-foreground">{l.phone}</span></td>
                   <td className="p-3">{[l.city, l.country].filter(Boolean).join(", ")}</td><td className="p-3">{l.industry}</td>
@@ -110,8 +110,8 @@ function Admin() {
                   <td className="p-3">{label(l.status)}</td><td className="p-3">{l.assigned_to ?? "—"}</td>
                   <td className="p-3">{new Date(l.created_at).toLocaleDateString()}</td>
                 </tr>
-                {open === l.id && <tr key={`${l.id}-d`} className="border-b bg-muted/30"><td colSpan={9} className="p-4"><LeadEditor lead={l} onSave={(p) => update(l.id, p)} /></td></tr>}
-              </>
+                {open === l.id && <tr className="border-b bg-muted/30"><td colSpan={9} className="p-4"><LeadEditor lead={l} onSave={(p) => update(l.id, p)} /></td></tr>}
+              </Fragment>
             ))}
           </tbody>
         </table>

@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CategoryRouteImport } from './routes/$category'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BundlesRouteImport } from './routes/bundles'
 import { Route as BusinessEnquiriesRouteImport } from './routes/business-enquiries'
 import { Route as CartRouteImport } from './routes/cart'
@@ -40,6 +42,16 @@ const IndexRoute = IndexRouteImport.update({
 const CategoryRoute = CategoryRouteImport.update({
   id: '/$category',
   path: '/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BundlesRoute = BundlesRouteImport.update({
@@ -146,6 +158,8 @@ const SolutionsSlugRoute = SolutionsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$category': typeof CategoryRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRoute
   '/bundles': typeof BundlesRoute
   '/business-enquiries': typeof BusinessEnquiriesRoute
   '/cart': typeof CartRoute
@@ -170,6 +184,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$category': typeof CategoryRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRoute
   '/bundles': typeof BundlesRoute
   '/business-enquiries': typeof BusinessEnquiriesRoute
   '/cart': typeof CartRoute
@@ -195,6 +211,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$category': typeof CategoryRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRoute
   '/bundles': typeof BundlesRoute
   '/business-enquiries': typeof BusinessEnquiriesRoute
   '/cart': typeof CartRoute
@@ -221,6 +239,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$category'
+    | '/admin'
+    | '/auth'
     | '/bundles'
     | '/business-enquiries'
     | '/cart'
@@ -245,6 +265,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$category'
+    | '/admin'
+    | '/auth'
     | '/bundles'
     | '/business-enquiries'
     | '/cart'
@@ -269,6 +291,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$category'
+    | '/admin'
+    | '/auth'
     | '/bundles'
     | '/business-enquiries'
     | '/cart'
@@ -294,6 +318,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CategoryRoute: typeof CategoryRoute
+  AdminRoute: typeof AdminRoute
+  AuthRoute: typeof AuthRoute
   BundlesRoute: typeof BundlesRoute
   BusinessEnquiriesRoute: typeof BusinessEnquiriesRoute
   CartRoute: typeof CartRoute
@@ -330,6 +356,20 @@ declare module '@tanstack/react-router' {
       path: '/$category'
       fullPath: '/$category'
       preLoaderRoute: typeof CategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bundles': {
@@ -478,6 +518,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CategoryRoute: CategoryRoute,
+  AdminRoute: AdminRoute,
+  AuthRoute: AuthRoute,
   BundlesRoute: BundlesRoute,
   BusinessEnquiriesRoute: BusinessEnquiriesRoute,
   CartRoute: CartRoute,
