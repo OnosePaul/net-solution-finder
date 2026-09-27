@@ -1,5 +1,5 @@
-import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
 import {
@@ -11,13 +11,7 @@ import {
 } from "@/data/catalog";
 import { trackEvent } from "@/lib/analytics";
 
-type CategorySearch = { tags: string; sort: string };
-
 export const Route = createFileRoute("/$category")({
-  validateSearch: (search: Record<string, unknown>): CategorySearch => ({
-    tags: typeof search.tags === "string" ? search.tags : "",
-    sort: typeof search.sort === "string" ? search.sort : "popular",
-  }),
   loader: ({ params }) => {
     const category = categoryBySlug(params.category);
     if (!category) throw notFound();
@@ -25,7 +19,9 @@ export const Route = createFileRoute("/$category")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Category not found | WiFi Store" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [{ title: "Category not found | WiFi Store" }, { name: "robots", content: "noindex" }],
+      };
     }
     const { category } = loaderData;
     const title = `${category.name} in Nigeria — prices & guidance | WiFi Store`;
@@ -43,27 +39,30 @@ export const Route = createFileRoute("/$category")({
   component: CategoryPage,
 });
 
+type Sort = "popular" | "price-asc" | "price-desc";
+
 function CategoryPage() {
   const { category } = Route.useLoaderData();
-  const { tags, sort } = Route.useSearch();
-  const navigate = useNavigate({ from: "/$category" });
+  const [active, setActive] = useState<string[]>([]);
+  const [sort, setSort] = useState<Sort>("popular");
 
   useEffect(() => {
     trackEvent("category_viewed", { category: category.slug });
+    setActive([]);
   }, [category.slug]);
 
-  const active = tags ? tags.split(",").filter(Boolean) : [];
   const facets = filterFacets[category.group] ?? [];
 
-  let list: Product[] = productsInCategory(category.slug);
-  if (active.length) list = list.filter((p) => active.every((t) => p.tags.includes(t)));
-  if (sort === "price-asc") list = [...list].sort((a, b) => effectivePrice(a) - effectivePrice(b));
-  if (sort === "price-desc") list = [...list].sort((a, b) => effectivePrice(b) - effectivePrice(a));
+  const list = useMemo<Product[]>(() => {
+    let items = productsInCategory(category.slug);
+    if (active.length) items = items.filter((p) => active.every((t) => p.tags.includes(t)));
+    if (sort === "price-asc") items = [...items].sort((a, b) => effectivePrice(a) - effectivePrice(b));
+    if (sort === "price-desc") items = [...items].sort((a, b) => effectivePrice(b) - effectivePrice(a));
+    return items;
+  }, [category.slug, active, sort]);
 
-  const toggleTag = (tag: string) => {
-    const next = active.includes(tag) ? active.filter((t) => t !== tag) : [...active, tag];
-    navigate({ search: (prev) => ({ ...prev, tags: next.join(",") }) });
-  };
+  const toggleTag = (tag: string) =>
+    setActive((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]));
 
   return (
     <div className="container-page py-10">
@@ -90,9 +89,7 @@ function CategoryPage() {
               onClick={() => toggleTag(f.tag)}
               aria-pressed={on}
               className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
-                on
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "bg-card hover:border-primary"
+                on ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"
               }`}
             >
               {f.label}
@@ -100,15 +97,17 @@ function CategoryPage() {
           );
         })}
         <div className="ml-auto flex gap-2">
-          {[
-            { id: "popular", label: "Popular" },
-            { id: "price-asc", label: "Price ↑" },
-            { id: "price-desc", label: "Price ↓" },
-          ].map((s) => (
+          {(
+            [
+              { id: "popular", label: "Popular" },
+              { id: "price-asc", label: "Price ↑" },
+              { id: "price-desc", label: "Price ↓" },
+            ] as const
+          ).map((s) => (
             <button
               key={s.id}
               type="button"
-              onClick={() => navigate({ search: (prev) => ({ ...prev, sort: s.id }) })}
+              onClick={() => setSort(s.id)}
               className={`rounded-full border px-3 py-1.5 text-sm ${
                 sort === s.id ? "border-primary text-primary" : "bg-card"
               }`}
@@ -131,11 +130,7 @@ function CategoryPage() {
           <p className="mt-2 text-sm text-muted-foreground">
             Clear a filter, or message us and we'll source the exact device you need.
           </p>
-          <Button
-            className="mt-4"
-            variant="outline"
-            onClick={() => navigate({ search: (prev) => ({ ...prev, tags: "" }) })}
-          >
+          <Button className="mt-4" variant="outline" onClick={() => setActive([])}>
             Clear filters
           </Button>
         </div>
