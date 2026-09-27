@@ -10,7 +10,7 @@ import { SafetyNotices } from "@/components/safety-notices";
 import { WaButton } from "@/components/wa-button";
 import { breadcrumbLd, pageHead } from "@/components/page-bits";
 import {
-  categoryBySlug, departmentById, deptRoute, effectivePrice, formatNaira, productBySlug, productsInCategory, PRICE_NOTE, type Product,
+  categoryBySlug, departmentById, deptRoute, effectivePrice, formatNaira, productBySlug, productsInCategory, type Product,
 } from "@/data/catalog";
 import { brandForProduct } from "@/data/brands";
 import { INSTALLATION_FEE, useCart } from "@/lib/cart";
