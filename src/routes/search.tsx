@@ -1,23 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
+import { WaButton } from "@/components/wa-button";
+import { Button } from "@/components/ui/button";
 import { categories, searchProducts, suggestCategories } from "@/data/catalog";
+import { guideTopics, solutionTopics } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
-import { whatsappLink } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/search")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    q: typeof search['q'] === "string" ? search['q'] : "",
-  }),
+  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : "" }),
   head: () => ({
     meta: [
-      { title: "Search devices | WiFi Store" },
-      {
-        name: "description",
-        content: "Search routers, MiFi, mesh WiFi, extenders, switches, access points and Starlink accessories.",
-      },
+      { title: "Search | WiFi Store" },
+      { name: "description", content: "Search routers, WiFi, CCTV, solar and backup power products." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -27,62 +22,59 @@ export const Route = createFileRoute("/search")({
 function SearchPage() {
   const { q } = Route.useSearch();
   const results = searchProducts(q);
-  const related = suggestCategories(q).slice(0, 6);
+  const related = suggestCategories(q).slice(0, 8);
 
   useEffect(() => {
     if (!q) return;
     trackEvent("search_performed", { query: q, results: results.length });
-    if (results.length === 0) trackEvent("search_no_results", { query: q });
+    if (!results.length) trackEvent("search_no_results", { query: q });
   }, [q, results.length]);
 
   return (
     <div className="container-page py-10">
-      <h1 className="font-display text-2xl font-bold md:text-3xl">
-        {q ? <>Results for “{q}”</> : "Search devices"}
-      </h1>
+      <h1 className="font-display text-2xl font-bold md:text-3xl">{q ? <>Results for “{q}”</> : "Search products"}</h1>
       <p className="mt-2 text-muted-foreground">
-        {q
-          ? `${results.length} device${results.length === 1 ? "" : "s"} match. We also map everyday words — "WiFi booster" shows extenders and mesh systems.`
-          : "Type in the search box above, for example “4G router”, “MiFi” or “WiFi booster”."}
+        {q ? `${results.length} product${results.length === 1 ? "" : "s"} found.` : "Try “4G router”, “WiFi booster”, “CCTV camera” or “inverter”."}
       </p>
 
-      {results.length > 0 && (
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {results.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+      {related.length > 0 && results.length > 0 && (
+        <div className="mt-5 flex flex-wrap gap-2">
+          {related.map((c) => (
+            <Link key={c.slug} to="/$category" params={{ category: c.slug }} className="rounded-full border bg-card px-3 py-1 text-sm hover:border-foreground">{c.name}</Link>
           ))}
         </div>
       )}
 
-      {q && results.length === 0 && (
-        <div className="mt-8 rounded-2xl border bg-card p-8 shadow-card">
-          <h2 className="text-lg font-semibold">We don't stock that yet</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Your search has been recorded so we can source it. In the meantime, try these categories or
-            message us directly.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {(related.length ? related : categories.slice(0, 6)).map((c) => (
-              <Link
-                key={c.slug}
-                to="/$category"
-                params={{ category: c.slug }}
-                className="rounded-full border px-3 py-1.5 text-sm hover:border-primary"
-              >
-                {c.name}
-              </Link>
-            ))}
+      {results.length > 0 && (
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{results.map((p) => <ProductCard key={p.slug} product={p} />)}</div>
+      )}
+
+      {q && !results.length && (
+        <div className="mt-8 grid gap-6 lg:grid-cols-3">
+          <div className="rounded-xl border bg-card p-6 lg:col-span-2">
+            <h2 className="font-display text-lg font-semibold">We don't list that yet</h2>
+            <p className="mt-2 text-sm text-muted-foreground">We've noted your search so we can source it. Try a related category, or ask us — we may be able to get it.</p>
+            <p className="eyebrow mt-5 text-muted-foreground">Related categories</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {(related.length ? related : categories.slice(0, 8)).map((c) => (
+                <Link key={c.slug} to="/$category" params={{ category: c.slug }} className="rounded-full border px-3 py-1 text-sm hover:border-foreground">{c.name}</Link>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <WaButton place="no_results" message={`Hello WiFi Store, do you have: ${q}?`}>WhatsApp consultation</WaButton>
+              <Button asChild variant="outline"><Link to="/business-enquiries">Request help</Link></Button>
+            </div>
           </div>
-          <Button asChild className="mt-6 bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90">
-            <a
-              href={whatsappLink(`Hello WiFi Store, do you have: ${q}?`)}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackEvent("whatsapp_clicked", { place: "no_results", query: q })}
-            >
-              <MessageCircle /> Ask us on WhatsApp
-            </a>
-          </Button>
+          <div className="space-y-5 rounded-xl border bg-card p-6 text-sm">
+            <div>
+              <p className="eyebrow text-muted-foreground">Solutions</p>
+              <ul className="mt-2 space-y-1">{solutionTopics.flatMap((g) => g.items).slice(0, 5).map((s) => <li key={s}><Link to="/solutions" className="hover:underline">{s}</Link></li>)}</ul>
+            </div>
+            <div>
+              <p className="eyebrow text-muted-foreground">Guides</p>
+              <ul className="mt-2 space-y-1">{guideTopics.slice(0, 4).map((g) => <li key={g}><Link to="/guides" className="hover:underline">{g}</Link></li>)}</ul>
+            </div>
+          </div>
         </div>
       )}
     </div>

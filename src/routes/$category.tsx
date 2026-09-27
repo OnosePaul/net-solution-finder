@@ -1,15 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
 import { SafetyNotices } from "@/components/safety-notices";
+import { Crumbs, breadcrumbLd, pageHead } from "@/components/page-bits";
+import { WaButton } from "@/components/wa-button";
 import {
-  categoryBySlug,
-  departmentForGroup,
-  effectivePrice,
-  filterFacets,
-  productsInCategory,
-  type Product,
+  categoryBySlug, departmentById, deptRoute, effectivePrice, filterFacets, productsInCategory,
 } from "@/data/catalog";
 import { trackEvent } from "@/lib/analytics";
 
@@ -20,127 +16,94 @@ export const Route = createFileRoute("/$category")({
     return { category };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) {
-      return {
-        meta: [{ title: "Category not found | WiFi Store" }, { name: "robots", content: "noindex" }],
-      };
-    }
-    const { category } = loaderData;
-    const title = `${category.name} in Nigeria — prices & guidance | WiFi Store`;
+    if (!loaderData) return { meta: [{ title: "Not found | WiFi Store" }, { name: "robots", content: "noindex" }] };
+    const c = loaderData.category;
+    const d = departmentById(c.dept);
+    const base = pageHead(`${c.name} in Nigeria — ${c.tagline} | WiFi Store`, `${c.tagline}. Prices in naira, honest limits on every product, and installation in Lagos.`, c.canonical ?? `/${c.slug}`);
     return {
-      meta: [
-        { title },
-        { name: "description", content: `${category.tagline}. ${category.intro}` },
-        { property: "og:title", content: title },
-        { property: "og:description", content: category.intro },
-        { property: "og:url", content: `/${category.slug}` },
-      ],
-      links: [{ rel: "canonical", href: `/${category.slug}` }],
+      ...base,
+      scripts: [breadcrumbLd([{ name: "Home", path: "/" }, { name: d.name, path: `/${d.slug}` }, { name: c.name, path: `/${c.slug}` }])],
     };
   },
   component: CategoryPage,
 });
 
-type Sort = "popular" | "price-asc" | "price-desc";
-
 function CategoryPage() {
   const { category } = Route.useLoaderData();
+  const dept = departmentById(category.dept);
+  const all = productsInCategory(category.slug);
+  const facets = filterFacets[category.facets];
   const [active, setActive] = useState<string[]>([]);
-  const [sort, setSort] = useState<Sort>("popular");
+  const [sort, setSort] = useState("recommended");
 
   useEffect(() => {
     trackEvent("category_viewed", { category: category.slug });
     setActive([]);
   }, [category.slug]);
 
-  const facets = filterFacets[category.group] ?? [];
-  const dept = departmentForGroup(category.group);
+  const list = useMemo(() => {
+    const f = all.filter((p) => active.every((t) => p.tags.includes(t)));
+    if (sort === "low") return [...f].sort((a, b) => effectivePrice(a) - effectivePrice(b));
+    if (sort === "high") return [...f].sort((a, b) => effectivePrice(b) - effectivePrice(a));
+    return f;
+  }, [all, active, sort]);
 
-  const list = useMemo<Product[]>(() => {
-    let items = productsInCategory(category.slug);
-    if (active.length) items = items.filter((p) => active.every((t) => p.tags.includes(t)));
-    if (sort === "price-asc") items = [...items].sort((a, b) => effectivePrice(a) - effectivePrice(b));
-    if (sort === "price-desc") items = [...items].sort((a, b) => effectivePrice(b) - effectivePrice(a));
-    return items;
-  }, [category.slug, active, sort]);
-
-  const toggleTag = (tag: string) =>
-    setActive((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]));
+  const toggle = (t: string) => setActive((a) => (a.includes(t) ? a.filter((x) => x !== t) : [...a, t]));
+  const usable = facets.map((g) => ({ ...g, options: g.options.filter((o) => all.some((p) => p.tags.includes(o.tag))) })).filter((g) => g.options.length);
 
   return (
     <div className="container-page py-10">
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link to="/" className="hover:text-foreground">
-          Home
-        </Link>{" "}
-        /{" "}
-        <Link to="/shop" className="hover:text-foreground">
-          Shop
-        </Link>{" "}
-        /{" "}
-        <Link to={`/${dept.slug}`} className="hover:text-foreground">
-          {dept.name}
-        </Link>{" "}
-        / <span className="text-foreground">{category.name}</span>
+        <Link to="/" className="hover:text-foreground">Home</Link> /{" "}
+        <Link to={deptRoute[dept.slug]} className="hover:text-foreground">{dept.name}</Link> /{" "}
+        <span className="text-foreground">{category.name}</span>
       </nav>
       <h1 className="mt-3 font-display text-3xl font-bold md:text-4xl">{category.name}</h1>
-      <p className="mt-2 max-w-2xl text-muted-foreground">{category.intro}</p>
-      <SafetyNotices group={category.group} className="mt-4 max-w-3xl" />
+      <p className="mt-2 max-w-2xl text-muted-foreground">{category.tagline}.</p>
+      <SafetyNotices dept={category.dept} className="mt-5 max-w-3xl" />
 
-      <div className="mt-6 flex flex-wrap items-center gap-2">
-        {facets.map((f) => {
-          const on = active.includes(f.tag);
-          return (
-            <button
-              key={f.tag}
-              type="button"
-              onClick={() => toggleTag(f.tag)}
-              aria-pressed={on}
-              className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
-                on ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"
-              }`}
-            >
-              {f.label}
-            </button>
-          );
-        })}
-        <div className="ml-auto flex gap-2">
-          {(
-            [
-              { id: "popular", label: "Popular" },
-              { id: "price-asc", label: "Price ↑" },
-              { id: "price-desc", label: "Price ↓" },
-            ] as const
-          ).map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => setSort(s.id)}
-              className={`rounded-full border px-3 py-1.5 text-sm ${
-                sort === s.id ? "border-primary text-primary" : "bg-card"
-              }`}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {list.length > 0 ? (
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {list.map((p) => (
-            <ProductCard key={p.slug} product={p} />
-          ))}
+      {all.length === 0 ? (
+        <div className="mt-8 max-w-2xl rounded-xl border bg-card p-8">
+          <h2 className="font-display text-lg font-semibold">Available on request</h2>
+          <p className="mt-2 text-sm text-muted-foreground">We source {category.name.toLowerCase()} for customers and projects. Tell us what you need and we'll confirm stock, price and delivery.</p>
+          <WaButton className="mt-5" place={`empty_${category.slug}`} message={`Hello WiFi Store, I'm looking for ${category.name}.`}>Ask for {category.name}</WaButton>
         </div>
       ) : (
-        <div className="mt-10 rounded-2xl border bg-card p-8 text-center shadow-card">
-          <h2 className="text-lg font-semibold">Nothing matches those filters yet</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Clear a filter, or message us and we'll source the exact device you need.
-          </p>
-          <Button className="mt-4" variant="outline" onClick={() => setActive([])}>
-            Clear filters
-          </Button>
+        <div className="mt-8 grid gap-8 lg:grid-cols-[220px_1fr]">
+          <aside className="space-y-5">
+            {usable.map((g) => (
+              <div key={g.heading}>
+                <p className="eyebrow text-muted-foreground">{g.heading}</p>
+                <div className="mt-2 flex flex-wrap gap-1.5 lg:flex-col lg:items-start">
+                  {g.options.map((o) => (
+                    <button
+                      key={o.tag}
+                      onClick={() => toggle(o.tag)}
+                      aria-pressed={active.includes(o.tag)}
+                      className={`rounded-full border px-3 py-1 text-sm transition-colors ${active.includes(o.tag) ? "border-foreground bg-foreground text-background" : "bg-card hover:border-foreground"}`}
+                    >
+                      {o.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+            {active.length > 0 && <button onClick={() => setActive([])} className="text-sm underline">Clear filters</button>}
+          </aside>
+          <div>
+            <div className="mb-4 flex items-center justify-between text-sm">
+              <span className="text-muted-foreground">{list.length} product{list.length === 1 ? "" : "s"}</span>
+              <select value={sort} onChange={(e) => setSort(e.target.value)} className="rounded-md border bg-card px-2 py-1.5" aria-label="Sort">
+                <option value="recommended">Recommended</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+              </select>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {list.map((p) => <ProductCard key={p.slug} product={p} />)}
+            </div>
+            {list.length === 0 && <p className="text-sm text-muted-foreground">No products match those filters.</p>}
+          </div>
         </div>
       )}
     </div>
