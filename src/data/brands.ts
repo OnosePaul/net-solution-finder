@@ -107,7 +107,7 @@ export const brands: Brand[] = [
   b({ slug: "cambium", name: "Cambium Networks", tier: 2, dept: ["networking"], positioning: "Outdoor wireless and ISP networks", launch: false,
     intro: "Cambium point-to-point, point-to-multipoint and enterprise WiFi.", customers: ["ISPs", "Estates", "Campuses"], categories: ["outdoor-access-points", "access-points"],
     warranty: STD_WARRANTY, installation: Q, solutions: ["connect-multiple-buildings"] }),
-  b({ slug: "grandstream", name: "Grandstream", tier: 2, dept: ["networking", "security"], positioning: "Access points, IP phones and intercoms", launch: false,
+  b({ slug: "grandstream", name: "Grandstream", tier: 2, dept: ["networking", "security"], positioning: "Access points, switches, IP phones and intercoms", launch: true,
     intro: "Grandstream WiFi, networking and door systems for offices.", customers: ["Offices", "Hotels"], categories: ["access-points", "video-intercoms"], warranty: STD_WARRANTY, installation: "Recommended.", solutions: ["office-network"] }),
   b({ slug: "hikvision", name: "Hikvision", tier: 2, dept: ["security"], positioning: "IP, ColorVu and Turbo HD CCTV",
     intro: "Hikvision IP and Turbo HD cameras, ColorVu and AcuSense ranges, NVRs/DVRs, intercoms and access control. Widely supported by installers across Africa.",
