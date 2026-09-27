@@ -5,6 +5,7 @@ import { sheetProducts } from "./products-sheet";
 import { networkingProducts } from "./products-networking";
 import { securityProducts } from "./products-security";
 import { powerProducts } from "./products-power";
+import { radioProducts } from "./products-radio";
 
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
@@ -143,6 +144,7 @@ export const departments: Department[] = [
       { id: "business", name: "Business networking" },
       { id: "fibre", name: "Fibre, racks & cabling" },
       { id: "starlink", name: "Starlink" },
+      { id: "radio", name: "Radios, satellite & GPS" },
     ],
     shared: [],
     notices: [],
@@ -211,6 +213,10 @@ export const categories: Category[] = [
   c("firewalls", "Firewalls", "networking", "business", "enterprise", "Protect and segment business networks"),
   c("nas-storage", "NAS & Network Storage", "networking", "business", "enterprise", "Shared files, backups and CCTV storage"),
   c("network-licences", "Network Licences & Subscriptions", "networking", "business", "enterprise", "Firewall security and support renewals"),
+  c("two-way-radios", "Two-Way Radios", "networking", "radio", "basic", "Walkie-talkies and professional handheld radios"),
+  c("cb-radios", "CB Radios", "networking", "radio", "basic", "Vehicle and handheld citizen-band radios"),
+  c("satellite-phones", "Satellite Phones", "networking", "radio", "basic", "Calls where there is no mobile network"),
+  c("gps-navigators", "Handheld GPS", "networking", "radio", "basic", "Rugged navigation for field teams"),
   c("network-accessories", "Network & AV Accessories", "networking", "business", "basic", "KVM, HDMI switchers and installation parts"),
   c("vpn-routers", "VPN Routers", "networking", "business", "enterprise", "Secure links between branches"),
   c("network-monitoring", "Network Monitoring", "networking", "business", "enterprise", "See uptime and usage across sites"),
@@ -319,7 +325,8 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .concat(sheetProducts)
   .concat(networkingProducts)
   .concat(securityProducts)
-  .concat(powerProducts);
+  .concat(powerProducts)
+  .concat(radioProducts);
 
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
@@ -344,6 +351,9 @@ export const searchSynonyms: { terms: string[]; categories: string[] }[] = [
   { terms: ["solar cctv", "solar camera"], categories: ["solar-cctv"] },
   { terms: ["router ups", "mini ups", "ups"], categories: ["router-ups", "dc-ups", "ups-systems"] },
   { terms: ["generator", "gen", "diesel generator", "petrol generator"], categories: ["generators", "solar-generators"] },
+  { terms: ["walkie talkie", "walkie-talkie", "radio", "two way radio"], categories: ["two-way-radios", "cb-radios"] },
+  { terms: ["satellite phone", "sat phone", "thuraya", "iridium"], categories: ["satellite-phones"] },
+  { terms: ["gps", "navigator"], categories: ["gps-navigators"] },
   { terms: ["pdu", "power strip", "extension", "power cable"], categories: ["rack-pdus", "surge-protection", "power-cables"] },
   { terms: ["charger", "adapter", "power supply", "psu"], categories: ["power-supplies", "network-accessories"] },
   { terms: ["fingerprint machine", "fingerprint", "attendance", "biometric"], categories: ["biometric-attendance"] },

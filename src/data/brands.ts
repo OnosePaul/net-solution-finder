@@ -265,6 +265,28 @@ export const brands: Brand[] = [
     solutions: ["home-security", "shop-security", "office-cctv"],
   })),
 
+  // Radio, satellite and GPS range
+  ...([
+    ["motorola", "Motorola", 2, "Consumer and professional two-way radios", ["two-way-radios"]],
+    ["kenwood", "Kenwood", 2, "Professional handheld radios", ["two-way-radios"]],
+    ["arcshell", "Arcshell", 1, "Budget rechargeable walkie-talkies", ["two-way-radios"]],
+    ["cobra", "Cobra", 1, "Vehicle and handheld CB radios", ["cb-radios"]],
+    ["uniden", "Uniden", 1, "CB radios for vehicles and fleets", ["cb-radios"]],
+    ["midland", "Midland", 1, "Compact CB radios", ["cb-radios"]],
+    ["garmin", "Garmin", 2, "Rugged handheld GPS and radio navigators", ["gps-navigators", "two-way-radios"]],
+    ["iridium", "Iridium", 2, "Global-coverage satellite phones", ["satellite-phones"]],
+    ["thuraya", "Thuraya", 2, "Regional satellite phones", ["satellite-phones"]],
+    ["inmarsat", "Inmarsat", 2, "IsatPhone satellite handsets", ["satellite-phones"]],
+    ["sattrans", "Sattrans", 2, "Satellite phone docking units", ["satellite-phones"]],
+    ["satstation", "SatStation", 2, "Satellite phone cradles", ["satellite-phones"]],
+  ] as const).map(([slug, name, tier, positioning, cats]) => b({
+    slug, name, tier, dept: ["networking"], positioning, categories: [...cats],
+    intro: `${name} communication products for teams that need to stay in touch beyond mobile coverage. Frequency, airtime, licensing and current availability are confirmed before payment.`,
+    customers: tier === 1 ? ["Families", "Small teams", "Drivers"] : ["Security teams", "Remote sites", "NGOs", "Field operations"],
+    warranty: STD_WARRANTY,
+    installation: "Handhelds are ready to use; vehicle radios need antenna fitting and professional radios may need frequency programming.",
+    solutions: ["office-network"],
+  })),
   // Power management range
   ...([
     ["anker", "Anker", 1, ["power"], "Portable power stations and power banks", ["portable-power-stations", "power-banks"]],
