@@ -82,7 +82,7 @@ function Contact() {
           </ol>
           <p className="mt-6 text-sm text-ink-muted">
             Need a technician on site instead?{" "}
-            <Link to="/installation" className="font-medium text-signal underline-offset-4 hover:underline">
+            <Link to="/installation-services" className="font-medium text-signal underline-offset-4 hover:underline">
               Send an installation request
             </Link>
             .
