@@ -8,3 +8,10 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Catalogue data lives in `src/data/catalog.ts` (categories, products, search synonyms, filter facets) — single source of truth until a database backs the store.
+- Cart state lives in `src/lib/cart.tsx` React context, persisted to localStorage — no backend orders yet.
+- Category pages use SEO slugs at the root via `src/routes/$category.tsx`; filters are component state, not URL params, to avoid thin indexable filter URLs.
+- Store events are logged locally via `src/lib/analytics.ts` so "searches with no results" reporting works before analytics is connected.
