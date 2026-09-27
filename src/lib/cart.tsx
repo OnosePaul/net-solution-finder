@@ -20,7 +20,9 @@ type CartValue = {
 const INSTALLATION_FEE = 35000;
 const STORAGE_KEY = "wifistore.cart.v1";
 
-const CartContext = createContext<CartValue | null>(null);
+// Keep one context across hot reloads so the provider and hook never get out of sync.
+const g = globalThis as { __wsCartContext?: React.Context<CartValue | null> };
+const CartContext = (g.__wsCartContext ??= createContext<CartValue | null>(null));
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
