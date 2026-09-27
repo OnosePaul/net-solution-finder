@@ -35,7 +35,7 @@ export const sampleProducts: Product[] = [
   // ───────── Internet & networking ─────────
   p({
     slug: "zte-mc888-5g-router", name: "ZTE MC888 5G Indoor Router", brand: "ZTE", model: "MC888", sku: "WS-ZTE-MC888",
-    category: "5g-routers", price: 235000, warranty: "12 months",
+    category: "5g-routers", price: 149000, warranty: "12 months",
     benefit: "5G SIM router with dual-band WiFi 6 for homes and small offices in 5G areas.",
     problemSolved: "You want faster-than-4G home internet where fibre isn't available.",
     whoFor: "Homes and small offices with confirmed 5G coverage.",
@@ -52,7 +52,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "huawei-5g-cpe-pro-5", name: "Huawei 5G CPE Pro 5 (H158-381)", brand: "Huawei", model: "H158-381", sku: "WS-HW-H158",
-    category: "5g-routers", price: 330000, warranty: "12 months",
+    category: "5g-routers", price: 520000, warranty: "12 months",
     benefit: "Premium 5G home router with WiFi 6 for heavier household use.",
     problemSolved: "Several people stream, game and work from home on one 5G connection.",
     whoFor: "Larger households and small offices inside strong 5G coverage.",
@@ -67,7 +67,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "hexanet-4g-router-a12", name: "TP-Link Archer MR600 4G+ Cat6 Router", brand: "TP-Link", model: "Archer MR600", sku: "WS-TPL-MR600",
-    category: "4g-routers", price: 88000, warranty: "24 months (TP-Link)",
+    category: "4g-routers", price: 155000, warranty: "24 months (TP-Link)",
     benefit: "Reliable 4G+ SIM router with dual-band WiFi and gigabit ports.",
     problemSolved: "You need home or shop internet from a SIM, shared with the whole household.",
     whoFor: "Homes, small shops and backup internet for offices.",
@@ -82,7 +82,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "tenda-4g09", name: "Tenda 4G09 AC1200 4G LTE Router", brand: "Tenda", model: "4G09", sku: "WS-TND-4G09",
-    category: "4g-routers", price: 56000,
+    category: "4g-routers", price: 125000,
     benefit: "Budget-friendly 4G SIM router with dual-band WiFi.",
     problemSolved: "You want affordable SIM-based WiFi for a flat, hostel room or small shop.",
     whoFor: "Students, renters and small shops on a budget.",
@@ -96,7 +96,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "nodewave-wifi6-router-f6", name: "TP-Link Archer AX23 AX1800 WiFi 6 Router", brand: "TP-Link", model: "Archer AX23", sku: "WS-TPL-AX23",
-    category: "wifi-routers", price: 62000, warranty: "24 months (TP-Link)",
+    category: "wifi-routers", price: 89000, warranty: "24 months (TP-Link)",
     benefit: "WiFi 6 router for fibre, Starlink or any cable internet.",
     problemSolved: "Your ISP router is slow or struggles with many devices.",
     whoFor: "Homes on fibre or Starlink wanting better WiFi.",
@@ -111,7 +111,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "mercusys-mr30g", name: "Mercusys MR30G AC1200 Gigabit Router", brand: "Mercusys", model: "MR30G", sku: "WS-MER-MR30G",
-    category: "wifi-routers", price: 29000,
+    category: "wifi-routers", price: 38000,
     benefit: "Affordable dual-band gigabit router for fibre or Starlink.",
     problemSolved: "You need a simple, cheap WiFi router for a cable internet line.",
     whoFor: "Students, renters and small flats.",
@@ -125,7 +125,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "roam-pocket-mifi-m3", name: "Huawei E5576 4G Pocket MiFi", brand: "Huawei", model: "E5576-320", sku: "WS-HW-E5576",
-    category: "mifi", price: 31000,
+    category: "mifi", price: 22500,
     benefit: "Battery-powered 4G hotspot you can carry anywhere.",
     problemSolved: "You need internet on the move for your phone, laptop and a few friends.",
     whoFor: "Travellers, students, field staff and small teams.",
@@ -139,7 +139,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "roam-usb-modem-u4", name: "Huawei E3372 4G USB Modem", brand: "Huawei", model: "E3372", sku: "WS-HW-E3372",
-    category: "usb-modems", price: 25000,
+    category: "usb-modems", price: 48000,
     benefit: "Plug-in 4G internet for one laptop or desktop.",
     problemSolved: "You need internet on one computer without buying a router.",
     whoFor: "Laptop users and single-PC offices.",
@@ -152,7 +152,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "nodewave-mesh-3pack", name: "TP-Link Deco X20 AX1800 Mesh WiFi 6 (3-pack)", brand: "TP-Link", model: "Deco X20 (3-pack)", sku: "WS-TPL-DX20-3",
-    category: "mesh-wifi", price: 245000, warranty: "24 months (TP-Link)",
+    category: "mesh-wifi", price: 259000, warranty: "24 months (TP-Link)",
     benefit: "Three units working as one WiFi network across a larger home.",
     problemSolved: "WiFi drops in bedrooms, upstairs or at the back of the house.",
     whoFor: "Duplexes, bungalows and multi-room homes on fibre, Starlink or a router.",
@@ -167,7 +167,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "roam-extender-ac1200", name: "TP-Link RE315 AC1200 WiFi Extender", brand: "TP-Link", model: "RE315", sku: "WS-TPL-RE315",
-    category: "wifi-extenders", price: 31000,
+    category: "wifi-extenders", price: 65000,
     benefit: "Plugs into a socket to push WiFi into one or two weak rooms.",
     problemSolved: "One bedroom or office has weak WiFi.",
     whoFor: "Flats and small homes with one dead spot.",
@@ -179,7 +179,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "mercusys-me30", name: "Mercusys ME30 AC1200 WiFi Extender", brand: "Mercusys", model: "ME30", sku: "WS-MER-ME30",
-    category: "wifi-extenders", price: 19000,
+    category: "wifi-extenders", price: 29000,
     benefit: "Low-cost plug-in extender for a single weak room.",
     problemSolved: "Your bedroom WiFi is weak and budget is tight.", whoFor: "Students and renters.",
     bestFor: ["Budget fix for one room"], notIdealFor: ["Duplexes", "Many users"],
@@ -189,7 +189,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "voltkeep-router-mini-ups", name: "WGP Mini UPS 103 for Routers (10,400 mAh)", brand: "WGP", model: "Mini UPS 103", sku: "WS-WGP-103",
-    category: "router-ups", alsoIn: ["dc-ups"], price: 21000, warranty: "6 months",
+    category: "router-ups", alsoIn: ["dc-ups"], price: 22000, warranty: "6 months",
     benefit: "Keeps your router or ONT running during short power cuts.",
     problemSolved: "Your internet drops every time NEPA takes light.",
     whoFor: "Anyone with a 5V, 9V or 12V router, ONT or MiFi.",
@@ -201,7 +201,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "nodewave-ceiling-ap-6", name: "Ubiquiti UniFi U6 Lite Access Point", brand: "Ubiquiti", model: "U6-Lite", sku: "WS-UBQ-U6L",
-    category: "access-points", price: 168000, warranty: "12 months (via distributor)", difficulty: "Intermediate",
+    category: "access-points", price: 85000, warranty: "12 months (via distributor)", difficulty: "Intermediate",
     benefit: "Ceiling-mounted WiFi 6 access point for offices, hotels and premium homes.",
     problemSolved: "Office or hotel WiFi is slow, patchy or drops with many users.",
     whoFor: "Offices, hotels, schools, churches and premium homes.",
@@ -215,7 +215,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "nodewave-outdoor-bridge-5", name: "Ubiquiti NanoStation Loco5AC (pair) Point-to-Point Kit", brand: "Ubiquiti", model: "Loco5AC ×2", sku: "WS-UBQ-LOCO5AC-2",
-    category: "outdoor-access-points", price: 158000, difficulty: "Professional installation recommended",
+    category: "outdoor-access-points", price: 178000, difficulty: "Professional installation recommended",
     benefit: "Wireless link to connect two buildings without digging for cable.",
     problemSolved: "You need internet in a second building, gatehouse or warehouse across the compound.",
     whoFor: "Estates, schools, farms, warehouses and multi-building offices.",
@@ -229,7 +229,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "nodewave-poe-switch-8", name: "TP-Link TL-SG1008P 8-Port Gigabit PoE Switch", brand: "TP-Link", model: "TL-SG1008P", sku: "WS-TPL-SG1008P",
-    category: "poe-switches", alsoIn: ["network-switches"], price: 57000, warranty: "24 months (TP-Link)",
+    category: "poe-switches", alsoIn: ["network-switches"], price: 29000, warranty: "24 months (TP-Link)",
     benefit: "Powers cameras and access points over the network cable.",
     problemSolved: "You don't want separate power adaptors for each camera or AP.",
     whoFor: "Small CCTV systems and offices with a few APs.",
@@ -242,7 +242,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "nodewave-dual-wan-router-b2", name: "TP-Link Omada ER605 Multi-WAN VPN Router", brand: "TP-Link Omada", model: "ER605", sku: "WS-OMD-ER605", difficulty: "Intermediate",
-    category: "business-routers", alsoIn: ["vpn-routers"], price: 84000, warranty: "24 months (TP-Link)",
+    category: "business-routers", alsoIn: ["vpn-routers"], price: 97000, warranty: "24 months (TP-Link)",
     benefit: "Combines or fails over between several internet lines for an office.",
     problemSolved: "Your office goes offline whenever one provider fails.",
     whoFor: "Small offices, shops and branches with two or more internet sources.",
@@ -255,7 +255,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "mikrotik-hex-rb750gr3", name: "MikroTik hEX RB750Gr3 Router", brand: "MikroTik", model: "RB750Gr3", sku: "WS-MKT-RB750", difficulty: "Advanced",
-    category: "business-routers", price: 72000,
+    category: "business-routers", price: 84000,
     benefit: "Powerful 5-port RouterOS router for load balancing, VPN and hotspots.",
     problemSolved: "You need advanced routing, bandwidth control or a hotspot login system.",
     whoFor: "ISPs, IT teams, hotels and advanced home users.",
@@ -268,7 +268,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "mikrotik-hap-ax2", name: "MikroTik hAP ax² WiFi 6 Router", brand: "MikroTik", model: "C52iG-5HaxD2HaxD", sku: "WS-MKT-HAPAX2", difficulty: "Advanced",
-    category: "wifi-routers", alsoIn: ["business-routers"], price: 125000,
+    category: "wifi-routers", alsoIn: ["business-routers"], price: 159000,
     benefit: "WiFi 6 RouterOS router for small offices and advanced users.",
     problemSolved: "You want MikroTik control plus WiFi in one box.",
     whoFor: "Small offices, short-lets and advanced home users.",
@@ -280,7 +280,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "fixpoint-starlink-pipe-mount", name: "Starlink Pipe Adapter (official)", brand: "Starlink", model: "Pipe Adapter", sku: "WS-SL-PIPE",
-    category: "starlink-accessories", price: 45000, warranty: "Starlink limited warranty",
+    category: "starlink-accessories", price: 64000, warranty: "Starlink limited warranty",
     benefit: "Mounts a Standard Starlink dish on an existing pole or pipe mount.",
     problemSolved: "Your dish sits on the ground and gets blocked or knocked over.",
     whoFor: "Starlink Standard kit owners.",
@@ -300,7 +300,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "linkline-cat6-outdoor-305", name: "Outdoor Cat6 UTP Cable 305 m (pure copper)", brand: "Generic", model: "Cat6 outdoor 305 m", sku: "WS-CB-O305",
-    category: "ethernet-cables", alsoIn: ["cctv-cables"], price: 165000, warranty: "3 months",
+    category: "ethernet-cables", alsoIn: ["cctv-cables"], price: 95000, warranty: "3 months",
     benefit: "UV-resistant cable for cameras, APs and building links.", problemSolved: "You need to run network cable outside.",
     whoFor: "Installers and projects.", bestFor: ["CCTV runs", "AP cabling"], notIdealFor: ["Short indoor jobs"],
     beforeYouBuy: ["Keep single runs under 100 m.", "Pure copper, not CCA — confirm before installing PoE."],
@@ -311,7 +311,7 @@ export const sampleProducts: Product[] = [
   // ───────── Security & surveillance ─────────
   p({
     slug: "clearsight-ip-dome-4mp", name: "Hikvision DS-2CD1143G2-I 4MP IP Dome Camera", brand: "Hikvision", model: "DS-2CD1143G2-I", sku: "WS-HIK-1143G2",
-    category: "dome-cameras", alsoIn: ["ip-cameras", "cctv-cameras", "indoor-cameras"], price: 72000, warranty: "24 months (via distributor)",
+    category: "dome-cameras", alsoIn: ["ip-cameras", "cctv-cameras", "indoor-cameras"], price: 89000, warranty: "24 months (via distributor)",
     benefit: "4MP PoE dome camera for receptions, shops and offices.", problemSolved: "You need clear indoor recording of a room or entrance.",
     whoFor: "Shops, offices, homes and schools.", bestFor: ["Indoor areas", "PoE NVR systems"], notIdealFor: ["Wide car parks", "Identifying faces far away"],
     beforeYouBuy: ["Needs a PoE switch or PoE NVR.", "Resolution is not the same as identification distance — placement matters."],
@@ -333,7 +333,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "dahua-wizsense-bullet-4mp", name: "Dahua IPC-HFW2441S-S WizSense 4MP Bullet Camera", brand: "Dahua", model: "IPC-HFW2441S-S", sku: "WS-DAH-2441S",
-    category: "bullet-cameras", alsoIn: ["ip-cameras", "outdoor-cameras", "cctv-cameras"], price: 88000,
+    category: "bullet-cameras", alsoIn: ["ip-cameras", "outdoor-cameras", "cctv-cameras"], price: 92000,
     benefit: "4MP outdoor IP camera with human and vehicle detection.", problemSolved: "Motion alerts trigger on leaves and shadows.",
     whoFor: "Businesses and warehouses.", bestFor: ["Fewer false alarms", "Perimeters"], notIdealFor: ["Mixing with Hikvision-only apps"],
     beforeYouBuy: ["Smart detection works best with a Dahua NVR.", "Needs PoE."],
@@ -353,7 +353,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "clearsight-wifi-bullet-3mp", name: "Ezviz C3TN 2MP WiFi Outdoor Camera", brand: "Ezviz", model: "C3TN", sku: "WS-EZV-C3TN",
-    category: "wifi-cameras", alsoIn: ["outdoor-cameras", "cctv-cameras"], price: 46000,
+    category: "wifi-cameras", alsoIn: ["outdoor-cameras", "cctv-cameras"], price: 60000,
     benefit: "Easy WiFi camera you view on your phone — no recorder needed.", problemSolved: "You want to watch your gate or shop on your phone without a full CCTV system.",
     whoFor: "Homes and small shops.", bestFor: ["1–3 camera setups", "Self-install"], notIdealFor: ["Places with weak WiFi", "Large sites"],
     beforeYouBuy: ["Needs a stable 2.4 GHz WiFi signal where it's mounted.", "Recording needs a microSD card or Ezviz cloud plan."],
@@ -363,7 +363,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "imou-ranger-2", name: "Imou Ranger 2 Indoor Pan & Tilt WiFi Camera", brand: "Imou", model: "IPC-A22EP", sku: "WS-IMU-RANGER2",
-    category: "indoor-cameras", alsoIn: ["wifi-cameras", "cctv-cameras"], price: 32000,
+    category: "indoor-cameras", alsoIn: ["wifi-cameras", "cctv-cameras"], price: 45000,
     benefit: "Rotating indoor camera for homes, nurseries and small shops.", problemSolved: "You want to check in on home or shop from your phone.",
     whoFor: "Homes and small shops.", bestFor: ["Indoor rooms", "Two-way talk"], notIdealFor: ["Outdoor use"],
     beforeYouBuy: ["Indoor only.", "Needs 2.4 GHz WiFi."], users: "—", coverage: "One room (360° pan)", installation: "not needed",
@@ -372,7 +372,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "clearsight-4g-solar-cam", name: "Ezviz EB8 4G Battery Pan & Tilt Camera", brand: "Ezviz", model: "EB8 4G", sku: "WS-EZV-EB8-4G",
-    category: "4g-cctv-cameras", alsoIn: ["solar-cctv", "outdoor-cameras", "cctv-cameras"], price: 215000,
+    category: "4g-cctv-cameras", alsoIn: ["solar-cctv", "outdoor-cameras", "cctv-cameras"], price: 105000,
     benefit: "SIM-connected camera with a battery that works where there's no WiFi.", problemSolved: "You need to watch a site with no WiFi and unreliable power.",
     whoFor: "Construction sites, farms and remote yards.", bestFor: ["No WiFi", "Off-grid with the optional solar panel"], notIdealFor: ["Continuous 24/7 recording", "Places with no 4G signal"],
     beforeYouBuy: ["Needs a 4G SIM with data.", "Records on motion to save battery.", "Solar panel is sold separately; needs direct sun."],
@@ -383,7 +383,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "clearsight-nvr-8-poe", name: "Hikvision DS-7608NI-Q1/8P 8-Channel PoE NVR", brand: "Hikvision", model: "DS-7608NI-Q1/8P", sku: "WS-HIK-7608NI",
-    category: "nvrs", price: 125000, warranty: "24 months (via distributor)",
+    category: "nvrs", price: 104000, warranty: "24 months (via distributor)",
     benefit: "Records up to 8 IP cameras and powers them directly.", problemSolved: "You need a central recorder you can view on your phone.",
     whoFor: "Homes, shops and offices with up to 8 cameras.", bestFor: ["4–8 camera systems"], notIdealFor: ["More than 8 cameras", "Analogue cameras (use a DVR)"],
     beforeYouBuy: ["Hard drive sold separately.", "Recording days depend on drive size, camera count and settings."],
@@ -393,7 +393,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "purple-drive-2tb", name: "WD Purple 2 TB Surveillance Hard Drive", brand: "Western Digital", model: "WD23PURZ", sku: "WS-WD-2TB",
-    category: "surveillance-hard-drives", price: 78000, warranty: "36 months (WD)",
+    category: "surveillance-hard-drives", price: 66000, warranty: "36 months (WD)",
     benefit: "Hard drive built for 24/7 CCTV recording.", problemSolved: "Desktop drives fail quickly in recorders.",
     whoFor: "Any NVR or DVR.", bestFor: ["4–8 camera systems"], notIdealFor: ["Laptops"],
     beforeYouBuy: ["2 TB gives roughly 1–2 weeks for 4 × 4MP cameras on H.265 — depends on settings."],
@@ -402,7 +402,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "idgate-fingerprint-f20", name: "ZKTeco MB20 Face & Fingerprint Attendance Terminal", brand: "ZKTeco", model: "MB20", sku: "WS-ZKT-MB20",
-    category: "biometric-attendance", alsoIn: ["access-control"], price: 145000,
+    category: "biometric-attendance", alsoIn: ["access-control"], price: 165000,
     benefit: "Clock staff in by face or fingerprint.", problemSolved: "Staff sign each other in or attendance books are unreliable.",
     whoFor: "Offices, schools, factories and hospitals.", bestFor: ["Small to medium teams"], notIdealFor: ["Large multi-door access systems"],
     beforeYouBuy: ["Attendance software setup is needed for reports.", "Store staff biometric data in line with data-protection law."],
@@ -412,7 +412,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "doorview-video-doorbell", name: "Ezviz DB2C Wire-Free Video Doorbell", brand: "Ezviz", model: "DB2C", sku: "WS-EZV-DB2C",
-    category: "video-doorbells", price: 78000,
+    category: "video-doorbells", price: 95000,
     benefit: "See and speak to visitors from your phone.", problemSolved: "You can't see who's at the gate before opening.",
     whoFor: "Homes and short-lets.", bestFor: ["Front doors", "Self-install"], notIdealFor: ["Weak WiFi at the gate"],
     beforeYouBuy: ["Needs 2.4 GHz WiFi at the door.", "Battery-powered; recharge periodically."], users: "—", coverage: "Front door", installation: "optional",
@@ -423,7 +423,7 @@ export const sampleProducts: Product[] = [
   // ───────── Solar & backup power ─────────
   p({
     slug: "sunvolt-hybrid-inverter-3-5kva", name: "Felicity IVEM3524 3.5 kVA 24V Hybrid Inverter", brand: "Felicity Solar", model: "IVEM3524", sku: "WS-FEL-IVEM3524",
-    category: "hybrid-inverters", price: 560000, warranty: "12–24 months (Felicity)",
+    category: "hybrid-inverters", price: 620000, warranty: "12–24 months (Felicity)",
     benefit: "Hybrid inverter with built-in solar controller for homes and small shops.", problemSolved: "You want solar and battery backup for essentials.",
     whoFor: "Homes and small offices.", bestFor: ["Lights, fans, TV, router, fridge"], notIdealFor: ["Air conditioners on battery", "Heavy pumps"],
     beforeYouBuy: ["Runtime depends on battery size and load — never guaranteed without a survey.", "Must be installed by a qualified technician."],
@@ -434,7 +434,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "sunvolt-inverter-2-5kva", name: "MUST PV1800 VPM 3 kW 24V Hybrid Inverter", brand: "MUST", model: "PV1800 VPM 3kW", sku: "WS-MST-PV1800",
-    category: "hybrid-inverters", alsoIn: ["inverters"], price: 430000,
+    category: "hybrid-inverters", alsoIn: ["inverters"], price: 445000,
     benefit: "Affordable hybrid inverter for small homes and shops.", problemSolved: "You need backup for essentials on a budget.",
     whoFor: "Small homes and shops.", bestFor: ["Lights, fans, TV, router, CCTV"], notIdealFor: ["Heavy loads"],
     beforeYouBuy: ["Runtime depends on battery and load.", "Installation by a qualified technician required."],
@@ -444,7 +444,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "deye-sun-5k-sg04lp1", name: "Deye SUN-5K-SG04LP1 5 kW Hybrid Inverter", brand: "Deye", model: "SUN-5K-SG04LP1-EU", sku: "WS-DEY-5K",
-    category: "hybrid-inverters", price: 1650000, warranty: "Manufacturer warranty via distributor",
+    category: "hybrid-inverters", price: 1450000, warranty: "Manufacturer warranty via distributor",
     benefit: "Popular 5 kW 48V hybrid inverter with app monitoring.", problemSolved: "You need solid solar backup for a larger home or office.",
     whoFor: "Larger homes, offices and clinics.", bestFor: ["Solar-first homes", "Remote monitoring"], notIdealFor: ["Small budgets"],
     beforeYouBuy: ["48V lithium battery required.", "Commissioning by an approved installer."],
@@ -455,7 +455,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "growatt-spf-5000es", name: "Growatt SPF 5000 ES 5 kW Off-Grid Inverter", brand: "Growatt", model: "SPF 5000 ES", sku: "WS-GRW-SPF5000",
-    category: "hybrid-inverters", price: 980000,
+    category: "hybrid-inverters", price: 535000,
     benefit: "5 kW off-grid inverter with built-in MPPT.", problemSolved: "You need strong backup without grid export.",
     whoFor: "Homes and offices.", bestFor: ["Off-grid and poor-grid sites"], notIdealFor: ["Grid-feeding systems"],
     beforeYouBuy: ["48V battery required.", "Qualified installation required."],
@@ -465,7 +465,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "victron-multiplus-ii-48-3000", name: "Victron MultiPlus-II 48/3000 Inverter/Charger", brand: "Victron Energy", model: "MultiPlus-II 48/3000/35-32", sku: "WS-VIC-MP2-3000",
-    category: "inverters", price: 2150000, warranty: "5 years (Victron)",
+    category: "inverters", price: 865000, warranty: "5 years (Victron)",
     benefit: "Premium inverter/charger for critical loads and professional systems.", problemSolved: "You need very reliable backup for server rooms, clinics or premium homes.",
     whoFor: "Banks, clinics, telecom sites and premium homes.", bestFor: ["Critical loads", "Modular professional systems"], notIdealFor: ["Budget home backup"],
     beforeYouBuy: ["Needs an MPPT controller for solar.", "Must be designed and commissioned by a Victron-familiar installer."],
@@ -475,7 +475,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "sunvolt-lithium-24v-100ah", name: "Felicity 24V 100Ah LiFePO4 Battery (LPBF24100)", brand: "Felicity Solar", model: "LPBF24100", sku: "WS-FEL-LPBF24100",
-    category: "lithium-batteries", alsoIn: ["solar-batteries"], price: 880000,
+    category: "lithium-batteries", alsoIn: ["solar-batteries"], price: 620000,
     benefit: "2.4 kWh lithium battery for 24V inverters.", problemSolved: "Lead-acid batteries die too fast.",
     whoFor: "24V home systems.", bestFor: ["Daily cycling"], notIdealFor: ["48V inverters"],
     beforeYouBuy: ["Match battery voltage to inverter (24V).", "Usable runtime depends on load."],
@@ -484,7 +484,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "pylontech-us3000c", name: "Pylontech US3000C 48V 3.5 kWh Lithium Battery", brand: "Pylontech", model: "US3000C", sku: "WS-PYL-US3000C",
-    category: "lithium-batteries", alsoIn: ["solar-batteries"], price: 1550000, warranty: "Manufacturer warranty via distributor",
+    category: "lithium-batteries", alsoIn: ["solar-batteries"], price: 1400000, warranty: "Manufacturer warranty via distributor",
     benefit: "Stackable 48V lithium module for Deye, Growatt, Victron and others.", problemSolved: "You need expandable storage for a 48V system.",
     whoFor: "48V home and business systems.", bestFor: ["Expandable storage"], notIdealFor: ["24V inverters"],
     beforeYouBuy: ["Check inverter communication compatibility.", "Professional installation required."],
@@ -493,7 +493,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "sunvolt-mono-450w", name: "JA Solar 550W Mono PERC Panel (JAM72S30)", brand: "JA Solar", model: "JAM72S30-550/MR", sku: "WS-JA-550",
-    category: "solar-panels", price: 175000, warranty: "Product and performance warranty (JA Solar)",
+    category: "solar-panels", price: 125000, warranty: "Product and performance warranty (JA Solar)",
     benefit: "High-output mono panel for home and business solar.", problemSolved: "You need panels to charge batteries and run daytime loads.",
     whoFor: "Home and business solar systems.", bestFor: ["Ground or roof arrays"], notIdealFor: ["Small portable kits"],
     beforeYouBuy: ["Output depends on sunlight, angle, heat and shading.", "Size the array to your inverter's MPPT input."],
@@ -503,7 +503,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "powerpod-station-500", name: "EcoFlow RIVER 2 Pro Portable Power Station (768 Wh)", brand: "EcoFlow", model: "RIVER 2 Pro", sku: "WS-ECO-R2PRO",
-    category: "portable-power-stations", alsoIn: ["solar-generators"], price: 850000,
+    category: "portable-power-stations", alsoIn: ["solar-generators"], price: 539000,
     benefit: "Plug-and-play backup for router, laptop, TV and Starlink — no installation.", problemSolved: "You need quiet backup without an inverter installation.",
     whoFor: "Renters, remote workers and Starlink users.", bestFor: ["Router + laptop", "Starlink for a few hours"], notIdealFor: ["Fridges all night", "Whole-house backup"],
     beforeYouBuy: ["Runtime = capacity ÷ load; Starlink typically draws 50–75 W.", "Solar panel sold separately."],
@@ -513,7 +513,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "bluetti-eb3a", name: "BLUETTI EB3A Portable Power Station (268 Wh)", brand: "BLUETTI", model: "EB3A", sku: "WS-BLT-EB3A",
-    category: "portable-power-stations", price: 330000,
+    category: "portable-power-stations", price: 289000,
     benefit: "Compact backup for routers, phones and laptops.", problemSolved: "Short outages keep cutting your internet and charging.",
     whoFor: "Students, renters and small offices.", bestFor: ["Router + phones"], notIdealFor: ["Starlink for long periods", "TVs all night"],
     beforeYouBuy: ["268 Wh runs a 12 W router for many hours but Starlink only ~3 hours."],
@@ -523,7 +523,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "brightyard-solar-flood-200w", name: "Solar Floodlight with Remote (200W-class)", brand: "Generic", model: "SF-200", sku: "WS-FL-200", warranty: "6 months",
-    category: "solar-floodlights", price: 38000,
+    category: "solar-floodlights", price: 32000,
     benefit: "Compound lighting charged by its own panel.", problemSolved: "Your yard is dark during outages.",
     whoFor: "Homes and sites.", bestFor: ["Compounds"], notIdealFor: ["Shaded areas"],
     beforeYouBuy: ["\"200W\" is a class name — actual LED output is lower.", "Brightness and hours depend on sunlight."],
@@ -532,7 +532,7 @@ export const sampleProducts: Product[] = [
   }),
   p({
     slug: "guardline-surge-protector", name: "CHINT NU6-II 40kA Surge Protection Device", brand: "CHINT", model: "NU6-II", sku: "WS-CHT-NU6", warranty: "12 months",
-    category: "surge-protection", price: 24000,
+    category: "surge-protection", price: 52000,
     benefit: "Protects equipment from voltage spikes and lightning surges.", problemSolved: "Surges damage inverters, routers and cameras.",
     whoFor: "Any solar, CCTV or network installation.", bestFor: ["Distribution boards"], notIdealFor: ["DIY without an electrician"],
     beforeYouBuy: ["Must be installed by an electrician with proper earthing."], users: "—", coverage: "—", installation: "required",
