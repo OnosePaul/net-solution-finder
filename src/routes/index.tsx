@@ -1,326 +1,283 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BatteryCharging, Building2, Cctv, Check, MessageCircle, Satellite, Sun, Wifi } from "lucide-react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { ArrowRight, Building2, Cctv, Home, Sun, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { ProductCard } from "@/components/product-card";
-import heroImage from "@/assets/hero-devices.jpg";
-import { categories, departments, productBySlug, type Product } from "@/data/catalog";
-import { whatsappLink } from "@/lib/whatsapp";
+import { SectionHead, pageHead } from "@/components/page-bits";
+import { WaButton } from "@/components/wa-button";
+import { categoryBySlug, productBySlug, products, type Product } from "@/data/catalog";
+import { guideTopics, industries, problemPrompts, reviews, services } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "WiFi Store — Internet, CCTV and solar backup solutions" },
-      {
-        name: "description",
-        content:
-          "Shop routers, WiFi devices, CCTV cameras, inverters, solar batteries and networking equipment for homes, businesses and remote sites. Tell us the problem; we recommend the fix.",
-      },
-      { property: "og:title", content: "WiFi Store — Internet, security and power solutions" },
-      {
-        property: "og:description",
-        content:
-          "Routers, CCTV, solar and backup power for homes, businesses and remote sites, with honest advice and installation.",
-      },
-      { property: "og:url", content: "/" },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
-  }),
-  component: Home,
+  head: () => pageHead(
+    "WiFi Store — Internet, security and power solutions across Africa",
+    "Shop routers, WiFi, CCTV, solar and backup power for homes, businesses and remote sites, with installation and honest advice. Nigeria first.",
+    "/",
+  ),
+  component: HomePage,
 });
 
-const problems = [
-  { label: "WiFi doesn't reach every room", search: "mesh wifi" },
-  { label: "I need internet with no fibre on my street", search: "4g router" },
-  { label: "Internet dies when power goes out", search: "internet backup" },
-  { label: "I need internet I can carry", search: "pocket wifi" },
-  { label: "I need WiFi for an office", search: "access point" },
-  { label: "Starlink WiFi won't reach the back rooms", search: "starlink" },
-  { label: "I need to monitor my shop remotely", search: "cctv camera" },
-  { label: "I need CCTV where there's no electricity", search: "solar cctv" },
-  { label: "I need backup power for Starlink", search: "power station" },
-];
+const popularCats = ["4g-routers", "5g-routers", "mifi", "mesh-wifi", "access-points", "starlink-accessories", "cctv-cameras", "solar-cctv", "nvrs", "hybrid-inverters", "lithium-batteries", "router-ups"];
 
-const services = [
-  "Installation and configuration",
-  "Site survey before you buy",
-  "Troubleshooting and relocation",
-  "Office network expansion",
-];
+const pick = (slugs: string[]) => slugs.map(productBySlug).filter(Boolean) as Product[];
 
-function Home() {
-  const popular = ["mesh-wifi-3pack", "ip-dome-camera-4mp", "solar-4g-camera-kit", "portable-power-station-1kwh"]
-    .map(productBySlug)
-    .filter((p): p is Product => Boolean(p));
-
+function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="surface-ink">
-        <div className="container-page grid items-center gap-10 py-14 md:grid-cols-2 md:py-20">
-          <div className="space-y-6">
-            <Badge className="border-white/20 bg-white/10 text-ink-foreground">
-              Internet · Security · Solar power
-            </Badge>
-            <h1 className="font-display text-4xl leading-[1.05] font-bold md:text-5xl">
-              Find the right internet, security and{" "}
-              <span className="text-signal-gradient">power solution.</span>
-            </h1>
-            <p className="max-w-lg text-base text-ink-muted md:text-lg">
-              Shop routers, WiFi devices, CCTV, solar systems and professional networking equipment
-              for homes, businesses and remote sites across Africa.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg" className="bg-signal text-signal-foreground hover:bg-signal/90">
-                <Link to="/search" search={{ q: "mesh wifi" }}>
-                  Find my solution <ArrowRight />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-white/25 bg-transparent text-ink-foreground hover:bg-white/10 hover:text-ink-foreground"
-              >
-                <Link to="/shop">Shop products</Link>
-              </Button>
-            </div>
-            <a
-              href={whatsappLink("Hello WiFi Store, I'd like to request a quote for a project.")}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackEvent("whatsapp_clicked", { place: "hero_quote" })}
-              className="mr-5 inline-flex items-center gap-2 text-sm font-medium text-signal underline-offset-4 hover:underline"
-            >
-              <ArrowRight className="size-4" /> Request a quote
-            </a>
-            <a
-              href={whatsappLink("Hello WiFi Store, I'd like to speak to a network specialist.")}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackEvent("whatsapp_clicked", { place: "hero" })}
-              className="inline-flex items-center gap-2 text-sm font-medium text-signal underline-offset-4 hover:underline"
-            >
-              <MessageCircle className="size-4" /> Chat on WhatsApp
-            </a>
+      <Hero />
+      <div className="container-page space-y-20 py-16">
+        <ProblemSelector />
+        <PopularCategories />
+        <QuickFinder />
+        <SolutionBand icon={Home} eyebrow="For homes" title="Home solutions" items={[
+          { t: "Weak WiFi in some rooms", d: "Mesh or an extender, depending on the house", to: "/mesh-wifi" },
+          { t: "Internet when fibre isn't available", d: "4G and 5G routers with a SIM", to: "/4g-routers" },
+          { t: "Internet on the move", d: "MiFi and pocket WiFi", to: "/mifi" },
+        ]} products={pick(["nodewave-mesh-3pack", "hexanet-4g-router-a12", "roam-pocket-mifi-m3"])} />
+        <SolutionBand icon={Building2} eyebrow="For businesses" title="Business solutions" items={[
+          { t: "Office WiFi for many staff", d: "Ceiling access points on PoE", to: "/access-points" },
+          { t: "Stay online when a line fails", d: "Dual-WAN routers with failover", to: "/business-routers" },
+          { t: "Connect two buildings", d: "Outdoor wireless bridges", to: "/outdoor-access-points" },
+        ]} products={pick(["nodewave-ceiling-ap-6", "nodewave-dual-wan-router-b2", "nodewave-poe-switch-8"])} />
+        <SolutionBand icon={Cctv} eyebrow="Security" title="Security solutions" items={[
+          { t: "Watch my shop or home remotely", d: "WiFi and IP cameras", to: "/cctv-cameras" },
+          { t: "CCTV with no electricity", d: "4G solar camera kits", to: "/solar-cctv" },
+          { t: "Staff attendance and doors", d: "Biometric and access control", to: "/biometric-attendance" },
+        ]} products={pick(["clearsight-wifi-bullet-3mp", "clearsight-4g-solar-cam", "clearsight-nvr-8-poe"])} />
+        <SolutionBand icon={Sun} eyebrow="Power" title="Solar and backup solutions" items={[
+          { t: "Keep the router on in outages", d: "12V mini UPS", to: "/router-ups" },
+          { t: "Power Starlink off-grid", d: "Portable power stations", to: "/portable-power-stations" },
+          { t: "Home or office solar", d: "Hybrid inverters, lithium, panels", to: "/hybrid-inverters" },
+        ]} products={pick(["voltkeep-router-mini-ups", "powerpod-station-500", "sunvolt-hybrid-inverter-3-5kva"])} note="Actual solar performance depends on sunlight, load, battery condition, temperature, cable losses and installation quality." />
+        <Industries />
+        <section>
+          <SectionHead eyebrow="Popular" title="Popular products" action={<Link to="/shop" className="text-sm font-medium underline underline-offset-4">Shop all</Link>} />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {pick(["hexanet-5g-home-router", "nodewave-mesh-3pack", "clearsight-ip-dome-4mp", "powerpod-station-500", "roam-pocket-mifi-m3", "idgate-fingerprint-f20", "sunvolt-lithium-24v-100ah", "nodewave-ceiling-ap-6"]).map((p) => <ProductCard key={p.slug} product={p} />)}
           </div>
-          <div className="relative">
-            <img
-              src={heroImage}
-              alt="A 5G home router, a mesh WiFi unit and a mini UPS on a dark desk"
-              width={1600}
-              height={1200}
-              className="w-full rounded-2xl shadow-lift"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Quick problem selector */}
-      <section className="container-page py-14">
-        <span className="eyebrow text-primary">Start with the problem</span>
-        <h2 className="mt-2 text-2xl font-semibold md:text-3xl">What is going wrong right now?</h2>
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          Pick the closest description and we'll show the devices that usually solve it.
-        </p>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {problems.map((p) => (
-            <Link
-              key={p.label}
-              to="/search"
-              search={{ q: p.search }}
-              className="group flex items-center justify-between gap-3 rounded-xl border bg-card p-4 text-sm font-medium shadow-card transition-colors hover:border-primary"
-            >
-              {p.label}
-              <ArrowRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1" />
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Popular categories */}
-      <section className="border-y bg-secondary/40 py-14">
-        <div className="container-page">
-          <span className="eyebrow text-primary">Popular categories</span>
-          <h2 className="mt-2 text-2xl font-semibold md:text-3xl">Shop by device type</h2>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {categories.map((c) => (
-              <Link
-                key={c.slug}
-                to="/$category"
-                params={{ category: c.slug }}
-                className="rounded-full border bg-card px-4 py-2 text-sm font-medium shadow-card transition-colors hover:border-primary"
-              >
-                {c.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Departments */}
-      <section className="container-page grid gap-5 py-14 md:grid-cols-3">
-        {departments.map((d, i) => {
-          const Icon = d.id === "networking" ? Wifi : d.id === "security" ? Cctv : Sun;
-          return (
-            <div key={d.id} className="flex flex-col rounded-2xl border bg-card p-6 shadow-card">
-              <span
-                className={`mb-4 grid size-11 place-items-center rounded-xl ${
-                  i === 0 ? "tile-1" : i === 1 ? "tile-2" : "tile-3"
-                } text-ink-foreground`}
-              >
-                <Icon className="size-5" />
-              </span>
-              <h3 className="text-lg font-semibold">{d.name}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{d.tagline}</p>
-              <ul className="mt-4 space-y-2 text-sm">
-                {categories
-                  .filter((c) => d.groups.includes(c.group))
-                  .slice(0, 5)
-                  .map((c) => (
-                    <li key={c.slug}>
-                      <Link
-                        to="/$category"
-                        params={{ category: c.slug }}
-                        className="text-primary underline-offset-4 hover:underline"
-                      >
-                        {c.name}
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-              <Button asChild variant="outline" className="mt-5 self-start">
-                <Link to={`/${d.slug}`}>
-                  All {d.short.toLowerCase()} <ArrowRight />
-                </Link>
-              </Button>
-            </div>
-          );
-        })}
-      </section>
-
-      {/* Popular products */}
-      <section className="container-page py-4 pb-14">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <span className="eyebrow text-primary">Popular products</span>
-            <h2 className="mt-2 text-2xl font-semibold md:text-3xl">What people buy most</h2>
-          </div>
-          <Button asChild variant="outline">
-            <Link to="/shop">See all products</Link>
-          </Button>
-        </div>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {popular.map((p) => (
-            <ProductCard key={p.slug} product={p} />
-          ))}
-        </div>
-      </section>
-
-      {/* Installation services */}
-      <section className="border-y bg-secondary/40 py-14">
-        <div className="container-page grid items-center gap-8 md:grid-cols-2">
-          <div>
-            <span className="eyebrow text-primary">Installation services</span>
-            <h2 className="mt-2 text-2xl font-semibold md:text-3xl">
-              Buying the device is only half the job
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              Our technicians survey, cable, mount and configure so the equipment performs the way it
-              should. Currently serving Lagos, with more areas coming.
-            </p>
-            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-              {services.map((s) => (
-                <li key={s} className="flex items-start gap-2 text-sm">
-                  <Check className="mt-0.5 size-4 shrink-0 text-success" /> {s}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild>
-                <Link to="/installation">Request installation</Link>
-              </Button>
-              <Button asChild variant="outline">
-                <a
-                  href={whatsappLink("Hello WiFi Store, I'd like to ask about installation.")}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => trackEvent("whatsapp_clicked", { place: "installation_section" })}
-                >
-                  <MessageCircle /> Ask on WhatsApp
-                </a>
-              </Button>
-            </div>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {[
-              { icon: Wifi, title: "Honest coverage figures", text: "We quote realistic room and user numbers, never “covers the whole house”." },
-              { icon: BatteryCharging, title: "Power-cut planning", text: "We size backup power so your router stays on when NEPA goes off." },
-              { icon: Building2, title: "Office-ready design", text: "Access points, switches and cabling planned around your floor plan." },
-              { icon: Satellite, title: "Starlink expertise", text: "Roof mounting, cable runs and whole-building WiFi extension." },
-              { icon: Cctv, title: "CCTV by qualified technicians", text: "Camera placement planned for what you need to see, not just megapixels." },
-              { icon: Sun, title: "Solar sized to your load", text: "We estimate runtime honestly and confirm it with a site survey." },
-            ].map((item) => (
-              <div key={item.title} className="rounded-xl border bg-card p-4 shadow-card">
-                <item.icon className="size-5 text-primary" />
-                <h3 className="mt-3 text-sm font-semibold">{item.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Reviews */}
-      <section className="container-page py-14">
-        <span className="eyebrow text-primary">Customer feedback</span>
-        <h2 className="mt-2 text-2xl font-semibold md:text-3xl">What buyers tell us</h2>
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {[
-            {
-              name: "Tunde A., Lekki",
-              text: "They talked me out of a second router and sold me mesh instead. Bedrooms upstairs finally work.",
-            },
-            {
-              name: "Ngozi O., Ikeja",
-              text: "The mini UPS keeps my router on through every power cut. Simple thing, big difference.",
-            },
-            {
-              name: "Dara M., Yaba",
-              text: "Office of 22 people. They surveyed first, then installed access points and a PoE switch.",
-            },
-          ].map((r) => (
-            <figure key={r.name} className="rounded-2xl border bg-card p-6 shadow-card">
-              <blockquote className="text-sm leading-relaxed">“{r.text}”</blockquote>
-              <figcaption className="mt-4 text-sm font-medium text-muted-foreground">{r.name}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      {/* WhatsApp CTA */}
-      <section className="container-page pb-4">
-        <div className="flex flex-col items-start gap-4 rounded-2xl surface-ink p-8 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-xl font-semibold md:text-2xl">Not sure what you need?</h2>
-            <p className="mt-1 text-sm text-ink-muted">
-              Describe your space and your internet problem. We'll tell you the honest fix, even if it
-              costs less than you expected.
-            </p>
-          </div>
-          <Button asChild size="lg" className="bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90">
-            <a
-              href={whatsappLink("Hello WiFi Store, here is my internet problem: ")}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackEvent("whatsapp_clicked", { place: "footer_cta" })}
-            >
-              <MessageCircle /> Chat with us
-            </a>
-          </Button>
-        </div>
-      </section>
+        </section>
+        <Installation />
+        <Guides />
+        <Reviews />
+        <EnterpriseCta />
+      </div>
     </>
   );
 }
+
+function Hero() {
+  return (
+    <section className="surface-ink relative overflow-hidden">
+      <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:48px_48px]" />
+      <div className="container-page relative grid gap-10 py-16 md:py-24 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+        <div>
+          <p className="eyebrow text-signal">Internet · Security · Power · Installation</p>
+          <h1 className="mt-4 font-display text-4xl leading-[1.02] font-extrabold md:text-6xl">
+            Find the right internet, security and <span className="text-signal-gradient">power solution.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-ink-muted">
+            Shop routers, WiFi devices, CCTV, solar systems and professional networking equipment for homes, businesses and remote sites across Africa.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild size="lg" className="bg-signal text-signal-foreground hover:bg-signal/90"><Link to="/solutions">Find My Solution <ArrowRight /></Link></Button>
+            <Button asChild size="lg" variant="outline" className="border-ink-foreground/30 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"><Link to="/shop">Shop Products</Link></Button>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm">
+            <Link to="/business-enquiries" className="font-medium underline underline-offset-4">Request a Quote</Link>
+            <WaButton size="sm" place="hero" message="Hello WiFi Store, I need advice.">Chat on WhatsApp</WaButton>
+          </div>
+        </div>
+        <ul className="grid grid-cols-2 gap-3 text-sm">
+          {[["3", "departments"], ["75+", "product categories"], ["12", "African countries planned"], ["Lagos", "installation today"]].map(([n, l]) => (
+            <li key={l} className="rounded-lg border border-ink-foreground/15 p-4">
+              <span className="font-display text-2xl font-bold text-signal">{n}</span>
+              <span className="mt-1 block text-ink-muted">{l}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function ProblemSelector() {
+  return (
+    <section>
+      <SectionHead eyebrow="Start with the problem" title="What do you need to fix?" />
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {problemPrompts.map((p) => (
+          <a key={p.text} href={p.to} onClick={() => trackEvent("problem_selected", { problem: p.text })} className="group flex items-center justify-between gap-3 rounded-lg border bg-card px-4 py-3.5 text-sm font-medium transition-colors hover:border-foreground">
+            “{p.text}” <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function PopularCategories() {
+  return (
+    <section>
+      <SectionHead eyebrow="Browse" title="Popular categories" />
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {popularCats.map((s) => {
+          const c = categoryBySlug(s)!;
+          return (
+            <Link key={s} to="/$category" params={{ category: s }} className="rounded-lg border bg-card p-4 transition-colors hover:border-foreground">
+              <span className="font-display text-sm font-semibold">{c.name}</span>
+              <span className="mt-1 block text-xs text-muted-foreground">{c.tagline}</span>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+const goals = { Internet: ["Home", "Office", "Shop", "Remote location"], Security: ["Home", "Shop", "Warehouse", "Farm"], "Backup power": ["Router", "Starlink", "CCTV", "Home"] } as const;
+const finderMap: Record<string, string> = {
+  "Internet-Home": "/mesh-wifi", "Internet-Office": "/access-points", "Internet-Shop": "/4g-routers", "Internet-Remote location": "/starlink-accessories",
+  "Security-Home": "/wifi-cameras", "Security-Shop": "/cctv-cameras", "Security-Warehouse": "/ip-cameras", "Security-Farm": "/solar-cctv",
+  "Backup power-Router": "/router-ups", "Backup power-Starlink": "/portable-power-stations", "Backup power-CCTV": "/cctv-backup-power", "Backup power-Home": "/hybrid-inverters",
+};
+
+function QuickFinder() {
+  const [goal, setGoal] = useState<keyof typeof goals | null>(null);
+  const navigate = useNavigate();
+  return (
+    <section className="rounded-2xl border bg-card p-6 md:p-10">
+      <p className="eyebrow text-muted-foreground">Find My Solution</p>
+      <h2 className="mt-1 font-display text-2xl font-bold md:text-3xl">Two quick questions</h2>
+      <p className="mt-2 text-sm text-muted-foreground">A short start. The full question tool with recommendations is coming next.</p>
+      <p className="mt-6 text-sm font-semibold">1. What are you trying to achieve?</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {(Object.keys(goals) as (keyof typeof goals)[]).map((g) => (
+          <button key={g} onClick={() => setGoal(g)} aria-pressed={goal === g} className={`rounded-full border px-4 py-2 text-sm font-medium ${goal === g ? "border-foreground bg-foreground text-background" : "hover:border-foreground"}`}>{g}</button>
+        ))}
+      </div>
+      {goal && (
+        <>
+          <p className="mt-6 text-sm font-semibold">2. What is it for?</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {goals[goal].map((w) => (
+              <button key={w} onClick={() => { trackEvent("problem_selected", { goal, where: w }); navigate({ href: finderMap[`${goal}-${w}`]! }); }} className="rounded-full border bg-signal/30 px-4 py-2 text-sm font-medium hover:border-foreground">{w} →</button>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+function SolutionBand({ icon: Icon, eyebrow, title, items, products: prods, note }: {
+  icon: typeof Home; eyebrow: string; title: string; items: { t: string; d: string; to: string }[]; products: Product[]; note?: string;
+}) {
+  return (
+    <section className="grid gap-6 lg:grid-cols-[1fr_2fr]">
+      <div>
+        <Icon className="size-8" strokeWidth={1.5} />
+        <p className="eyebrow mt-3 text-muted-foreground">{eyebrow}</p>
+        <h2 className="mt-1 font-display text-2xl font-bold md:text-3xl">{title}</h2>
+        <ul className="mt-5 divide-y border-y">
+          {items.map((i) => (
+            <li key={i.t}>
+              <a href={i.to} className="group flex items-center justify-between gap-3 py-3">
+                <span><span className="block text-sm font-semibold">{i.t}</span><span className="text-sm text-muted-foreground">{i.d}</span></span>
+                <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        {note && <p className="mt-3 text-xs text-muted-foreground">{note}</p>}
+      </div>
+      <div className="grid gap-4 sm:grid-cols-3">{prods.map((p) => <ProductCard key={p.slug} product={p} />)}</div>
+    </section>
+  );
+}
+
+function Industries() {
+  return (
+    <section className="rounded-2xl surface-ink p-6 md:p-10">
+      <SectionHead eyebrow="Enterprise" title="Industry solutions" action={<Link to="/industries" className="text-sm font-medium text-signal underline underline-offset-4">All industries</Link>} />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {industries.slice(0, 8).map((i) => (
+          <Link key={i.name} to="/industries" className="rounded-lg border border-ink-foreground/15 p-4 transition-colors hover:border-signal">
+            <span className="font-display font-semibold">{i.name}</span>
+            <span className="mt-1 block text-sm text-ink-muted">{i.scope}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Installation() {
+  return (
+    <section>
+      <SectionHead eyebrow="Services" title="Installation services" action={<Link to="/installation-services" className="text-sm font-medium underline underline-offset-4">All services</Link>} />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {services.slice(0, 8).map((s) => (
+          <div key={s.name} className="flex items-start gap-3 rounded-lg border bg-card p-4">
+            <Wrench className="mt-0.5 size-4 shrink-0" />
+            <div>
+              <p className="text-sm font-semibold">{s.name}</p>
+              <p className="text-xs text-muted-foreground">{s.from ? `From ₦${s.from.toLocaleString()}${s.unit ? ` ${s.unit}` : ""}` : "Quoted after survey"}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Guides() {
+  return (
+    <section>
+      <SectionHead eyebrow="Learn" title="Guides" action={<Link to="/guides" className="text-sm font-medium underline underline-offset-4">All guides</Link>} />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {guideTopics.slice(0, 4).map((g) => (
+          <Link key={g} to="/guides" className="rounded-lg border bg-card p-5 transition-colors hover:border-foreground">
+            <span className="eyebrow text-muted-foreground">Guide · coming soon</span>
+            <span className="mt-2 block font-display font-semibold">{g}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Reviews() {
+  return (
+    <section>
+      <SectionHead eyebrow="Customers" title="What customers say" />
+      <div className="grid gap-4 md:grid-cols-3">
+        {reviews.map((r) => (
+          <figure key={r.name} className="rounded-lg border bg-card p-5">
+            <blockquote className="text-sm">“{r.text}”</blockquote>
+            <figcaption className="mt-3 text-xs text-muted-foreground">{r.name} · {r.place}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-muted-foreground">Sample reviews shown until real customer reviews are collected.</p>
+    </section>
+  );
+}
+
+function EnterpriseCta() {
+  return (
+    <section className="flex flex-col gap-6 rounded-2xl bg-signal p-8 text-signal-foreground md:flex-row md:items-center md:justify-between md:p-12">
+      <div>
+        <h2 className="font-display text-2xl font-bold md:text-3xl">Planning a project across one or many sites?</h2>
+        <p className="mt-2 max-w-xl">Banks, hotels, schools, warehouses, churches, telecoms and remote operations. Our team reviews every enquiry and prepares a quotation — no automatic prices.</p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Button asChild size="lg"><Link to="/business-enquiries">Request a quote</Link></Button>
+        <Button asChild size="lg" variant="outline" className="border-signal-foreground/40 bg-transparent hover:bg-signal-foreground/10"><Link to="/business-enquiries">Request site survey</Link></Button>
+      </div>
+    </section>
+  );
+}
+
+// keep product list referenced for tree-shaking clarity
+void products;
