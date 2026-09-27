@@ -252,6 +252,7 @@ export const brands: Brand[] = [
     ["id-tech", "ID Tech", 2, "Card and credential readers", ["card-readers"]],
     ["dri-mark", "Dri-Mark", 1, "Counterfeit-detection tools", ["counterfeit-detectors"]],
     ["star-micronics", "Star Micronics", 2, "Point-of-sale cash drawers", ["security-cash-drawers"]],
+    ["amazon-security", "Amazon", 1, "Lockable storage for documents and valuables", ["security-safes"]],
     ["vdo360", "VDO360", 2, "USB PTZ cameras", ["ptz-cameras"]],
     ["defender", "Defender", 1, "Visible security deterrents", ["dummy-cameras"]],
     ["rear-view-safety", "Rear View Safety", 2, "Vehicle camera systems", ["vehicle-cameras"]],
