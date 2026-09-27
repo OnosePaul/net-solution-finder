@@ -9,6 +9,7 @@ import { WaButton } from "@/components/wa-button";
 import { categoryBySlug, productBySlug, type Product } from "@/data/catalog";
 import { guideTopics, industries, problemPrompts, reviews, services } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
+import heroDevices from "@/assets/hero-devices.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead(
@@ -89,14 +90,7 @@ function Hero() {
             <WaButton size="sm" place="hero" message="Hello WiFi Store, I need advice.">Chat on WhatsApp</WaButton>
           </div>
         </div>
-        <ul className="grid grid-cols-2 gap-3 text-sm">
-          {[["3", "departments"], ["75+", "product categories"], ["12", "African countries planned"], ["Lagos", "installation today"]].map(([n, l]) => (
-            <li key={l} className="rounded-lg border border-ink-foreground/15 p-4">
-              <span className="font-display text-2xl font-bold text-signal">{n}</span>
-              <span className="mt-1 block text-ink-muted">{l}</span>
-            </li>
-          ))}
-        </ul>
+        <img src={heroDevices} alt="WiFi router, mesh unit and backup power device" className="aspect-[4/3] w-full rounded-lg object-cover" />
       </div>
     </section>
   );

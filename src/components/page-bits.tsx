@@ -1,6 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
+const SITE_URL = "https://wifistore.ng";
+const SHARE_IMAGE = `${SITE_URL}/wifi-store-connectivity-security-power.jpg`;
+
 export function Crumbs({ items }: { items: { label: string; to?: string }[] }) {
   return (
     <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
@@ -28,6 +31,7 @@ export function SectionHead({ eyebrow, title, action }: { eyebrow?: string; titl
 }
 
 export function pageHead(title: string, description: string, path: string, type = "website") {
+  const url = new URL(path, SITE_URL).href;
   return {
     meta: [
       { title },
@@ -35,10 +39,12 @@ export function pageHead(title: string, description: string, path: string, type 
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: type },
-      { property: "og:url", content: path },
+      { property: "og:url", content: url },
+      { property: "og:image", content: SHARE_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: SHARE_IMAGE },
     ],
-    links: [{ rel: "canonical", href: path }],
+    links: [{ rel: "canonical", href: url }],
   };
 }
 
