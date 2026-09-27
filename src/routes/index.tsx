@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { industryPages } from "@/data/industries";
 import { useState } from "react";
 import { ArrowRight, Building2, Cctv, Home, Sun, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -80,7 +81,7 @@ function Hero() {
             Shop routers, WiFi devices, CCTV, solar systems and professional networking equipment for homes, businesses and remote sites across Africa.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="bg-signal text-signal-foreground hover:bg-signal/90"><Link to="/solutions">Find My Solution <ArrowRight /></Link></Button>
+            <Button asChild size="lg" className="bg-signal text-signal-foreground hover:bg-signal/90"><Link to="/find-my-solution">Find My Solution <ArrowRight /></Link></Button>
             <Button asChild size="lg" variant="outline" className="border-ink-foreground/30 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"><Link to="/shop">Shop Products</Link></Button>
           </div>
           <div className="mt-4 flex flex-wrap gap-4 text-sm">
@@ -201,10 +202,10 @@ function Industries() {
     <section className="rounded-2xl surface-ink p-6 md:p-10">
       <SectionHead eyebrow="Enterprise" title="Industry solutions" action={<Link to="/industries" className="text-sm font-medium text-signal underline underline-offset-4">All industries</Link>} />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {industries.slice(0, 8).map((i) => (
-          <Link key={i.name} to="/industries" className="rounded-lg border border-ink-foreground/15 p-4 transition-colors hover:border-signal">
+        {industryPages.slice(0, 8).map((i) => (
+          <Link key={i.slug} to="/industries/$slug" params={{ slug: i.slug }} className="rounded-lg border border-ink-foreground/15 p-4 transition-colors hover:border-signal">
             <span className="font-display font-semibold">{i.name}</span>
-            <span className="mt-1 block text-sm text-ink-muted">{i.scope}</span>
+            <span className="mt-1 block text-sm text-ink-muted">{i.intro}</span>
           </Link>
         ))}
       </div>

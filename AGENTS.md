@@ -19,3 +19,5 @@
 - Department safety notices live on the department and render via `SafetyNotices dept=...` — one source for mandatory warnings.
 - Country availability: `src/data/countries.ts` + `useCountry()`; products list verified `countries` and add-to-cart is disabled elsewhere — never show unverified availability.
 - Business and installation requests use `EnquiryForm`, which sends a structured WhatsApp message with a reference until a database stores leads.
+- Solution, industry and bundle content lives in `src/data/solutions.ts`, `industries.ts`, `bundles.ts`; detail pages are `/solutions/$slug` and `/industries/$slug` — data-driven so admin can later replace the files with a database.
+- Find My Solution, CCTV builder and solar calculator are rule-based client tools (no AI) — per brief, until customer data exists.

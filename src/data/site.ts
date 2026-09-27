@@ -1,15 +1,15 @@
 /** Planned content (solution pages, industries, guides, services). Pages are built in later phases. */
 
 export const problemPrompts: { text: string; to: string }[] = [
-  { text: "My WiFi is weak in some rooms", to: "/mesh-wifi" },
-  { text: "I need internet during power outages", to: "/router-ups" },
-  { text: "I need to monitor my shop remotely", to: "/wifi-cameras" },
-  { text: "I need CCTV at a location without electricity", to: "/solar-cctv" },
-  { text: "I need internet for a construction site", to: "/4g-routers" },
-  { text: "I need WiFi for a hotel", to: "/access-points" },
-  { text: "I need to connect two buildings", to: "/outdoor-access-points" },
-  { text: "I need backup power for Starlink", to: "/portable-power-stations" },
-  { text: "I need a network for my office", to: "/business-routers" },
+  { text: "My WiFi is weak in some rooms", to: "/solutions/weak-wifi" },
+  { text: "I need internet during power outages", to: "/solutions/internet-backup" },
+  { text: "I need to monitor my shop remotely", to: "/solutions/shop-security" },
+  { text: "I need CCTV at a location without electricity", to: "/solutions/solar-cctv" },
+  { text: "I need internet for a construction site", to: "/industries/construction" },
+  { text: "I need WiFi for a hotel", to: "/industries/hospitality" },
+  { text: "I need to connect two buildings", to: "/solutions/connect-multiple-buildings" },
+  { text: "I need backup power for Starlink", to: "/solutions/solar-for-starlink" },
+  { text: "I need a network for my office", to: "/solutions/office-network" },
 ];
 
 export const solutionTopics = [
