@@ -4,6 +4,8 @@ import { connectivityProducts } from "./products-connectivity";
 import { sheetProducts } from "./products-sheet";
 import { networkingProducts } from "./products-networking";
 import { securityProducts } from "./products-security";
+import { powerProducts } from "./products-power";
+
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
 /**
