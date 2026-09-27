@@ -34,7 +34,7 @@ export const Route = createFileRoute("/product/$slug")({
         children: JSON.stringify({
           "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.sku, brand: { "@type": "Brand", name: p.brand },
           description: p.benefit, category: c.name,
-          offers: { "@type": "Offer", priceCurrency: "NGN", price: effectivePrice(p), ...(p.stock == null ? {} : { availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" }) },
+          ...(p.quoteOnly ? {} : { offers: { "@type": "Offer", priceCurrency: "NGN", price: effectivePrice(p), ...(p.stock == null ? {} : { availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" }) } }),
         }),
       },
       breadcrumbLd([{ name: "Home", path: "/" }, { name: c.name, path: `/${c.slug}` }, { name: p.name, path: `/product/${p.slug}` }]),
