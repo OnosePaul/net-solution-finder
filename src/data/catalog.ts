@@ -60,7 +60,7 @@ export type ProductLabel =
 export type Difficulty = "Beginner" | "Intermediate" | "Advanced" | "Professional installation recommended";
 
 /** Shown next to every price until supplier pricing is connected. */
-export const PRICE_NOTE = "Guide price based on current Nigerian online listings. Final price is confirmed on WhatsApp before payment.";
+export const PRICE_NOTE = "Guide price set against Nigerian online listings checked September 2026. Final price is confirmed on WhatsApp before payment.";
 
 export type Product = {
   // general
