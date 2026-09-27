@@ -90,15 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "google-site-verification", content: "9ZtVKNtvuaGYL-OecFATyCfRfTt4e5bqWKqgEOiugrE" },
-      { title: "WiFi Store — Internet, security and power solutions" },
-      {
-        name: "description",
-        content:
-          "Routers, WiFi, CCTV, solar and backup power, plus installation, for homes, businesses and remote sites across Africa.",
-      },
       { property: "og:site_name", content: "WiFi Store" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
