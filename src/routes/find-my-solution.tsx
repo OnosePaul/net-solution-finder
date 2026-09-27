@@ -14,8 +14,9 @@ export const Route = createFileRoute("/find-my-solution")({
   component: Page,
 });
 
-type A = Record<string, string>;
-type Q = { id: string; q: string; opts: string[]; when?: (a: A) => boolean };
+type K = "goal" | "place" | "country" | "size" | "internet" | "portable" | "outdoor" | "cams" | "power" | "load" | "install" | "budget";
+type A = Partial<Record<K, string>>;
+type Q = { id: K; q: string; opts: string[]; when?: (a: A) => boolean };
 
 const isNet = (a: A) => a.goal === "Internet" || a.goal === "Complete business setup";
 const isSec = (a: A) => a.goal === "Security" || a.goal === "Complete business setup";
