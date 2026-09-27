@@ -6,6 +6,7 @@ import { networkingProducts } from "./products-networking";
 import { securityProducts } from "./products-security";
 import { powerProducts } from "./products-power";
 import { radioProducts } from "./products-radio";
+import { reviewedPriceBySlug } from "./price-review";
 
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
@@ -326,7 +327,17 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .concat(networkingProducts)
   .concat(securityProducts)
   .concat(powerProducts)
-  .concat(radioProducts);
+  .concat(radioProducts)
+  .map((p): Product => {
+    const reviewed = reviewedPriceBySlug[p.slug];
+    if (reviewed != null && !p.quoteOnly) {
+      const { discountPrice: _d, ...rest } = p;
+      return { ...rest, price: reviewed };
+    }
+    if (!p.price) return p;
+    const r = (n: number) => Math.max(1000, Math.round(n / 1000) * 1000);
+    return { ...p, price: r(p.price), ...(p.discountPrice ? { discountPrice: r(p.discountPrice) } : {}) };
+  });
 
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
