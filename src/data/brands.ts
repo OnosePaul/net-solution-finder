@@ -172,7 +172,7 @@ export const brands: Brand[] = [
     launch: !["fiberhome", "nokia", "huawei-solar", "goodwe", "canadian-solar", "trina-solar"].includes(slug),
   })),
 
-  // Paykobo networking range
+  // Expanded networking range
   ...([
     ["fortinet", "Fortinet", 2, "FortiGate firewalls, FortiAP and security licences", ["firewalls", "network-licences", "access-points"], "Fortinet FortiGate firewalls protect office and branch networks; FortiGuard subscriptions add web filtering, IPS and antivirus.", ["Fortinet", "FortiGate"]],
     ["netgear", "NETGEAR", 1, "Nighthawk routers, Orbi mesh and business switches", ["wifi-routers", "mesh-wifi", "network-switches"], "NETGEAR makes Nighthawk gaming routers, Orbi mesh systems and plug-and-play switches for homes and small offices.", null],
