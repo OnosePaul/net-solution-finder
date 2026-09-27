@@ -22,4 +22,4 @@
 - Solution, industry and bundle content lives in `src/data/solutions.ts`, `industries.ts`, `bundles.ts`; detail pages are `/solutions/$slug` and `/industries/$slug` — data-driven so admin can later replace the files with a database.
 - Find My Solution, CCTV builder and solar calculator are rule-based client tools (no AI) — per brief, until customer data exists.
 - Brands live in `src/data/brands.ts` with tier 1 consumer / 2 professional / 3 enterprise; tier-3 and `quoteOnly` products never go through retail checkout — keeps enterprise sales in the quote workflow.
-- Imported networking range: rows live in `src/data/networking-catalogue.ts` and are built by `src/data/products-networking.ts` with answer-style FAQs per product. Supplier identities must not appear in source names, comments, metadata, or customer-facing content.
+- Imported ranges use neutral catalogue/builder modules with FAQs. Never expose supplier identities; hide unverified stock and quote missing prices.
