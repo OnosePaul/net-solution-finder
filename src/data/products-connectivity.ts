@@ -22,8 +22,9 @@ type D = {
 const make = (brand: string, slug: string, name: string, model: string, d: D): Product => ({
   slug, name, brand, model,
   sku: `WS-${brand.replace(/[^A-Za-z]/g, "").slice(0, 4).toUpperCase()}-${model.replace(/[^A-Za-z0-9]/g, "").toUpperCase()}`,
-  category: d.cat, alsoIn: d.alsoIn, price: d.price, quoteOnly: d.quote, difficulty: d.diff,
-  stock: 8, warranty: d.warranty ?? "12 months (manufacturer, via supplier)", delivery: LAGOS, countries: ["NG"],
+  category: d.cat, price: d.price,
+  ...(d.alsoIn ? { alsoIn: d.alsoIn } : {}), ...(d.quote ? { quoteOnly: true } : {}), ...(d.diff ? { difficulty: d.diff } : {}),
+  stock: d.quote ? 0 : 8, warranty: d.warranty ?? "12 months (manufacturer, via supplier)", delivery: LAGOS, countries: ["NG"],
   benefit: d.benefit, problemSolved: d.problem, whoFor: d.who, bestFor: d.best, notIdealFor: d.notFor, beforeYouBuy: d.before,
   users: d.users ?? "—", coverage: d.coverage ?? "—", powerBackup: d.volt ? `${d.volt} — pair with a matching router UPS` : "—",
   supportedNetworks: d.nets ?? [], compatibleWith: d.compat ?? [], voltage: d.volt ?? "—",
