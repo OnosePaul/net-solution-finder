@@ -12,11 +12,11 @@ export function ProductCard({ product }: { product: Product }) {
     >
       <DeviceTile product={product} className="aspect-4/3 w-full rounded-none" size="lg" />
       <div className="flex flex-1 flex-col gap-1.5 p-4">
-        <span className="eyebrow text-muted-foreground">{category?.name}</span>
+        <span className="eyebrow text-muted-foreground">{product.brand} · {category?.name}</span>
         <h3 className="font-display text-base leading-snug font-semibold">{product.name}</h3>
         <p className="line-clamp-2 text-sm text-muted-foreground">{product.benefit}</p>
         <div className="mt-auto flex items-baseline gap-2 pt-2">
-          <span className="font-display text-lg font-bold">{formatNaira(effectivePrice(product))}</span>
+          <span className="font-display text-lg font-bold">{product.quoteOnly ? "Price on quotation" : formatNaira(effectivePrice(product))}</span>
           {product.discountPrice != null && (
             <span className="text-sm text-muted-foreground line-through">{formatNaira(product.price)}</span>
           )}
