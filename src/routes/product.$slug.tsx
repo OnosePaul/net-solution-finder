@@ -107,7 +107,6 @@ function ProductPage() {
             <span className="font-display text-3xl font-bold">{p.quoteOnly ? "Price on quotation" : formatNaira(effectivePrice(p))}</span>
             {p.discountPrice != null && <span className="text-muted-foreground line-through">{formatNaira(p.price)}</span>}
           </div>
-          {!p.quoteOnly && null}
           <p className={`mt-1 text-sm font-medium ${available && inStock ? "text-success" : "text-warning"}`}>
             {p.quoteOnly ? "Enterprise item — sourced for approved projects with the right licensing and support" : !available ? `Not yet available in ${country.name} — enquire on WhatsApp` : inStock ? `In stock (${p.stock}) · ${p.delivery}` : "Out of stock"}
           </p>
