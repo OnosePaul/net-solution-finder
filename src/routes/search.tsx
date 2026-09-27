@@ -11,9 +11,9 @@ export const Route = createFileRoute("/search")({
   validateSearch: (search: Record<string, unknown>) => ({
     q: typeof search.q === "string" ? search.q : "",
   }),
-  head: ({ search }) => ({
+  head: () => ({
     meta: [
-      { title: search.q ? `Search: ${search.q} | WiFi Store` : "Search devices | WiFi Store" },
+      { title: "Search devices | WiFi Store" },
       {
         name: "description",
         content: "Search routers, MiFi, mesh WiFi, extenders, switches, access points and Starlink accessories.",
