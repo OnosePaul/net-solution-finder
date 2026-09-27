@@ -1,6 +1,8 @@
 import type { CountryCode } from "./countries";
 import { sampleProducts } from "./products";
 import { connectivityProducts } from "./products-connectivity";
+import { sheetProducts } from "./products-sheet";
+import { sheetPriceBySlug } from "./sheet-catalogue";
 
 /**
  * WiFi Store catalogue — single source of truth until a database backs the store.
@@ -191,6 +193,8 @@ export const categories: Category[] = [
   c("usb-modems", "USB Modems", "networking", "home", "router", "Internet for one laptop, no WiFi sharing"),
   c("mesh-wifi", "Mesh WiFi Systems", "networking", "home", "router", "Several units working as one network"),
   c("wifi-extenders", "WiFi Extenders", "networking", "home", "router", "Push WiFi into one or two weak rooms"),
+  c("wifi-adapters", "WiFi & USB Adapters", "networking", "home", "basic", "Add or upgrade WiFi on a computer"),
+  c("smart-accessories", "Smart Accessories", "networking", "home", "basic", "Smartwatches and earbuds"),
   c("router-ups", "Router UPS Systems", "networking", "home", "power", "Keep the router on during outages"),
   // business
   c("access-points", "Wireless Access Points", "networking", "business", "enterprise", "Ceiling and wall WiFi for offices"),
@@ -268,6 +272,7 @@ export const categories: Category[] = [
   c("battery-cables", "Battery Cables", "power", "storage", "basic", "Lugs and heavy-gauge cable"),
   // device backup
   c("portable-power-stations", "Portable Power Stations", "power", "device", "power", "Plug-and-play backup, no installation"),
+  c("power-banks", "Power Banks", "power", "device", "basic", "Pocket batteries for phones and MiFi"),
   c("dc-ups", "DC UPS Systems", "power", "device", "power", "Direct DC backup for network gear"),
   c("cctv-backup-power", "CCTV Backup Power", "power", "device", "power", "Keep recorders and cameras on"),
   c("dc-lighting", "DC Lighting", "power", "device", "basic", "Low-draw 12V lighting"),
@@ -277,7 +282,14 @@ export const categories: Category[] = [
   c("distribution-boards", "Distribution Boards", "power", "protection", "basic", "Changeover and DB enclosures"),
 ];
 
-export const products: Product[] = [...sampleProducts, ...connectivityProducts];
+export const products: Product[] = [...sampleProducts, ...connectivityProducts]
+  .map((p): Product => {
+    const price = sheetPriceBySlug[p.slug];
+    if (price == null) return p;
+    const { discountPrice: _d, ...rest } = p;
+    return { ...rest, price };
+  })
+  .concat(sheetProducts);
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
