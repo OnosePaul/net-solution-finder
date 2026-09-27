@@ -1,18 +1,11 @@
 /**
- * Lightweight client-side event log. Phase 1 stores events locally so the
- * "searches with no results" report has data to work with; swap for a real
- * analytics backend when Cloud is enabled.
+ * Client-side event log until analytics is connected. Stored locally so the
+ * no-results report has data from day one.
  */
 export type StoreEvent =
-  | "search_performed"
-  | "search_no_results"
-  | "category_viewed"
-  | "product_viewed"
-  | "whatsapp_clicked"
-  | "add_to_cart"
-  | "checkout_started"
-  | "order_submitted"
-  | "installation_request_submitted";
+  | "search_performed" | "search_no_results" | "category_viewed" | "product_viewed" | "department_viewed"
+  | "whatsapp_clicked" | "add_to_cart" | "checkout_started" | "order_submitted" | "quote_requested"
+  | "installation_request_submitted" | "problem_selected";
 
 const KEY = "wifistore.events.v1";
 

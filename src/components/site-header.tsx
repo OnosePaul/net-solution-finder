@@ -1,166 +1,141 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Menu, MessageCircle, Search, ShoppingCart, Wifi, X } from "lucide-react";
+import { Menu, Search, ShoppingCart, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { categories, categoryGroups, searchProducts } from "@/data/catalog";
+import { searchProducts } from "@/data/catalog";
+import { countries, type CountryCode } from "@/data/countries";
 import { useCart } from "@/lib/cart";
-import { whatsappLink } from "@/lib/whatsapp";
+import { useCountry } from "@/lib/country";
+import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
-const navLinks = [
+export const mainNav = [
   { to: "/shop", label: "Shop" },
-  { to: "/internet-networking", label: "Internet" },
-  { to: "/security-surveillance", label: "Security" },
-  { to: "/solar-backup-power", label: "Solar & Power" },
-  { to: "/installation", label: "Installation" },
-  { to: "/contact", label: "Contact" },
+  { to: "/solutions", label: "Solutions" },
+  { to: "/industries", label: "Industries" },
+  { to: "/internet-networking", label: "Internet & Networking" },
+  { to: "/security-surveillance", label: "Security & Surveillance" },
+  { to: "/solar-backup-power", label: "Solar & Backup Power" },
+  { to: "/installation-services", label: "Installation Services" },
+  { to: "/guides", label: "Guides" },
 ] as const;
+
+export function Logo() {
+  return (
+    <Link to="/" className="flex shrink-0 items-center gap-2">
+      <span className="grid size-8 place-items-center rounded-md bg-signal font-display text-sm font-extrabold text-signal-foreground">W</span>
+      <span className="font-display text-lg font-bold tracking-tight">wifistore<span className="text-muted-foreground">.ng</span></span>
+    </Link>
+  );
+}
 
 export function SiteHeader() {
   const [query, setQuery] = useState("");
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const { count } = useCart();
-
+  const { country, setCountry } = useCountry();
   const suggestions = query.trim().length > 1 ? searchProducts(query).slice(0, 5) : [];
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!query.trim()) return;
-    setMenuOpen(false);
+    setOpen(false);
     navigate({ to: "/search", search: { q: query.trim() } });
+    setQuery("");
   };
+
+  const searchBox = (
+    <form onSubmit={submit} className="relative w-full">
+      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+      <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search: 4G router, CCTV, inverter…" aria-label="Search products" className="h-10 bg-card pl-9" />
+      {suggestions.length > 0 && (
+        <ul className="absolute top-full left-0 z-10 mt-1 w-full overflow-hidden rounded-lg border bg-popover shadow-lift">
+          {suggestions.map((p) => (
+            <li key={p.slug}>
+              <Link to="/product/$slug" params={{ slug: p.slug }} onClick={() => { setQuery(""); setOpen(false); }} className="block px-3 py-2 text-sm hover:bg-accent">
+                {p.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </form>
+  );
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
-      <div className="container-page flex h-16 items-center gap-3">
-        <Link to="/" className="flex shrink-0 items-center gap-2">
-          <span className="grid size-9 place-items-center rounded-lg surface-ink">
-            <Wifi className="size-5" strokeWidth={2} />
-          </span>
-          <span className="font-display text-lg font-bold tracking-tight">
-            WiFi<span className="text-primary">Store</span>
-          </span>
-        </Link>
-
-        <form onSubmit={submit} className="relative ml-auto hidden max-w-md flex-1 md:block">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search: 4G router, CCTV, inverter…"
-            aria-label="Search products"
-            className="pl-9"
-          />
-          {suggestions.length > 0 && (
-            <ul className="absolute top-full left-0 mt-1 w-full overflow-hidden rounded-xl border bg-popover shadow-lift">
-              {suggestions.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    to="/product/$slug"
-                    params={{ slug: p.slug }}
-                    onClick={() => setQuery("")}
-                    className="block px-3 py-2 text-sm hover:bg-accent"
-                  >
-                    {p.name}
-                  </Link>
-                </li>
+      <div className="surface-ink text-xs">
+        <div className="container-page flex h-9 items-center gap-4">
+          <label className="flex items-center gap-1.5">
+            <span className="sr-only">Country</span>
+            <select
+              value={country.code}
+              onChange={(e) => setCountry(e.target.value as CountryCode)}
+              className="rounded bg-transparent font-medium outline-none [&>option]:text-foreground"
+            >
+              {countries.map((c) => (
+                <option key={c.code} value={c.code}>{c.name}{c.live ? "" : " (enquiries)"}</option>
               ))}
-            </ul>
-          )}
-        </form>
-
-        <nav className="hidden items-center gap-0.5 xl:flex">
-          {navLinks.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-foreground"
-              activeProps={{ className: "text-primary" }}
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="ml-auto flex items-center gap-1 md:ml-0">
-          <Button asChild variant="ghost" size="icon" className="text-whatsapp">
-            <a
-              href={whatsappLink("Hello WiFi Store, I need help choosing a device.")}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Chat on WhatsApp"
-            >
-              <MessageCircle />
+            </select>
+          </label>
+          <span className="hidden text-ink-muted sm:inline">Prices in naira · Installation in Lagos</span>
+          <div className="ml-auto flex items-center gap-4">
+            <Link to="/business-enquiries" className="font-medium hover:text-signal">Business Enquiries</Link>
+            <Link to="/contact" className="hidden hover:text-signal sm:inline">Contact</Link>
+            <a href={whatsappLink("Hello WiFi Store")} target="_blank" rel="noreferrer" className="hidden font-medium text-signal sm:inline">
+              WhatsApp {WHATSAPP_DISPLAY}
             </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="container-page flex h-16 items-center gap-4">
+        <Logo />
+        <div className="hidden flex-1 md:block">{searchBox}</div>
+        <div className="ml-auto flex items-center gap-1 md:ml-0">
+          <Button asChild size="sm" className="hidden bg-signal text-signal-foreground hover:bg-signal/90 sm:inline-flex">
+            <Link to="/solutions">Find My Solution</Link>
           </Button>
           <Button asChild variant="ghost" size="icon" className="relative">
             <Link to="/cart" aria-label="Cart">
               <ShoppingCart />
               {count > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 grid size-5 place-items-center rounded-full bg-signal text-[11px] font-semibold text-signal-foreground">
-                  {count}
-                </span>
+                <span className="absolute -top-0.5 -right-0.5 grid size-5 place-items-center rounded-full bg-signal text-[11px] font-bold text-signal-foreground">{count}</span>
               )}
             </Link>
           </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="xl:hidden"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Menu"
-          >
-            {menuOpen ? <X /> : <Menu />}
+          <Button variant="ghost" size="icon" className="xl:hidden" onClick={() => setOpen((v) => !v)} aria-label="Menu">
+            {open ? <X /> : <Menu />}
           </Button>
         </div>
       </div>
 
-      {menuOpen && (
+      <nav className="hidden border-t xl:block">
+        <div className="container-page flex h-11 items-center gap-1">
+          <Link to="/" className="rounded-md px-3 py-1.5 text-sm font-medium text-foreground/75 hover:bg-secondary" activeOptions={{ exact: true }} activeProps={{ className: "bg-secondary text-foreground" }}>Home</Link>
+          {mainNav.map((l) => (
+            <Link key={l.to} to={l.to} className="rounded-md px-3 py-1.5 text-sm font-medium text-foreground/75 hover:bg-secondary" activeProps={{ className: "bg-secondary text-foreground" }}>
+              {l.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
+
+      {open && (
         <div className="max-h-[80vh] overflow-y-auto border-t bg-background xl:hidden">
-          <div className="container-page space-y-5 py-4">
-            <form onSubmit={submit} className="relative md:hidden">
-              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search devices"
-                aria-label="Search products"
-                className="pl-9"
-              />
-            </form>
-            <div className="flex flex-wrap gap-2">
-              {navLinks.map((l) => (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-lg border px-3 py-2 text-sm font-medium"
-                >
+          <div className="container-page space-y-4 py-4">
+            <div className="md:hidden">{searchBox}</div>
+            <div className="grid grid-cols-2 gap-2">
+              {[{ to: "/", label: "Home" }, ...mainNav, { to: "/business-enquiries", label: "Business Enquiries" }, { to: "/contact", label: "Contact" }].map((l) => (
+                <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="rounded-lg border bg-card px-3 py-2.5 text-sm font-medium">
                   {l.label}
                 </Link>
               ))}
             </div>
-            {categoryGroups.map((group) => (
-              <div key={group.id}>
-                <p className="eyebrow mb-2 text-muted-foreground">{group.name}</p>
-                <div className="flex flex-wrap gap-2">
-                  {categories
-                    .filter((c) => c.group === group.id)
-                    .map((c) => (
-                      <Link
-                        key={c.slug}
-                        to="/$category"
-                        params={{ category: c.slug }}
-                        onClick={() => setMenuOpen(false)}
-                        className="rounded-full bg-secondary px-3 py-1.5 text-sm"
-                      >
-                        {c.name}
-                      </Link>
-                    ))}
-                </div>
-              </div>
-            ))}
+            <Button asChild className="w-full bg-signal text-signal-foreground hover:bg-signal/90">
+              <Link to="/solutions" onClick={() => setOpen(false)}>Find My Solution</Link>
+            </Button>
           </div>
         </div>
       )}

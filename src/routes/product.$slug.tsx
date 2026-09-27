@@ -1,23 +1,20 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { AlertTriangle, Check, MessageCircle, Minus, Plus, ShieldCheck, Truck, X } from "lucide-react";
+import { Check, CircleAlert, ShoppingCart, Wrench, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { DeviceTile } from "@/components/device-tile";
 import { ProductCard } from "@/components/product-card";
 import { SafetyNotices } from "@/components/safety-notices";
+import { WaButton } from "@/components/wa-button";
+import { breadcrumbLd, pageHead } from "@/components/page-bits";
 import {
-  categoryBySlug,
-  effectivePrice,
-  formatNaira,
-  productBySlug,
-  type Product,
+  categoryBySlug, departmentById, deptRoute, effectivePrice, formatNaira, productBySlug, productsInCategory, type Product,
 } from "@/data/catalog";
 import { INSTALLATION_FEE, useCart } from "@/lib/cart";
+import { useCountry } from "@/lib/country";
 import { trackEvent } from "@/lib/analytics";
-import { whatsappLink } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }) => {
@@ -26,301 +23,244 @@ export const Route = createFileRoute("/product/$slug")({
     return { product };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) {
-      return { meta: [{ title: "Product not found | WiFi Store" }, { name: "robots", content: "noindex" }] };
-    }
-    const { product } = loaderData;
-    const title = `${product.name} — ${formatNaira(effectivePrice(product))} | WiFi Store`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: `${product.benefit} ${product.coverage}. ${product.recommendedUsers}.` },
-        { property: "og:title", content: title },
-        { property: "og:description", content: product.benefit },
-        { property: "og:type", content: "product" },
-        { property: "og:url", content: `/product/${product.slug}` },
-      ],
-      links: [{ rel: "canonical", href: `/product/${product.slug}` }],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Product",
-            name: product.name,
-            brand: { "@type": "Brand", name: product.brand },
-            sku: product.sku,
-            model: product.model,
-            description: product.benefit,
-            offers: {
-              "@type": "Offer",
-              price: effectivePrice(product),
-              priceCurrency: "NGN",
-              availability: product.inStock
-                ? "https://schema.org/InStock"
-                : "https://schema.org/OutOfStock",
-            },
-          }),
-        },
-      ],
-    };
+    if (!loaderData) return { meta: [{ title: "Product not found | WiFi Store" }, { name: "robots", content: "noindex" }] };
+    const p = loaderData.product;
+    const c = categoryBySlug(p.category)!;
+    const base = pageHead(`${p.name} — price in Nigeria | WiFi Store`, `${p.benefit} ${p.whoFor}`, `/product/${p.slug}`, "product");
+    const scripts = [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.sku, brand: { "@type": "Brand", name: p.brand },
+          description: p.benefit, category: c.name,
+          offers: { "@type": "Offer", priceCurrency: "NGN", price: effectivePrice(p), availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" },
+        }),
+      },
+      breadcrumbLd([{ name: "Home", path: "/" }, { name: c.name, path: `/${c.slug}` }, { name: p.name, path: `/product/${p.slug}` }]),
+    ];
+    if (p.faqs.length) scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }),
+    });
+    return { ...base, scripts };
   },
   component: ProductPage,
 });
 
+const installCopy: Record<Product["installation"], string> = {
+  required: "Professional installation is required for this product.",
+  recommended: "Installation is recommended for the best result.",
+  optional: "Most customers set this up themselves; installation is available if you want it.",
+  "not needed": "No installation needed — plug in and follow the quick guide.",
+};
+
 function ProductPage() {
-  const { product } = Route.useLoaderData();
-  const category = categoryBySlug(product.category);
-  const cart = useCart();
-  const [qty, setQty] = useState(1);
-  const [withInstallation, setWithInstallation] = useState(false);
+  const { product: p } = Route.useLoaderData();
+  const category = categoryBySlug(p.category)!;
+  const dept = departmentById(category.dept);
+  const { add } = useCart();
+  const { country } = useCountry();
+  const navigate = useNavigate();
+  const [install, setInstall] = useState(p.installation === "required");
+  const available = p.countries.includes(country.code);
+  const inStock = p.stock > 0;
 
-  useEffect(() => {
-    trackEvent("product_viewed", { slug: product.slug });
-  }, [product.slug]);
+  useEffect(() => { trackEvent("product_viewed", { slug: p.slug }); setInstall(p.installation === "required"); }, [p.slug, p.installation]);
 
-  const accessories = product.accessories
-    .map(productBySlug)
-    .filter((p): p is Product => Boolean(p));
-  const alternatives = product.alternatives
-    .map(productBySlug)
-    .filter((p): p is Product => Boolean(p));
+  const find = (slugs: string[]) => slugs.map(productBySlug).filter(Boolean) as Product[];
+  const required = find(p.requiredAccessories);
+  const recommended = find(p.recommendedAccessories);
+  const alternatives = find(p.alternatives);
+  const related = productsInCategory(p.category).filter((x) => x.slug !== p.slug && !p.alternatives.includes(x.slug)).slice(0, 4);
 
-  const addToCart = () => {
-    cart.add(product.slug, qty, withInstallation && product.installationAvailable);
-    trackEvent("add_to_cart", { slug: product.slug, qty });
-    toast.success(`${product.name} added to cart`);
+  const addToCart = (go: boolean) => {
+    add(p.slug, 1, install);
+    trackEvent("add_to_cart", { slug: p.slug, installation: install });
+    if (go) navigate({ to: "/checkout" });
+    else toast.success("Added to cart", { description: p.name });
   };
 
   return (
     <div className="container-page py-8">
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link to="/" className="hover:text-foreground">
-          Home
-        </Link>{" "}
-        /{" "}
-        <Link to="/shop" className="hover:text-foreground">
-          Shop
-        </Link>{" "}
-        /{" "}
-        {category && (
-          <>
-            <Link to="/$category" params={{ category: category.slug }} className="hover:text-foreground">
-              {category.name}
-            </Link>{" "}
-            /{" "}
-          </>
-        )}
-        <span className="text-foreground">{product.name}</span>
+        <Link to="/" className="hover:text-foreground">Home</Link> /{" "}
+        <Link to={deptRoute[dept.slug]} className="hover:text-foreground">{dept.name}</Link> /{" "}
+        <Link to="/$category" params={{ category: category.slug }} className="hover:text-foreground">{category.name}</Link>
       </nav>
 
       <div className="mt-5 grid gap-8 lg:grid-cols-2">
-        <DeviceTile product={product} className="aspect-4/3 w-full" size="lg" />
-
+        <DeviceTile product={p} size="lg" className="aspect-square w-full lg:sticky lg:top-40 lg:self-start" />
         <div>
-          <span className="eyebrow text-primary">
-            {product.brand} · {product.model}
-          </span>
-          <h1 className="mt-2 font-display text-3xl font-bold">{product.name}</h1>
-          <p className="mt-3 text-lg text-muted-foreground">{product.benefit}</p>
-
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <span className="font-display text-3xl font-bold">
-              {formatNaira(effectivePrice(product))}
-            </span>
-            {product.discountPrice != null && (
-              <span className="text-lg text-muted-foreground line-through">
-                {formatNaira(product.price)}
-              </span>
-            )}
-            <Badge className={product.inStock ? "bg-success text-success-foreground" : ""}>
-              {product.inStock ? "In stock" : "Out of stock"}
-            </Badge>
-          </div>
-
-          <div className="mt-5 flex items-center gap-3">
-            <div className="flex items-center rounded-lg border">
-              <Button variant="ghost" size="icon" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Reduce quantity">
-                <Minus />
-              </Button>
-              <span className="w-10 text-center font-medium">{qty}</span>
-              <Button variant="ghost" size="icon" onClick={() => setQty((q) => q + 1)} aria-label="Increase quantity">
-                <Plus />
-              </Button>
+          <p className="eyebrow text-muted-foreground">{p.brand} · {p.model} · SKU {p.sku}</p>
+          <h1 className="mt-2 font-display text-3xl font-bold md:text-4xl">{p.name}</h1>
+          <p className="mt-3 text-lg">{p.benefit}</p>
+          {p.labels.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {p.labels.map((l) => <span key={l} className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium">{l}</span>)}
             </div>
-            <Button size="lg" className="flex-1" onClick={addToCart} disabled={!product.inStock}>
-              Add to cart
-            </Button>
-          </div>
+          )}
 
-          <div className="mt-3 flex flex-wrap gap-3">
-            <Button asChild variant="outline" size="lg" className="flex-1" onClick={addToCart}>
-              <Link to="/checkout">Buy now</Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              className="flex-1 bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90"
-            >
-              <a
-                href={whatsappLink(`Hello WiFi Store, I have a question about the ${product.name}.`)}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => trackEvent("whatsapp_clicked", { place: "product", slug: product.slug })}
-              >
-                <MessageCircle /> Ask about this
-              </a>
-            </Button>
+          <div className="mt-5 flex items-baseline gap-3">
+            <span className="font-display text-3xl font-bold">{formatNaira(effectivePrice(p))}</span>
+            {p.discountPrice != null && <span className="text-muted-foreground line-through">{formatNaira(p.price)}</span>}
           </div>
+          <p className={`mt-1 text-sm font-medium ${available && inStock ? "text-success" : "text-warning"}`}>
+            {!available ? `Not yet available in ${country.name} — enquire on WhatsApp` : inStock ? `In stock (${p.stock}) · ${p.delivery}` : "Out of stock"}
+          </p>
 
-          {product.installationAvailable && (
-            <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border bg-card p-4 text-sm">
-              <input
-                type="checkbox"
-                checked={withInstallation}
-                onChange={(e) => setWithInstallation(e.target.checked)}
-                className="mt-0.5 size-4 accent-[oklch(0.45_0.13_238)]"
-              />
-              <span>
-                <span className="font-medium">Add professional installation</span> — survey, mounting,
-                cabling and configuration in Lagos, {formatNaira(INSTALLATION_FEE)}.
-              </span>
+          {p.installation !== "not needed" && available && (
+            <label className="mt-4 flex items-start gap-3 rounded-lg border bg-card p-3 text-sm">
+              <input type="checkbox" checked={install} disabled={p.installation === "required"} onChange={(e) => setInstall(e.target.checked)} className="mt-0.5 size-4 accent-foreground" />
+              <span><strong>Add installation in Lagos</strong> (+{formatNaira(INSTALLATION_FEE)} estimate). {installCopy[p.installation]} Final cost is confirmed after we see the site.</span>
             </label>
           )}
 
-          <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
-            <p className="flex items-start gap-2">
-              <Truck className="mt-0.5 size-4 shrink-0 text-primary" /> {product.delivery}
-            </p>
-            <p className="flex items-start gap-2">
-              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" /> {product.warranty} warranty
-            </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Button size="lg" disabled={!available || !inStock} onClick={() => addToCart(false)}><ShoppingCart /> Add to cart</Button>
+            <Button size="lg" variant="outline" disabled={!available || !inStock} onClick={() => addToCart(true)}>Buy now</Button>
+            <WaButton size="lg" place="product" message={`Hello WiFi Store, I have a question about ${p.name} (${p.sku}).`}>Ask a specialist</WaButton>
+          </div>
+
+          <SafetyNotices dept={category.dept} className="mt-5" />
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <Box title="Best for" items={p.bestFor} icon="yes" />
+            <Box title="Not ideal for" items={p.notIdealFor} icon="no" />
+          </div>
+          <div className="mt-4 rounded-lg border border-warning/50 bg-warning/10 p-4">
+            <h2 className="flex items-center gap-2 font-display font-semibold"><CircleAlert className="size-4 text-warning" /> Before you buy</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{p.beforeYouBuy.map((b) => <li key={b}>{b}</li>)}</ul>
           </div>
         </div>
       </div>
 
-      {/* Practical guidance first */}
-      <div className="mt-12 grid gap-5 lg:grid-cols-3">
-        <section className="rounded-2xl border bg-card p-6 shadow-card">
-          <h2 className="font-display text-lg font-semibold">Best for</h2>
-          <ul className="mt-3 space-y-2 text-sm">
-            {product.bestFor.map((b) => (
-              <li key={b} className="flex items-start gap-2">
-                <Check className="mt-0.5 size-4 shrink-0 text-success" /> {b}
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-5 text-sm font-semibold">Not ideal for</h3>
-          <ul className="mt-2 space-y-2 text-sm text-muted-foreground">
-            {product.notIdealFor.map((b) => (
-              <li key={b} className="flex items-start gap-2">
-                <X className="mt-0.5 size-4 shrink-0 text-destructive" /> {b}
-              </li>
-            ))}
-          </ul>
-        </section>
+      <div className="mt-12 grid gap-8 lg:grid-cols-3">
+        <div className="space-y-8 lg:col-span-2">
+          <Section title="What problem does this solve?">
+            <p>{p.problemSolved}</p>
+            <p className="mt-2 text-muted-foreground"><strong className="text-foreground">Who it's for:</strong> {p.whoFor}</p>
+            <p className="mt-2 text-muted-foreground"><strong className="text-foreground">Recommended use:</strong> {p.useCase}</p>
+          </Section>
 
-        <section className="rounded-2xl border bg-card p-6 shadow-card">
-          <h2 className="font-display text-lg font-semibold">What problem does it solve?</h2>
-          <p className="mt-3 text-sm text-muted-foreground">{product.problemSolved}</p>
-          <dl className="mt-5 space-y-3 text-sm">
-            <div>
-              <dt className="font-medium">Estimated coverage</dt>
-              <dd className="text-muted-foreground">{product.coverage}</dd>
-            </div>
-            <div>
-              <dt className="font-medium">Recommended users</dt>
-              <dd className="text-muted-foreground">{product.recommendedUsers}</dd>
-            </div>
-          </dl>
-        </section>
+          <Section title="Coverage, users and compatibility">
+            <dl className="grid gap-3 sm:grid-cols-2">
+              <Fact k="Realistic users" v={p.users} />
+              <Fact k="Expected coverage" v={p.coverage} />
+              <Fact k="Supported networks / systems" v={p.supportedNetworks.join(", ") || "—"} />
+              <Fact k="Works with" v={p.compatibleWith.join(", ") || "—"} />
+              <Fact k="Power input" v={p.voltage} />
+              <Fact k="Power backup" v={p.powerBackup} />
+            </dl>
+            <p className="mt-3 text-xs text-muted-foreground">Speeds and ranges are estimates. Your internet provider's signal, walls, interference and installation all affect real results.</p>
+          </Section>
 
-        <section className="rounded-2xl border bg-warning/10 p-6 shadow-card">
-          <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
-            <AlertTriangle className="size-5 text-warning" /> Before you buy
-          </h2>
-          <ul className="mt-3 space-y-2 text-sm">
-            {product.beforeYouBuy.map((b) => (
-              <li key={b}>• {b}</li>
-            ))}
-          </ul>
-        </section>
-      </div>
-      {category && <SafetyNotices group={category.group} className="mt-5" />}
-      <div>
-      </div>
+          <Section title="Technical specifications">
+            <table className="w-full text-sm">
+              <tbody>
+                {p.specs.map((s) => (
+                  <tr key={s.label} className="border-b last:border-0">
+                    <th className="w-2/5 py-2 pr-3 text-left font-medium text-muted-foreground">{s.label}</th>
+                    <td className="py-2">{s.value}</td>
+                  </tr>
+                ))}
+                <tr><th className="py-2 pr-3 text-left font-medium text-muted-foreground">Warranty</th><td className="py-2">{p.warranty}</td></tr>
+              </tbody>
+            </table>
+          </Section>
 
-      {/* Specs and details */}
-      <div className="mt-10 grid gap-8 lg:grid-cols-2">
-        <section>
-          <h2 className="font-display text-xl font-semibold">Technical specifications</h2>
-          <dl className="mt-4 divide-y rounded-2xl border bg-card">
-            {product.specs.map((s) => (
-              <div key={s.label} className="flex justify-between gap-4 px-4 py-3 text-sm">
-                <dt className="text-muted-foreground">{s.label}</dt>
-                <dd className="text-right font-medium">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+          <Section title="What is included">
+            <ul className="list-disc pl-5 text-sm">{p.inBox.map((i) => <li key={i}>{i}</li>)}</ul>
+          </Section>
 
-        <section>
-          <h2 className="font-display text-xl font-semibold">What's in the box</h2>
-          <ul className="mt-4 space-y-2 rounded-2xl border bg-card p-4 text-sm">
-            {product.inBox.map((i) => (
-              <li key={i} className="flex items-start gap-2">
-                <Check className="mt-0.5 size-4 shrink-0 text-success" /> {i}
-              </li>
-            ))}
-          </ul>
+          <Section title="Installation">
+            <p className="flex items-start gap-2 text-sm"><Wrench className="mt-0.5 size-4 shrink-0" /> {installCopy[p.installation]}</p>
+            <Link to="/installation-services" className="mt-2 inline-block text-sm font-medium underline underline-offset-4">See installation services</Link>
+          </Section>
 
-          <h2 className="mt-8 font-display text-xl font-semibold">Common questions</h2>
-          <Accordion type="single" collapsible className="mt-3 rounded-2xl border bg-card px-4">
-            <AccordionItem value="q1">
-              <AccordionTrigger className="text-sm">Will this make my internet faster?</AccordionTrigger>
-              <AccordionContent className="text-sm text-muted-foreground">
-                It improves how the internet you already pay for is delivered around your space. Your
-                maximum speed is still set by your network provider and the signal at your address.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="q2">
-              <AccordionTrigger className="text-sm">Do you deliver outside Lagos?</AccordionTrigger>
-              <AccordionContent className="text-sm text-muted-foreground">
-                Yes, we deliver nationwide in 2-4 working days. Installation is currently Lagos only.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="q3">
-              <AccordionTrigger className="text-sm">How do I pay?</AccordionTrigger>
-              <AccordionContent className="text-sm text-muted-foreground">
-                Place the order on the site and we send bank transfer details, then confirm your order
-                on WhatsApp before dispatch.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        </section>
+          <Section title="Delivery and warranty">
+            <p className="text-sm">{p.delivery}. Warranty: {p.warranty}. Payment is by bank transfer, confirmed on WhatsApp.</p>
+          </Section>
+
+          <Section title="Reviews">
+            <p className="text-sm text-muted-foreground">No reviews yet. Bought this? Send us your feedback on WhatsApp.</p>
+          </Section>
+
+          <Section title="FAQs">
+            {p.faqs.length ? (
+              <Accordion type="single" collapsible>
+                {p.faqs.map((f) => (
+                  <AccordionItem key={f.q} value={f.q}>
+                    <AccordionTrigger>{f.q}</AccordionTrigger>
+                    <AccordionContent>{f.a}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            ) : <p className="text-sm text-muted-foreground">Have a question? Ask a specialist on WhatsApp.</p>}
+          </Section>
+
+          {p.relatedGuides.length > 0 && (
+            <Section title="Related guides">
+              <ul className="text-sm">{p.relatedGuides.map((g) => <li key={g}><Link to="/guides" className="underline underline-offset-4">{g}</Link></li>)}</ul>
+            </Section>
+          )}
+        </div>
+
+        <aside className="space-y-6">
+          {required.length > 0 && <Mini title="You will also need" items={required} />}
+          {recommended.length > 0 && <Mini title="Recommended accessories" items={recommended} />}
+          {alternatives.length > 0 && <Mini title="Alternatives" items={alternatives} />}
+        </aside>
       </div>
 
-      {accessories.length > 0 && (
-        <section className="mt-12">
-          <h2 className="font-display text-xl font-semibold">You may also need</h2>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {accessories.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
+      {related.length > 0 && (
+        <section className="mt-14">
+          <h2 className="font-display text-2xl font-bold">Related products</h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{related.map((x) => <ProductCard key={x.slug} product={x} />)}</div>
         </section>
       )}
+    </div>
+  );
+}
 
-      {alternatives.length > 0 && (
-        <section className="mt-12">
-          <h2 className="font-display text-xl font-semibold">Alternatives to compare</h2>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {alternatives.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
-        </section>
-      )}
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <h2 className="mb-3 font-display text-xl font-semibold">{title}</h2>
+      {children}
+    </section>
+  );
+}
+function Fact({ k, v }: { k: string; v: string }) {
+  return <div className="rounded-lg border bg-card p-3"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="mt-0.5 text-sm font-medium">{v}</dd></div>;
+}
+function Box({ title, items, icon }: { title: string; items: string[]; icon: "yes" | "no" }) {
+  return (
+    <div className="rounded-lg border bg-card p-4">
+      <h2 className="font-display font-semibold">{title}</h2>
+      <ul className="mt-2 space-y-1.5 text-sm">
+        {items.map((i) => (
+          <li key={i} className="flex gap-2">
+            {icon === "yes" ? <Check className="mt-0.5 size-4 shrink-0 text-success" /> : <X className="mt-0.5 size-4 shrink-0 text-destructive" />} {i}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+function Mini({ title, items }: { title: string; items: Product[] }) {
+  return (
+    <div className="rounded-xl border bg-card p-4">
+      <h2 className="font-display font-semibold">{title}</h2>
+      <ul className="mt-3 space-y-3">
+        {items.map((x) => (
+          <li key={x.slug}>
+            <Link to="/product/$slug" params={{ slug: x.slug }} className="flex items-center gap-3">
+              <DeviceTile product={x} size="sm" className="size-12 shrink-0" />
+              <span className="text-sm"><span className="font-medium">{x.name}</span><br /><span className="text-muted-foreground">{formatNaira(effectivePrice(x))}</span></span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

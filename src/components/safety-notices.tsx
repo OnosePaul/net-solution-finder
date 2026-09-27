@@ -1,18 +1,16 @@
-import { ShieldAlert } from "lucide-react";
-import { departmentForGroup, type CategoryGroup } from "@/data/catalog";
+import { TriangleAlert } from "lucide-react";
+import { departmentById, type DepartmentId } from "@/data/catalog";
 
-export function SafetyNotices({ group, className = "" }: { group: CategoryGroup; className?: string }) {
-  const notices = departmentForGroup(group).notices;
+export function SafetyNotices({ dept, className = "" }: { dept: DepartmentId; className?: string }) {
+  const notices = departmentById(dept).notices;
   if (!notices.length) return null;
   return (
-    <div className={`rounded-xl border bg-warning/10 p-4 text-sm ${className}`} role="note">
-      <ul className="space-y-1.5">
-        {notices.map((n) => (
-          <li key={n} className="flex items-start gap-2">
-            <ShieldAlert className="mt-0.5 size-4 shrink-0 text-warning" /> {n}
-          </li>
-        ))}
-      </ul>
+    <div role="note" className={`space-y-1.5 rounded-lg border border-warning/50 bg-warning/10 p-4 text-sm ${className}`}>
+      {notices.map((n) => (
+        <p key={n} className="flex gap-2">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" /> {n}
+        </p>
+      ))}
     </div>
   );
 }

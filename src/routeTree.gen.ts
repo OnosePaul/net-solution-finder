@@ -14,12 +14,14 @@ import { Route as CategoryRouteImport } from './routes/$category'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as InstallationRouteImport } from './routes/installation'
+import { Route as GuidesRouteImport } from './routes/guides'
+import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as InternetNetworkingRouteImport } from './routes/internet-networking'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SecuritySurveillanceRouteImport } from './routes/security-surveillance'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SolarBackupPowerRouteImport } from './routes/solar-backup-power'
+import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,9 +49,14 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InstallationRoute = InstallationRouteImport.update({
-  id: '/installation',
-  path: '/installation',
+const GuidesRoute = GuidesRouteImport.update({
+  id: '/guides',
+  path: '/guides',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesRoute = IndustriesRouteImport.update({
+  id: '/industries',
+  path: '/industries',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InternetNetworkingRoute = InternetNetworkingRouteImport.update({
@@ -77,6 +84,11 @@ const SolarBackupPowerRoute = SolarBackupPowerRouteImport.update({
   path: '/solar-backup-power',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SolutionsRoute = SolutionsRouteImport.update({
+  id: '/solutions',
+  path: '/solutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductSlugRoute = ProductSlugRouteImport.update({
   id: '/product/$slug',
   path: '/product/$slug',
@@ -89,12 +101,14 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/installation': typeof InstallationRoute
+  '/guides': typeof GuidesRoute
+  '/industries': typeof IndustriesRoute
   '/internet-networking': typeof InternetNetworkingRoute
   '/search': typeof SearchRoute
   '/security-surveillance': typeof SecuritySurveillanceRoute
   '/shop': typeof ShopRoute
   '/solar-backup-power': typeof SolarBackupPowerRoute
+  '/solutions': typeof SolutionsRoute
   '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRoutesByTo {
@@ -103,12 +117,14 @@ export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/installation': typeof InstallationRoute
+  '/guides': typeof GuidesRoute
+  '/industries': typeof IndustriesRoute
   '/internet-networking': typeof InternetNetworkingRoute
   '/search': typeof SearchRoute
   '/security-surveillance': typeof SecuritySurveillanceRoute
   '/shop': typeof ShopRoute
   '/solar-backup-power': typeof SolarBackupPowerRoute
+  '/solutions': typeof SolutionsRoute
   '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRoutesById {
@@ -118,12 +134,14 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/installation': typeof InstallationRoute
+  '/guides': typeof GuidesRoute
+  '/industries': typeof IndustriesRoute
   '/internet-networking': typeof InternetNetworkingRoute
   '/search': typeof SearchRoute
   '/security-surveillance': typeof SecuritySurveillanceRoute
   '/shop': typeof ShopRoute
   '/solar-backup-power': typeof SolarBackupPowerRoute
+  '/solutions': typeof SolutionsRoute
   '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRouteTypes {
@@ -134,12 +152,14 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/contact'
-    | '/installation'
+    | '/guides'
+    | '/industries'
     | '/internet-networking'
     | '/search'
     | '/security-surveillance'
     | '/shop'
     | '/solar-backup-power'
+    | '/solutions'
     | '/product/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -148,12 +168,14 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/contact'
-    | '/installation'
+    | '/guides'
+    | '/industries'
     | '/internet-networking'
     | '/search'
     | '/security-surveillance'
     | '/shop'
     | '/solar-backup-power'
+    | '/solutions'
     | '/product/$slug'
   id:
     | '__root__'
@@ -162,12 +184,14 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/contact'
-    | '/installation'
+    | '/guides'
+    | '/industries'
     | '/internet-networking'
     | '/search'
     | '/security-surveillance'
     | '/shop'
     | '/solar-backup-power'
+    | '/solutions'
     | '/product/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -177,12 +201,14 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
-  InstallationRoute: typeof InstallationRoute
+  GuidesRoute: typeof GuidesRoute
+  IndustriesRoute: typeof IndustriesRoute
   InternetNetworkingRoute: typeof InternetNetworkingRoute
   SearchRoute: typeof SearchRoute
   SecuritySurveillanceRoute: typeof SecuritySurveillanceRoute
   ShopRoute: typeof ShopRoute
   SolarBackupPowerRoute: typeof SolarBackupPowerRoute
+  SolutionsRoute: typeof SolutionsRoute
   ProductSlugRoute: typeof ProductSlugRoute
 }
 
@@ -223,11 +249,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/installation': {
-      id: '/installation'
-      path: '/installation'
-      fullPath: '/installation'
-      preLoaderRoute: typeof InstallationRouteImport
+    '/guides': {
+      id: '/guides'
+      path: '/guides'
+      fullPath: '/guides'
+      preLoaderRoute: typeof GuidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries': {
+      id: '/industries'
+      path: '/industries'
+      fullPath: '/industries'
+      preLoaderRoute: typeof IndustriesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/internet-networking': {
@@ -265,6 +298,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolarBackupPowerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/solutions': {
+      id: '/solutions'
+      path: '/solutions'
+      fullPath: '/solutions'
+      preLoaderRoute: typeof SolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product/$slug': {
       id: '/product/$slug'
       path: '/product/$slug'
@@ -281,12 +321,14 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
-  InstallationRoute: InstallationRoute,
+  GuidesRoute: GuidesRoute,
+  IndustriesRoute: IndustriesRoute,
   InternetNetworkingRoute: InternetNetworkingRoute,
   SearchRoute: SearchRoute,
   SecuritySurveillanceRoute: SecuritySurveillanceRoute,
   ShopRoute: ShopRoute,
   SolarBackupPowerRoute: SolarBackupPowerRoute,
+  SolutionsRoute: SolutionsRoute,
   ProductSlugRoute: ProductSlugRoute,
 }
 export const routeTree = rootRouteImport

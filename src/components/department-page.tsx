@@ -1,94 +1,88 @@
 import { Link } from "@tanstack/react-router";
-import { MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useEffect } from "react";
 import { ProductCard } from "@/components/product-card";
 import { SafetyNotices } from "@/components/safety-notices";
-import { categories, categoryGroups, departments, products, type DepartmentId } from "@/data/catalog";
-import { whatsappLink } from "@/lib/whatsapp";
+import { Crumbs } from "@/components/page-bits";
+import { WaButton } from "@/components/wa-button";
+import { Button } from "@/components/ui/button";
+import { categories, departments, productsInCategory, type DepartmentId } from "@/data/catalog";
 import { trackEvent } from "@/lib/analytics";
+import { pageHead } from "@/components/page-bits";
 
 export function DepartmentPage({ id }: { id: DepartmentId }) {
-  const dept = departments.find((d) => d.id === id)!;
-  const groups = categoryGroups.filter((g) => dept.groups.includes(g.id));
-  const catSlugs = new Set(categories.filter((c) => dept.groups.includes(c.group)).map((c) => c.slug));
-  const items = products.filter((p) => catSlugs.has(p.category)).slice(0, 8);
+  const d = departments.find((x) => x.id === id)!;
+  useEffect(() => trackEvent("department_viewed", { dept: id }), [id]);
+  const inDept = categories.filter((c) => c.dept === id && !c.canonical);
+  const shared = categories.filter((c) => d.shared.includes(c.slug));
+  const popular = [...new Set(inDept.flatMap((c) => productsInCategory(c.slug)))].slice(0, 8);
 
   return (
     <div className="container-page py-10">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link to="/" className="hover:text-foreground">Home</Link> /{" "}
-        <Link to="/shop" className="hover:text-foreground">Shop</Link> /{" "}
-        <span className="text-foreground">{dept.name}</span>
-      </nav>
-      <h1 className="mt-3 font-display text-3xl font-bold md:text-4xl">{dept.name}</h1>
-      <p className="mt-2 max-w-2xl text-muted-foreground">{dept.intro}</p>
-      <SafetyNotices group={dept.groups[0]!} className="mt-5 max-w-3xl" />
+      <Crumbs items={[{ label: "Shop", to: "/shop" }, { label: d.name }]} />
+      <h1 className="mt-3 font-display text-3xl font-bold md:text-5xl">{d.name}</h1>
+      <p className="mt-3 max-w-2xl text-muted-foreground">{d.intro}</p>
+      <SafetyNotices dept={id} className="mt-5 max-w-3xl" />
 
-      {groups.map((group) => (
-        <section key={group.id} className="mt-10">
-          {groups.length > 1 && <h2 className="text-xl font-semibold">{group.name}</h2>}
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {categories
-              .filter((c) => c.group === group.id)
-              .map((c) => (
-                <Link
-                  key={c.slug}
-                  to="/$category"
-                  params={{ category: c.slug }}
-                  className="rounded-xl border bg-card p-4 shadow-card transition-colors hover:border-primary"
-                >
-                  <h3 className="font-display text-sm font-semibold">{c.name}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{c.tagline}</p>
-                </Link>
-              ))}
+      {d.subgroups.map((g) => {
+        const cats = [...inDept.filter((c) => c.sub === g.id)];
+        if (!cats.length) return null;
+        return (
+          <section key={g.id} className="mt-10">
+            <h2 className="font-display text-xl font-semibold">{g.name}</h2>
+            <CategoryGrid cats={cats} />
+          </section>
+        );
+      })}
+      {shared.length > 0 && (
+        <section className="mt-10">
+          <h2 className="font-display text-xl font-semibold">Also used here</h2>
+          <CategoryGrid cats={shared} />
+        </section>
+      )}
+
+      {popular.length > 0 && (
+        <section className="mt-14">
+          <h2 className="font-display text-2xl font-bold">Popular in {d.name}</h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {popular.map((p) => <ProductCard key={p.slug} product={p} />)}
           </div>
         </section>
-      ))}
+      )}
 
-      <section className="mt-12">
-        <h2 className="text-xl font-semibold">Popular in {dept.name}</h2>
-        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((p) => (
-            <ProductCard key={p.slug} product={p} />
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-12 flex flex-col items-start gap-4 rounded-2xl surface-ink p-8 md:flex-row md:items-center md:justify-between">
+      <section className="mt-14 flex flex-col items-start gap-4 rounded-2xl surface-ink p-8 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 className="text-xl font-semibold">Need a complete system?</h2>
-          <p className="mt-1 text-sm text-ink-muted">
-            Tell us about the site and we'll prepare an equipment list and quotation.
-          </p>
+          <h2 className="font-display text-xl font-semibold">Need a complete system?</h2>
+          <p className="mt-1 text-sm text-ink-muted">Tell us about the site and our team will prepare an equipment list and quotation.</p>
         </div>
-        <Button asChild size="lg" className="bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90">
-          <a
-            href={whatsappLink(`Hello WiFi Store, I'd like a quote for ${dept.name.toLowerCase()}.`)}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackEvent("whatsapp_clicked", { place: `dept_${dept.id}` })}
-          >
-            <MessageCircle /> Request a quote
-          </a>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild size="lg" className="bg-signal text-signal-foreground hover:bg-signal/90">
+            <Link to="/business-enquiries">Request a quote</Link>
+          </Button>
+          <WaButton size="lg" place={`dept_${id}`} message={`Hello WiFi Store, I need help with ${d.name.toLowerCase()}.`} />
+        </div>
       </section>
+    </div>
+  );
+}
+
+function CategoryGrid({ cats }: { cats: typeof categories }) {
+  return (
+    <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {cats.map((c) => {
+        const n = productsInCategory(c.slug).length;
+        return (
+          <Link key={c.slug} to="/$category" params={{ category: c.slug }} className="rounded-lg border bg-card p-4 transition-colors hover:border-foreground">
+            <h3 className="font-display text-sm font-semibold">{c.name}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{c.tagline}</p>
+            <p className="mt-2 text-xs text-muted-foreground">{n ? `${n} product${n > 1 ? "s" : ""}` : "Available on request"}</p>
+          </Link>
+        );
+      })}
     </div>
   );
 }
 
 export function departmentHead(id: DepartmentId) {
   const d = departments.find((x) => x.id === id)!;
-  const title = `${d.name} in Nigeria — ${d.tagline} | WiFi Store`;
-  return {
-    meta: [
-      { title },
-      { name: "description", content: d.intro },
-      { property: "og:title", content: title },
-      { property: "og:description", content: d.intro },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: `/${d.slug}` },
-    ],
-    links: [{ rel: "canonical", href: `/${d.slug}` }],
-  };
+  return pageHead(`${d.name} — ${d.tagline} | WiFi Store`, d.intro, `/${d.slug}`);
 }
