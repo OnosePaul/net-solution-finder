@@ -292,14 +292,20 @@ export const categories: Category[] = [
   // device backup
   c("portable-power-stations", "Portable Power Stations", "power", "device", "power", "Plug-and-play backup, no installation"),
   c("power-banks", "Power Banks", "power", "device", "basic", "Pocket batteries for phones and MiFi"),
+  c("ups-systems", "UPS Systems", "power", "device", "power", "Minutes of backup for computers, routers and recorders"),
   c("dc-ups", "DC UPS Systems", "power", "device", "power", "Direct DC backup for network gear"),
   c("cctv-backup-power", "CCTV Backup Power", "power", "device", "power", "Keep recorders and cameras on"),
   c("dc-lighting", "DC Lighting", "power", "device", "basic", "Low-draw 12V lighting"),
+  c("generators", "Generators", "power", "storage", "power", "Petrol and diesel sets for longer outages"),
   // protection
   c("fuses-breakers", "Fuses & Breakers", "power", "protection", "basic", "DC and AC protection"),
   c("surge-protection", "Surge Protection", "power", "protection", "basic", "Protect equipment from spikes"),
   c("distribution-boards", "Distribution Boards", "power", "protection", "basic", "Changeover and DB enclosures"),
+  c("rack-pdus", "Rack PDUs", "power", "protection", "basic", "Tidy power distribution inside cabinets"),
+  c("power-supplies", "Power Supplies & Chargers", "power", "protection", "basic", "Matched adapters and chargers for equipment"),
+  c("power-cables", "Power Cables & Leads", "power", "protection", "basic", "Mains leads, extensions and connectors"),
 ];
+
 
 export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .map((p): Product => {
