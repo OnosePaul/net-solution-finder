@@ -318,7 +318,9 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   })
   .concat(sheetProducts)
   .concat(networkingProducts)
-  .concat(securityProducts);
+  .concat(securityProducts)
+  .concat(powerProducts);
+
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
