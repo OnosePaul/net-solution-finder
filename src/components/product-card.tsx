@@ -29,9 +29,11 @@ export function ProductCard({ product }: { product: Product }) {
           )}
         </div>
         <div className="flex flex-wrap gap-1.5">
-          <Badge variant="secondary" className="font-normal">
-            {product.recommendedUsers}
-          </Badge>
+          {product.recommendedUsers !== "n/a" && (
+            <Badge variant="secondary" className="font-normal">
+              {product.recommendedUsers}
+            </Badge>
+          )}
           {product.installationAvailable && (
             <Badge variant="outline" className="font-normal">
               Installation available
