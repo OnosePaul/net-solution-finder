@@ -15,5 +15,7 @@
 - Cart state lives in `src/lib/cart.tsx` React context, persisted to localStorage — no backend orders yet.
 - Category pages use SEO slugs at the root via `src/routes/$category.tsx`; filters are component state, not URL params, to avoid thin indexable filter URLs.
 - Store events are logged locally via `src/lib/analytics.ts` so "searches with no results" reporting works before analytics is connected.
-- Store is organised into three departments (`departments` in `src/data/catalog.ts`) over category groups; department pages are static routes sharing `src/components/department-page.tsx` — keeps SEO slugs flat while grouping navigation.
-- Department safety notices (solar disclaimer, installer, privacy law) live on the department and render via `SafetyNotices` on department, category and product pages — one source for mandatory warnings.
+- Catalogue: categories carry `dept` + `sub` (subgroup) in `src/data/catalog.ts`; products live in `src/data/products.ts`; planned content (solutions, industries, guides, services) in `src/data/site.ts` — keeps SEO slugs flat while grouping navigation.
+- Department safety notices live on the department and render via `SafetyNotices dept=...` — one source for mandatory warnings.
+- Country availability: `src/data/countries.ts` + `useCountry()`; products list verified `countries` and add-to-cart is disabled elsewhere — never show unverified availability.
+- Business and installation requests use `EnquiryForm`, which sends a structured WhatsApp message with a reference until a database stores leads.
