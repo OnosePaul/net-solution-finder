@@ -14,16 +14,126 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      leads: {
+        Row: {
+          assigned_to: string | null
+          budget: string | null
+          city: string | null
+          company: string | null
+          country: string | null
+          created_at: string
+          details: Json
+          email: string | null
+          estimated_value: number | null
+          follow_up_at: string | null
+          id: string
+          industry: string | null
+          kind: string
+          name: string | null
+          notes: string | null
+          phone: string | null
+          priority: string
+          ref: string
+          service: string | null
+          status: Database["public"]["Enums"]["lead_status"]
+          updated_at: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          budget?: string | null
+          city?: string | null
+          company?: string | null
+          country?: string | null
+          created_at?: string
+          details?: Json
+          email?: string | null
+          estimated_value?: number | null
+          follow_up_at?: string | null
+          id?: string
+          industry?: string | null
+          kind: string
+          name?: string | null
+          notes?: string | null
+          phone?: string | null
+          priority?: string
+          ref: string
+          service?: string | null
+          status?: Database["public"]["Enums"]["lead_status"]
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          budget?: string | null
+          city?: string | null
+          company?: string | null
+          country?: string | null
+          created_at?: string
+          details?: Json
+          email?: string | null
+          estimated_value?: number | null
+          follow_up_at?: string | null
+          id?: string
+          industry?: string | null
+          kind?: string
+          name?: string | null
+          notes?: string | null
+          phone?: string | null
+          priority?: string
+          ref?: string
+          service?: string | null
+          status?: Database["public"]["Enums"]["lead_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      claim_first_admin: { Args: never; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_staff: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "sales"
+      lead_status:
+        | "new"
+        | "contacted"
+        | "site_survey_required"
+        | "survey_scheduled"
+        | "quotation_prepared"
+        | "quotation_sent"
+        | "awaiting_payment"
+        | "approved"
+        | "installation_scheduled"
+        | "installation_completed"
+        | "closed"
+        | "cancelled"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +260,22 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "sales"],
+      lead_status: [
+        "new",
+        "contacted",
+        "site_survey_required",
+        "survey_scheduled",
+        "quotation_prepared",
+        "quotation_sent",
+        "awaiting_payment",
+        "approved",
+        "installation_scheduled",
+        "installation_completed",
+        "closed",
+        "cancelled",
+      ],
+    },
   },
 } as const
