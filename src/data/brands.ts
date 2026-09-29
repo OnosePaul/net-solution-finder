@@ -112,7 +112,7 @@ export const brands: Brand[] = [
     intro: "Cambium point-to-point, point-to-multipoint and enterprise WiFi.", customers: ["ISPs", "Estates", "Campuses"], categories: ["outdoor-access-points", "access-points"],
     warranty: STD_WARRANTY, installation: Q, solutions: ["connect-multiple-buildings"] }),
   b({ slug: "grandstream", name: "Grandstream", tier: 2, dept: ["networking", "security"], positioning: "Access points, switches, IP phones and intercoms", launch: true,
-    intro: "Grandstream WiFi, networking and door systems for offices.", customers: ["Offices", "Hotels"], categories: ["access-points", "video-intercoms"], warranty: STD_WARRANTY, installation: "Recommended.", solutions: ["office-network"] }),
+    intro: "Grandstream WiFi, networking and door systems for offices.", customers: ["Offices", "Hotels"], categories: ["access-points", "managed-switches", "ip-phones", "conference-phones", "dect-phones", "phone-accessories", "video-intercoms"], warranty: STD_WARRANTY, installation: "Recommended.", solutions: ["office-network"] }),
   b({ slug: "hikvision", name: "Hikvision", tier: 2, dept: ["security"], positioning: "IP, ColorVu and Turbo HD CCTV",
     intro: "Hikvision IP and Turbo HD cameras, ColorVu and AcuSense ranges, NVRs/DVRs, intercoms and access control. Widely supported by installers across Africa.",
     customers: ["Homes", "Shops", "Offices", "Warehouses", "Schools"], categories: ["ip-cameras", "dome-cameras", "bullet-cameras", "ptz-cameras", "nvrs", "dvrs", "video-intercoms", "access-control"],
@@ -150,7 +150,7 @@ export const brands: Brand[] = [
 
   // Tier 3 — quotation
   ...([
-    ["cisco", "Cisco", ["networking"], "Enterprise switching, routing and security", ["managed-switches", "firewalls", "business-routers", "access-points"]],
+    ["cisco", "Cisco", ["networking"], "Enterprise switching, routing, security and IP phones", ["managed-switches", "firewalls", "business-routers", "access-points", "ip-phones"]],
     ["hpe-aruba", "HPE Aruba", ["networking"], "Enterprise WiFi and switching", ["access-points", "managed-switches"]],
     ["huawei-enterprise", "Huawei Enterprise", ["networking"], "Campus, data-centre and ISP networks", ["managed-switches", "access-points", "fibre-gpon"]],
     ["juniper", "Juniper", ["networking"], "Carrier and enterprise routing", ["business-routers", "managed-switches", "firewalls"]],
@@ -355,7 +355,12 @@ export const brands: Brand[] = [
     ["shure", "Shure", 2, "Conference audio adapters", ["network-accessories"]],
     ["konftel", "Konftel", 2, "Conference phone power cables", ["power-cables"]],
     ["aver", "AVer", 2, "Conference camera power supplies", ["power-supplies"]],
-    ["avaya", "Avaya", 2, "IP phone power adapters", ["power-supplies"]],
+    ["avaya", "Avaya", 2, "Business IP phones and phone accessories", ["ip-phones", "power-supplies"]],
+    ["fanvil", "Fanvil", 2, "Business, hotel and video IP phones", ["ip-phones"]],
+    ["yealink", "Yealink", 2, "Business, conference and cordless IP phones", ["ip-phones", "conference-phones", "dect-phones", "phone-accessories"]],
+    ["alcatel", "Alcatel", 2, "Business desk phones for compatible call platforms", ["ip-phones"]],
+    ["htek", "Htek", 2, "Business IP phones and extension modules", ["ip-phones", "phone-accessories"]],
+    ["escene", "Escene", 2, "Wireless business IP phones", ["ip-phones", "dect-phones"]],
     ["targus", "Targus", 1, "USB hubs and laptop accessories", ["network-accessories"]],
     ["atolla", "Atolla", 1, "Powered USB hubs", ["network-accessories"]],
     ["baseus", "Baseus", 1, "Charging and display cables", ["network-accessories"]],
