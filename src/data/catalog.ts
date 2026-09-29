@@ -328,7 +328,28 @@ const suppliedAccessPointSlugs = new Set([
   "ubiquiti-uap-ac-pro", "nodewave-ceiling-ap-6", "ubiquiti-u6-lr",
 ]);
 
+/** Repeat listings of the same brand + model imported from different sheets — one page kept per item. */
+const duplicateSlugs = new Set([
+  "tenda-rx3-ax1800-dual-band-gigabit-wifi6-router", "ubiquiti-networks-u6-mesh-access-point",
+  "tp-link-re450-1750-wi-fi-range-extender", "tp-link-sg105-5-port-gigabit-switch",
+  "tp-link-cpe510-pharos-outdoor-5ghz-13dbi-wifi-poe-access-point-300mbps-n",
+  "tp-link-mc220l-media-converter-gigabit-ethernet-to-1000base-sx-lx-lh-fib",
+  "tenda-ac6-v5-0-ac1200-smart-dual-band-wifi-router", "tenda-ac8-ac1200-dual-band-gigabit-wireless-router",
+  "tenda-ac21-ac2100-dual-band-gigabit-wireless-router", "tenda-ac23-ac2100-dual-band-gigabit-router",
+  "ubiquiti-u6-lr-unifi-long-range-wifi6-access-point-dual-band-2-4-ghz-5-g",
+  "netgear-r7000-nighthawk-ac1900-smart-wi-fi-router", "asustor-as5104t-4-bay-nas-diskless",
+  "netgear-jgs516-prosafe-16-port-gigabit-switch", "netgear-wax214-ax1800-dual-band-access-point",
+  "d-link-dgs-1210-28p-24-port-gigabit-smart-managed-switch", "d-link-dgs-1210-28p-28-port-gigabit-smart-managed-poe-switch",
+  "asus-rt-n12-wireless-superspeed-n-router", "linksys-ea7500-ac1900-wifi-router",
+  "linksys-ea6350-ac1200-dual-band-smart-wi-fi-gigabit-router", "cisco-4451-x-integrated-services-router",
+  "cisco-business-cbs350-48p-managed-switch-48-port-ge-poe-4x1g-sfp-limited",
+  "cisco-catalyst-9200-48-port-poe-network-essentials", "tp-link-tl-wr841n-wireless-n-router",
+  "cisco-asa-5508-x-network-security-firewall-appliance-8port",
+  "netgear-d7800-nighthawk-x4s-ac2600-simultaneous-dual-band",
+]);
+
 export const products: Product[] = [...sampleProducts, ...connectivityProducts]
+  .filter((p) => !duplicateSlugs.has(p.slug))
   .map((p): Product => {
     const price = sheetPriceBySlug[p.slug];
     if (price == null) return p;
