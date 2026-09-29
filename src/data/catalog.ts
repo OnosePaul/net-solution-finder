@@ -349,7 +349,6 @@ const duplicateSlugs = new Set([
 ]);
 
 export const products: Product[] = [...sampleProducts, ...connectivityProducts]
-  .filter((p) => !duplicateSlugs.has(p.slug))
   .map((p): Product => {
     const price = sheetPriceBySlug[p.slug];
     if (price == null) return p;
@@ -361,6 +360,7 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .concat(securityProducts)
   .concat(powerProducts)
   .concat(radioProducts)
+  .filter((p) => !duplicateSlugs.has(p.slug))
   .map((p): Product => {
     const reviewed = reviewedPriceBySlug[p.slug];
     const withAnswers = suppliedAccessPointSlugs.has(p.slug) && p.faqs.length === 0
