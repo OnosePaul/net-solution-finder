@@ -321,6 +321,13 @@ export const categories: Category[] = [
 ];
 
 
+const suppliedAccessPointSlugs = new Set([
+  "mikrotik-cap-ac", "mikrotik-cap-xl-ac", "tp-link-omada-eap225", "tp-link-eap225-outdoor",
+  "ubiquiti-uap-ac-lr", "ubiquiti-u6-pro", "ubiquiti-u7-pro", "ubiquiti-nanostation-5ac-loco",
+  "ubiquiti-uap-ac-lite", "ubiquiti-u6-mesh", "ubiquiti-u6", "ubiquiti-u7-outdoor",
+  "ubiquiti-uap-ac-pro", "nodewave-ceiling-ap-6", "ubiquiti-u6-lr",
+]);
+
 export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .map((p): Product => {
     const price = sheetPriceBySlug[p.slug];
@@ -335,13 +342,24 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .concat(radioProducts)
   .map((p): Product => {
     const reviewed = reviewedPriceBySlug[p.slug];
+    const withAnswers = suppliedAccessPointSlugs.has(p.slug) && p.faqs.length === 0
+      ? {
+          ...p,
+          faqs: [
+            { q: `How much is the ${p.name} in Nigeria?`, a: `The ${p.brand} ${p.model} costs ₦${(reviewed ?? p.price).toLocaleString("en-NG")} at WiFi Store. The final price and availability are confirmed on WhatsApp before payment.` },
+            { q: `Who is the ${p.brand} ${p.model} for?`, a: `${p.whoFor} It is best suited to ${p.bestFor.join(" and ").toLowerCase()}.` },
+            { q: `Does the ${p.brand} ${p.model} need professional installation?`, a: p.installation === "required" ? "Yes. Professional installation is required for correct mounting, cabling and setup." : "Professional installation is recommended for correct placement, PoE power and controller setup." },
+            { q: `What should I check before buying the ${p.brand} ${p.model}?`, a: [...p.beforeYouBuy, "Confirm the exact model version, controller compatibility, PoE requirement and warranty before payment."].join(" ") },
+          ],
+        }
+      : p;
     if (reviewed != null && !p.quoteOnly) {
-      const { discountPrice: _d, ...rest } = p;
+      const { discountPrice: _d, ...rest } = withAnswers;
       return { ...rest, price: reviewed };
     }
-    if (!p.price) return p;
+    if (!withAnswers.price) return withAnswers;
     const r = (n: number) => Math.max(1000, Math.round(n / 1000) * 1000);
-    return { ...p, price: r(p.price), ...(p.discountPrice ? { discountPrice: r(p.discountPrice) } : {}) };
+    return { ...withAnswers, price: r(withAnswers.price), ...(withAnswers.discountPrice ? { discountPrice: r(withAnswers.discountPrice) } : {}) };
   });
 
 

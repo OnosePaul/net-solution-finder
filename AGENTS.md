@@ -26,4 +26,4 @@
 
 - Power range: `src/data/power-catalogue.ts` (generated rows) + `src/data/products-power.ts` (templated descriptions, buying warnings, 4 AEO FAQs) — keeps supplier data neutral and stock omitted.
 - Pricing: all prices round to the nearest ₦1,000 in `src/data/catalog.ts`; live-reviewed prices (3% below highest trusted Nigerian listing) live in `src/data/price-review.ts` and override source rows — one place to refresh market prices.
-- Business communications range uses `networking-catalogue.ts` rows plus `products-networking.ts` category templates; prices are supplied marked-up values rounded globally, and availability stays unverified.
+- Imported networking ranges use `networking-catalogue.ts` rows plus `products-networking.ts` category templates; supplied prices round globally, and availability stays unverified.

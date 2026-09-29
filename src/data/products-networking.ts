@@ -114,7 +114,8 @@ export const networkingProducts: Product[] = networkingRows.map(([brand, slug, n
     category, price,
     ...(quote ? { quoteOnly: true } : {}),
     ...(diff ? { difficulty: diff } : {}),
-    ...(["ip-phones", "conference-phones", "dect-phones", "phone-accessories"].includes(category) ? {} : { stock: quote ? 0 : 8 }),
+    // Availability is confirmed before payment; imported supplier rows do not carry verified stock.
+    ...(quote ? { stock: 0 } : {}),
     warranty: "Manufacturer warranty via supplier (period confirmed per model)", delivery: LAGOS, countries: ["NG"],
     benefit: `${t.benefit}`, problemSolved: t.problem, whoFor: t.who, bestFor: t.best, notIdealFor: t.notFor,
     beforeYouBuy: [...t.before, CONFIRM],
