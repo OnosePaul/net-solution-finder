@@ -363,6 +363,7 @@ export const searchSynonyms: { terms: string[]; categories: string[] }[] = [
   { terms: ["router ups", "mini ups", "ups"], categories: ["router-ups", "dc-ups", "ups-systems"] },
   { terms: ["generator", "gen", "diesel generator", "petrol generator"], categories: ["generators", "solar-generators"] },
   { terms: ["walkie talkie", "walkie-talkie", "radio", "two way radio"], categories: ["two-way-radios", "cb-radios"] },
+  { terms: ["horn antenna", "sector antenna", "twistport", "5ghz antenna"], categories: ["network-antennas"] },
   { terms: ["satellite phone", "sat phone", "thuraya", "iridium"], categories: ["satellite-phones"] },
   { terms: ["gps", "navigator"], categories: ["gps-navigators"] },
   { terms: ["pdu", "power strip", "extension", "power cable"], categories: ["rack-pdus", "surge-protection", "power-cables"] },

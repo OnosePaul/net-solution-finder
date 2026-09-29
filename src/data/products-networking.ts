@@ -41,7 +41,34 @@ const tpl: Record<string, T> = {
   "network-monitoring": { icon: "monitor", kind: "monitoring accessory", tags: ["monitoring", "ups"], benefit: "Remote monitoring for UPS or network equipment.", problem: "You can't see equipment status remotely.", who: "IT teams.", best: ["Server rooms"], notFor: ["Home use"], before: ["Check compatibility with your UPS model."], install: "recommended", labels: ["Supports remote monitoring"] },
 };
 
-const PRO = new Set(["Cisco", "Fortinet", "Sophos", "WatchGuard", "SonicWall", "Extreme Networks", "Crestron", "Juniper", "HPE Aruba", "Zyxel", "DrayTek", "Teltonika", "Synology", "QNAP", "MikroTik", "Ubiquiti"]);
+const PRO = new Set(["Cisco", "Fortinet", "Sophos", "WatchGuard", "SonicWall", "Extreme Networks", "Crestron", "Juniper", "HPE Aruba", "Zyxel", "DrayTek", "Teltonika", "Synology", "QNAP", "MikroTik", "Ubiquiti", "RF Elements"]);
+
+// RF Elements horn / sector antennas (5 GHz, WISP-grade) get their own cautious copy — not home WiFi boosters.
+const RF_ANTENNA: T = {
+  icon: "ap", kind: "5 GHz wireless antenna", tags: ["antenna", "wisp", "outdoor", "5ghz", "business"],
+  benefit: "High-performance 5 GHz antenna that focuses the signal into a clean beam and rejects noise for wireless links and coverage.",
+  problem: "A wide-angle antenna picks up interference from neighbouring networks and limits how many customers a tower can serve.",
+  who: "Wireless internet providers, estates, campuses and building-to-building links.",
+  best: ["Point-to-multipoint coverage", "Noise-heavy tower sites", "Long outdoor links"],
+  notFor: ["Indoor WiFi coverage", "4G/5G SIM routers", "WiFi without a matching radio"],
+  before: [
+    "The antenna is passive — it needs a compatible 5 GHz radio; check the connector matches (TwistPort or the RP-SMA adapter).",
+    "Stated beam performance only holds when the antenna is pole-mounted and aligned by a technician.",
+    "Confirm your radios operate inside the antenna's frequency range before ordering.",
+  ],
+  install: "required", labels: ["Best for business"],
+};
+const RF_ADAPTER: T = {
+  ...RF_ANTENNA,
+  kind: "antenna adapter",
+  benefit: "Connects any radio with standard RP-SMA connectors to a StarterDish antenna with near-zero signal loss.",
+  problem: "Your radio's coaxial interface can't connect directly to a waveguide antenna.",
+  who: "Installers pairing third-party radios with StarterDish antennas.",
+  best: ["Connecting a radio to a StarterDish antenna"],
+  notFor: ["Use on its own — it is an adapter, not an antenna"],
+  before: ["Check your radio uses female RP-SMA connectors.", "Confirm it fits the StarterDish antenna you are buying."],
+  install: "optional", labels: [],
+};
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 
 function specsFromName(name: string) {
@@ -60,7 +87,7 @@ function specsFromName(name: string) {
 }
 
 export const networkingProducts: Product[] = networkingRows.map(([brand, slug, name, model, category, price, quote]) => {
-  const t = tpl[category] ?? tpl["network-accessories"]!;
+  const t = brand === "RF Elements" ? (/Adapt/i.test(name) ? RF_ADAPTER : RF_ANTENNA) : (tpl[category] ?? tpl["network-accessories"]!);
   const pro = PRO.has(brand) || price > 400000;
   const labels: ProductLabel[] = [...(t.labels ?? [])];
   if (quote) labels.unshift("Available by quotation");
