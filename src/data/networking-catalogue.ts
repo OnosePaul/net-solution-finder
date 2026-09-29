@@ -1056,4 +1056,8 @@ export const networkingRows: NetworkingRow[] = [
   ["MikroTik", "mikrotik-rb1100ahx4-rackmount-router-13-port", "MikroTik RB1100AHx4 Rackmount Router, 13x Gigabit, Quad-Core", "RB1100AHx4", "business-routers", 115000, 0],
   ["Ubiquiti", "ubiquiti-litebeam-5ac-gps-airmax-cpe", "Ubiquiti LiteBeam 5AC GPS airMAX ac CPE with GPS Sync", "LBE-5AC-GPS", "outdoor-access-points", 57000, 0],
   ["Ubiquiti", "ubiquiti-nanostation-mimo-2-4ghz-indoor-outdoor-cpe", "Ubiquiti NanoStation MIMO 2.4 GHz Indoor/Outdoor CPE", "NanoStation M2", "outdoor-access-points", 47000, 0],
+  ["Dintek", "dintek-cat6-patch-cord-0-5m-c6p-c0-5", "Dintek Cat6 UTP Patch Cord 0.5m (C6P-C0.5)", "C6P-C0.5", "ethernet-cables", 1000, 0],
+  ["Dintek", "dintek-cat6-rj45-modular-plug-c6s", "Dintek Cat6 RJ45 Modular Plug (C6S)", "C6S RJ45", "rj45-connectors", 1000, 0],
+  ["Dintek", "dintek-cat6a-stp-keystone-jack", "Dintek Cat6A STP Keystone Jack", "CAT6A STP JACK", "rj45-connectors", 1000, 0],
+  ["Dintek", "dintek-cat5e-patch-panel-d5pej", "Dintek Cat5e Patch Panel (D5PEJ)", "D5PEJ", "patch-panels", 47000, 0],
 ];

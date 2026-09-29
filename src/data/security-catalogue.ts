@@ -1,4 +1,5 @@
 // Generated from a supplier safety and security spreadsheet (September 2026). Regenerate; do not hand-edit.
+// Hikvision additions below appended from a later supplier list.
 export type SecurityRow = [brand: string, slug: string, name: string, model: string, category: string, price: number, quote: 0 | 1];
 export const securityRows: SecurityRow[] = [
   ["HID", "hid-omnikey-3021-usb-card-reader", "HID OMNIKEY 3021 USB Card Reader", "OMNIKEY 3021", "card-readers", 40500, 0],
@@ -68,4 +69,8 @@ export const securityRows: SecurityRow[] = [
   ["Star Micronics", "star-micronics-cd3-1616-4-bill-8-coin-value-series-cash-drawer", "Star Micronics CD3-1616 4 Bill / 8 Coin Value Series Cash Drawer", "CD3-1616", "security-cash-drawers", 125500, 0],
   ["Defender", "defender-ph300-imitation-security-camera-with-flashing-red-led", "Defender PH300 Imitation Security Camera with Flashing Red LED", "PH300 Imitation Security Camera with Flashing Red LED", "dummy-cameras", 15500, 0],
   ["Rear View Safety", "rear-view-safety-inc-rvs-7706033-rear-view-camera-system", "Rear View Safety Inc RVS-7706033 Rear View Camera System", "RVS-7706033", "vehicle-cameras", 230500, 0],
+  ["Hikvision", "hikvision-ds-2ce16d1t-avfir3-turbo-hd-varifocal-bullet-camera", "Hikvision DS-2CE16D1T-AVFIR3 Turbo HD Varifocal Bullet Camera", "DS-2CE16D1T-AVFIR3", "bullet-cameras", 23000, 0],
+  ["Hikvision", "hikvision-ds-2cc52h1t-fits-5mp-turbo-hd-dome-camera", "Hikvision DS-2CC52H1T-FITS 5MP Turbo HD Dome Camera", "DS-2CC52H1T-FITS", "dome-cameras", 48000, 0],
+  ["Hikvision", "hikvision-ds-2cd1023g0-iu-2mp-ip-bullet-camera-built-in-mic", "Hikvision DS-2CD1023G0-IU 2MP IP Bullet Camera with Built-in Microphone", "DS-2CD1023G0-IU", "bullet-cameras", 21000, 0],
+  ["Hikvision", "hikvision-ds-2cd1123g0e-i-2mp-ip-dome-camera", "Hikvision DS-2CD1123G0E-I 2MP IP Dome Camera", "DS-2CD1123G0E-I", "dome-cameras", 21000, 0],
 ];
