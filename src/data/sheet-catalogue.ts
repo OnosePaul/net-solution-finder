@@ -284,7 +284,7 @@ export const sheetRows: SheetRow[] = [["TP-Link", "tp-link-archer-c54", "Archer 
   ["Ubiquiti", "ubiquiti-uvc-g5-dome", "UVC-G5-Dome", "dome-cameras", 274100, "Professional / Enterprise", 0],
   ["Ubiquiti", "ubiquiti-g4-doorbell-pro", "G4 Doorbell Pro", "video-doorbells", 297900, "Professional / Enterprise", 0],
   ["Ubiquiti", "ubiquiti-g4-instant", "G4 Instant", "indoor-cameras", 321700, "Professional / Enterprise", 0],
-  ["Ubiquiti", "ubiquiti-nanostation-5ac-loco", "NanoStation 5AC Loco", "outdoor-access-points", 115000, "Professional / Enterprise", 0],
+  ["Ubiquiti", "ubiquiti-nanostation-5ac-loco", "NanoStation 5AC Loco", "outdoor-access-points", 29000, "Professional / Enterprise", 0],
   ["Ubiquiti", "ubiquiti-nanostation-5ac", "NanoStation 5AC", "outdoor-access-points", 138800, "Professional / Enterprise", 0],
   ["Ubiquiti", "ubiquiti-litebeam-5ac-gen2", "LiteBeam 5AC Gen2", "outdoor-access-points", 162600, "Professional / Enterprise", 0],
   ["Ubiquiti", "ubiquiti-powerbeam-5ac-gen2", "PowerBeam 5AC Gen2", "outdoor-access-points", 186400, "Professional / Enterprise", 0],
