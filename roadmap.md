@@ -9,4 +9,4 @@
 - [x] Validate product pages, sitemap coverage and preview health
 - [x] Import and deduplicate the 49-item wireless access-point list
 - [x] Add SEO/AEO content, supplied pricing and sitemap coverage
-- [ ] Validate catalogue integrity and representative product pages
+- [x] Validate catalogue integrity and representative product pages
