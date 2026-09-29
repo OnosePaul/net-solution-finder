@@ -1031,4 +1031,8 @@ export const networkingRows: NetworkingRow[] = [
   ["Cisco", "cisco-catalyst-2960l-8-port-gigabit-poe-switch-2x1g-sfp", "Cisco Catalyst 2960L 8-Port Gigabit PoE Switch, 2x1G SFP", "WS-C2960L-8PS-LL", "poe-switches", 255000, 0],
   ["Cisco", "cisco-catalyst-9200-48-port-poe-network-essentials", "Cisco Catalyst 9200 48-Port PoE+, Network Essentials", "C9200-48P-E", "managed-switches", 7100000, 0],
   ["Cisco", "cisco-catalyst-2960-x-48-port-full-poe-switch-ws-c2960x-48fpd-l", "Cisco Catalyst 2960-X 48-Port Full PoE Switch (WS-C2960X-48FPD-L)", "WS-C2960X-48FPD-L", "managed-switches", 1310000, 0],
+  ["RF Elements", "rf-elements-30-asymmetrical-beam-antenna-ah2030-tp", "RF Elements 30° Asymmetrical Beam Antenna AH2030-TP (TwistPort)", "AH2030-TP", "network-antennas", 343000, 0],
+  ["RF Elements", "rf-elements-90-asymmetrical-beam-antenna-ah90-tp", "RF Elements 90° Asymmetrical Beam Antenna AH90-TP (TwistPort)", "AH90-TP", "network-antennas", 343000, 0],
+  ["RF Elements", "rf-elements-array-sector-5-20-as-5-20", "RF Elements Array Sector 5-20 Antenna (AS-5-20)", "AS-5-20", "network-antennas", 202000, 0],
+  ["RF Elements", "rf-elements-starteradapter-sma-sta-sma", "RF Elements StarterAdapter SMA (STA-SMA)", "STA-SMA", "network-antennas", 202000, 0],
 ];
