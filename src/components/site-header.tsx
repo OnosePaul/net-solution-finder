@@ -8,6 +8,7 @@ import { countries, type CountryCode } from "@/data/countries";
 import { useCart } from "@/lib/cart";
 import { useCountry } from "@/lib/country";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
+import logo from "@/assets/wifistore-logo.png.asset.json";
 
 export const mainNav = [
   { to: "/shop", label: "Shop" },
