@@ -832,7 +832,7 @@ export const networkingRows: NetworkingRow[] = [
   ["Ubiquiti", "ubiquiti-unifi-uap-outdoor-ac-ac1750-simultaneous-dual-band", "Ubiquiti UniFi UAP-Outdoor AC AC1750 Simultaneous Dual-Band", "UniFi UAP-Outdoor AC", "outdoor-access-points", 194000, 0],
   ["NETGEAR", "netgear-d6100-ac1200-simultaneous-dual-band-adsl2-wifi-router", "NETGEAR D6100 AC1200 Simultaneous Dual-Band ADSL2+ WiFi Router", "D6100", "4g-routers", 48500, 0],
   ["Ubiquiti", "ubiquiti-unifi-uap-wifi-managed-poe-access-point-three-pack-300mbps-n-wi", "Ubiquiti UniFi UAP WiFi Managed PoE Access Point Three Pack (300Mbps N) wireless", "UniFi UAP WiFi", "access-points", 167000, 0],
-  ["Ubiquiti", "ubiquiti-uap-ac-lr-unifi-long-range-ac1300-simultaneous-dual-band-wifi-p", "Ubiquiti UAP-AC-LR UniFi Long Range AC1300 Simultaneous Dual-Band WiFi PoE Access Point 1300Mbps AC", "UAP-AC-LR UniFi Long", "access-points", 307000, 0],
+  ["Ubiquiti", "ubiquiti-uap-ac-lr-unifi-long-range-ac1300-simultaneous-dual-band-wifi-p", "Ubiquiti UAP-AC-LR UniFi Long Range AC1300 Simultaneous Dual-Band WiFi PoE Access Point 1300Mbps AC", "UAP-AC-LR UniFi Long", "access-points", 61000, 0],
   ["Ubiquiti", "ubiquiti-unifi-uap-ac-3-simultaneous-dual-band-wifi-access-point", "Ubiquiti UniFi UAP-AC-3 Simultaneous Dual-Band WiFi Access Point", "UAP-AC-3", "access-points", 349500, 0],
   ["Ubiquiti", "ubiquiti-uap-iw-unifi-ap-in-wall-wifi-poe-access-point-150mbps-n", "Ubiquiti UAP-IW UniFi AP In-Wall WiFi PoE Access Point 150Mbps N", "UAP-IW UniFi AP", "access-points", 53500, 0],
   ["Ubiquiti", "ubiquiti-unifi-uap-outdoor-2-4ghz-5dbi-wifi-wireless", "Ubiquiti UniFi UAP-Outdoor+ 2.4GHz 5dBi WiFi wireless", "2.4GHz", "outdoor-access-points", 192500, 0],
