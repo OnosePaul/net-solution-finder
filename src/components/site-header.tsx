@@ -24,7 +24,7 @@ export const mainNav = [
 export function Logo() {
   return (
     <Link to="/" className="flex shrink-0 items-center gap-2">
-      <span className="grid size-8 place-items-center rounded-md bg-signal font-display text-sm font-extrabold text-signal-foreground">W</span>
+      <img src={logo.url} alt="WiFi Store logo" width={32} height={32} className="size-8 shrink-0" />
       <span className="font-display text-lg font-bold tracking-tight">wifistore<span className="text-muted-foreground">.ng</span></span>
     </Link>
   );
