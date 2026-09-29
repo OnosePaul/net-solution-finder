@@ -346,7 +346,7 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
       ? {
           ...p,
           faqs: [
-            { q: `How much is the ${p.name} in Nigeria?`, a: `The ${p.brand} ${p.model} costs ${formatNaira(reviewed ?? p.price)} at WiFi Store. The final price and availability are confirmed on WhatsApp before payment.` },
+            { q: `How much is the ${p.name} in Nigeria?`, a: `The ${p.brand} ${p.model} costs ₦${(reviewed ?? p.price).toLocaleString("en-NG")} at WiFi Store. The final price and availability are confirmed on WhatsApp before payment.` },
             { q: `Who is the ${p.brand} ${p.model} for?`, a: `${p.whoFor} It is best suited to ${p.bestFor.join(" and ").toLowerCase()}.` },
             { q: `Does the ${p.brand} ${p.model} need professional installation?`, a: p.installation === "required" ? "Yes. Professional installation is required for correct mounting, cabling and setup." : "Professional installation is recommended for correct placement, PoE power and controller setup." },
             { q: `What should I check before buying the ${p.brand} ${p.model}?`, a: [...p.beforeYouBuy, "Confirm the exact model version, controller compatibility, PoE requirement and warranty before payment."].join(" ") },
