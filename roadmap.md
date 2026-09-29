@@ -4,3 +4,7 @@
 - [x] Map products and brands into existing catalogue navigation
 - [x] Add cautious SEO/AEO product content and unverified-stock handling
 - [x] Validate catalogue integrity, supplier-name removal, and representative pages
+- [x] Import and deduplicate the 112-item business phone catalogue
+- [x] Add phone categories, search terms, brand coverage and cautious AEO content
+- [ ] Validate product pages, sitemap coverage and preview health
+
