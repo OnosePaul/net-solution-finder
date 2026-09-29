@@ -6,5 +6,5 @@
 - [x] Validate catalogue integrity, supplier-name removal, and representative pages
 - [x] Import and deduplicate the 112-item business phone catalogue
 - [x] Add phone categories, search terms, brand coverage and cautious AEO content
-- [ ] Validate product pages, sitemap coverage and preview health
+- [x] Validate product pages, sitemap coverage and preview health
 
