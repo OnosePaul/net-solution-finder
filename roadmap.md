@@ -7,4 +7,6 @@
 - [x] Import and deduplicate the 112-item business phone catalogue
 - [x] Add phone categories, search terms, brand coverage and cautious AEO content
 - [x] Validate product pages, sitemap coverage and preview health
-
+- [x] Import and deduplicate the 49-item wireless access-point list
+- [x] Add SEO/AEO content, supplied pricing and sitemap coverage
+- [ ] Validate catalogue integrity and representative product pages

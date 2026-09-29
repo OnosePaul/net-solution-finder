@@ -53,4 +53,21 @@ export const reviewedPriceBySlug: Record<string, number> = {
   "zte-mf90": 12000,
   "zte-mf920u": 65000,
   "zte-mf927u": 39000,
+
+  // Supplied access-point prices (September 2026).
+  "mikrotik-cap-ac": 162000,
+  "mikrotik-cap-xl-ac": 230000,
+  "tp-link-omada-eap225": 108000,
+  "tp-link-eap225-outdoor": 105000,
+  "ubiquiti-uap-ac-lr": 265000,
+  "ubiquiti-u6-pro": 295000,
+  "ubiquiti-u7-pro": 320000,
+  "ubiquiti-nanostation-5ac-loco": 98000,
+  "ubiquiti-uap-ac-lite": 140000,
+  "ubiquiti-u6-mesh": 332000,
+  "ubiquiti-u6": 182000,
+  "ubiquiti-u7-outdoor": 402000,
+  "ubiquiti-uap-ac-pro": 298000,
+  "nodewave-ceiling-ap-6": 195000,
+  "ubiquiti-u6-lr": 370000,
 };
