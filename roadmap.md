@@ -10,3 +10,5 @@
 - [x] Import and deduplicate the 49-item wireless access-point list
 - [x] Add SEO/AEO content, supplied pricing and sitemap coverage
 - [x] Validate catalogue integrity and representative product pages
+
+- [ ] Full price review in batches: 1,507 products in 31 batches of 50 (/tmp/pq_XX). Rule: 3% below the highest trusted listing, rounded to the nearest ₦1,000, rises capped at +50%, too-high listings flagged. Batches 1-8 in progress.
