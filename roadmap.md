@@ -12,3 +12,4 @@
 - [x] Validate catalogue integrity and representative product pages
 
 - [ ] Full price review in batches: 1,507 products in 31 batches of 50 (/tmp/pq_XX). Rule: 3% below the highest trusted listing, rounded to the nearest ₦1,000, rises capped at +50%, too-high listings flagged. Batches 1-16 done (187 repriced, 82 flagged in /tmp/price-flags.json); batches 17-31 (/tmp/pq_16..30) next.
+- [ ] Connect fast.wifistore.ng to this project (speed test)
