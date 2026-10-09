@@ -15,6 +15,13 @@
       "when": 1791565856397,
       "tag": "0001_speed_readings",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791566091725,
+      "tag": "0002_remove_speed_test_probe",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,1 @@
+delete from public.speed_readings where area = 'Test Area Zz';
