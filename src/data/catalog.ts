@@ -393,7 +393,8 @@ export const productsInCategory = (slug: string) => {
 };
 export const categoriesInDepartment = (d: Department) =>
   categories.filter((c) => c.dept === d.id || d.shared.includes(c.slug));
-export const effectivePrice = (p: Product) => p.discountPrice ?? p.price;
+export const effectivePrice = (p: Product) => getOverride(p.slug)?.price ?? p.discountPrice ?? p.price;
+export const isHidden = (p: Product) => getOverride(p.slug)?.hidden === true;
 export const formatNaira = (n: number) =>
   new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(n);
 
