@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      articles: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          published_at: string | null
+          slug: string
+          status: string
+          summary: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          body?: string
+          created_at?: string
+          id?: string
+          published_at?: string | null
+          slug: string
+          status?: string
+          summary?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          published_at?: string | null
+          slug?: string
+          status?: string
+          summary?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           assigned_to: string | null
@@ -82,6 +118,30 @@ export type Database = {
           ref?: string
           service?: string | null
           status?: Database["public"]["Enums"]["lead_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      product_overrides: {
+        Row: {
+          hidden: boolean
+          note: string | null
+          price: number | null
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          hidden?: boolean
+          note?: string | null
+          price?: number | null
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          hidden?: boolean
+          note?: string | null
+          price?: number | null
+          slug?: string
           updated_at?: string
         }
         Relationships: []
@@ -178,6 +238,22 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      list_staff: {
+        Args: never
+        Returns: {
+          email: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }[]
+      }
+      set_staff_role: {
+        Args: {
+          _email: string
+          _grant: boolean
+          _role: Database["public"]["Enums"]["app_role"]
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin" | "sales"
