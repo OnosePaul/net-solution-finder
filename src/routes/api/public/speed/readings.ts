@@ -4,7 +4,7 @@ import { inferProvider, normalizeLocation, SPEED_PROVIDERS, SPEED_CONNECTIONS } 
 
 const noStore = { "Cache-Control": "no-store" };
 const DAY = 86400000;
-const median = (a: number[]) => { a.sort((x, y) => x - y); const m = Math.floor(a.length / 2); return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+const median = (a: number[]) => { a.sort((x, y) => x - y); const m = Math.floor(a.length / 2); return a.length % 2 ? a[m]! : (a[m - 1]! + a[m]!) / 2; };
 const metric = z.number().finite().min(0).max(100000);
 
 const body = z.object({
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/api/public/speed/readings")({
         let query = supabaseAdmin.from("speed_readings").select("participant,provider,connection,download,upload,latency,created_at").gt("created_at", new Date(Date.now() - 90 * DAY).toISOString()).neq("provider", "Unknown").order("created_at", { ascending: false }).limit(2000);
         if (grid) {
           const p = grid.split(",").map(Number);
-          if (p.length !== 2 || p.some((n) => !Number.isFinite(n)) || Math.abs(p[0]) > 90 || Math.abs(p[1]) > 180) return Response.json({ error: "Invalid location grid" }, { status: 400 });
+          if (p.length !== 2 || p.some((n) => !Number.isFinite(n)) || Math.abs(p[0]!) > 90 || Math.abs(p[1]!) > 180) return Response.json({ error: "Invalid location grid" }, { status: 400 });
           query = query.eq("grid", p.map((n) => n.toFixed(2)).join(","));
         } else {
           const area = normalizeLocation(q.get("area"));

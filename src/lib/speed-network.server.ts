@@ -7,11 +7,11 @@ const cache = new Map<string, { expires: number; value: NetworkContext }>();
 export async function resolveNetwork(request: Request): Promise<NetworkContext> {
   const cf = (request as Request & { cf?: Record<string, unknown> }).cf;
   const base: NetworkContext = {
-    asn: typeof cf?.asn === "number" ? cf.asn : null,
-    organization: clean(cf?.asOrganization),
-    city: clean(cf?.city),
-    country: clean(cf?.country) || clean(request.headers.get("cf-ipcountry")),
-    colo: clean(cf?.colo),
+    asn: typeof cf?.["asn"] === "number" ? cf.asn : null,
+    organization: clean(cf?.["asOrganization"]),
+    city: clean(cf?.["city"]),
+    country: clean(cf?.["country"]) || clean(request.headers.get("cf-ipcountry")),
+    colo: clean(cf?.["colo"]),
   };
   if (base.organization) return base;
   const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;

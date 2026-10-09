@@ -127,7 +127,7 @@ function SpeedTest() {
       const pings: number[] = [];
       for (let i = 0; i < 5; i++) pings.push(await get(0));
       pings.sort((a, b) => a - b);
-      const latency = pings[2];
+      const latency = pings[2]!;
       setPhase("Measuring download");
       let n = 262144, total = 0, elapsed = 0;
       for (let i = 0; i < 4; i++) { const ms = await get(n); total += n; elapsed += ms; if (ms > 3500) break; n = Math.min(n * 4, 8388608); }
