@@ -28,6 +28,14 @@ import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SolarBackupPowerRouteImport } from './routes/solar-backup-power'
 import { Route as SolarCalculatorRouteImport } from './routes/solar-calculator'
 import { Route as SpeedTestRouteImport } from './routes/speed-test'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
+import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
+import { Route as AdminProductsRouteImport } from './routes/admin.products'
+import { Route as AdminSpeedTestsRouteImport } from './routes/admin.speed-tests'
+import { Route as AdminUsersRouteImport } from './routes/admin.users'
+import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
+import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
 import { Route as BrandsIndexRouteImport } from './routes/brands.index'
 import { Route as BrandsSlugRouteImport } from './routes/brands.$slug'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
@@ -136,6 +144,46 @@ const SpeedTestRoute = SpeedTestRouteImport.update({
   path: '/speed-test',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminArticlesRoute = AdminArticlesRouteImport.update({
+  id: '/articles',
+  path: '/articles',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminOrdersRoute = AdminOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProductsRoute = AdminProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSpeedTestsRoute = AdminSpeedTestsRouteImport.update({
+  id: '/speed-tests',
+  path: '/speed-tests',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
+  id: '/articles/',
+  path: '/articles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
+  id: '/articles/$slug',
+  path: '/articles/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BrandsIndexRoute = BrandsIndexRouteImport.update({
   id: '/brands/',
   path: '/brands/',
@@ -200,7 +248,7 @@ const ApiPublicSpeedReadingsRoute = ApiPublicSpeedReadingsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$category': typeof CategoryRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/bundles': typeof BundlesRoute
   '/business-enquiries': typeof BusinessEnquiriesRoute
@@ -217,11 +265,19 @@ export interface FileRoutesByFullPath {
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
   '/speed-test': typeof SpeedTestRoute
+  '/admin/articles': typeof AdminArticlesRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/products': typeof AdminProductsRoute
+  '/admin/speed-tests': typeof AdminSpeedTestsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
   '/brands/$slug': typeof BrandsSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/admin/': typeof AdminIndexRoute
+  '/articles/': typeof ArticlesIndexRoute
   '/brands/': typeof BrandsIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
@@ -233,7 +289,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$category': typeof CategoryRoute
-  '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
   '/bundles': typeof BundlesRoute
   '/business-enquiries': typeof BusinessEnquiriesRoute
@@ -250,11 +305,19 @@ export interface FileRoutesByTo {
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
   '/speed-test': typeof SpeedTestRoute
+  '/admin/articles': typeof AdminArticlesRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/products': typeof AdminProductsRoute
+  '/admin/speed-tests': typeof AdminSpeedTestsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
   '/brands/$slug': typeof BrandsSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/admin': typeof AdminIndexRoute
+  '/articles': typeof ArticlesIndexRoute
   '/brands': typeof BrandsIndexRoute
   '/guides': typeof GuidesIndexRoute
   '/industries': typeof IndustriesIndexRoute
@@ -267,7 +330,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$category': typeof CategoryRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/bundles': typeof BundlesRoute
   '/business-enquiries': typeof BusinessEnquiriesRoute
@@ -284,11 +347,19 @@ export interface FileRoutesById {
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
   '/speed-test': typeof SpeedTestRoute
+  '/admin/articles': typeof AdminArticlesRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/products': typeof AdminProductsRoute
+  '/admin/speed-tests': typeof AdminSpeedTestsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
   '/brands/$slug': typeof BrandsSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/admin/': typeof AdminIndexRoute
+  '/articles/': typeof ArticlesIndexRoute
   '/brands/': typeof BrandsIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
@@ -319,11 +390,19 @@ export interface FileRouteTypes {
     | '/solar-backup-power'
     | '/solar-calculator'
     | '/speed-test'
+    | '/admin/articles'
+    | '/admin/orders'
+    | '/admin/products'
+    | '/admin/speed-tests'
+    | '/admin/users'
+    | '/articles/$slug'
     | '/brands/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
     | '/product/$slug'
     | '/solutions/$slug'
+    | '/admin/'
+    | '/articles/'
     | '/brands/'
     | '/guides/'
     | '/industries/'
@@ -335,7 +414,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$category'
-    | '/admin'
     | '/auth'
     | '/bundles'
     | '/business-enquiries'
@@ -352,11 +430,19 @@ export interface FileRouteTypes {
     | '/solar-backup-power'
     | '/solar-calculator'
     | '/speed-test'
+    | '/admin/articles'
+    | '/admin/orders'
+    | '/admin/products'
+    | '/admin/speed-tests'
+    | '/admin/users'
+    | '/articles/$slug'
     | '/brands/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
     | '/product/$slug'
     | '/solutions/$slug'
+    | '/admin'
+    | '/articles'
     | '/brands'
     | '/guides'
     | '/industries'
@@ -385,11 +471,19 @@ export interface FileRouteTypes {
     | '/solar-backup-power'
     | '/solar-calculator'
     | '/speed-test'
+    | '/admin/articles'
+    | '/admin/orders'
+    | '/admin/products'
+    | '/admin/speed-tests'
+    | '/admin/users'
+    | '/articles/$slug'
     | '/brands/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
     | '/product/$slug'
     | '/solutions/$slug'
+    | '/admin/'
+    | '/articles/'
     | '/brands/'
     | '/guides/'
     | '/industries/'
@@ -402,7 +496,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CategoryRoute: typeof CategoryRoute
-  AdminRoute: typeof AdminRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
   BundlesRoute: typeof BundlesRoute
   BusinessEnquiriesRoute: typeof BusinessEnquiriesRoute
@@ -419,11 +513,13 @@ export interface RootRouteChildren {
   SolarBackupPowerRoute: typeof SolarBackupPowerRoute
   SolarCalculatorRoute: typeof SolarCalculatorRoute
   SpeedTestRoute: typeof SpeedTestRoute
+  ArticlesSlugRoute: typeof ArticlesSlugRoute
   BrandsSlugRoute: typeof BrandsSlugRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   IndustriesSlugRoute: typeof IndustriesSlugRoute
   ProductSlugRoute: typeof ProductSlugRoute
   SolutionsSlugRoute: typeof SolutionsSlugRoute
+  ArticlesIndexRoute: typeof ArticlesIndexRoute
   BrandsIndexRoute: typeof BrandsIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
@@ -568,6 +664,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpeedTestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/articles': {
+      id: '/admin/articles'
+      path: '/articles'
+      fullPath: '/admin/articles'
+      preLoaderRoute: typeof AdminArticlesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/orders': {
+      id: '/admin/orders'
+      path: '/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AdminOrdersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/products': {
+      id: '/admin/products'
+      path: '/products'
+      fullPath: '/admin/products'
+      preLoaderRoute: typeof AdminProductsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/speed-tests': {
+      id: '/admin/speed-tests'
+      path: '/speed-tests'
+      fullPath: '/admin/speed-tests'
+      preLoaderRoute: typeof AdminSpeedTestsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/articles/': {
+      id: '/articles/'
+      path: '/articles'
+      fullPath: '/articles/'
+      preLoaderRoute: typeof ArticlesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/$slug': {
+      id: '/articles/$slug'
+      path: '/articles/$slug'
+      fullPath: '/articles/$slug'
+      preLoaderRoute: typeof ArticlesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/brands/': {
       id: '/brands/'
       path: '/brands'
@@ -655,10 +807,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminArticlesRoute: typeof AdminArticlesRoute
+  AdminOrdersRoute: typeof AdminOrdersRoute
+  AdminProductsRoute: typeof AdminProductsRoute
+  AdminSpeedTestsRoute: typeof AdminSpeedTestsRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminArticlesRoute: AdminArticlesRoute,
+  AdminOrdersRoute: AdminOrdersRoute,
+  AdminProductsRoute: AdminProductsRoute,
+  AdminSpeedTestsRoute: AdminSpeedTestsRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CategoryRoute: CategoryRoute,
-  AdminRoute: AdminRoute,
+  AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
   BundlesRoute: BundlesRoute,
   BusinessEnquiriesRoute: BusinessEnquiriesRoute,
@@ -675,11 +847,13 @@ const rootRouteChildren: RootRouteChildren = {
   SolarBackupPowerRoute: SolarBackupPowerRoute,
   SolarCalculatorRoute: SolarCalculatorRoute,
   SpeedTestRoute: SpeedTestRoute,
+  ArticlesSlugRoute: ArticlesSlugRoute,
   BrandsSlugRoute: BrandsSlugRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   IndustriesSlugRoute: IndustriesSlugRoute,
   ProductSlugRoute: ProductSlugRoute,
   SolutionsSlugRoute: SolutionsSlugRoute,
+  ArticlesIndexRoute: ArticlesIndexRoute,
   BrandsIndexRoute: BrandsIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,

@@ -15,3 +15,5 @@
 - [x] Connect fast.wifistore.ng (DNS added; verifying)
 
 - [x] Align speed test branding with the store without changing the storefront or measurements.
+
+- [x] WordPress-style staff dashboard (/admin): overview, orders, products & prices, articles, speed tests, staff roles

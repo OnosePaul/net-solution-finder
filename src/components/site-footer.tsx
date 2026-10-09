@@ -36,6 +36,7 @@ export function SiteFooter() {
           <Link to="/installation-services" className="hover:text-foreground">Installation</Link>
           <Link to="/business-enquiries" className="hover:text-foreground">Business enquiries</Link>
           <Link to="/guides" className="hover:text-foreground">Guides</Link>
+          <Link to="/articles" className="hover:text-foreground">Articles</Link>
           <Link to="/bundles" className="hover:text-foreground">Bundles</Link>
           <Link to="/cctv-builder" className="hover:text-foreground">CCTV builder</Link>
           <Link to="/solar-calculator" className="hover:text-foreground">Solar calculator</Link>

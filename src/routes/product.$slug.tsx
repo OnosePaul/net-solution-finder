@@ -10,12 +10,13 @@ import { SafetyNotices } from "@/components/safety-notices";
 import { WaButton } from "@/components/wa-button";
 import { breadcrumbLd, pageHead } from "@/components/page-bits";
 import {
-  categoryBySlug, departmentById, deptRoute, effectivePrice, formatNaira, productBySlug, productsInCategory, type Product,
+  categoryBySlug, departmentById, deptRoute, effectivePrice, formatNaira, isHidden, productBySlug, productsInCategory, type Product,
 } from "@/data/catalog";
 import { brandForProduct } from "@/data/brands";
 import { INSTALLATION_FEE, useCart } from "@/lib/cart";
 import { useCountry } from "@/lib/country";
 import { trackEvent } from "@/lib/analytics";
+import { useOverridesVersion } from "@/lib/overrides";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }) => {
@@ -64,7 +65,8 @@ function ProductPage() {
   const { country } = useCountry();
   const navigate = useNavigate();
   const [install, setInstall] = useState(p.installation === "required");
-  const available = p.countries.includes(country.code);
+  useOverridesVersion();
+  const available = p.countries.includes(country.code) && !isHidden(p);
   const inStock = p.stock == null || p.stock > 0;
 
   useEffect(() => { trackEvent("product_viewed", { slug: p.slug }); setInstall(p.installation === "required"); }, [p.slug, p.installation]);
