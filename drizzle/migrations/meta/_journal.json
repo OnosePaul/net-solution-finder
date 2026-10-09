@@ -8,6 +8,13 @@
       "when": 1790512614667,
       "tag": "0000_leads_and_roles",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791565856397,
+      "tag": "0001_speed_readings",
+      "breakpoints": true
     }
   ]
 }
