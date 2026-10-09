@@ -1,3 +1,4 @@
+import { useOverridesVersion } from "@/lib/overrides";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { effectivePrice, productBySlug } from "@/data/catalog";
@@ -25,6 +26,7 @@ const g = globalThis as { __wsCartContext?: React.Context<CartValue | null> };
 const CartContext = (g.__wsCartContext ??= createContext<CartValue | null>(null));
 
 export function CartProvider({ children }: { children: ReactNode }) {
+  useOverridesVersion();
   const [lines, setLines] = useState<CartLine[]>([]);
 
   useEffect(() => {

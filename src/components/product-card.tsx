@@ -1,9 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { DeviceTile } from "@/components/device-tile";
-import { categoryBySlug, effectivePrice, formatNaira, type Product } from "@/data/catalog";
+import { categoryBySlug, effectivePrice, formatNaira, isHidden, type Product } from "@/data/catalog";
+import { useOverridesVersion } from "@/lib/overrides";
 
 export function ProductCard({ product }: { product: Product }) {
+  useOverridesVersion();
   const category = categoryBySlug(product.category);
+  if (isHidden(product)) return null;
   return (
     <Link
       to="/product/$slug"

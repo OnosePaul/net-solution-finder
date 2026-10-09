@@ -17,6 +17,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/lib/cart";
+import { OverridesProvider } from "@/lib/overrides";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -148,9 +149,19 @@ function RootComponent() {
         <Outlet />
       </QueryClientProvider>
     );
+  if (pathname.startsWith("/admin"))
+    return (
+      <QueryClientProvider client={queryClient}>
+        <OverridesProvider>
+          <Outlet />
+          <Toaster />
+        </OverridesProvider>
+      </QueryClientProvider>
+    );
 
   return (
     <QueryClientProvider client={queryClient}>
+      <OverridesProvider>
       <CountryProvider>
       <CartProvider>
         <div className="flex min-h-screen flex-col">
@@ -165,6 +176,7 @@ function RootComponent() {
         <Toaster />
       </CartProvider>
       </CountryProvider>
+      </OverridesProvider>
     </QueryClientProvider>
   );
 }
