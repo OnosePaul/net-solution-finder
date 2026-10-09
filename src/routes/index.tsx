@@ -12,6 +12,12 @@ import { trackEvent } from "@/lib/analytics";
 import heroDevices from "@/assets/hero-devices.jpg";
 import { isSpeedTestHost } from "@/lib/speed-provider";
 import { SpeedTest } from "@/routes/speed-test";
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getRequestHost } from "@tanstack/react-start/server";
+
+const currentHost = createIsomorphicFn()
+  .server(() => getRequestHost())
+  .client(() => window.location.host);
 
 export const Route = createFileRoute("/")({
   head: () => pageHead(
@@ -28,8 +34,7 @@ const pick = (slugs: string[]) => slugs.map(productBySlug).filter(Boolean) as Pr
 
 function HomePage() {
   // fast.wifistore.ng serves the speed test at / with no path extension.
-  if (isSpeedTestHost(typeof window !== "undefined" ? window.location.host : ""))
-    return <SpeedTest />;
+  if (isSpeedTestHost(currentHost())) return <SpeedTest />;
   return (
     <>
       <Hero />
