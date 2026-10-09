@@ -7,7 +7,7 @@ const cache = new Map<string, { expires: number; value: NetworkContext }>();
 export async function resolveNetwork(request: Request): Promise<NetworkContext> {
   const cf = (request as Request & { cf?: Record<string, unknown> }).cf;
   const base: NetworkContext = {
-    asn: typeof cf?.["asn"] === "number" ? cf.asn : null,
+    asn: typeof cf?.["asn"] === "number" ? cf["asn"] as number : null,
     organization: clean(cf?.["asOrganization"]),
     city: clean(cf?.["city"]),
     country: clean(cf?.["country"]) || clean(request.headers.get("cf-ipcountry")),

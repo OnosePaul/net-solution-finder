@@ -51,7 +51,7 @@ export const Route = createFileRoute("/api/public/speed/readings")({
           for (const r of rows) devices.set(r.participant, [...(devices.get(r.participant) ?? []), r]);
           if (devices.size < 3) { insufficient = true; return []; }
           const per = [...devices.values()].map((rs) => ({ download: median(rs.map((r) => r.download)), upload: median(rs.map((r) => r.upload)), latency: median(rs.map((r) => r.latency)) }));
-          return [{ provider: rows[0].provider, connection: rows[0].connection, tests: rows.length, contributors: devices.size, download: median(per.map((r) => r.download)), upload: median(per.map((r) => r.upload)), latency: median(per.map((r) => r.latency)), latest: rows[0].created_at }];
+          return [{ provider: rows[0]!.provider, connection: rows[0]!.connection, tests: rows.length, contributors: devices.size, download: median(per.map((r) => r.download)), upload: median(per.map((r) => r.upload)), latency: median(per.map((r) => r.latency)), latest: rows[0]!.created_at }];
         });
         return Response.json({ groups: summaries, insufficient }, { headers: noStore });
       },
