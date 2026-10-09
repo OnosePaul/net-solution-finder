@@ -10,6 +10,8 @@ import { categoryBySlug, productBySlug, type Product } from "@/data/catalog";
 import { guideTopics, industries, problemPrompts, reviews, services } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
 import heroDevices from "@/assets/hero-devices.jpg";
+import { isSpeedTestHost } from "@/lib/speed-provider";
+import { SpeedTest } from "@/routes/speed-test";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead(
@@ -25,6 +27,9 @@ const popularCats = ["4g-routers", "5g-routers", "mifi", "mesh-wifi", "access-po
 const pick = (slugs: string[]) => slugs.map(productBySlug).filter(Boolean) as Product[];
 
 function HomePage() {
+  // fast.wifistore.ng serves the speed test at / with no path extension.
+  if (isSpeedTestHost(typeof window !== "undefined" ? window.location.host : ""))
+    return <SpeedTest />;
   return (
     <>
       <Hero />

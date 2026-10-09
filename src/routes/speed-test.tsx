@@ -31,7 +31,7 @@ const unknownNetwork: Network = { provider: "Unknown", organization: null, city:
 const API = "/api/public/speed";
 const fmt = (n: number) => (n >= 100 ? Math.round(n).toString() : n.toFixed(1));
 
-function SpeedTest() {
+export function SpeedTest() {
   const [phase, setPhase] = useState("Ready when you are");
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
