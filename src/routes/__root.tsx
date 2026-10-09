@@ -97,8 +97,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   // fast.wifistore.ng serves only the speed test; any other path goes to the main store.
   beforeLoad: ({ location }) => {
     if (!isSpeedTestHost(currentHost())) return;
-    if (location.pathname === "/speed-test") return;
-    if (location.pathname === "/") throw redirect({ to: "/speed-test" });
+    if (location.pathname === "/") return;
+    if (location.pathname === "/speed-test") throw redirect({ to: "/" });
     throw redirect({ href: "https://wifistore.ng" + location.href });
   },
   head: () => ({
@@ -142,7 +142,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { pathname } = useLocation();
-  if (pathname === "/speed-test")
+  if (pathname === "/speed-test" || (pathname === "/" && isSpeedTestHost(currentHost())))
     return (
       <QueryClientProvider client={queryClient}>
         <Outlet />
