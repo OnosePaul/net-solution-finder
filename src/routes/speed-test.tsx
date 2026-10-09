@@ -175,40 +175,52 @@ function SpeedTest() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="container-page flex items-center justify-between py-5">
-        <a href="https://wifistore.ng" className="flex items-center gap-2 font-display text-lg font-bold"><img src={logo.url} alt="" className="h-8 w-8" /> WiFi Store <span className="text-primary">Fast</span></a>
-        <a href="https://wifistore.ng/internet-networking" className="text-sm text-muted-foreground hover:text-foreground">Shop internet devices</a>
+      <div className="bg-ink text-ink-foreground">
+        <div className="container-page flex h-9 items-center justify-between text-xs">
+          <span className="font-medium">Internet & Networking</span>
+          <a href="https://wifistore.ng" className="inline-flex items-center gap-1 text-signal hover:underline">Visit WiFi Store <ArrowUpRight size={13} /></a>
+        </div>
+      </div>
+      <header className="border-b bg-background">
+        <div className="container-page flex min-h-16 flex-wrap items-center justify-between gap-3 py-3">
+          <a href="https://wifistore.ng" className="flex shrink-0 items-center gap-2" aria-label="WiFi Store home">
+            <img src={logo.url} alt="WiFi Store logo" width={32} height={32} className="size-8 shrink-0" />
+            <span className="font-display text-lg font-bold tracking-normal">wifistore<span className="text-muted-foreground">.ng</span></span>
+          </a>
+          <Button asChild variant="outline" size="sm"><a href="https://wifistore.ng/internet-networking">Shop internet devices <ArrowUpRight /></a></Button>
+        </div>
       </header>
-      <main className="container-page max-w-2xl pb-16">
-        <section className="rounded-2xl border bg-card p-6 text-center sm:p-10">
-          <h1 className="font-display text-3xl font-bold sm:text-4xl">How fast is your internet?</h1>
-          <div className="mt-8 grid grid-cols-3 gap-3">
+      <main className="container-page max-w-4xl pb-16">
+        <section className="py-10 text-center sm:py-14">
+          <div className="mb-4 inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-normal"><Wifi size={16} className="text-success" /> WiFi Store Fast</div>
+          <h1 className="font-display text-3xl font-bold tracking-normal sm:text-5xl">Internet speed test</h1>
+          <div className="mt-8 grid grid-cols-3 divide-x border-y py-6 sm:mt-10 sm:py-8">
             {[["Download", ArrowDown, result?.download, "Mbps"], ["Upload", ArrowUp, result?.upload, "Mbps"], ["Response", Activity, result?.latency, "ms"]].map(([label, Icon, v, unit]) => {
               const I = Icon as typeof Activity;
               return (
-                <div key={label as string} className="rounded-xl bg-muted/50 p-4">
+                <div key={label as string} className="min-w-0 px-2 sm:px-4">
                   <span className="flex items-center justify-center gap-1 text-xs text-muted-foreground">{label as string} <I size={13} /></span>
-                  <strong className="mt-1 block font-display text-3xl">{typeof v === "number" ? fmt(v) : "—"}</strong>
+                  <strong className="mt-2 block font-display text-3xl tabular-nums tracking-normal sm:text-5xl">{typeof v === "number" ? fmt(v) : "—"}</strong>
                   <small className="text-xs text-muted-foreground">{unit as string}</small>
                 </div>
               );
             })}
           </div>
-          <button onClick={measure} disabled={running} className="mx-auto mt-8 flex h-32 w-32 items-center justify-center rounded-full bg-primary font-display text-2xl font-bold text-primary-foreground shadow-lg transition hover:scale-105 disabled:animate-pulse disabled:opacity-80">
-            {running ? "…" : result ? "AGAIN" : "GO"}
-          </button>
+          <Button onClick={measure} disabled={running} className="mx-auto mt-8 h-12 w-full max-w-xs rounded-md bg-signal font-display text-base font-bold text-signal-foreground shadow-none hover:bg-signal/90">
+            <Activity className={running ? "motion-safe:animate-pulse" : ""} />{running ? "Testing connection…" : result ? "Test again" : "Start speed test"}
+          </Button>
           <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">{phase}</p>
           {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}
 
-          <div className="mt-6 grid gap-3 text-left sm:grid-cols-2">
-            <div className="flex items-center gap-3 rounded-xl border p-3"><Globe size={18} className="text-primary" /><div><span className="block text-xs text-muted-foreground">Your internet provider</span><strong className="text-sm">{networkReady ? shownProvider || network.organization || "Not detected" : "Detecting…"}</strong></div></div>
-            <div className="flex items-center gap-3 rounded-xl border p-3"><Signal size={18} className="text-primary" /><div><span className="block text-xs text-muted-foreground">Test server</span><strong className="text-sm">{network.server?.name || "WiFi Store · Cloudflare"}{network.server?.colo ? " · " + network.server.colo : ""}</strong></div></div>
+          <div className="mt-8 grid gap-5 border-b pb-6 text-left sm:grid-cols-2">
+            <div className="flex min-w-0 items-center gap-3"><Globe size={18} className="shrink-0 text-success" /><div className="min-w-0 break-words"><span className="block text-xs text-muted-foreground">Your internet provider</span><strong className="text-sm">{networkReady ? shownProvider || network.organization || "Not detected" : "Detecting…"}</strong></div></div>
+            <div className="flex min-w-0 items-center gap-3"><Signal size={18} className="shrink-0 text-success" /><div className="min-w-0 break-words"><span className="block text-xs text-muted-foreground">Test server</span><strong className="text-sm">{network.server?.name || "WiFi Store · Cloudflare"}{network.server?.colo ? " · " + network.server.colo : ""}</strong></div></div>
           </div>
 
-          <div className="mt-4 rounded-xl border p-4 text-left">
+          <div className="mt-6 text-left">
             <div className="flex flex-wrap items-center gap-2 text-sm">
-              <MapPin size={16} className="text-primary" />
-              <span>{area ? `Your area: ${area}` : coords ? "GPS added" : network.city ? `${network.city} · estimated from your connection` : "Add your location for nearby results"}</span>
+              <MapPin size={16} className="shrink-0 text-success" />
+              <span className="min-w-0 flex-1 break-words">{area ? `Your area: ${area}` : coords ? "GPS added" : network.city ? `${network.city} · estimated from your connection` : "Add your location for nearby results"}</span>
               <Button size="sm" variant="outline" className="ml-auto" onClick={locate}>Use my location</Button>
             </div>
             {gps && <p className="mt-2 text-xs text-muted-foreground" role="status">{gps}</p>}
@@ -223,7 +235,7 @@ function SpeedTest() {
           </div>
 
           <label className="mt-4 flex items-start gap-2 text-left text-sm">
-            <input type="checkbox" className="mt-1" checked={consent} onChange={(e) => { setConsent(e.target.checked); try { localStorage.setItem("wifi-contribution", e.target.checked ? "yes" : "no"); } catch { /* ignore */ } }} />
+            <input type="checkbox" className="mt-1 accent-success" checked={consent} onChange={(e) => { setConsent(e.target.checked); try { localStorage.setItem("wifi-contribution", e.target.checked ? "yes" : "no"); } catch { /* ignore */ } }} />
             Help improve local internet advice — share this result (speed, provider and area only).
           </label>
           {result && consent && saveStatus && <p className="mt-1 text-left text-xs text-muted-foreground">{saveStatus}</p>}
@@ -236,8 +248,8 @@ function SpeedTest() {
           <p className="mt-4 text-xs text-muted-foreground">Uses up to 15 MB. Measures transfers to the nearest Cloudflare server, so results are estimates. VPNs can change the detected provider.</p>
         </section>
 
-        <section className="mt-6 rounded-2xl border bg-card p-6">
-          <h2 className="font-display text-xl font-semibold">Internet in {area || "your area"}</h2>
+        <section className="border-t py-8">
+          <h2 className="font-display text-xl font-semibold tracking-normal">Internet in {area || "your area"}</h2>
           {!area && !coords ? <p className="mt-2 text-sm text-muted-foreground">Add your location to see shared results from people nearby.</p>
             : groups && groups.length ? (
               <div className="mt-3 overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-left text-muted-foreground"><th className="py-2">Provider</th><th>Connection</th><th>Download</th><th>Upload</th><th>Response</th><th>Devices</th></tr></thead>
@@ -262,12 +274,12 @@ function SpeedAdvicePopup({ resultId }: { resultId: string | null }) {
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/70 p-4 backdrop-blur-sm" onClick={() => setOpen(false)}>
-      <div role="dialog" aria-modal="true" aria-labelledby="speed-advice" className="relative w-full max-w-sm rounded-2xl border bg-card p-6 text-center shadow-xl" onClick={(e) => e.stopPropagation()}>
-        <button aria-label="Close" className="absolute right-3 top-3 text-muted-foreground" onClick={() => setOpen(false)}><X size={20} /></button>
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 text-primary"><Wifi size={26} /></span>
-        <h2 id="speed-advice" className="mt-4 font-display text-xl font-bold">See how you can improve your internet speed on wifistore</h2>
-        <a href="https://wifistore.ng" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 font-medium text-primary-foreground">Visit WiFiStore.ng <ArrowUpRight size={18} /></a>
-        <button className="mt-3 text-sm text-muted-foreground underline" onClick={() => setOpen(false)}>Not now</button>
+      <div role="dialog" aria-modal="true" aria-labelledby="speed-advice" className="relative w-full max-w-sm rounded-lg border bg-card p-6 text-center shadow-card" onClick={(e) => e.stopPropagation()}>
+        <Button variant="ghost" size="icon" aria-label="Close" className="absolute right-2 top-2 text-muted-foreground" onClick={() => setOpen(false)}><X size={20} /></Button>
+        <img src={logo.url} alt="WiFi Store logo" width={48} height={48} className="mx-auto size-12" />
+        <h2 id="speed-advice" className="mt-4 font-display text-xl font-bold tracking-normal">See how you can improve your internet speed on wifistore</h2>
+        <Button asChild className="mt-5 w-full bg-signal text-signal-foreground shadow-none hover:bg-signal/90"><a href="https://wifistore.ng" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Visit WiFiStore.ng <ArrowUpRight size={18} /></a></Button>
+        <Button variant="link" className="mt-3 text-muted-foreground" onClick={() => setOpen(false)}>Not now</Button>
       </div>
     </div>
   );
