@@ -27,6 +27,7 @@ import { Route as SecuritySurveillanceRouteImport } from './routes/security-surv
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SolarBackupPowerRouteImport } from './routes/solar-backup-power'
 import { Route as SolarCalculatorRouteImport } from './routes/solar-calculator'
+import { Route as SpeedTestRouteImport } from './routes/speed-test'
 import { Route as BrandsIndexRouteImport } from './routes/brands.index'
 import { Route as BrandsSlugRouteImport } from './routes/brands.$slug'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
@@ -36,6 +37,9 @@ import { Route as IndustriesSlugRouteImport } from './routes/industries.$slug'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as SolutionsIndexRouteImport } from './routes/solutions.index'
 import { Route as SolutionsSlugRouteImport } from './routes/solutions.$slug'
+import { Route as ApiPublicSpeedContextRouteImport } from './routes/api/public/speed/context'
+import { Route as ApiPublicSpeedMeasureRouteImport } from './routes/api/public/speed/measure'
+import { Route as ApiPublicSpeedReadingsRouteImport } from './routes/api/public/speed/readings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -127,6 +131,11 @@ const SolarCalculatorRoute = SolarCalculatorRouteImport.update({
   path: '/solar-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SpeedTestRoute = SpeedTestRouteImport.update({
+  id: '/speed-test',
+  path: '/speed-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BrandsIndexRoute = BrandsIndexRouteImport.update({
   id: '/brands/',
   path: '/brands/',
@@ -172,6 +181,21 @@ const SolutionsSlugRoute = SolutionsSlugRouteImport.update({
   path: '/solutions/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSpeedContextRoute = ApiPublicSpeedContextRouteImport.update({
+  id: '/api/public/speed/context',
+  path: '/api/public/speed/context',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSpeedMeasureRoute = ApiPublicSpeedMeasureRouteImport.update({
+  id: '/api/public/speed/measure',
+  path: '/api/public/speed/measure',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSpeedReadingsRoute = ApiPublicSpeedReadingsRouteImport.update({
+  id: '/api/public/speed/readings',
+  path: '/api/public/speed/readings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -192,6 +216,7 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
+  '/speed-test': typeof SpeedTestRoute
   '/brands/$slug': typeof BrandsSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
@@ -201,6 +226,9 @@ export interface FileRoutesByFullPath {
   '/guides/': typeof GuidesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
+  '/api/public/speed/context': typeof ApiPublicSpeedContextRoute
+  '/api/public/speed/measure': typeof ApiPublicSpeedMeasureRoute
+  '/api/public/speed/readings': typeof ApiPublicSpeedReadingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -221,6 +249,7 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
+  '/speed-test': typeof SpeedTestRoute
   '/brands/$slug': typeof BrandsSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
@@ -230,6 +259,9 @@ export interface FileRoutesByTo {
   '/guides': typeof GuidesIndexRoute
   '/industries': typeof IndustriesIndexRoute
   '/solutions': typeof SolutionsIndexRoute
+  '/api/public/speed/context': typeof ApiPublicSpeedContextRoute
+  '/api/public/speed/measure': typeof ApiPublicSpeedMeasureRoute
+  '/api/public/speed/readings': typeof ApiPublicSpeedReadingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -251,6 +283,7 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
+  '/speed-test': typeof SpeedTestRoute
   '/brands/$slug': typeof BrandsSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
@@ -260,6 +293,9 @@ export interface FileRoutesById {
   '/guides/': typeof GuidesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
+  '/api/public/speed/context': typeof ApiPublicSpeedContextRoute
+  '/api/public/speed/measure': typeof ApiPublicSpeedMeasureRoute
+  '/api/public/speed/readings': typeof ApiPublicSpeedReadingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -282,6 +318,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/solar-backup-power'
     | '/solar-calculator'
+    | '/speed-test'
     | '/brands/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
@@ -291,6 +328,9 @@ export interface FileRouteTypes {
     | '/guides/'
     | '/industries/'
     | '/solutions/'
+    | '/api/public/speed/context'
+    | '/api/public/speed/measure'
+    | '/api/public/speed/readings'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -311,6 +351,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/solar-backup-power'
     | '/solar-calculator'
+    | '/speed-test'
     | '/brands/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
@@ -320,6 +361,9 @@ export interface FileRouteTypes {
     | '/guides'
     | '/industries'
     | '/solutions'
+    | '/api/public/speed/context'
+    | '/api/public/speed/measure'
+    | '/api/public/speed/readings'
   id:
     | '__root__'
     | '/'
@@ -340,6 +384,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/solar-backup-power'
     | '/solar-calculator'
+    | '/speed-test'
     | '/brands/$slug'
     | '/guides/$slug'
     | '/industries/$slug'
@@ -349,6 +394,9 @@ export interface FileRouteTypes {
     | '/guides/'
     | '/industries/'
     | '/solutions/'
+    | '/api/public/speed/context'
+    | '/api/public/speed/measure'
+    | '/api/public/speed/readings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -370,6 +418,7 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   SolarBackupPowerRoute: typeof SolarBackupPowerRoute
   SolarCalculatorRoute: typeof SolarCalculatorRoute
+  SpeedTestRoute: typeof SpeedTestRoute
   BrandsSlugRoute: typeof BrandsSlugRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   IndustriesSlugRoute: typeof IndustriesSlugRoute
@@ -379,6 +428,9 @@ export interface RootRouteChildren {
   GuidesIndexRoute: typeof GuidesIndexRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
   SolutionsIndexRoute: typeof SolutionsIndexRoute
+  ApiPublicSpeedContextRoute: typeof ApiPublicSpeedContextRoute
+  ApiPublicSpeedMeasureRoute: typeof ApiPublicSpeedMeasureRoute
+  ApiPublicSpeedReadingsRoute: typeof ApiPublicSpeedReadingsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -509,6 +561,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolarCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/speed-test': {
+      id: '/speed-test'
+      path: '/speed-test'
+      fullPath: '/speed-test'
+      preLoaderRoute: typeof SpeedTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/brands/': {
       id: '/brands/'
       path: '/brands'
@@ -572,6 +631,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolutionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/speed/context': {
+      id: '/api/public/speed/context'
+      path: '/api/public/speed/context'
+      fullPath: '/api/public/speed/context'
+      preLoaderRoute: typeof ApiPublicSpeedContextRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/speed/measure': {
+      id: '/api/public/speed/measure'
+      path: '/api/public/speed/measure'
+      fullPath: '/api/public/speed/measure'
+      preLoaderRoute: typeof ApiPublicSpeedMeasureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/speed/readings': {
+      id: '/api/public/speed/readings'
+      path: '/api/public/speed/readings'
+      fullPath: '/api/public/speed/readings'
+      preLoaderRoute: typeof ApiPublicSpeedReadingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -594,6 +674,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   SolarBackupPowerRoute: SolarBackupPowerRoute,
   SolarCalculatorRoute: SolarCalculatorRoute,
+  SpeedTestRoute: SpeedTestRoute,
   BrandsSlugRoute: BrandsSlugRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   IndustriesSlugRoute: IndustriesSlugRoute,
@@ -603,6 +684,9 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesIndexRoute: GuidesIndexRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
   SolutionsIndexRoute: SolutionsIndexRoute,
+  ApiPublicSpeedContextRoute: ApiPublicSpeedContextRoute,
+  ApiPublicSpeedMeasureRoute: ApiPublicSpeedMeasureRoute,
+  ApiPublicSpeedReadingsRoute: ApiPublicSpeedReadingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

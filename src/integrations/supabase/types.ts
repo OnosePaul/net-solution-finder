@@ -86,6 +86,66 @@ export type Database = {
         }
         Relationships: []
       }
+      speed_readings: {
+        Row: {
+          area: string
+          asn: number | null
+          city: string | null
+          connection: string
+          country: string | null
+          created_at: string
+          download: number
+          feedback: string | null
+          grid: string | null
+          id: string
+          latency: number
+          location_source: string | null
+          network_org: string | null
+          participant: string
+          provider: string
+          provider_source: string | null
+          upload: number
+        }
+        Insert: {
+          area?: string
+          asn?: number | null
+          city?: string | null
+          connection?: string
+          country?: string | null
+          created_at?: string
+          download: number
+          feedback?: string | null
+          grid?: string | null
+          id: string
+          latency: number
+          location_source?: string | null
+          network_org?: string | null
+          participant: string
+          provider?: string
+          provider_source?: string | null
+          upload: number
+        }
+        Update: {
+          area?: string
+          asn?: number | null
+          city?: string | null
+          connection?: string
+          country?: string | null
+          created_at?: string
+          download?: number
+          feedback?: string | null
+          grid?: string | null
+          id?: string
+          latency?: number
+          location_source?: string | null
+          network_org?: string | null
+          participant?: string
+          provider?: string
+          provider_source?: string | null
+          upload?: number
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string

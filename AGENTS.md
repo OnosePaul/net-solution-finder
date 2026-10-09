@@ -27,3 +27,4 @@
 - Power range: `src/data/power-catalogue.ts` (generated rows) + `src/data/products-power.ts` (templated descriptions, buying warnings, 4 AEO FAQs) — keeps supplier data neutral and stock omitted.
 - Pricing: all prices round to the nearest ₦1,000 in `src/data/catalog.ts`; live-reviewed prices (3% below highest trusted Nigerian listing) live in `src/data/price-review.ts` and override source rows — one place to refresh market prices.
 - Imported networking ranges use `networking-catalogue.ts` rows plus `products-networking.ts` category templates; supplied prices round globally, and availability stays unverified.
+- Speed test lives at /speed-test (served at fast.wifistore.ng via host check in __root beforeLoad); measurement/ISP/readings endpoints are under /api/public/speed and readings are stored server-side only in speed_readings (no client policies) — keeps contributions anonymous and rate-limited.

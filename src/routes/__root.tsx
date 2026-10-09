@@ -6,7 +6,12 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  redirect,
+  useLocation,
 } from "@tanstack/react-router";
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getRequestHost } from "@tanstack/react-start/server";
+import { isSpeedTestHost } from "@/lib/speed-provider";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
@@ -84,7 +89,18 @@ function ErrorComponent({ error, reset }: import("@tanstack/react-router").Error
   );
 }
 
+const currentHost = createIsomorphicFn()
+  .server(() => getRequestHost())
+  .client(() => window.location.host);
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // fast.wifistore.ng serves only the speed test; any other path goes to the main store.
+  beforeLoad: ({ location }) => {
+    if (!isSpeedTestHost(currentHost())) return;
+    if (location.pathname === "/speed-test") return;
+    if (location.pathname === "/") throw redirect({ to: "/speed-test" });
+    throw redirect({ href: "https://wifistore.ng" + location.href });
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -125,6 +141,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { pathname } = useLocation();
+  if (pathname === "/speed-test")
+    return (
+      <QueryClientProvider client={queryClient}>
+        <Outlet />
+      </QueryClientProvider>
+    );
 
   return (
     <QueryClientProvider client={queryClient}>
