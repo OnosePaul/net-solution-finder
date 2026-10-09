@@ -23,11 +23,11 @@ function ArticlesAdmin() {
   const [editing, setEditing] = useState<Partial<Article> | null>(null);
 
   const save = async (a: Partial<Article>, publish?: boolean) => {
-    if (!a.title?.trim()) return toast.error("Add a title");
+    if (!a.title?.trim()) { toast.error("Add a title"); return; }
     const status = publish === undefined ? a.status ?? "draft" : publish ? "published" : "draft";
     const row = { title: a.title.trim(), slug: slugify(a.slug || a.title), summary: a.summary ?? "", body: a.body ?? "", status, published_at: status === "published" ? a.published_at ?? new Date().toISOString() : a.published_at ?? null };
     const res = a.id ? await supabase.from("articles").update(row).eq("id", a.id).select().single() : await supabase.from("articles").insert(row).select().single();
-    if (res.error) return toast.error(res.error.message.includes("duplicate") ? "Another article already uses that web address" : res.error.message);
+    if (res.error) { toast.error(res.error.message.includes("duplicate") ? "Another article already uses that web address" : res.error.message); return; }
     toast.success(status === "published" ? "Published" : "Saved as draft");
     setEditing(res.data);
     void qc.invalidateQueries({ queryKey: ["admin", "articles"] });
@@ -66,7 +66,7 @@ function ArticlesAdmin() {
   );
 }
 
-function Editor({ a, onChange, onSave, onBack, onDelete }: { a: Partial<Article>; onChange: (a: Partial<Article>) => void; onSave: (a: Partial<Article>, publish?: boolean) => void; onBack: () => void; onDelete?: () => void }) {
+function Editor({ a, onChange, onSave, onBack, onDelete }: { a: Partial<Article>; onChange: (a: Partial<Article>) => void; onSave: (a: Partial<Article>, publish?: boolean) => void; onBack: () => void; onDelete?: (() => void) | undefined }) {
   return (
     <div>
       <button onClick={onBack} className="text-sm underline">← All articles</button>

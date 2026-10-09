@@ -32,13 +32,13 @@ function ProductsAdmin() {
 
   const save = async (p: Product, price: string, hidden: boolean) => {
     const value = price.trim() === "" ? null : Math.round(Number(price) / 1000) * 1000;
-    if (value != null && (!Number.isFinite(value) || value < 1000)) return toast.error("Enter a price of at least ₦1,000");
+    if (value != null && (!Number.isFinite(value) || value < 1000)) { toast.error("Enter a price of at least ₦1,000"); return; }
     if (value == null && !hidden) {
       await supabase.from("product_overrides").delete().eq("slug", p.slug);
       removeOverride(p.slug);
     } else {
       const { error } = await supabase.from("product_overrides").upsert({ slug: p.slug, price: value, hidden });
-      if (error) return toast.error(error.message);
+      if (error) { toast.error(error.message); return; }
       applyOverrides([{ slug: p.slug, price: value, hidden, note: null }]);
     }
     toast.success(`${p.name} saved`);
@@ -75,7 +75,7 @@ function ProductsAdmin() {
   );
 }
 
-function Row({ p, o, onSave }: { p: Product; o?: { price: number | null; hidden: boolean }; onSave: (p: Product, price: string, hidden: boolean) => void }) {
+function Row({ p, o, onSave }: { p: Product; o?: { price: number | null; hidden: boolean } | undefined; onSave: (p: Product, price: string, hidden: boolean) => void }) {
   const [price, setPrice] = useState(o?.price != null ? String(o.price) : "");
   const [hidden, setHidden] = useState(o?.hidden ?? false);
   const dirty = price !== (o?.price != null ? String(o.price) : "") || hidden !== (o?.hidden ?? false);

@@ -22,9 +22,9 @@ function UsersAdmin() {
 
   const change = async (e: string, r: "sales" | "admin", grant: boolean) => {
     const { data, error } = await supabase.rpc("set_staff_role", { _email: e, _role: r, _grant: grant });
-    if (error) return toast.error(error.message);
-    if (data === "no_account") return toast.error("No account with that email yet — ask them to sign up at /auth first.");
-    if (data === "self") return toast.error("You can't remove your own admin role.");
+    if (error) { toast.error(error.message); return; }
+    if (data === "no_account") { toast.error("No account with that email yet — ask them to sign up at /auth first."); return; }
+    if (data === "self") { toast.error("You can't remove your own admin role."); return; }
     toast.success(grant ? "Access granted" : "Access removed");
     setEmail("");
     void q.refetch();

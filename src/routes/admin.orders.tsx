@@ -30,14 +30,14 @@ function Orders() {
 
   const update = async (id: string, patch: Partial<Lead>) => {
     const { error } = await supabase.from("leads").update(patch).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Saved");
     void qc.invalidateQueries({ queryKey: ["admin", "leads"] });
   };
   const remove = async (id: string) => {
     if (!confirm("Delete this record permanently?")) return;
     const { error } = await supabase.from("leads").delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setOpen(null);
     void qc.invalidateQueries({ queryKey: ["admin", "leads"] });
   };
@@ -82,7 +82,7 @@ function Orders() {
   );
 }
 
-function LeadEditor({ lead, onSave, onDelete }: { lead: Lead; onSave: (p: Partial<Lead>) => void; onDelete?: () => void }) {
+function LeadEditor({ lead, onSave, onDelete }: { lead: Lead; onSave: (p: Partial<Lead>) => void; onDelete?: (() => void) | undefined }) {
   const [s, setS] = useState({ status: lead.status, priority: lead.priority, assigned_to: lead.assigned_to ?? "", follow_up_at: lead.follow_up_at ?? "", estimated_value: lead.estimated_value?.toString() ?? "", notes: lead.notes ?? "" });
   const details = (lead.details ?? {}) as Record<string, unknown>;
   const phone = (lead.phone ?? "").replace(/\D/g, "").replace(/^0/, "234");
