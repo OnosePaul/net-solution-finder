@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { DeviceTile } from "@/components/device-tile";
 import { ProductCard } from "@/components/product-card";
+import { SpeedTestBanner } from "@/components/speed-test-banner";
 import { SafetyNotices } from "@/components/safety-notices";
 import { WaButton } from "@/components/wa-button";
 import { breadcrumbLd, pageHead } from "@/components/page-bits";

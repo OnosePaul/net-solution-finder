@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ProductCard } from "@/components/product-card";
 import { SafetyNotices } from "@/components/safety-notices";
+import { SpeedTestBanner } from "@/components/speed-test-banner";
 import { Crumbs } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
 import { Button } from "@/components/ui/button";
