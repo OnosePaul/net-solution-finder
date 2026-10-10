@@ -1,0 +1,11 @@
+# WiFi Store
+
+> Nigerian marketplace for internet, security (CCTV) and solar/backup power equipment with installation, plus a free internet speed test.
+
+## Internet speed test
+- [WiFi Store Fast — Internet Speed Test Nigeria](https://fast.wifistore.ng/): free browser speed test measuring real download, upload and response time (ping) for MTN, Airtel, Glo, 9mobile, Spectranet, Starlink and fibre users in Nigeria. Detects the internet provider, optional neighbourhood, and shows shared local results by area. No sign-up; uses about 15 MB.
+
+## Store
+- [WiFi Store](https://wifistore.ng/): routers, mesh WiFi, access points, CCTV, solar and backup power, with installation in Lagos.
+- [Internet & networking](https://wifistore.ng/internet-networking)
+- [Find My Solution](https://wifistore.ng/find-my-solution)
