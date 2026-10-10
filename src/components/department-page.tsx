@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ProductCard } from "@/components/product-card";
 import { SafetyNotices } from "@/components/safety-notices";
+import { SpeedTestBanner } from "@/components/speed-test-banner";
 import { Crumbs } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
 import { Button } from "@/components/ui/button";
@@ -48,6 +49,8 @@ export function DepartmentPage({ id }: { id: DepartmentId }) {
           </div>
         </section>
       )}
+
+      <div className="mt-14"><SpeedTestBanner /></div>
 
       <section className="mt-14 flex flex-col items-start gap-4 rounded-2xl surface-ink p-8 md:flex-row md:items-center md:justify-between">
         <div>

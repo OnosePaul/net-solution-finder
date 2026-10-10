@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { DeviceTile } from "@/components/device-tile";
 import { ProductCard } from "@/components/product-card";
+import { SpeedTestBanner } from "@/components/speed-test-banner";
 import { SafetyNotices } from "@/components/safety-notices";
 import { WaButton } from "@/components/wa-button";
 import { breadcrumbLd, pageHead } from "@/components/page-bits";
@@ -215,6 +216,7 @@ function ProductPage() {
         </div>
 
         <aside className="space-y-6">
+          <SpeedTestBanner variant="card" />
           {required.length > 0 && <Mini title="You will also need" items={required} />}
           {recommended.length > 0 && <Mini title="Recommended accessories" items={recommended} />}
           {alternatives.length > 0 && <Mini title="Alternatives" items={alternatives} />}

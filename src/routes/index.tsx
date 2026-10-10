@@ -12,6 +12,7 @@ import { trackEvent } from "@/lib/analytics";
 import heroDevices from "@/assets/hero-devices.jpg";
 import { isSpeedTestHost } from "@/lib/speed-provider";
 import { SpeedTest, speedHead } from "@/routes/speed-test";
+import { SpeedTestBanner } from "@/components/speed-test-banner";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestHost } from "@tanstack/react-start/server";
 
@@ -41,6 +42,7 @@ function HomePage() {
       <div className="container-page space-y-20 py-16">
         <ProblemSelector />
         <PopularCategories />
+        <SpeedTestBanner />
         <QuickFinder />
         <SolutionBand icon={Home} eyebrow="For homes" title="Home solutions" items={[
           { t: "Weak WiFi in some rooms", d: "Mesh or an extender, depending on the house", to: "/mesh-wifi" },
