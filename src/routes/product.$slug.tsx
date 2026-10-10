@@ -215,6 +215,7 @@ function ProductPage() {
         </div>
 
         <aside className="space-y-6">
+          <SpeedTestBanner variant="card" />
           {required.length > 0 && <Mini title="You will also need" items={required} />}
           {recommended.length > 0 && <Mini title="Recommended accessories" items={recommended} />}
           {alternatives.length > 0 && <Mini title="Alternatives" items={alternatives} />}

@@ -40,6 +40,7 @@ export function SiteFooter() {
           <Link to="/bundles" className="hover:text-foreground">Bundles</Link>
           <Link to="/cctv-builder" className="hover:text-foreground">CCTV builder</Link>
           <Link to="/solar-calculator" className="hover:text-foreground">Solar calculator</Link>
+          <a href="https://fast.wifistore.ng" target="_blank" rel="noreferrer" className="hover:text-foreground">Test your speed</a>
           <Link to="/admin" className="hover:text-foreground">Staff</Link>
           <Link to="/contact" className="hover:text-foreground">Contact</Link>
         </div>
