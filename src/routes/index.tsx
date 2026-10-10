@@ -11,7 +11,7 @@ import { guideTopics, industries, problemPrompts, reviews, services } from "@/da
 import { trackEvent } from "@/lib/analytics";
 import heroDevices from "@/assets/hero-devices.jpg";
 import { isSpeedTestHost } from "@/lib/speed-provider";
-import { SpeedTest } from "@/routes/speed-test";
+import { SpeedTest, speedHead } from "@/routes/speed-test";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestHost } from "@tanstack/react-start/server";
 
@@ -20,7 +20,7 @@ const currentHost = createIsomorphicFn()
   .client(() => window.location.host);
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead(
+  head: () => isSpeedTestHost(currentHost()) ? speedHead() : pageHead(
     "WiFi Store — Internet, security and power solutions across Africa",
     "Shop routers, WiFi, CCTV, solar and backup power for homes, businesses and remote sites, with installation and honest advice. Nigeria first.",
     "/",
