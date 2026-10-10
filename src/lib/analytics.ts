@@ -6,7 +6,8 @@ export type StoreEvent =
   | "search_performed" | "search_no_results" | "category_viewed" | "product_viewed" | "department_viewed"
   | "whatsapp_clicked" | "add_to_cart" | "checkout_started" | "order_submitted" | "quote_requested"
   | "installation_request_submitted" | "problem_selected"
-  | "guide_viewed" | "diagnostic_started" | "diagnostic_completed" | "recommendation_clicked" | "bundle_added";
+  | "guide_viewed" | "diagnostic_started" | "diagnostic_completed" | "recommendation_clicked" | "bundle_added"
+  | "speed_test_banner_click";
 
 const KEY = "wifistore.events.v1";
 
