@@ -64,7 +64,7 @@ function uploadChunk(url: string, body: Uint8Array, timeoutMs: number, onBytes: 
     xhr.onerror = done;
     xhr.ontimeout = done;
     xhr.onabort = done;
-    xhr.send(body as unknown as BodyInit);
+    xhr.send(new Blob([body as BlobPart]));
   });
 }
 
