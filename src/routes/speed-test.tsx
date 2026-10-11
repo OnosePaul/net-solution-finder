@@ -4,6 +4,7 @@ import { Activity, ArrowDown, ArrowUp, ArrowUpRight, Globe, MapPin, Signal, Wifi
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { inferProvider, SPEED_CONNECTIONS, SPEED_PROVIDERS } from "@/lib/speed-provider";
+import { measureDownload, measureLatency, measureUpload } from "@/lib/speed-measure";
 import logo from "@/assets/wifistore-logo.png.asset.json";
 
 const TITLE = "Internet Speed Test Nigeria — Free MTN, Airtel, Glo, Starlink Test | WiFi Store Fast";
@@ -158,33 +159,12 @@ export function SpeedTest() {
     if (!coords && !area) locate();
     setRunning(true); setResult(null); setError(""); setSaveStatus(""); setFeedback("");
     try {
-      const get = async (n: number) => {
-        const t = performance.now();
-        const r = await fetch(`${API}/measure?bytes=${n}&nonce=${crypto.randomUUID()}`, { cache: "no-store", signal: AbortSignal.timeout(20000) });
-        if (!r.ok) throw Error("The test server could not complete your test.");
-        const buf = await r.arrayBuffer();
-        if (buf.byteLength !== n) throw Error("Incomplete measurement. Please retry.");
-        return performance.now() - t;
-      };
       setPhase("Checking response time");
-      await get(0);
-      const pings: number[] = [];
-      for (let i = 0; i < 5; i++) pings.push(await get(0));
-      pings.sort((a, b) => a - b);
-      const latency = pings[2]!;
+      const latency = await measureLatency(API);
       setPhase("Measuring download");
-      let n = 262144, total = 0, elapsed = 0;
-      for (let i = 0; i < 4; i++) { const ms = await get(n); total += n; elapsed += ms; if (ms > 3500) break; n = Math.min(n * 4, 8388608); }
-      const download = (total * 8) / (elapsed * 1000);
+      const download = await measureDownload(API, 8000, (v) => setPhase(`Measuring download · ${fmt(v)} Mbps`));
       setPhase("Measuring upload");
-      const bytes = new Uint8Array(1048576);
-      for (let i = 0; i < bytes.length; i += 65536) crypto.getRandomValues(bytes.subarray(i, i + 65536));
-      const start = performance.now();
-      const r = await fetch(`${API}/measure`, { method: "POST", body: bytes, signal: AbortSignal.timeout(20000) });
-      if (!r.ok) throw Error("Upload measurement failed.");
-      const b = (await r.json()) as { bytes: number };
-      if (b.bytes !== bytes.length) throw Error("Incomplete upload.");
-      const upload = (bytes.length * 8) / ((performance.now() - start) * 1000);
+      const upload = await measureUpload(API, 8000, (v) => setPhase(`Measuring upload · ${fmt(v)} Mbps`));
       setResult({ id: crypto.randomUUID(), download, upload, latency });
       setPhase("Your connection snapshot");
     } catch (e) {
