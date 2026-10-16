@@ -34,6 +34,7 @@ export function SiteFooter() {
         <div className="container-page flex flex-wrap gap-x-5 gap-y-2 py-5 text-xs text-muted-foreground">
           <span>© {new Date().getFullYear()} WiFi Store</span>
           <Link to="/installation-services" className="hover:text-foreground">Installation</Link>
+          <Link to="/refund-policy" className="hover:text-foreground">Return & refund policy</Link>
           <Link to="/business-enquiries" className="hover:text-foreground">Business enquiries</Link>
           <Link to="/guides" className="hover:text-foreground">Guides</Link>
           <Link to="/articles" className="hover:text-foreground">Articles</Link>

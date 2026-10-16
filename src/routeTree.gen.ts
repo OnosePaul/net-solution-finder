@@ -22,6 +22,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FindMySolutionRouteImport } from './routes/find-my-solution'
 import { Route as InstallationServicesRouteImport } from './routes/installation-services'
 import { Route as InternetNetworkingRouteImport } from './routes/internet-networking'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SecuritySurveillanceRouteImport } from './routes/security-surveillance'
 import { Route as ShopRouteImport } from './routes/shop'
@@ -112,6 +113,11 @@ const InstallationServicesRoute = InstallationServicesRouteImport.update({
 const InternetNetworkingRoute = InternetNetworkingRouteImport.update({
   id: '/internet-networking',
   path: '/internet-networking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -259,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/find-my-solution': typeof FindMySolutionRoute
   '/installation-services': typeof InstallationServicesRoute
   '/internet-networking': typeof InternetNetworkingRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/search': typeof SearchRoute
   '/security-surveillance': typeof SecuritySurveillanceRoute
   '/shop': typeof ShopRoute
@@ -299,6 +306,7 @@ export interface FileRoutesByTo {
   '/find-my-solution': typeof FindMySolutionRoute
   '/installation-services': typeof InstallationServicesRoute
   '/internet-networking': typeof InternetNetworkingRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/search': typeof SearchRoute
   '/security-surveillance': typeof SecuritySurveillanceRoute
   '/shop': typeof ShopRoute
@@ -341,6 +349,7 @@ export interface FileRoutesById {
   '/find-my-solution': typeof FindMySolutionRoute
   '/installation-services': typeof InstallationServicesRoute
   '/internet-networking': typeof InternetNetworkingRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/search': typeof SearchRoute
   '/security-surveillance': typeof SecuritySurveillanceRoute
   '/shop': typeof ShopRoute
@@ -384,6 +393,7 @@ export interface FileRouteTypes {
     | '/find-my-solution'
     | '/installation-services'
     | '/internet-networking'
+    | '/refund-policy'
     | '/search'
     | '/security-surveillance'
     | '/shop'
@@ -424,6 +434,7 @@ export interface FileRouteTypes {
     | '/find-my-solution'
     | '/installation-services'
     | '/internet-networking'
+    | '/refund-policy'
     | '/search'
     | '/security-surveillance'
     | '/shop'
@@ -465,6 +476,7 @@ export interface FileRouteTypes {
     | '/find-my-solution'
     | '/installation-services'
     | '/internet-networking'
+    | '/refund-policy'
     | '/search'
     | '/security-surveillance'
     | '/shop'
@@ -507,6 +519,7 @@ export interface RootRouteChildren {
   FindMySolutionRoute: typeof FindMySolutionRoute
   InstallationServicesRoute: typeof InstallationServicesRoute
   InternetNetworkingRoute: typeof InternetNetworkingRoute
+  RefundPolicyRoute: typeof RefundPolicyRoute
   SearchRoute: typeof SearchRoute
   SecuritySurveillanceRoute: typeof SecuritySurveillanceRoute
   ShopRoute: typeof ShopRoute
@@ -620,6 +633,13 @@ declare module '@tanstack/react-router' {
       path: '/internet-networking'
       fullPath: '/internet-networking'
       preLoaderRoute: typeof InternetNetworkingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -841,6 +861,7 @@ const rootRouteChildren: RootRouteChildren = {
   FindMySolutionRoute: FindMySolutionRoute,
   InstallationServicesRoute: InstallationServicesRoute,
   InternetNetworkingRoute: InternetNetworkingRoute,
+  RefundPolicyRoute: RefundPolicyRoute,
   SearchRoute: SearchRoute,
   SecuritySurveillanceRoute: SecuritySurveillanceRoute,
   ShopRoute: ShopRoute,
