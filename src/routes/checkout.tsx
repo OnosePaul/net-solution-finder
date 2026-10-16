@@ -159,7 +159,9 @@ function Checkout() {
             <Landmark className="mt-0.5 size-4 shrink-0 text-primary" />
             <p>
               <strong>Payment:</strong> bank transfer. We send account details on WhatsApp as soon as
-              your order comes in, and only dispatch after payment is confirmed.
+              your order comes in, and only dispatch after payment is confirmed. Sales are final
+              except for defective or incorrectly supplied items — see our{" "}
+              <Link to="/refund-policy" className="underline underline-offset-4">return & refund policy</Link>.
             </p>
           </div>
         </div>
