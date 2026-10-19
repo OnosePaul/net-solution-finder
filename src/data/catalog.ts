@@ -12,6 +12,7 @@ import { businessImages } from "./business-images";
 import { octoberImages } from "./october-images";
 import { maritimeImages } from "./maritime-catalogue";
 import { octoberProducts } from "./products-october";
+import { networkingImportProducts } from "./products-networking-import";
 
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
@@ -236,6 +237,8 @@ export const categories: Category[] = [
   c("phone-accessories", "Phone Accessories", "networking", "communications", "basic", "Base stations, extension modules and conference accessories"),
   c("voip-pbx", "IP PBX & VoIP Gateways", "networking", "communications", "enterprise", "Office phone systems, GSM/LTE and analogue VoIP gateways"),
   c("network-accessories", "Network & AV Accessories", "networking", "business", "basic", "KVM, HDMI switchers and installation parts"),
+  c("kvm-switches", "KVM Switches & Consoles", "networking", "business", "basic", "Keyboard, video and mouse switching for compatible computers"),
+  c("powerline-adapters", "Powerline Network Adapters", "networking", "home", "basic", "Networking over suitable mains wiring"),
   c("vpn-routers", "VPN Routers", "networking", "business", "enterprise", "Secure links between branches"),
   c("network-monitoring", "Network Monitoring", "networking", "business", "enterprise", "See uptime and usage across sites"),
   c("servers", "Servers & Enterprise Infrastructure", "networking", "business", "enterprise", "Configured server hardware for approved business workloads"),
@@ -245,6 +248,7 @@ export const categories: Category[] = [
   c("fibre-equipment", "Fibre Equipment", "networking", "fibre", "enterprise", "ONTs, GPON and fibre gear", "/fibre-gpon"),
   c("fibre-gpon", "Fibre & GPON Equipment", "networking", "fibre", "enterprise", "ONTs, OLTs and splitters"),
   c("sfp-modules", "SFP Modules", "networking", "fibre", "enterprise", "Fibre and copper transceivers"),
+  c("media-converters", "Network Media Converters", "networking", "fibre", "enterprise", "Connect compatible copper and fibre network links"),
   c("network-racks", "Network Racks", "networking", "fibre", "basic", "Wall and floor cabinets"),
   c("patch-panels", "Patch Panels", "networking", "fibre", "basic", "Tidy, labelled cable terminations"),
   c("ethernet-cables", "Ethernet Cables", "networking", "fibre", "basic", "Cat6 indoor and outdoor cable"),
@@ -374,6 +378,7 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .concat(powerProducts)
   .concat(radioProducts)
   .concat(octoberProducts)
+  .concat(networkingImportProducts)
   .filter((p) => !duplicateSlugs.has(p.slug))
   .map((p): Product => { const image = businessImages[p.slug] ?? p.image ?? octoberImages[p.slug] ?? maritimeImages[p.slug]; return image ? { ...p, image } : p; })
   .map((p): Product => {
