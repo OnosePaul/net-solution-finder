@@ -285,18 +285,6 @@ const templates: Record<string, Template> = {
     backup: "Runs from its own built-in battery",
     voltage: "Self-contained; no mains connection",
   },
-  "solar-inverters": {
-    icon: "inverter", kind: "standard inverter",
-    benefit: "Converts battery power into 230V mains-style power so equipment runs during outages.",
-    problem: "Grid power cuts interrupt home and office equipment.",
-    who: "Homes and offices adding battery backup, with or without a separate solar controller.",
-    best: ["Grid-charged battery backup", "Homes and small offices"], notFor: ["Solar charging without an added charge controller", "Loads above the stated continuous rating"],
-    before: ["A standard (non-hybrid) inverter needs a separate charge controller to use solar panels.", "Match the battery voltage to your battery bank.", "Check continuous and surge ratings against your appliances.", "Connection to a building supply, panels and batteries must be done by a qualified solar installer or electrician.", "Runtime and system size are confirmed after a site survey; WiFi Store does not guarantee backup hours from the product rating alone."],
-    installation: "required", tags: ["inverter", "backup"], labels: ["Requires installation"],
-    users: "Depends on the connected load", coverage: "Depends on system design and battery capacity",
-    backup: "Requires a matched battery bank to provide backup",
-    voltage: "Confirm battery voltage and output voltage before purchase",
-  },
   "network-accessories": {
     icon: "cable", kind: "power and connectivity accessory",
     benefit: "Adds ports, power or connectivity to compatible equipment.",
