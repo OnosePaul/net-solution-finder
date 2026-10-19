@@ -1,5 +1,6 @@
 import type { CountryCode } from "./countries";
 import { products, type Product } from "./catalog";
+import { solarRows } from "./solar-catalogue";
 
 /**
  * Controlled brand ecosystem. Tier decides how a brand is sold:
@@ -393,3 +394,32 @@ export const brands: Brand[] = [
 export const brandBySlug = (slug: string) => brands.find((x) => x.slug === slug);
 export const brandForProduct = (p: Product) => brands.find((x) => (x.match ?? [x.name]).includes(p.brand));
 export const productsForBrand = (br: Brand) => products.filter((p) => (br.match ?? [br.name]).includes(p.brand));
+
+// Brand pages for the solar price-list import — text derived from each brand's listed range.
+const solarCatNames: Record<string, string> = {
+  "hybrid-inverters": "hybrid solar inverters", inverters: "standard inverters", "lithium-batteries": "lithium batteries",
+  "tubular-batteries": "tubular batteries", "solar-batteries": "gel and deep-cycle batteries", "solar-panels": "solar panels",
+  "charge-controllers": "charge controllers", "solar-generators": "solar generators", "solar-floodlights": "solar street and flood lights",
+};
+const solarBrandNames = [...new Set(solarRows.map((r) => r[0]))].filter(
+  (n) => !brands.some((x) => (x.match ?? [x.name]).includes(n)),
+);
+for (const name of solarBrandNames) {
+  const rows = solarRows.filter((r) => r[0] === name);
+  const cats = [...new Set(rows.map((r) => r[4]))];
+  const prices = rows.map((r) => r[5]);
+  const lo = Math.min(...prices).toLocaleString("en-NG"), hi = Math.max(...prices).toLocaleString("en-NG");
+  const list = cats.map((c) => solarCatNames[c] ?? c);
+  const listText = list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0];
+  const lighting = cats.every((c) => c === "solar-floodlights");
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  brands.push(b({
+    slug: brands.some((x) => x.slug === slug) ? `${slug}-solar` : slug, name, tier: 1, dept: ["power"],
+    positioning: `${listText[0]!.toUpperCase()}${listText.slice(1)} in Nigeria`,
+    intro: `WiFi Store lists ${rows.length} ${name} product${rows.length > 1 ? "s" : ""} covering ${listText}, priced from ₦${lo}${lo === hi ? "" : ` to ₦${hi}`}. Ratings come from the listing, so we confirm the exact model, warranty and availability on WhatsApp before payment${lighting ? "." : ", and size every system against your real load after a site survey."}`,
+    customers: lighting ? ["Estates", "Compounds", "Schools", "Businesses"] : ["Homes", "Small shops", "Offices"],
+    categories: cats, warranty: STD_WARRANTY,
+    installation: lighting ? "Pole mounting by a technician is recommended." : "Required — qualified solar installer or electrician.",
+    solutions: lighting ? ["solar-cctv"] : ["router-backup-power", "cctv-backup-power"],
+  }));
+}
