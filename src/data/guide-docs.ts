@@ -71,7 +71,7 @@ export const guideDocs: GuideDoc[] = [
     ],
     sources: [MTN, AIRTEL, STARLINK_SPECS, NCC, SPEED],
     related: [{ label: "Internet backup solution", to: "/solutions/internet-backup" }, { label: "Starlink vs fibre vs 5G", to: "/guides/starlink-vs-mtn-fibrex-vs-5g-nigeria" }, { label: "MTN vs Airtel 5G router", to: "/guides/best-router-for-mtn-5g" }, { label: "Router UPS", to: "/router-ups" }],
-    author: "WiFi Store editorial team", published: "2026-10-19", updated: "2026-10-19",
+    author: "WiFi Store editorial team", review: { by: "Onose Paul", role: "Project Manager", on: "2026-10-19" }, published: "2026-10-19", updated: "2026-10-19",
     next: { label: "Book an internet consultation", message: "Hello WiFi Store, I read the guide \"Best internet for working from home in Nigeria\" and would like help choosing internet for my address.", enquiry: "remote-work-internet" },
   },
   {
@@ -110,7 +110,7 @@ export const guideDocs: GuideDoc[] = [
     ],
     sources: [MTN, AIRTEL, STARLINK_SPECS, STARLINK_SUPPORT, SPEED],
     related: [{ label: "Working from home internet", to: "/guides/best-internet-for-working-from-home-nigeria" }, { label: "Extend Starlink WiFi", to: "/solutions/starlink-wifi-extension" }, { label: "Power for Starlink", to: "/solutions/solar-for-starlink" }, { label: "5G routers", to: "/5g-routers" }],
-    author: "WiFi Store editorial team", published: "2026-10-19", updated: "2026-10-19",
+    author: "WiFi Store editorial team", review: { by: "Onose Paul", role: "Project Manager", on: "2026-10-19" }, published: "2026-10-19", updated: "2026-10-19",
     next: { label: "Ask which option fits my address", message: "Hello WiFi Store, I read \"Starlink vs MTN FibreX vs 5G\" and need help choosing for my address.", enquiry: "starlink-fibre-5g-choice" },
   },
   {
@@ -145,7 +145,7 @@ export const guideDocs: GuideDoc[] = [
     ],
     sources: [MTN, AIRTEL, NCC, STARLINK_SPECS, SPEED],
     related: [{ label: "Working from home internet", to: "/guides/best-internet-for-working-from-home-nigeria" }, { label: "Starlink vs fibre vs 5G", to: "/guides/starlink-vs-mtn-fibrex-vs-5g-nigeria" }, { label: "4G routers", to: "/4g-routers" }],
-    author: "WiFi Store editorial team", published: "2026-10-19", updated: "2026-10-19",
+    author: "WiFi Store editorial team", review: { by: "Onose Paul", role: "Project Manager", on: "2026-10-19" }, published: "2026-10-19", updated: "2026-10-19",
     next: { label: "Get help choosing a plan and router", message: "Hello WiFi Store, I read \"Unlimited internet in Nigeria\" and want help choosing a plan and router.", enquiry: "unlimited-internet" },
   },
   {
@@ -180,7 +180,7 @@ export const guideDocs: GuideDoc[] = [
     ],
     sources: [MTN, AIRTEL, TPL_NX200, SPEED],
     related: [{ label: "5G routers", to: "/5g-routers" }, { label: "Choosing a 4G router", to: "/guides/best-4g-router-in-nigeria" }, { label: "Working from home internet", to: "/guides/best-internet-for-working-from-home-nigeria" }],
-    author: "WiFi Store editorial team", published: "2026-09-27", updated: "2026-10-19",
+    author: "WiFi Store editorial team", review: { by: "Onose Paul", role: "Project Manager", on: "2026-10-19" }, published: "2026-09-27", updated: "2026-10-19",
     next: { label: "Request a signal check", message: "Hello WiFi Store, I read \"MTN vs Airtel 5G router\" and want a signal check before buying.", enquiry: "5g-signal-survey" },
   },
 ];
@@ -191,5 +191,5 @@ export const isGuideIndexable = (g: GuideDoc) => !!g.review?.by && !!g.review.on
 /** Guide plan URL map: rank, guide, keyword cluster, destination and status. */
 export const guideUrlMap = [
   ...guideDocs.map((g) => ({ rank: g.rank, guide: g.h1, keywords: g.keywords, destination: `/guides/${g.slug}`, action: g.upgrades ? "Upgrade existing guide (URL kept)" : "New guide", status: isGuideIndexable(g) ? "Published" : "Awaiting technical review" })),
-  { rank: 4, guide: "How to extend Starlink Wi-Fi across a duplex, compound or another building", keywords: "extend starlink wifi; starlink wifi extender", destination: "/solutions/starlink-wifi-extension", action: "Upgrade existing solution page", status: "Awaiting named technical reviewer" },
+  { rank: 4, guide: "How to extend Starlink Wi-Fi across a duplex, compound or another building", keywords: "extend starlink wifi; starlink wifi extender", destination: "/solutions/starlink-wifi-extension", action: "Upgrade existing solution page", status: "Published" },
 ];
