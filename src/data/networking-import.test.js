@@ -40,7 +40,7 @@ test("every imported model has a valid category, brand and hosted photo", () => 
   for (const p of networkingImportProducts) {
     expect(categories.some(c => c.slug === p.category)).toBe(true);
     expect(brands.some(b => (b.match ?? [b.name]).includes(p.brand))).toBe(true);
-    expect(p.image?.startsWith("https://")).toBe(true);
+    expect(p.image).toMatch(/^(https:\/\/|\/__l5e\/assets-v1\/).+\.webp$/);
     expect(productQuestions(p, p.price).length).toBeGreaterThanOrEqual(5);
   }
 });
