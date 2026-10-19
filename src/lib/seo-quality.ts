@@ -57,13 +57,20 @@ export function productEnquiry(p: Pick<Product, 'name' | 'model' | 'sku' | 'slug
 }
 export function productStructuredData(p: Product, price: number, category: string, url: string, e?: Evidence | null) {
   const status = availability(p, e);
-  const schemaStatus = status === 'In stock' ? 'https://schema.org/InStock' : status === 'Out of stock' ? 'https://schema.org/OutOfStock' : undefined;
+  // Unverified stock is declared as BackOrder (confirmed before payment), never InStock.
+  const schemaStatus = status === 'In stock' ? 'https://schema.org/InStock' : status === 'Out of stock' ? 'https://schema.org/OutOfStock' : 'https://schema.org/BackOrder';
+  const returnPolicy = {
+    '@type': 'MerchantReturnPolicy', applicableCountry: 'NG',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 2,
+    returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/FreeReturn',
+    merchantReturnLink: 'https://wifistore.ng/refund-policy',
+  };
   return {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, model: p.model, sku: p.sku,
     brand: { '@type': 'Brand', name: p.brand }, description: p.benefit, category, url,
     ...(p.image?.startsWith('https://') ? { image: [p.image] } : {}),
     ...(verifiedEvidence(e) && e?.mpn ? { mpn: e.mpn } : {}),
     ...(verifiedEvidence(e) && e?.gtin && /^(\d{8}|\d{12}|\d{13}|\d{14})$/.test(e.gtin) ? { gtin: e.gtin } : {}),
-    ...(!p.quoteOnly && price > 0 ? { offers: { '@type': 'Offer', priceCurrency: 'NGN', price, url, seller: { '@type': 'Organization', name: 'WiFi Store' }, ...(schemaStatus ? { availability: schemaStatus } : {}) } } : {}),
+    ...(!p.quoteOnly && price > 0 ? { offers: { '@type': 'Offer', priceCurrency: 'NGN', price, url, seller: { '@type': 'Organization', name: 'WiFi Store' }, availability: schemaStatus, hasMerchantReturnPolicy: returnPolicy } } : {}),
   };
 }
