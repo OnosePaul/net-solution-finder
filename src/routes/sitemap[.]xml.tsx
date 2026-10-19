@@ -25,7 +25,7 @@ export const Route = createFileRoute('/sitemap.xml')({ server: { handlers: { GET
   categories.filter(c => !c.canonical).forEach(c => add(`/${c.slug}`));
   products.filter(p => !hidden.has(p.slug)).forEach(p => add(`/product/${p.slug}`));
   brands.filter(b => productsForBrand(b).some(p => !hidden.has(p.slug))).forEach(b => add(`/brands/${b.slug}`));
-  guides.forEach(g => add(`/guides/${g.slug}`));
+  guides.forEach(g => { const d = guideDocs.find(x => x.slug === g.slug && isGuideIndexable(x)); add(`/guides/${g.slug}`, d?.updated ?? null); });
   guideDocs.filter(g => isGuideIndexable(g) && !g.upgrades).forEach(g => add(`/guides/${g.slug}`, g.updated));
   solutions.forEach(s => add(`/solutions/${s.slug}`));
   industryPages.forEach(i => add(`/industries/${i.slug}`));

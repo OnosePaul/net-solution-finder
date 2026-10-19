@@ -36,6 +36,8 @@ const NCC = { label: "Nigerian Communications Commission: consumer information",
 const SPEED = { label: "WiFi Store speed test (fast.wifistore.ng)", url: "https://fast.wifistore.ng/" };
 const TPL_NX200 = { label: "TP-Link Archer NX200 specifications", url: "https://www.tp-link.com/en/home-networking/5g-4g-router/archer-nx200/" };
 
+import { upgradedGuides } from "./guide-docs-upgrades";
+
 export const guideDocs: GuideDoc[] = [
   {
     slug: "best-internet-for-working-from-home-nigeria", rank: 1,
@@ -183,6 +185,7 @@ export const guideDocs: GuideDoc[] = [
     author: "WiFi Store editorial team", review: { by: "Onose Paul", role: "Project Manager", on: "2026-10-19" }, published: "2026-09-27", updated: "2026-10-19",
     next: { label: "Request a signal check", message: "Hello WiFi Store, I read \"MTN vs Airtel 5G router\" and want a signal check before buying.", enquiry: "5g-signal-survey" },
   },
+  ...upgradedGuides,
 ];
 
 export const guideDocBySlug = (s: string) => guideDocs.find((g) => g.slug === s);

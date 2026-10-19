@@ -7,7 +7,8 @@ import { ProductCard } from "@/components/product-card";
 import { SectionHead, pageHead } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
 import { categoryBySlug, productBySlug, type Product } from "@/data/catalog";
-import { guideTopics, industries, problemPrompts, reviews, services } from "@/data/site";
+import { guideDocs, isGuideIndexable } from "@/data/guide-docs";
+import { industries, problemPrompts, reviews, services } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
 import heroDevices from "@/assets/hero-devices.jpg";
 import { isSpeedTestHost } from "@/lib/speed-provider";
@@ -243,10 +244,10 @@ function Guides() {
     <section>
       <SectionHead eyebrow="Learn" title="Guides" action={<Link to="/guides" className="text-sm font-medium underline underline-offset-4">All guides</Link>} />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {guideTopics.slice(0, 4).map((g) => (
-          <Link key={g} to="/guides" className="rounded-lg border bg-card p-5 transition-colors hover:border-foreground">
-            <span className="eyebrow text-muted-foreground">Guide · coming soon</span>
-            <span className="mt-2 block font-display font-semibold">{g}</span>
+        {guideDocs.filter(isGuideIndexable).sort((a, b) => a.rank - b.rank).slice(0, 4).map((g) => (
+          <Link key={g.slug} to="/guides/$slug" params={{ slug: g.slug }} className="rounded-lg border bg-card p-5 transition-colors hover:border-foreground">
+            <span className="eyebrow text-muted-foreground">Guide · reviewed</span>
+            <span className="mt-2 block font-display font-semibold">{g.h1}</span>
           </Link>
         ))}
       </div>
