@@ -5,7 +5,6 @@ export const networkingRows: NetworkingRow[] = [
   ["TP-Link", "tp-link-tl-mr3040-portable-battery-powered-3g-3-75g-wireless-n-router", "TP-Link TL-MR3040 Portable Battery Powered 3G/3.75G Wireless N Router", "TL-MR3040", "5g-routers", 48500, 0],
   ["TP-Link", "tp-link-8-port-10-100mbps-desktop-switch", "TP Link 8-Port 10/100Mbps Desktop Switch", "10/100Mbps", "network-switches", 15000, 0],
   ["Starlink", "starlink-mesh-router-v2-wi-fi-extender-for-rectangular-starlink-dish-spa", "Starlink Mesh Router V2 Wi-Fi Extender - for Rectangular Starlink Dish - SpaceX", "Mesh Router V2", "starlink-accessories", 235000, 0],
-  ["Starlink", "spacex-starlink-gen-3-standard-kit-high-speed-low-latency-wi-fi-6-router", "SpaceX Starlink Gen 3 Standard Kit - High-Speed, Low-Latency Wi-Fi 6 Router - Residential & RV Satellite Internet", "Starlink Gen 3", "starlink-accessories", 660000, 0],
   ["TP-Link", "tp-link-5ghz-150mbps-outdoor-wireless-access-point-wireless", "TP-Link 5GHz 150Mbps Outdoor Wireless Access Point wireless", "5GHz", "outdoor-access-points", 16000, 0],
   ["Ubiquiti", "ubiquiti-uap-ac-lite-unifi-ac1200-simultaneous-dual-band-wifi-poe-access", "Ubiquiti UAP-AC-LITE UniFi AC1200 Simultaneous Dual-Band WiFi PoE Access Point (1200Mbps AC)", "UAP-AC-LITE UniFi AC1200", "access-points", 85500, 0],
   ["Fortinet", "fortinet-fortigate-60f-network-security-appliance-hardware-only", "Fortinet FortiGate-60F Network Security Appliance (Hardware Only)", "FortiGate-60F", "firewalls", 824500, 0],
