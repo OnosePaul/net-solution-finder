@@ -1,6 +1,7 @@
 import type { CountryCode } from "./countries";
 import { products, type Product } from "./catalog";
 import { solarRows } from "./solar-catalogue";
+import { cctvSecurityRows, cctvNetworkRows } from "./cctv-catalogue";
 
 /**
  * Controlled brand ecosystem. Tier decides how a brand is sold:
@@ -447,3 +448,26 @@ brands.push(
     customers: ["Ship owners", "Ship managers", "Marine engineers"], categories: ["marine-radios", "marine-navigation"],
     warranty: STD_WARRANTY, installation: "Required — marine electronics engineer; some sensors need dry-docking.", solutions: [] }),
 );
+
+// Camera, recorder and rack brands from the October CCTV list that had no page yet.
+const cctvCatNames: Record<string, string> = { "solar-cctv": "solar cameras", "wifi-cameras": "WiFi cameras", "4g-cctv-cameras": "4G cameras", "cctv-cameras": "camera kits", "dvrs": "DVR recorders", "indoor-cameras": "indoor cameras", "cctv-cables": "CCTV cable", "network-racks": "network racks", "ethernet-cables": "network cable", "surveillance-hard-drives": "hard drives" };
+const cctvAll = [...cctvSecurityRows, ...cctvNetworkRows];
+for (const name of [...new Set(cctvAll.map((r) => r[0]))].filter((n) => n !== "Generic" && !brands.some((x) => x.name.toLowerCase() === n.toLowerCase() || x.match?.some((m) => m.toLowerCase() === n.toLowerCase())))) {
+  const rows = cctvAll.filter((r) => r[0] === name);
+  const cats = [...new Set(rows.map((r) => r[4]))];
+  const list = cats.map((c) => cctvCatNames[c] ?? c.replace(/-/g, " "));
+  const listText: string = list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : (list[0] ?? "security products");
+  const prices = rows.map((r) => r[5]);
+  const lo = Math.min(...prices).toLocaleString("en-NG"), hi = Math.max(...prices).toLocaleString("en-NG");
+  const net = cats.every((c) => c === "network-racks" || c === "ethernet-cables");
+  const solar = cats.includes("solar-cctv");
+  brands.push(b({
+    slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), name, tier: 1, dept: [net ? "networking" : "security"],
+    positioning: `${listText[0]!.toUpperCase()}${listText.slice(1)} in Nigeria`,
+    intro: `WiFi Store lists ${rows.length} ${name} product${rows.length > 1 ? "s" : ""} covering ${listText}, priced from ₦${lo}${lo === hi ? "" : ` to ₦${hi}`}. Specifications come from the listing, so we confirm the exact unit, warranty and availability on WhatsApp before payment${solar ? ", and solar camera runtime depends on sunlight at your site." : "."}`,
+    customers: net ? ["Installers", "Offices", "Homes"] : ["Homes", "Shops", "Sites and estates"],
+    categories: cats, warranty: STD_WARRANTY,
+    installation: net ? "Optional — our team can install and terminate." : "Recommended — positioning and app setup by a CCTV technician.",
+    solutions: net ? ["office-network"] : solar ? ["solar-cctv"] : ["home-cctv"],
+  }));
+}
