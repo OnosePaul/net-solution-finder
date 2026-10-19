@@ -1,6 +1,7 @@
 import type { IconKey, Product, ProductLabel } from "./catalog";
 import { networkingRows } from "./networking-catalogue";
 import { businessRows } from "./business-catalogue";
+import { businessImages } from "./business-images";
 
 /**
  * Networking range imported from the supplier catalogue (Sept 2026). The sheet carries name,
@@ -128,7 +129,8 @@ export const networkingProducts: Product[] = [...networkingRows, ...businessRows
     ...(quote ? { stock: 0 } : {}),
     warranty: "Manufacturer warranty via supplier (period confirmed per model)", delivery: LAGOS, countries: ["NG"],
     benefit: overview ? firstSentence(overview) : t.benefit,
-    ...(overview && overview.length > 0 ? { overview } : {}), problemSolved: t.problem, whoFor: t.who, bestFor: t.best, notIdealFor: t.notFor,
+    ...(overview && overview.length > 0 ? { overview } : {}),
+    ...(businessImages[slug] ? { image: businessImages[slug] } : {}), problemSolved: t.problem, whoFor: t.who, bestFor: t.best, notIdealFor: t.notFor,
     beforeYouBuy: [...t.before, CONFIRM],
     users: "Depends on model and use — ask a specialist", coverage: "Depends on layout and installation", powerBackup: "—",
     supportedNetworks: [], compatibleWith: [], voltage: "As supplied by the manufacturer",

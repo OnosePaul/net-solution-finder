@@ -76,6 +76,8 @@ export type Product = {
   slug: string;
   /** Optional manufacturer-style overview shown under the headline benefit. */
   overview?: string;
+  /** Optional product photo URL; falls back to the icon tile. */
+  image?: string;
   name: string;
   brand: string;
   model: string;

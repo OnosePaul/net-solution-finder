@@ -17,7 +17,14 @@ export const DoorIcon = DoorOpen;
 
 export function DeviceTile({
   product, className, size = "md",
-}: { product: Pick<Product, "icon" | "accent" | "name">; className?: string; size?: "sm" | "md" | "lg" }) {
+}: { product: Pick<Product, "icon" | "accent" | "name"> & { image?: string }; className?: string; size?: "sm" | "md" | "lg" }) {
+  if (product.image) {
+    return (
+      <div className={cn("flex items-center justify-center overflow-hidden rounded-lg bg-card p-3", className)}>
+        <img src={product.image} alt={product.name} loading="lazy" className="max-h-full max-w-full object-contain" />
+      </div>
+    );
+  }
   const Icon = icons[product.icon];
   const tile = product.accent === 1 ? "tile-1" : product.accent === 2 ? "tile-2" : "tile-3";
   return (
