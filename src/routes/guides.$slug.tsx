@@ -9,7 +9,7 @@ import { trackEvent } from "@/lib/analytics";
 import { useEffect } from "react";
 
 export const Route = createFileRoute("/guides/$slug")({
-  validateSearch: (s: Record<string, unknown>) => ({ draft: s.draft === "1" || s.draft === 1 ? 1 : undefined }),
+  validateSearch: (s: Record<string, unknown>): { draft?: 1 } => (s["draft"] === "1" || s["draft"] === 1 ? { draft: 1 } : {}),
   loaderDeps: ({ search }) => ({ draft: search.draft }),
   loader: ({ params, deps }) => {
     const legacy = guideBySlug(params.slug);
