@@ -80,6 +80,7 @@ export const solutions: Solution[] = [
     review: { by: "Onose Paul, Project Manager", on: "2026-10-19", sources: [
       { label: "Starlink support: ethernet connections and adapters", url: "https://www.starlink.com/support" },
       { label: "Starlink specifications by kit", url: "https://www.starlink.com/specifications" },
+      { label: "Starlink Mini installation guide (ethernet port)", url: "https://starlink.com/public-files/installation_guide_mini_kit.pdf" },
     ] } },
   { slug: "portable-internet", group: "Home", title: "Portable internet",
     problem: "You need internet while travelling, at events or moving between sites.",
