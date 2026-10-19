@@ -1,5 +1,5 @@
 import type { IconKey, Product, ProductLabel } from "./catalog";
-import { networkingRows } from "./networking-catalogue";
+import { networkingRows, type NetworkingRow } from "./networking-catalogue";
 import { businessRows } from "./business-catalogue";
 import { businessImages } from "./business-images";
 
@@ -52,6 +52,13 @@ const tpl: Record<string, T> = {
   "ups-systems": { icon: "battery", kind: "UPS / UPS battery", tags: ["ups", "backup", "power"], benefit: "Battery backup that keeps network and office equipment running through short outages.", problem: "Power cuts reboot your router, switches and computers.", who: "Offices, server rooms and home offices.", best: ["Routers, switches, PCs and servers"], notFor: ["Long outages on their own — pair with an inverter or generator", "ACs and pumps"], before: ["Runtime depends on the load — ask us to size it.", "Replacement batteries only fit the UPS models listed by the manufacturer."], install: "optional" },
   "surge-protection": { icon: "power", kind: "surge protector / power strip", tags: ["surge", "power", "extension"], benefit: "Protects equipment from spikes and adds outlets where you need them.", problem: "Power surges damage routers, PCs and TVs.", who: "Homes, offices and server rooms.", best: ["Desks and media points"], notFor: ["Replacing a UPS — it gives no backup power"], before: ["Check plug type and total load against the rating.", "A surge protector does not protect against long outages."], install: "not needed" },
   "network-monitoring": { icon: "monitor", kind: "monitoring accessory", tags: ["monitoring", "ups"], benefit: "Remote monitoring for UPS or network equipment.", problem: "You can't see equipment status remotely.", who: "IT teams.", best: ["Server rooms"], notFor: ["Home use"], before: ["Check compatibility with your UPS model."], install: "recommended", labels: ["Supports remote monitoring"] },
+  "wifi-adapters": { icon: "wifi", kind: "USB WiFi adapter", tags: ["wifi", "usb", "adapter"], benefit: "Adds wireless networking to a compatible computer.", problem: "Your computer needs a compatible wireless connection.", who: "Home and office computer users.", best: ["Compatible laptops and desktops"], notFor: ["Standalone internet access without a router"], before: ["Check operating-system drivers, USB compatibility and supported wireless bands."], install: "not needed" },
+  "wifi-cameras": { icon: "camera", kind: "connected security camera", tags: ["wifi", "camera", "security"], benefit: "Connected camera for viewing supported areas through a compatible app.", problem: "You need to check activity at your property.", who: "Homes and small businesses.", best: ["Authorised property monitoring"], notFor: ["Sites without the required network or power"], before: ["Confirm WiFi bands, power requirements, app support and whether cloud recording needs a paid subscription.", "Image detail depends on distance and lighting; comply with privacy and surveillance laws."], install: "recommended" },
+  "video-doorbells": { icon: "doorbell", kind: "video doorbell", tags: ["doorbell", "security"], benefit: "View and speak to visitors using a compatible app and network.", problem: "You need to identify visitors before opening the door.", who: "Homes and reception areas.", best: ["Entrance monitoring"], notFor: ["Use without supported WiFi and power"], before: ["Confirm battery or wired power, chime compatibility and subscription costs.", "Follow applicable privacy and surveillance laws."], install: "recommended" },
+  "door-sensors": { icon: "sensor", kind: "door/window sensor", tags: ["sensor", "security", "zigbee"], benefit: "Reports opening and closing through a compatible smart-home hub.", problem: "You need notifications when a monitored entry opens.", who: "Homes and offices.", best: ["Compatible smart-home systems"], notFor: ["Standalone alarm use without a compatible hub"], before: ["Confirm the required Zigbee hub, app support and battery type."], install: "optional" },
+  "motion-sensors": { icon: "sensor", kind: "motion sensor", tags: ["sensor", "security", "zigbee"], benefit: "Detects movement through a compatible smart-home system.", problem: "You need movement notifications in a monitored area.", who: "Homes and offices.", best: ["Compatible smart-home systems"], notFor: ["Standalone alarm use without a compatible hub"], before: ["Confirm hub compatibility, detection range, placement and battery type."], install: "optional" },
+  "security-accessories": { icon: "sensor", kind: "security accessory", tags: ["security", "accessory"], benefit: "Accessory for a matching security device.", problem: "An existing security device needs a compatible accessory.", who: "Owners of compatible security systems.", best: ["Matching manufacturer devices"], notFor: ["Use as a standalone camera or alarm"], before: ["Confirm the exact supported device generation; batteries and chimes are not cameras."], install: "optional" },
+  "servers": { icon: "rack", kind: "enterprise server", tags: ["server", "enterprise", "infrastructure"], benefit: "Server hardware for configured business workloads.", problem: "Your business needs a centrally managed computing platform.", who: "IT teams and enterprise projects.", best: ["Approved business workloads"], notFor: ["Unplanned deployment without an IT administrator"], before: ["Confirm processor, memory, drive bays, included disks, operating-system licensing, rails and power redundancy.", "Final configuration and support are confirmed through a structured quotation."], install: "required", labels: ["Enterprise-grade"] },
 };
 
 const PRO = new Set(["Cisco", "Fortinet", "Sophos", "WatchGuard", "SonicWall", "Extreme Networks", "Crestron", "Juniper", "HPE Aruba", "Zyxel", "DrayTek", "Teltonika", "Synology", "QNAP", "MikroTik", "Ubiquiti", "RF Elements"]);
@@ -101,7 +108,7 @@ function specsFromName(name: string) {
 
 const firstSentence = (t: string) => { const m = t.match(/^(.{40,220}?[.!?])\s/); return m ? m[1]! : t.length <= 220 ? t : `${t.slice(0, 217).replace(/\s\S*$/, "")}…`; };
 
-export const networkingProducts: Product[] = [...networkingRows, ...businessRows].map(([brand, slug, name, model, category, price, quote, overview]) => {
+export function buildNetworkingProduct([brand, slug, name, model, category, price, quote, overview]: NetworkingRow): Product {
   const t = brand === "RF Elements" ? (/Adapt/i.test(name) ? RF_ADAPTER : RF_ANTENNA) : (tpl[category] ?? tpl["network-accessories"]!);
   const pro = PRO.has(brand) || price > 400000;
   const labels: ProductLabel[] = [...(t.labels ?? [])];
@@ -140,4 +147,6 @@ export const networkingProducts: Product[] = [...networkingRows, ...businessRows
     inBox: ["Unit", "Accessories as supplied by the manufacturer"], alternatives: [], faqs, relatedGuides: [],
     tags: [...t.tags, brand.toLowerCase(), pro ? "business" : "home"], icon: t.icon, accent: pro ? 2 : 1,
   };
-});
+}
+
+export const networkingProducts: Product[] = [...networkingRows, ...businessRows].map(buildNetworkingProduct);

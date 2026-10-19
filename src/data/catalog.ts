@@ -9,6 +9,8 @@ import { powerProducts } from "./products-power";
 import { radioProducts } from "./products-radio";
 import { reviewedPriceBySlug } from "./price-review";
 import { businessImages } from "./business-images";
+import { octoberImages } from "./october-images";
+import { octoberProducts } from "./products-october";
 
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
@@ -233,6 +235,7 @@ export const categories: Category[] = [
   c("network-accessories", "Network & AV Accessories", "networking", "business", "basic", "KVM, HDMI switchers and installation parts"),
   c("vpn-routers", "VPN Routers", "networking", "business", "enterprise", "Secure links between branches"),
   c("network-monitoring", "Network Monitoring", "networking", "business", "enterprise", "See uptime and usage across sites"),
+  c("servers", "Servers & Enterprise Infrastructure", "networking", "business", "enterprise", "Configured server hardware for approved business workloads"),
   c("outdoor-wireless", "Outdoor Wireless", "networking", "business", "enterprise", "Outdoor APs, CPE and point-to-point links", "/outdoor-access-points"),
   c("network-antennas", "Network Antennas", "networking", "home", "router", "WiFi and 4G/5G antennas for better signal"),
   // fibre & cabling
@@ -367,8 +370,9 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .concat(securityProducts)
   .concat(powerProducts)
   .concat(radioProducts)
+  .concat(octoberProducts)
   .filter((p) => !duplicateSlugs.has(p.slug))
-  .map((p): Product => { const image = businessImages[p.slug]; return image ? { ...p, image } : p; })
+  .map((p): Product => { const image = businessImages[p.slug] ?? p.image ?? octoberImages[p.slug]; return image ? { ...p, image } : p; })
   .map((p): Product => {
     const reviewed = reviewedPriceBySlug[p.slug];
     const withAnswers = suppliedAccessPointSlugs.has(p.slug) && p.faqs.length === 0

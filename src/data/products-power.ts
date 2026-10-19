@@ -1,5 +1,6 @@
 import type { IconKey, Product, ProductLabel } from "./catalog";
 import { powerRows } from "./power-catalogue";
+import type { NetworkingRow } from "./networking-catalogue";
 
 const DELIVERY = "Delivery timing and supplier availability are confirmed on WhatsApp before payment.";
 const CONFIRM = "Exact model version, included accessories, warranty and current availability are confirmed before payment.";
@@ -227,7 +228,7 @@ const specsFromName = (name: string) => {
   return specs;
 };
 
-export const powerProducts: Product[] = powerRows.map(([brand, slug, name, model, category, price, quote]) => {
+export function buildPowerProduct([brand, slug, name, model, category, price, quote]: NetworkingRow): Product {
   const t = templates[category] ?? templates["network-accessories"];
   if (!t) throw new Error(`Missing power template for ${category}`);
   const labels: ProductLabel[] = [...(t.labels ?? [])];
@@ -260,4 +261,6 @@ export const powerProducts: Product[] = powerRows.map(([brand, slug, name, model
     relatedGuides: [], tags: [...t.tags, price > 500000 || quote ? "business" : "home"], icon: t.icon,
     accent: quote || price > 500000 ? 2 : 1,
   };
-});
+}
+
+export const powerProducts: Product[] = powerRows.map(buildPowerProduct);
