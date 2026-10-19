@@ -46,7 +46,7 @@ export const solutions: Solution[] = [
     limits: ["Concrete slabs reduce wireless mesh performance; cable between nodes where possible", "Each wireless mesh hop reduces speed for devices beyond it", "Coverage cannot be confirmed without knowing the floor plan and wall types"],
     categories: ["mesh-wifi", "wifi-extenders"], faqs: [
       f("Can an extender work instead?", "Sometimes, if placed at the top of the stairs, but an extender roughly halves speed for devices connected to it. Mesh is usually more reliable across two floors."),
-      f("Wired or wireless backhaul between floors?", "Wired (ethernet between the downstairs router and the upstairs node) gives full speed upstairs. Wireless backhaul works if the upstairs node can see the router through the stairwell, but expect lower speed through concrete slabs."),
+      f("Wired or wireless backhaul between floors?", "Wired (ethernet between the downstairs router and the upstairs node) usually gives the most consistent speed upstairs, limited by your internet plan and the equipment on each end. Wireless backhaul works if the upstairs node can see the router through the stairwell, but expect lower speed through concrete slabs."),
       f("Where should the upstairs node go?", "Place it within one or two rooms of the stairwell, raised off the floor and away from metal. If the upstairs signal is weak, move it closer to the stairs or run a cable."),
       f("How many nodes does a duplex need?", "Usually one per floor, plus a third for a large wing or an outdoor area. We confirm the count from a floor plan or site visit."),
     ],
