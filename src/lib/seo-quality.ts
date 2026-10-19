@@ -65,6 +65,15 @@ export function productStructuredData(p: Product, price: number, category: strin
     returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/FreeReturn',
     merchantReturnLink: 'https://wifistore.ng/refund-policy',
   };
+  const ship = (days: [number, number], region?: string) => ({
+    '@type': 'OfferShippingDetails',
+    shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'NG', ...(region ? { addressRegion: region } : {}) },
+    deliveryTime: { '@type': 'ShippingDeliveryTime',
+      handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+      transitTime: { '@type': 'QuantitativeValue', minValue: days[0], maxValue: days[1], unitCode: 'DAY' } },
+  });
+  // Lagos 1-2 working days; rest of Nigeria 3-5 working days. Fee confirmed on WhatsApp.
+  const shippingDetails = [ship([1, 2], 'LA'), ship([3, 5])];
   return {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, model: p.model, sku: p.sku,
     brand: { '@type': 'Brand', name: p.brand }, description: p.benefit, category, url,
