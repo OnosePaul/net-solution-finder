@@ -368,7 +368,7 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .concat(powerProducts)
   .concat(radioProducts)
   .filter((p) => !duplicateSlugs.has(p.slug))
-  .map((p): Product => (businessImages[p.slug] ? { ...p, image: businessImages[p.slug] } : p))
+  .map((p): Product => { const image = businessImages[p.slug]; return image ? { ...p, image } : p; })
   .map((p): Product => {
     const reviewed = reviewedPriceBySlug[p.slug];
     const withAnswers = suppliedAccessPointSlugs.has(p.slug) && p.faqs.length === 0
