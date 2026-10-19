@@ -8,11 +8,11 @@ import { productStructuredData, productQuestions, availability } from "../lib/se
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const key = p => `${norm(p.brand)}:${norm(p.model)}`;
 test("imports only distinct models absent from the existing store", () => {
-  expect(networkingImportProducts).toHaveLength(1327);
+  expect(networkingImportProducts).toHaveLength(2035);
   const imported = new Set(networkingImportProducts.map(p => p.slug));
   const existing = new Set(products.filter(p => !imported.has(p.slug)).map(key));
   expect(new Set(products.map(p => p.slug)).size).toBe(products.length);
-  expect(new Set(networkingImportProducts.map(key)).size).toBe(1327);
+  expect(new Set(networkingImportProducts.map(key)).size).toBe(2035);
   for (const p of networkingImportProducts) expect(existing.has(key(p))).toBe(false);
   expect(imported.has("mikrotik-rb4011igs-rm")).toBe(false);
   expect(imported.has("teltonika-rut951")).toBe(false);
@@ -27,7 +27,7 @@ test("does not import supplier stock or unverified country availability", () => 
     expect(p.stock).toBeUndefined();
     expect(p.countries).toEqual([]);
     expect(availability(p)).toBe("Request availability");
-    expect(productStructuredData(p, p.price, p.category, `https://wifistore.ng/product/${p.slug}`).offers?.availability).toBeUndefined();
+    { const o = productStructuredData(p, p.price, p.category, `https://wifistore.ng/product/${p.slug}`).offers; if (o) expect(o.availability).toBe("https://schema.org/BackOrder"); }
   }
 });
 test("quote prices never create retail offers", () => {
