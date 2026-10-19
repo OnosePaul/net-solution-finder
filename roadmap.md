@@ -1,5 +1,9 @@
 # Roadmap
 
+- [ ] Import uploaded networking products without existing-model duplicates
+- [ ] Add supplied prices, optimized photos and cautious product-specific buying answers
+- [ ] Validate catalogue integrity, sample pages and sitemap coverage
+
 - [x] Align store search addresses and all 2,552 sitemap entries with user-selected wifistore.ng; tests and server-rendered checks passed
 - [ ] Publish corrected wifistore.ng search addresses — awaiting publication of the domain correction
 
