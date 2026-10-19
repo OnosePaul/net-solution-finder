@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-export const SITE_URL = "https://net-solution-finder.lovable.app";
+export const SITE_URL = "https://wifistore.ng";
 
 export function Crumbs({ items }: { items: { label: string; to?: string }[] }) {
   return (

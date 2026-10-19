@@ -8,6 +8,7 @@ import { solutions } from '@/data/solutions';
 import { industryPages } from '@/data/industries';
 import { publicationIssues } from '@/lib/seo-quality';
 import { historicalSitemapDates } from '@/data/sitemap-dates';
+import { SITE_URL } from '@/components/page-bits';
 
 export const Route = createFileRoute('/sitemap.xml')({ server: { handlers: { GET: async () => {
   const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
@@ -29,6 +30,6 @@ export const Route = createFileRoute('/sitemap.xml')({ server: { handlers: { GET
   (pages.data ?? []).filter(p => !publicationIssues(p, products).length && !p.product_slugs.some(slug => hidden.has(slug))).forEach(p => add(`/${p.kind === 'comparison' ? 'compare' : 'collections'}/${p.slug}`, p.updated_at.slice(0,10)));
   (articles.data ?? []).forEach(a => add(`/articles/${a.slug}`, a.published_at?.slice(0,10) ?? null));
   const escape = (s: string) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...paths].map(([path,lastmod]) => `<url><loc>${escape(`https://net-solution-finder.lovable.app${path}`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`).join('')}</urlset>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...paths].map(([path,lastmod]) => `<url><loc>${escape(`${SITE_URL}${path}`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`).join('')}</urlset>`;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
 } } } });
