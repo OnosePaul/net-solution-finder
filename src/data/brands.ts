@@ -410,7 +410,7 @@ for (const name of solarBrandNames) {
   const prices = rows.map((r) => r[5]);
   const lo = Math.min(...prices).toLocaleString("en-NG"), hi = Math.max(...prices).toLocaleString("en-NG");
   const list = cats.map((c) => solarCatNames[c] ?? c);
-  const listText = list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0];
+  const listText: string = list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : (list[0] ?? "solar products");
   const lighting = cats.every((c) => c === "solar-floodlights");
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   brands.push(b({
