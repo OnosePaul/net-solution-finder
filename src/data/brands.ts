@@ -468,6 +468,6 @@ for (const name of [...new Set(cctvAll.map((r) => r[0]))].filter((n) => n !== "G
     customers: net ? ["Installers", "Offices", "Homes"] : ["Homes", "Shops", "Sites and estates"],
     categories: cats, warranty: STD_WARRANTY,
     installation: net ? "Optional — our team can install and terminate." : "Recommended — positioning and app setup by a CCTV technician.",
-    solutions: net ? ["office-network"] : solar ? ["solar-cctv"] : ["home-cctv"],
+    solutions: net ? ["office-network"] : solar ? ["solar-cctv"] : ["office-cctv"],
   }));
 }
