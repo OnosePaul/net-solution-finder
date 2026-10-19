@@ -70,6 +70,7 @@ function Page() {
 
       <h2 className="mt-12 font-display text-2xl font-bold">FAQs</h2>
       <dl className="mt-4 space-y-4">{s.faqs.map((f) => <div key={f.q}><dt className="font-semibold"><CheckCircle2 className="mr-1 inline size-4" />{f.q}</dt><dd className="mt-1 text-sm text-muted-foreground">{f.a}</dd></div>)}</dl>
+      {s.review && <div className="mt-8 rounded-lg border bg-card p-4 text-sm"><h2 className="font-display font-semibold">Sources and review</h2><p className="mt-1 text-muted-foreground">Technically reviewed by {s.review.by} on {s.review.on}.</p><ul className="mt-2 list-disc pl-5">{s.review.sources.map((x) => <li key={x.url}><a href={x.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">{x.label}</a></li>)}</ul></div>}
 
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         <div><h3 className="eyebrow text-muted-foreground">Related categories</h3><ul className="mt-2 space-y-1 text-sm">{s.categories.map((c) => <li key={c}><a className="underline" href={`/${c}`}>{categoryBySlug(c)?.name ?? c}</a></li>)}</ul></div>

@@ -164,12 +164,7 @@ function ProductPage() {
 
           <Section title="Coverage, users and compatibility">
             <dl className="grid gap-3 sm:grid-cols-2">
-              <Fact k="Realistic users" v={p.users} />
-              <Fact k="Expected coverage" v={p.coverage} />
-              <Fact k="Supported networks / systems" v={p.supportedNetworks.join(", ") || "—"} />
-              <Fact k="Works with" v={p.compatibleWith.join(", ") || "—"} />
-              <Fact k="Power input" v={p.voltage} />
-              <Fact k="Power backup" v={p.powerBackup} />
+              {([["Realistic users", p.users], ["Expected coverage", p.coverage], ["Supported networks / systems", p.supportedNetworks.join(", ")], ["Works with", p.compatibleWith.join(", ")], ["Power input", p.voltage], ["Power backup", p.powerBackup]] as const).filter(([, v]) => v && v.trim() && v.trim() !== "—").map(([k, v]) => <Fact key={k} k={k} v={v} />)}
             </dl>
             <p className="mt-3 text-xs text-muted-foreground">Speeds and ranges are estimates. Your internet provider's signal, walls, interference and installation all affect real results.</p>
           </Section>
@@ -193,6 +188,7 @@ function ProductPage() {
 
           <Section title="What is included">
             <ul className="list-disc pl-5 text-sm">{p.inBox.map((i) => <li key={i}>{i}</li>)}</ul>
+            {p.inBox.some((i) => /where supplied|as supplied|^Unit$/.test(i)) && <p className="mt-2 text-xs text-muted-foreground">Box contents vary by hardware revision and region. Ask us to confirm the exact contents for this model before payment.</p>}
           </Section>
 
           <Section title="Installation">
