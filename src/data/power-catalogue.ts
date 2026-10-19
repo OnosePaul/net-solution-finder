@@ -84,7 +84,6 @@ export const powerRows: PowerRow[] = [
   ["SkyRC", "skyrc-t200-dual-balance-charger-ac100-240v-dc-11-18v", "SKYRC T200 Dual Balance Charger AC100-240V/DC 11-18V", "AC100-240V/DC", "power-supplies", 224500, 0],
   ["ClearOne", "clearone-ceiling-mic-array-analog-x-junction-box", "ClearOne Ceiling Mic Array Analog X Junction Box", "Ceiling Mic Array Analog X Junction Box", "network-accessories", 0, 1],
   ["ClearOne", "clearone-poe-power-supply-and-cables-kit-for-beamforming-microphone-array", "ClearOne PoE Power Supply and Cables Kit for Beamforming Microphone Array", "PoE Power Supply and Cables Kit for Beamforming Microphone A", "power-supplies", 316500, 0],
-  ["ClearOne", "clearone-poe-power-supply-kit-for-beamforming-microphone-array-and-audio-peripherals", "ClearOne PoE Power Supply Kit for Beamforming Microphone Array and Audio Peripherals", "PoE Power Supply Kit for Beamforming Microphone Array and Au", "power-supplies", 316500, 0],
   ["Shure", "shure-mxc-acc-hd15-adapter", "Shure MXC-ACC-HD15 Adapter", "MXC-ACC-HD15", "network-accessories", 144000, 0],
   ["Cisco", "cisco-multi-connector-presentation-cable", "Cisco Multi-Connector Presentation Cable", "Multi-Connector Presentation Cable", "power-cables", 1000500, 0],
   ["ClearOne", "clearone-max-power-supply", "ClearOne Max Power Supply", "Max Power Supply", "power-supplies", 39500, 0],
