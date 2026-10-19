@@ -40,6 +40,11 @@ export function availability(p: Product, e?: Evidence | null, country = 'NG') {
 export function productQuestions(p: Product, price: number, e?: Evidence | null) {
   const commercial = /how much|price|cost|deliver|stock|available|buy.*nigeria/i;
   const technical = p.faqs.filter(f => !commercial.test(f.q));
+  if (!technical.length && p.icon === 'camera') technical.push(
+    { q: `What do I need to record footage from ${p.name}?`, a: `Check the "Before you buy" notes: ${p.beforeYouBuy.join(' ')} Match the recorder or storage to the camera system, and size the hard drive to the number of cameras and days of recording you need.` },
+    { q: `Does ${p.name} work during power cuts?`, a: 'Only if the camera, recorder, PoE switch and router are on backup power such as a UPS or inverter. Recording stops when any of them loses power.' },
+    { q: `Can I view ${p.name} remotely?`, a: 'Remote viewing needs working internet at the site and the camera added to its compatible app or recorder. Local recording does not depend on the internet.' },
+  );
   return [
     { q: `How much is ${p.name} in Nigeria?`, a: p.quoteOnly || price <= 0 ? 'Request a quotation for this exact model. Price, availability, warranty and delivery are confirmed on WhatsApp before payment.' : `The listed price for ${p.name} is ₦${price.toLocaleString('en-NG')}. Confirm availability, delivery and the final price before payment.` },
     ...(verifiedEvidence(e) && e?.primary_question && e.short_answer ? [{ q: e.primary_question, a: `${e.short_answer} ${e.conditions}` }] : []),

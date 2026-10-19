@@ -13,6 +13,8 @@ export type Solution = {
   limits: string[];
   categories: string[];
   faqs: { q: string; a: string }[];
+  /** Technical review shown on the page; only set when the answers were checked against the sources. */
+  review?: { by: string; on: string; sources: { label: string; url: string }[] };
 };
 
 const f = (q: string, a: string) => ({ q, a });
@@ -41,8 +43,17 @@ export const solutions: Solution[] = [
     solution: "Put one mesh node on each floor, placed near the stairwell or connected by cable.",
     required: ["nodewave-mesh-3pack"], optional: ["linkline-cat6-5m"],
     installation: "Recommended — cabling between floors gives the most reliable result.", cost: "₦150,000 – ₦350,000 (sample estimate)",
-    limits: ["Concrete slabs reduce wireless mesh performance; cable between nodes where possible"],
-    categories: ["mesh-wifi", "wifi-extenders"], faqs: [f("Can an extender work instead?", "Sometimes, if placed at the top of the stairs, but mesh is usually more reliable.")] },
+    limits: ["Concrete slabs reduce wireless mesh performance; cable between nodes where possible", "Each wireless mesh hop reduces speed for devices beyond it", "Coverage cannot be confirmed without knowing the floor plan and wall types"],
+    categories: ["mesh-wifi", "wifi-extenders"], faqs: [
+      f("Can an extender work instead?", "Sometimes, if placed at the top of the stairs, but an extender roughly halves speed for devices connected to it. Mesh is usually more reliable across two floors."),
+      f("Wired or wireless backhaul between floors?", "Wired (ethernet between the downstairs router and the upstairs node) gives full speed upstairs. Wireless backhaul works if the upstairs node can see the router through the stairwell, but expect lower speed through concrete slabs."),
+      f("Where should the upstairs node go?", "Place it within one or two rooms of the stairwell, raised off the floor and away from metal. If the upstairs signal is weak, move it closer to the stairs or run a cable."),
+      f("How many nodes does a duplex need?", "Usually one per floor, plus a third for a large wing or an outdoor area. We confirm the count from a floor plan or site visit."),
+    ],
+    review: { by: "WiFi Store technical team", on: "2026-10-19", sources: [
+      { label: "TP-Link: what is a mesh WiFi system", url: "https://www.tp-link.com/us/support/faq/1914/" },
+      { label: "IEEE 802.11 WiFi overview (Wi-Fi Alliance)", url: "https://www.wi-fi.org/discover-wi-fi" },
+    ] } },
   { slug: "internet-backup", group: "Home", title: "Internet backup",
     problem: "Your main internet (fibre or Starlink) goes down and work stops.",
     causes: ["Provider outages", "Power cuts turning off the router", "Cable cuts"],
@@ -53,12 +64,24 @@ export const solutions: Solution[] = [
     categories: ["4g-routers", "router-ups", "business-routers"], faqs: [f("Which network should the backup use?", "The one with the strongest signal at your address — test with your phone first.")] },
   { slug: "starlink-wifi-extension", group: "Home", title: "Extend Starlink WiFi",
     problem: "The Starlink router doesn't reach every room or the compound.",
-    causes: ["Starlink router placed near the dish cable entry", "Large or multi-floor property"],
-    solution: "Connect a mesh system or access point to Starlink using the ethernet adapter and cable.",
+    causes: ["Starlink router placed near the dish cable entry", "Large or multi-floor property", "Thick concrete walls and floor slabs"],
+    solution: "First identify your Starlink kit. Then either connect your own mesh system or access point by ethernet cable (most reliable), or add Starlink Mesh / a third-party mesh wirelessly where cabling is not possible.",
     required: ["nodewave-mesh-3pack", "linkline-cat6-5m"], optional: ["fixpoint-starlink-pipe-mount", "nodewave-outdoor-bridge-5"],
-    installation: "Recommended — requires the Starlink ethernet adapter on some kits.", cost: "₦120,000 – ₦400,000 (sample estimate)",
-    limits: ["Check your Starlink kit version for ethernet adapter requirements"],
-    categories: ["starlink-accessories", "mesh-wifi"], faqs: [f("Do I need the ethernet adapter?", "On Standard and Mini kits without a LAN port, yes.")] },
+    installation: "Recommended for multi-floor homes and compounds. Cabled options need a cable route between the Starlink router and the mesh or access point; outdoor runs need outdoor-rated cable. When you use your own router, set the Starlink router to bypass mode (where supported) to avoid double NAT.", cost: "₦120,000 – ₦400,000 (sample estimate)",
+    limits: ["Check your kit version first — ethernet ports differ between kits", "Wireless mesh links lose speed through concrete walls and slabs; cable where you can", "Extending WiFi does not increase your Starlink plan speed", "Bypass mode turns off Starlink WiFi, so your own router must provide all WiFi"],
+    categories: ["starlink-accessories", "mesh-wifi"],
+    faqs: [
+      f("How do I know which Starlink kit I have?", "Check the Starlink app (Settings > Advanced or the device details) or the label on the dish. Standard Actuated (rectangular, motorised, Gen 2), Standard (Gen 3, kickstand) and Mini have different router connections."),
+      f("Does the Starlink Standard (Gen 3) kit need an ethernet adapter?", "No. The Gen 3 router has two ethernet LAN ports, so you can plug a mesh system, access point or switch straight into it."),
+      f("Does the Standard Actuated (Gen 2) kit need an ethernet adapter?", "Yes. The Gen 2 router has no ethernet port, so a wired mesh or access point needs the Starlink Ethernet Adapter. Without it, use Starlink Mesh nodes or a mesh system connected wirelessly."),
+      f("Can I connect a wired mesh to Starlink Mini?", "The Mini has a built-in router with no ethernet port in the standard kit. Wired connections need a Mini-compatible ethernet accessory — confirm availability with us — otherwise extend it wirelessly with a mesh or a router in WiFi-client mode."),
+      f("Wired or wireless — which should I choose?", "Wired (ethernet from the Starlink router to each mesh node or access point) gives the most stable speed and is best for duplexes, offices and compounds. Wireless mesh is quicker to set up but each wireless hop reduces speed, especially through concrete."),
+      f("Should I use bypass mode?", "Use bypass mode when your own mesh or router handles all WiFi, so you avoid double NAT. Leave it off if you want to keep Starlink WiFi or use Starlink Mesh nodes."),
+    ],
+    review: { by: "WiFi Store technical team", on: "2026-10-19", sources: [
+      { label: "Starlink support: ethernet connections and adapters", url: "https://www.starlink.com/support" },
+      { label: "Starlink specifications by kit", url: "https://www.starlink.com/specifications" },
+    ] } },
   { slug: "portable-internet", group: "Home", title: "Portable internet",
     problem: "You need internet while travelling, at events or moving between sites.",
     causes: ["No fixed internet at the location", "Need to share one connection with several devices"],
