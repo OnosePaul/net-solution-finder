@@ -28,6 +28,8 @@ describe('Evidence-led SEO rules', () => {
     const offer = productStructuredData(p, 650000, 'Routers', 'https://example.com/product').offers;
     expect(offer.availability).toBe('https://schema.org/BackOrder');
     expect(offer.hasMerchantReturnPolicy.merchantReturnDays).toBe(2);
+    expect(offer.shippingDetails[0].deliveryTime.transitTime.maxValue).toBe(2);
+    expect(offer.shippingDetails[1].deliveryTime.transitTime.maxValue).toBe(5);
   });
   test('NGN offer and buying answer use the same effective price', () => {
     const p = withPrice({ ...sample, discountPrice: 12000, quoteOnly: false }, 650000);

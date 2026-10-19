@@ -80,6 +80,6 @@ export function productStructuredData(p: Product, price: number, category: strin
     ...(p.image?.startsWith('https://') ? { image: [p.image] } : {}),
     ...(verifiedEvidence(e) && e?.mpn ? { mpn: e.mpn } : {}),
     ...(verifiedEvidence(e) && e?.gtin && /^(\d{8}|\d{12}|\d{13}|\d{14})$/.test(e.gtin) ? { gtin: e.gtin } : {}),
-    ...(!p.quoteOnly && price > 0 ? { offers: { '@type': 'Offer', priceCurrency: 'NGN', price, url, seller: { '@type': 'Organization', name: 'WiFi Store' }, availability: schemaStatus, hasMerchantReturnPolicy: returnPolicy } } : {}),
+    ...(!p.quoteOnly && price > 0 ? { offers: { '@type': 'Offer', priceCurrency: 'NGN', price, url, seller: { '@type': 'Organization', name: 'WiFi Store' }, availability: schemaStatus, hasMerchantReturnPolicy: returnPolicy, shippingDetails } } : {}),
   };
 }
