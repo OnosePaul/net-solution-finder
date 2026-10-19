@@ -6,6 +6,9 @@ const AUTHOR = "WiFi Store editorial team";
 const NCC = { label: "Nigerian Communications Commission: consumer information", url: "https://ncc.gov.ng/" };
 const SPEED = { label: "WiFi Store speed test (fast.wifistore.ng)", url: "https://fast.wifistore.ng/" };
 const STARLINK_SPECS = { label: "Starlink specifications (by kit)", url: "https://www.starlink.com/specifications" };
+const STARLINK_STD_SHEET = { label: "Starlink Standard kit specification sheet (average 75–100 W)", url: "https://starlink.com/public-files/specification_sheet_standard.pdf" };
+const STARLINK_MINI_SHEET = { label: "Starlink Mini specification sheet (average 25–40 W; 12–48 V, 60 W input)", url: "https://starlink.com/public-files/specification_sheet_mini.pdf" };
+const UI_G5_BULLET = { label: "Ubiquiti G5 Bullet tech specs (4 W maximum, PoE)", url: "https://techspecs.ui.com/unifi/physical-security/uvc-g5-bullet" };
 const DECO = { label: "TP-Link Deco mesh WiFi: system overview", url: "https://www.tp-link.com/en/deco-mesh-wifi/" };
 const UI_HELP = { label: "Ubiquiti Help Center: UniFi WiFi and Protect", url: "https://help.ui.com/" };
 const NDPC = { label: "Nigeria Data Protection Commission", url: "https://ndpc.gov.ng/" };
@@ -162,13 +165,14 @@ export const upgradedGuides: GuideDoc[] = [
     h1: "Solar and backup power for CCTV",
     answer: "Add up the power of every camera, the recorder and (for remote viewing) the router and switch. Multiply by the hours of backup you need, then allow extra for battery depth of discharge and inverter losses. This gives an estimate only: actual runtime depends on equipment, battery condition and sunlight, so a site survey confirms the final design.",
     table: { caption: "Typical CCTV power draw (estimates — check each datasheet)", head: ["Device", "Typical draw", "Notes"], rows: [
-      ["IP camera", "4–10 W each", "More with infrared on at night"],
-      ["NVR with 1 hard drive", "15–40 W", "Rises with PoE cameras attached"],
-      ["Router", "8–15 W", "Needed for remote viewing"],
-      ["PoE switch", "5–15 W plus camera load", "If cameras are not powered by the NVR"],
+      ["Ubiquiti G5 Bullet (manufacturer figure)", "4 W maximum", "Powered by PoE; verified on Ubiquiti's spec page, 19 Oct 2026"],
+      ["Other IP cameras (estimate)", "4–10 W each", "Use the maximum figure on that model's datasheet; more with infrared on at night"],
+      ["NVR with 1 hard drive (estimate)", "15–40 W", "Plus the PoE load of attached cameras; check the recorder datasheet"],
+      ["Router (estimate)", "8–15 W", "Check the adapter rating; needed only for remote viewing"],
+      ["PoE switch (estimate)", "5–15 W plus camera load", "If cameras are not powered by the NVR"],
     ] },
     sections: [
-      { id: "method", h: "How do I calculate backup size?", p: ["Example: 4 cameras × 6 W + 25 W NVR + 10 W router ≈ 59 W. For 8 hours, that is about 470 Wh before losses. Allow for usable battery capacity (often around 80–90% for lithium) and inverter losses, so plan for meaningfully more than the raw figure."] },
+      { id: "method", h: "How do I calculate backup size?", p: ["Use each device's own datasheet figure where we have one — for example four Ubiquiti G5 Bullets draw at most 4 × 4 W = 16 W. Rows marked estimate are typical ranges, not device-specific figures.", "Worked example with estimates: 4 cameras × 6 W + 25 W NVR + 10 W router ≈ 59 W. For 8 hours, that is about 470 Wh before losses. Allow for usable battery capacity (often around 80–90% for lithium) and inverter losses, so plan for meaningfully more than the raw figure."] },
       { id: "options", h: "UPS, inverter or solar?", p: ["A UPS covers short outages. For long outages, an inverter with a lithium battery is more practical. Adding solar panels recharges the battery during the day, but output varies with weather and shading."] },
       { id: "survey", h: "Why is a site survey needed?", p: ["Panel placement, cable runs, existing loads and real equipment draw all change the design. We never guarantee runtime without one."] },
     ],
@@ -182,7 +186,7 @@ export const upgradedGuides: GuideDoc[] = [
       { q: "Is solar alone enough?", a: "Not at night. Solar needs a battery to keep cameras recording after dark." },
       { q: "Should the router be on backup too?", a: "Only if you want remote viewing during outages. Recording continues locally without it as long as the cameras and recorder have power." },
     ],
-    sources: [VICTRON, HIK],
+    sources: [UI_G5_BULLET, VICTRON, HIK],
     related: [{ label: "Solar calculator", to: "/solar-calculator" }, { label: "CCTV backup solution", to: "/solutions/cctv-backup-power" }, { label: "Choosing CCTV cameras", to: "/guides/best-cctv-camera-for-home" }],
     author: AUTHOR, review: REVIEW, published: "2026-09-27", updated: "2026-10-19",
     next: { label: "Request a power survey", message: "Hello WiFi Store, I read \"Solar and backup power for CCTV\" and want a power survey.", enquiry: "cctv-power-survey" },
@@ -193,7 +197,7 @@ export const upgradedGuides: GuideDoc[] = [
     seoTitle: "Choosing an Inverter or Power Station for Starlink | WiFi Store",
     description: "Starlink power draw by kit, power station vs inverter, and how to estimate backup hours — check the official specifications for your kit.",
     h1: "Choosing an inverter or power station for Starlink",
-    answer: "Check your kit's power draw on Starlink's specifications page, add your router or mesh, then multiply by the hours you need. For short outages, a portable power station is plug-and-play. For daily or off-grid use, an inverter with a lithium battery and solar panels is usually better value. Runtime is always an estimate until confirmed on site.",
+    answer: "Starlink's own specification sheets give an average draw of 75–100 W for the Standard kit and 25–40 W for the Mini. Add any extra router or mesh nodes, then multiply by the hours you need. For short outages, a portable power station is plug-and-play. For daily or off-grid use, an inverter with a lithium battery and solar panels is usually better value. Runtime is always an estimate until confirmed on site.",
     table: { caption: "Power station vs inverter system for Starlink", head: ["", "Portable power station", "Inverter + battery (+ solar)"], rows: [
       ["Best for", "Short outages, portable use", "Daily outages, off-grid sites"],
       ["Setup", "Plug in", "Installation needed"],
@@ -201,7 +205,8 @@ export const upgradedGuides: GuideDoc[] = [
       ["Also powers", "Small loads only", "Router, lights, fans, more"],
     ] },
     sections: [
-      { id: "draw", h: "How much power does Starlink use?", p: ["Draw differs by kit and conditions (snow-melt and heavy use increase it). Use the average figure from Starlink's specifications for your kit, then add any router or mesh nodes."] },
+      { id: "draw", h: "How much power does Starlink use?", p: ["Starlink Standard (V4 with Router 3): average 75–100 W, per Starlink's specification sheet; the power supply is rated 100–240 V, 2.5 A. Starlink Mini: average 25–40 W; it accepts 12–48 V DC at 60 W input, or USB-C PD of at least 100 W (20 V/5 A) with Starlink's USB-C cable accessory. Figures verified 19 October 2026.", "Real draw varies with weather, obstructions and use, so plan on the top of the range."] },
+      { id: "example", h: "How long will a 268 Wh power station run Starlink?", p: ["Assume about 85% of the rated capacity is usable after conversion losses: 268 Wh × 0.85 ≈ 228 Wh. Standard kit at 75–100 W: roughly 2.3–3 hours. Mini at 25–40 W: roughly 5.7–9 hours. These are estimates, not guarantees."] },
       { id: "hours", h: "How do I estimate backup hours?", p: ["Divide usable battery watt-hours by your total watts, then reduce for inverter losses. Use the WiFi Store solar calculator for a quick estimate."] },
       { id: "dc", h: "Can I avoid inverter losses?", p: ["Some kits can run from DC with a suitable converter, which can be more efficient. Use only adapters rated for your kit and installed correctly."] },
     ],
@@ -214,9 +219,9 @@ export const upgradedGuides: GuideDoc[] = [
     faqs: [
       { q: "How many hours will it run?", a: "Use the calculator for an estimate; actual runtime depends on battery, sunlight, kit and usage." },
       { q: "Is a modified sine wave inverter OK?", a: "Pure sine wave inverters are the safer choice for networking equipment." },
-      { q: "Will a power station run Starlink Mini longer?", a: "Usually, because the Mini draws less power than the Standard kit. Check the Mini figure on Starlink's specifications page and divide usable capacity by total load." },
+      { q: "Will a power station run Starlink Mini longer?", a: "Yes. Starlink lists the Mini at an average 25–40 W versus 75–100 W for the Standard kit, so the same battery typically lasts about two to three times longer. Divide usable capacity by total load for your estimate." },
     ],
-    sources: [STARLINK_SPECS, VICTRON],
+    sources: [STARLINK_STD_SHEET, STARLINK_MINI_SHEET, STARLINK_SPECS, VICTRON],
     related: [{ label: "Solar for Starlink", to: "/solutions/solar-for-starlink" }, { label: "Solar calculator", to: "/solar-calculator" }, { label: "Starlink vs MTN FibreX vs 5G", to: "/guides/starlink-vs-mtn-fibrex-vs-5g-nigeria" }],
     author: AUTHOR, review: REVIEW, published: "2026-09-27", updated: "2026-10-19",
     next: { label: "Size backup for your Starlink", message: "Hello WiFi Store, I read \"Choosing an inverter or power station for Starlink\" and need help sizing backup.", enquiry: "starlink-power" },

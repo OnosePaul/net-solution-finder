@@ -516,7 +516,7 @@ export const sampleProducts: Product[] = [
     category: "portable-power-stations", price: 289000,
     benefit: "Compact backup for routers, phones and laptops.", problemSolved: "Short outages keep cutting your internet and charging.",
     whoFor: "Students, renters and small offices.", bestFor: ["Router + phones"], notIdealFor: ["Starlink for long periods", "TVs all night"],
-    beforeYouBuy: ["268 Wh runs a 12 W router for many hours but Starlink only ~3 hours."],
+    beforeYouBuy: ["268 Wh runs a 12 W router for many hours, but a Starlink Standard kit (average 75–100 W per Starlink) only about 2–3 hours; a Starlink Mini (25–40 W) about 5–9 hours."],
     users: "—", coverage: "—", installation: "not needed", labels: ["Portable", "Best for students"],
     specs: [{ label: "Capacity", value: "268 Wh LiFePO4" }, { label: "Output", value: "600 W AC" }], alternatives: ["powerpod-station-500"],
     tags: ["portable", "lithium", "router-load"], icon: "power", accent: 3,
