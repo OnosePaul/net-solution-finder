@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-const SITE_URL = "https://wifistore.ng";
-const SHARE_IMAGE = `${SITE_URL}/wifi-store-connectivity-security-power.jpg`;
+export const SITE_URL = "https://net-solution-finder.lovable.app";
 
 export function Crumbs({ items }: { items: { label: string; to?: string }[] }) {
   return (
@@ -30,7 +29,7 @@ export function SectionHead({ eyebrow, title, action }: { eyebrow?: string; titl
   );
 }
 
-export function pageHead(title: string, description: string, path: string, type = "website") {
+export function pageHead(title: string, description: string, path: string, type = "website", image?: string) {
   const url = new URL(path, SITE_URL).href;
   return {
     meta: [
@@ -40,9 +39,8 @@ export function pageHead(title: string, description: string, path: string, type 
       { property: "og:description", content: description },
       { property: "og:type", content: type },
       { property: "og:url", content: url },
-      { property: "og:image", content: SHARE_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: SHARE_IMAGE },
+      ...(image?.startsWith('https://') ? [{ property: 'og:image', content: image }, { name: 'twitter:image', content: image }] : []),
     ],
     links: [{ rel: "canonical", href: url }],
   };
@@ -54,7 +52,7 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
     children: JSON.stringify({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      itemListElement: items.map((i, n) => ({ "@type": "ListItem", position: n + 1, name: i.name, item: i.path })),
+      itemListElement: items.map((i, n) => ({ "@type": "ListItem", position: n + 1, name: i.name, item: new URL(i.path, SITE_URL).href })),
     }),
   };
 }

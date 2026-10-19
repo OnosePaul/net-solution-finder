@@ -9,7 +9,7 @@ import { categories, formatNaira, products, type Product } from "@/data/catalog"
 import { applyOverrides, removeOverride } from "@/lib/overrides";
 
 export const Route = createFileRoute("/admin/products")({
-  head: () => ({ meta: [{ title: "Products & prices | WiFi Store dashboard" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: 'Products & prices | WiFi Store staff' }, { name: 'description', content: 'Manage catalogue price and visibility overrides.' }, { property: 'og:title', content: 'Products & prices | WiFi Store staff' }, { property: 'og:description', content: 'Manage catalogue price and visibility overrides.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }),
   component: ProductsAdmin,
 });
 

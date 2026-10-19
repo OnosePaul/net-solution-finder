@@ -11,10 +11,10 @@
 
 ## Project rules
 
-- Catalogue data lives in `src/data/catalog.ts` (categories, products, search synonyms, filter facets) — single source of truth until a database backs the store.
+- `src/data/catalog.ts` owns categories, products, synonyms and facets; other views draw from this catalogue.
 - Cart state lives in `src/lib/cart.tsx` React context, persisted to localStorage — no backend orders yet.
-- Category pages use SEO slugs at the root via `src/routes/$category.tsx`; filters are component state, not URL params, to avoid thin indexable filter URLs.
-- Store events are logged locally via `src/lib/analytics.ts` so "searches with no results" reporting works before analytics is connected.
+- Category slugs stay at root via `src/routes/$category.tsx`; filters stay local to avoid thin indexable URLs.
+- `src/lib/analytics.ts` keeps local search logs alongside sanitized commercial measurement.
 - Catalogue: categories carry `dept` + `sub` (subgroup) in `src/data/catalog.ts`; products live in `src/data/products.ts`; planned content (solutions, industries, guides, services) in `src/data/site.ts` — keeps SEO slugs flat while grouping navigation.
 - Department safety notices live on the department and render via `SafetyNotices dept=...` — one source for mandatory warnings.
 - Country availability: `src/data/countries.ts` + `useCountry()`; products list verified `countries` and add-to-cart is disabled elsewhere — never show unverified availability.
@@ -32,3 +32,8 @@
 - Dashboard articles live in the `articles` table and publish at `/articles/$slug` (public server fn with publishable client); staff roles are granted by email through `set_staff_role()` (admin only).
 - Business-networking price-list rows live in `src/data/business-catalogue.ts` (same row shape as networking, optional overview) and render through `products-networking.ts` templates — one generator for all networking imports.
 - October imports live in `october-catalogue.ts` and reuse the networking/power builders through `products-october.ts`; photos import asset pointers through `october-images.ts`, preserving existing photos and URLs when matching older listings.
+- Product evidence and reviewed search pages live in public.product_evidence and public.seo_pages, managed at /admin/seo; the database and shared publication gate reject incomplete reviews so feature pages cannot scale from unverified tags.
+- Public catalogue loaders read safe overrides and evidence through publicCatalogueState before rendering; shared SEO helpers produce price answers and Product markup from the same effective data so crawler and customer prices agree.
+- Category and brand pagination uses validated page search parameters with self-canonicals; all other filter selections remain local state to avoid indexing filter combinations.
+- Sanitized commerce_events records path, page type, event and referral channel only; saved-lead events occur after successful lead insertion, keeping WhatsApp clicks distinct from enquiries and revenue.
+- Dynamic sitemap URLs derive from catalogue and published content, excluding aliases and hidden items; preserve historical dates of unknown provenance, add new dates only from page-specific timestamps.

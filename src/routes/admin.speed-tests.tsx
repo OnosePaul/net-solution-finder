@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/admin/speed-tests")({
-  head: () => ({ meta: [{ title: "Speed tests | WiFi Store dashboard" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: 'Speed tests | WiFi Store staff' }, { name: 'description', content: 'Review contributed internet measurements.' }, { property: 'og:title', content: 'Speed tests | WiFi Store staff' }, { property: 'og:description', content: 'Review contributed internet measurements.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }),
   component: SpeedAdmin,
 });
 

@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({ meta: [{ title: "Staff sign in | WiFi Store" }, { name: "description", content: "Sign in to the WiFi Store staff dashboard." }, { property: "og:title", content: "Staff sign in | WiFi Store" }, { property: "og:description", content: "Staff dashboard sign in." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: 'Staff sign in | WiFi Store' }, { name: 'description', content: 'Sign in to WiFi Store staff tools.' }, { property: 'og:title', content: 'Staff sign in | WiFi Store' }, { property: 'og:description', content: 'Sign in to WiFi Store staff tools.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }),
   component: AuthPage,
 });
 

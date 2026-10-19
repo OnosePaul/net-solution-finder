@@ -19,7 +19,7 @@ export function ProductCard({ product }: { product: Product }) {
         <h3 className="font-display text-base leading-snug font-semibold">{product.name}</h3>
         <p className="line-clamp-2 text-sm text-muted-foreground">{product.benefit}</p>
         <div className="mt-auto flex items-baseline gap-2 pt-2">
-          <span className="font-display text-lg font-bold">{product.quoteOnly ? "Price on quotation" : formatNaira(effectivePrice(product))}</span>
+          <span className="font-display text-lg font-bold">{product.quoteOnly || effectivePrice(product) <= 0 ? "Price on quotation" : formatNaira(effectivePrice(product))}</span>
           {product.discountPrice != null && (
             <span className="text-sm text-muted-foreground line-through">{formatNaira(product.price)}</span>
           )}

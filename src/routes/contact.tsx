@@ -3,25 +3,10 @@ import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
+import { pageHead } from '@/components/page-bits';
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact WiFi Store — talk to a network specialist" },
-      {
-        name: "description",
-        content:
-          "Message WiFi Store on WhatsApp for device advice, quotes, installation and support anywhere in Nigeria.",
-      },
-      { property: "og:title", content: "Contact WiFi Store" },
-      {
-        property: "og:description",
-        content: "Talk to a network specialist about your internet problem before you spend money.",
-      },
-      { property: "og:url", content: "/contact" },
-    ],
-    links: [{ rel: "canonical", href: "/contact" }],
-  }),
+  head: () => pageHead('Contact WiFi Store — talk to a network specialist', 'Message WiFi Store for device advice, quotes, installation and support. Confirm availability and service coverage before payment.', '/contact'),
   component: Contact,
 });
 

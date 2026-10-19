@@ -16,12 +16,12 @@ const icons: Record<IconKey, typeof Router> = {
 export const DoorIcon = DoorOpen;
 
 export function DeviceTile({
-  product, className, size = "md",
-}: { product: Pick<Product, "icon" | "accent" | "name"> & { image?: string }; className?: string; size?: "sm" | "md" | "lg" }) {
+  product, className, size = "md", priority = false,
+}: { product: Pick<Product, "icon" | "accent" | "name"> & { image?: string }; className?: string; size?: "sm" | "md" | "lg"; priority?: boolean }) {
   if (product.image) {
     return (
       <div className={cn("flex items-center justify-center overflow-hidden rounded-lg bg-card p-3", className)}>
-        <img src={product.image} alt={product.name} loading="lazy" decoding="async" width={640} height={640} className="max-h-full max-w-full object-contain" />
+        <img src={product.image} alt={product.name} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async" width={640} height={640} className="max-h-full max-w-full object-contain" />
       </div>
     );
   }

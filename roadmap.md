@@ -1,5 +1,12 @@
 # Roadmap
 
+- [ ] Audit the SEO/AEO brief against the current catalogue, URLs and available search performance
+- [ ] Implement accurate product metadata, commercial answers, enquiry context and structured data
+- [ ] Add crawlable pagination, controlled publishing gates and catalogue comparison
+- [ ] Add business identity, SEO quality reporting and conversion/referral measurement
+- [ ] Validate representative journeys and regenerate the canonical sitemap
+- [ ] Obtain genuine product evidence, named reviewers and original testing before approving feature pages
+
 - [x] Import the October product spreadsheet, deduplicate against existing models, and optimize supplied photos
 - [x] Verify new product pages, photo loading, pricing and sitemap entries
 

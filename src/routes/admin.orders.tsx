@@ -13,7 +13,7 @@ type Lead = Database["public"]["Tables"]["leads"]["Row"];
 type Status = Database["public"]["Enums"]["lead_status"];
 
 export const Route = createFileRoute("/admin/orders")({
-  head: () => ({ meta: [{ title: "Orders & enquiries | WiFi Store dashboard" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: 'Orders & enquiries | WiFi Store staff' }, { name: 'description', content: 'Review and follow up customer orders and enquiries.' }, { property: 'og:title', content: 'Orders & enquiries | WiFi Store staff' }, { property: 'og:description', content: 'Review and follow up customer orders and enquiries.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }),
   component: Orders,
 });
 
@@ -83,7 +83,7 @@ function Orders() {
 }
 
 function LeadEditor({ lead, onSave, onDelete }: { lead: Lead; onSave: (p: Partial<Lead>) => void; onDelete?: (() => void) | undefined }) {
-  const [s, setS] = useState({ status: lead.status, priority: lead.priority, assigned_to: lead.assigned_to ?? "", follow_up_at: lead.follow_up_at ?? "", estimated_value: lead.estimated_value?.toString() ?? "", notes: lead.notes ?? "" });
+  const [s, setS] = useState({ status: lead.status, priority: lead.priority, assigned_to: lead.assigned_to ?? "", follow_up_at: lead.follow_up_at ?? "", estimated_value: lead.estimated_value?.toString() ?? "", confirmed_revenue: String(lead.confirmed_revenue ?? 0), revenue_confirmed_on: lead.revenue_confirmed_on ?? "", notes: lead.notes ?? "" });
   const details = (lead.details ?? {}) as Record<string, unknown>;
   const phone = (lead.phone ?? "").replace(/\D/g, "").replace(/^0/, "234");
   return (
@@ -100,9 +100,11 @@ function LeadEditor({ lead, onSave, onDelete }: { lead: Lead; onSave: (p: Partia
         <label className="text-sm">Assigned to<Input value={s.assigned_to} onChange={(e) => setS({ ...s, assigned_to: e.target.value })} className="mt-1 bg-background" /></label>
         <label className="text-sm">Follow up on<Input type="date" value={s.follow_up_at} onChange={(e) => setS({ ...s, follow_up_at: e.target.value })} className="mt-1 bg-background" /></label>
         <label className="text-sm sm:col-span-2">Estimated value (₦)<Input type="number" value={s.estimated_value} onChange={(e) => setS({ ...s, estimated_value: e.target.value })} className="mt-1 bg-background" /></label>
+        <label className="text-sm">Confirmed revenue (₦)<Input type="number" min={0} value={s.confirmed_revenue} onChange={e => setS({ ...s, confirmed_revenue: e.target.value })} className="mt-1 bg-background" /></label>
+        <label className="text-sm">Revenue confirmed on<Input type="date" value={s.revenue_confirmed_on} onChange={e => setS({ ...s, revenue_confirmed_on: e.target.value })} className="mt-1 bg-background" /></label>
         <label className="text-sm sm:col-span-2">Notes<Textarea value={s.notes} onChange={(e) => setS({ ...s, notes: e.target.value })} className="mt-1 bg-background" rows={3} /></label>
         <div className="flex gap-2 sm:col-span-2">
-          <Button className="flex-1" onClick={() => onSave({ status: s.status, priority: s.priority, assigned_to: s.assigned_to || null, follow_up_at: s.follow_up_at || null, estimated_value: s.estimated_value ? Number(s.estimated_value) : null, notes: s.notes || null })}>Save</Button>
+          <Button className="flex-1" onClick={() => onSave({ status: s.status, priority: s.priority, assigned_to: s.assigned_to || null, follow_up_at: s.follow_up_at || null, estimated_value: s.estimated_value ? Number(s.estimated_value) : null, confirmed_revenue: Number(s.confirmed_revenue || 0), revenue_confirmed_on: s.revenue_confirmed_on || null, notes: s.notes || null })}>Save</Button>
           {onDelete && <Button variant="outline" onClick={onDelete}>Delete</Button>}
         </div>
       </div>
