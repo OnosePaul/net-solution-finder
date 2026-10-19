@@ -43,6 +43,13 @@
       "when": 1792414412314,
       "tag": "0005_enforce_verified_search_pages_and_revenue",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1792417770997,
+      "tag": "0006_guide_product_clicks",
+      "breakpoints": true
     }
   ]
 }

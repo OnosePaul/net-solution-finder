@@ -10,14 +10,14 @@ export type StoreEvent =
   | "whatsapp_clicked" | "add_to_cart" | "checkout_started" | "order_submitted" | "quote_requested"
   | "installation_request_submitted" | "problem_selected"
   | "guide_viewed" | "diagnostic_started" | "diagnostic_completed" | "recommendation_clicked" | "bundle_added"
-  | "speed_test_banner_click" | "page_view" | "lead_saved";
+  | "speed_test_banner_click" | "page_view" | "lead_saved" | "guide_product_clicked";
 
 const KEY = "wifistore.events.v1";
 
 export function trackEvent(event: StoreEvent, payload: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
   const path = window.location.pathname.slice(0, 250);
-  if (!path.startsWith('/admin') && !path.startsWith('/auth') && ['page_view','whatsapp_clicked','add_to_cart','checkout_started','lead_saved'].includes(event)) {
+  if (!path.startsWith('/admin') && !path.startsWith('/auth') && ['page_view','whatsapp_clicked','add_to_cart','checkout_started','lead_saved','guide_product_clicked'].includes(event)) {
     let channel = referralChannel(document.referrer);
     try {
       const stored = sessionStorage.getItem('wifistore.referral');

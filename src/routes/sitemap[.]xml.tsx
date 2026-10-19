@@ -4,6 +4,7 @@ import type { Database } from '@/integrations/supabase/types';
 import { products, categories } from '@/data/catalog';
 import { brands, productsForBrand } from '@/data/brands';
 import { guides } from '@/data/guides';
+import { guideDocs, isGuideIndexable } from '@/data/guide-docs';
 import { solutions } from '@/data/solutions';
 import { industryPages } from '@/data/industries';
 import { publicationIssues } from '@/lib/seo-quality';
@@ -25,6 +26,7 @@ export const Route = createFileRoute('/sitemap.xml')({ server: { handlers: { GET
   products.filter(p => !hidden.has(p.slug)).forEach(p => add(`/product/${p.slug}`));
   brands.filter(b => productsForBrand(b).some(p => !hidden.has(p.slug))).forEach(b => add(`/brands/${b.slug}`));
   guides.forEach(g => add(`/guides/${g.slug}`));
+  guideDocs.filter(g => isGuideIndexable(g) && !g.upgrades).forEach(g => add(`/guides/${g.slug}`, g.updated));
   solutions.forEach(s => add(`/solutions/${s.slug}`));
   industryPages.forEach(i => add(`/industries/${i.slug}`));
   (pages.data ?? []).filter(p => !publicationIssues(p, products).length && !p.product_slugs.some(slug => hidden.has(slug))).forEach(p => add(`/${p.kind === 'comparison' ? 'compare' : 'collections'}/${p.slug}`, p.updated_at.slice(0,10)));
