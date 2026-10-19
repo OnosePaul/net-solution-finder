@@ -33,6 +33,7 @@
 
 - [x] WordPress-style staff dashboard (/admin): overview, orders, products & prices, articles, speed tests, staff roles
 
-- [ ] Unlimited-internet guide: dated tariff comparison — needs verified plan prices from the team
+- [ ] Airtel and FiberOne tariffs — pending verification on official pages
+- [ ] Source-specific power figure checks (CCTV and Starlink guides)
 - [ ] Guides 6–20 from the content plan — not yet written
 - [ ] Verify enquiry/sale tracking and mobile form test after publish

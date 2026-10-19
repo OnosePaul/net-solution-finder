@@ -24,6 +24,8 @@ export type GuideDoc = {
   /** Required before the page is indexed or listed in the sitemap. */
   review?: { by: string; role: string; on: string };
   next: { label: string; message: string; enquiry: string };
+  /** Dated, sourced price tables (official provider pages only). */
+  tariffs?: { caption: string; verified: string; note: string; source: { label: string; url: string }; head: string[]; rows: string[][] }[];
   /** Upgrades an existing URL: the reviewed version replaces the old content. */
   upgrades?: boolean;
 };
@@ -121,7 +123,7 @@ export const guideDocs: GuideDoc[] = [
     seoTitle: "Unlimited Internet in Nigeria: Data Caps, Speed Limits and Costs | WiFi Store",
     description: "What 'unlimited' really means on Nigerian internet plans: fair-use policies, speed caps, throttling and how to compare the total monthly cost.",
     h1: "Unlimited internet in Nigeria: data caps, speed limits and total costs",
-    answer: "Unlimited usually means you will not be cut off, not that you get full speed for unlimited data. Many plans set a speed cap or a fair-use threshold after which speed is reduced. Read the plan's terms for the speed limit, fair-use rules and validity period before buying, and compare the total monthly cost including equipment and power backup.",
+    answer: "Unlimited plans differ: some have no data cap, while others apply fair-use thresholds or speed limits. Check the specific plan. Read the terms for the speed tier, fair-use rules and billing period before buying, and compare the total cost including setup, equipment and power backup.",
     table: { caption: "Questions to ask before buying an unlimited plan", head: ["Check", "Why it matters"], rows: [
       ["Maximum speed on the plan", "Some unlimited plans are capped at a set speed"],
       ["Fair-use threshold", "Speed may drop after a certain amount of data"],
@@ -133,7 +135,15 @@ export const guideDocs: GuideDoc[] = [
       { id: "fair-use", h: "Does unlimited internet mean unlimited full-speed data?", p: ["Usually not. Providers commonly apply a fair-use policy: after a certain amount of data, speed may be reduced for the rest of the period. Other plans are unlimited but capped at a fixed speed from the start. The rules are in the plan terms on the provider's official site."] },
       { id: "advertised-vs-measured", h: "Advertised speed vs measured speed", p: ["The speed on a plan is a maximum. Your measured speed depends on signal, tower load and time of day. Test at your address at the hours you use the internet most before deciding a faster plan is worth paying for."] },
       { id: "heavy-users", h: "What should heavy users (several hundred GB a month) look for?", p: ["Compare plans by cost per month at your real usage, not by headline price. Fibre or Starlink can suit heavy use where available. On mobile plans, check whether streaming, downloads or tethering are restricted."] },
-      { id: "dates", h: "Why don't you list tariffs here?", p: ["Plan prices change frequently and differ by network and region. Check current terms on the provider's official site on the day you buy; we focus on what to check and on the equipment."] },
+      { id: "dates", h: "How current are these prices?", p: ["The prices below were checked on the providers' official pages on 19 October 2026. Tariffs change, and coverage must be confirmed for your address, so check the provider's page and final order total on the day you buy. Airtel and FiberOne prices are not listed because we could not verify them on their official pages."] },
+    ],
+    tariffs: [
+      { caption: "MTN FibreX home plans", verified: "2026-10-19", note: "MTN states FibreX has unlimited data without a fair-use policy. Free installation and free-to-use router, subject to MTN's terms. These are FibreX fibre tariffs, not MTN SIM-router plans. Coverage must be confirmed for your address.", source: { label: "MTN Nigeria: FibreX", url: "https://www.mtn.ng/broadband/fibrex/" }, head: ["Plan", "Advertised speed", "Subscription", "Billing period"], rows: [
+        ["FibreX Basic", "50 Mbps", "₦30,000", "30 days"], ["FibreX Standard", "100 Mbps", "₦45,000", "30 days"], ["FibreX Advanced", "200 Mbps", "₦70,000", "30 days"], ["FibreX Premium", "300 Mbps", "₦100,000", "30 days"], ["FibreX Prestige", "1 Gbps", "₦200,000", "30 days"] ] },
+      { caption: "ipNX residential unlimited plans", verified: "2026-10-19", note: "ipNX describes these residential plans as having no data cap or throttling. Published setup fee ₦55,900. Confirm address coverage and the final order total with ipNX.", source: { label: "ipNX Nigeria: home broadband plans", url: "https://www.ipnxnigeria.ng/home-broadband-plans/" }, head: ["Plan", "Advertised speed", "Subscription", "Billing period"], rows: [
+        ["Bronze Unlimited", "20 Mbps", "₦22,253", "Monthly"], ["Silver Unlimited", "30 Mbps", "₦29,475", "Monthly"], ["Gold Unlimited", "60 Mbps", "₦39,750", "Monthly"], ["Diamond Unlimited", "100 Mbps", "₦53,925", "Monthly"], ["Platinum Unlimited", "150 Mbps", "₦80,175", "Monthly"], ["Platinum Plus Unlimited", "200 Mbps", "₦106,425", "Monthly"] ] },
+      { caption: "Starlink Residential (advertised tariff)", verified: "2026-10-19", note: "Advertised residential tariff, subject to availability at your address — not a guaranteed offer in restricted areas, and not a business Priority tariff. Hardware, activation where applicable and installation are separate.", source: { label: "Starlink Nigeria: service plans", url: "https://starlink.com/ng/service-plans" }, head: ["Plan", "Data", "Subscription", "Billing period"], rows: [
+        ["Residential", "Unlimited", "₦57,000", "Monthly"] ] },
     ],
     products: [
       { slug: "tp-link-archer-nx200", why: "Unlocked 5G router, so you can switch to the best plan on another network" },
@@ -143,9 +153,9 @@ export const guideDocs: GuideDoc[] = [
     faqs: [
       { q: "Why is my unlimited plan slow in the evening?", a: "Evening is peak time on most networks, and some plans reduce speed after a fair-use threshold. Check your plan terms and test at different times." },
       { q: "Does an unlocked router help with unlimited plans?", a: "It lets you move your SIM to another network's plan if it is better value at your address, provided the router supports that network's bands." },
-      { q: "Is fibre truly unlimited?", a: "Check each plan's terms. Many fibre plans are uncapped on data, but speed tiers and fair-use terms vary by provider." },
+      { q: "Is fibre truly unlimited?", a: "It depends on the plan. MTN FibreX and the ipNX residential plans listed above are advertised without data caps; other providers may apply fair-use terms. Check the specific plan." },
     ],
-    sources: [MTN, AIRTEL, NCC, STARLINK_SPECS, SPEED],
+    sources: [{ label: "MTN Nigeria: FibreX", url: "https://www.mtn.ng/broadband/fibrex/" }, { label: "ipNX Nigeria: home broadband plans", url: "https://www.ipnxnigeria.ng/home-broadband-plans/" }, { label: "Starlink Nigeria: service plans", url: "https://starlink.com/ng/service-plans" }, MTN, AIRTEL, NCC, SPEED],
     related: [{ label: "Working from home internet", to: "/guides/best-internet-for-working-from-home-nigeria" }, { label: "Starlink vs fibre vs 5G", to: "/guides/starlink-vs-mtn-fibrex-vs-5g-nigeria" }, { label: "4G routers", to: "/4g-routers" }],
     author: "WiFi Store editorial team", review: { by: "Onose Paul", role: "Project Manager", on: "2026-10-19" }, published: "2026-10-19", updated: "2026-10-19",
     next: { label: "Get help choosing a plan and router", message: "Hello WiFi Store, I read \"Unlimited internet in Nigeria\" and want help choosing a plan and router.", enquiry: "unlimited-internet" },
