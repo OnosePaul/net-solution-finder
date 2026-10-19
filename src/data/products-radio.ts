@@ -1,5 +1,6 @@
 import type { IconKey, Product, ProductLabel } from "./catalog";
 import { radioRows } from "./radio-catalogue";
+import { maritimeRadioRows } from "./maritime-catalogue";
 
 const DELIVERY = "Delivery timing and supplier availability are confirmed on WhatsApp before payment.";
 const CONFIRM = "Exact model version, included accessories, warranty and current availability are confirmed before payment.";
@@ -59,6 +60,37 @@ const templates: Record<string, Template> = {
     installation: "optional", tags: ["satellite", "phone", "outdoor"], labels: ["Best for business"],
     coverage: "Depends on the satellite network's coverage area and a clear view of the sky", networks: ["Satellite"],
   },
+  "marine-radios": {
+    icon: "ap", kind: "marine VHF radio",
+    benefit: "Provides ship-to-ship and ship-to-shore voice communication on international marine VHF channels, with DSC distress calling on supported models.",
+    problem: "Vessels need reliable safety and working communication beyond mobile network coverage at sea.",
+    who: "Commercial vessels, offshore support boats, marinas, ports and leisure boat owners.",
+    best: ["Vessel safety and working communication", "Ship-to-shore and ship-to-ship calls"],
+    notFor: ["Land-based team radio use", "Long-range ocean communication beyond VHF line of sight"],
+    before: [
+      "Marine VHF range is line of sight and depends on antenna height; handhelds reach far less than fixed radios with a mast antenna.",
+      "Operating a marine radio needs a ship station licence and an operator certificate; DSC radios must be programmed with the vessel's MMSI number.",
+      "GMDSS and SOLAS vessels must use type-approved equipment — confirm the approval and certificate required by your flag state or NIMASA before ordering.",
+      "Fixed radios need a separate marine VHF antenna, cable and 12/24 V DC supply; survival-craft radios use batteries with expiry dates.",
+    ],
+    installation: "recommended", tags: ["radio", "marine", "vhf", "outdoor"], labels: ["Best for business"],
+    coverage: "Line of sight — depends on antenna height and sea conditions", networks: ["Marine VHF (no SIM needed)"],
+  },
+  "marine-navigation": {
+    icon: "tool", kind: "marine navigation instrument",
+    benefit: "Measures and displays navigation data on the bridge to support safe vessel operation.",
+    problem: "Commercial vessels must carry accurate, compliant navigation instruments.",
+    who: "Ship owners, operators and marine engineers fitting or replacing bridge equipment.",
+    best: ["Commercial vessel bridge equipment", "Replacing or upgrading compliant instruments"],
+    notFor: ["Small leisure boats without a suitable hull fitting", "Self-installation"],
+    before: [
+      "Bridge instruments are supplied as configured systems; the display, sensor, junction box and cabling are confirmed in the quotation.",
+      "Installation needs a qualified marine electronics engineer, and hull sensors may need dry-docking.",
+      "Confirm the IMO performance standard and type approval your vessel's class and flag require.",
+    ],
+    installation: "required", tags: ["marine", "navigation"], labels: ["Best for business", "Requires installation"],
+    coverage: "Installed on the vessel", networks: ["N/A"],
+  },
   "gps-navigators": {
     icon: "tool", kind: "handheld GPS navigator",
     benefit: "Shows your position and tracks routes using satellite positioning, without needing mobile data.",
@@ -91,7 +123,7 @@ const specsFromName = (name: string) => {
   return specs;
 };
 
-export const radioProducts: Product[] = radioRows.map(([brand, slug, name, model, category, price, quote]) => {
+export const radioProducts: Product[] = [...radioRows, ...maritimeRadioRows].map(([brand, slug, name, model, category, price, quote]) => {
   const t = templates[category];
   if (!t) throw new Error(`Missing radio template for ${category}`);
   const labels: ProductLabel[] = [...(t.labels ?? [])];

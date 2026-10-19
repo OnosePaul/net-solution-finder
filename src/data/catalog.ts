@@ -10,6 +10,7 @@ import { radioProducts } from "./products-radio";
 import { reviewedPriceBySlug } from "./price-review";
 import { businessImages } from "./business-images";
 import { octoberImages } from "./october-images";
+import { maritimeImages } from "./maritime-catalogue";
 import { octoberProducts } from "./products-october";
 
 import { sheetPriceBySlug } from "./sheet-catalogue";
@@ -226,6 +227,8 @@ export const categories: Category[] = [
   c("two-way-radios", "Two-Way Radios", "networking", "radio", "basic", "Walkie-talkies and professional handheld radios"),
   c("cb-radios", "CB Radios", "networking", "radio", "basic", "Vehicle and handheld citizen-band radios"),
   c("satellite-phones", "Satellite Phones", "networking", "radio", "basic", "Calls where there is no mobile network"),
+  c("marine-radios", "Marine Radios", "networking", "radio", "basic", "VHF, DSC and GMDSS radios for vessels"),
+  c("marine-navigation", "Marine Navigation", "networking", "radio", "basic", "Bridge instruments for commercial vessels"),
   c("gps-navigators", "Handheld GPS", "networking", "radio", "basic", "Rugged navigation for field teams"),
   c("ip-phones", "IP Phones", "networking", "communications", "basic", "SIP desk, hotel and video phones for business calling"),
   c("conference-phones", "Conference Phones", "networking", "communications", "basic", "Audio conference phones for meeting rooms"),
@@ -372,7 +375,7 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .concat(radioProducts)
   .concat(octoberProducts)
   .filter((p) => !duplicateSlugs.has(p.slug))
-  .map((p): Product => { const image = businessImages[p.slug] ?? p.image ?? octoberImages[p.slug]; return image ? { ...p, image } : p; })
+  .map((p): Product => { const image = businessImages[p.slug] ?? p.image ?? octoberImages[p.slug] ?? maritimeImages[p.slug]; return image ? { ...p, image } : p; })
   .map((p): Product => {
     const reviewed = reviewedPriceBySlug[p.slug];
     const withAnswers = suppliedAccessPointSlugs.has(p.slug) && p.faqs.length === 0
@@ -421,6 +424,8 @@ export const searchSynonyms: { terms: string[]; categories: string[] }[] = [
   { terms: ["generator", "gen", "diesel generator", "petrol generator"], categories: ["generators", "solar-generators"] },
   { terms: ["walkie talkie", "walkie-talkie", "radio", "two way radio"], categories: ["two-way-radios", "cb-radios"] },
   { terms: ["horn antenna", "sector antenna", "twistport", "5ghz antenna"], categories: ["network-antennas"] },
+  { terms: ["marine radio", "vhf radio", "marine vhf", "gmdss", "dsc radio", "boat radio", "icom marine", "sailor"], categories: ["marine-radios"] },
+  { terms: ["speed log", "doppler log", "marine navigation", "bridge equipment"], categories: ["marine-navigation"] },
   { terms: ["satellite phone", "sat phone", "thuraya", "iridium"], categories: ["satellite-phones"] },
   { terms: ["gps", "navigator"], categories: ["gps-navigators"] },
   { terms: ["pdu", "power strip", "extension", "power cable"], categories: ["rack-pdus", "surge-protection", "power-cables"] },

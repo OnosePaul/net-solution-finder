@@ -423,3 +423,27 @@ for (const name of solarBrandNames) {
     solutions: lighting ? ["solar-cctv"] : ["router-backup-power", "cctv-backup-power"],
   }));
 }
+
+// Maritime and multi-WAN brands from the October maritime price list.
+brands.push(
+  b({ slug: "peplink", name: "Peplink", tier: 2, dept: ["networking"], positioning: "Multi-WAN and mobile routers for always-on internet",
+    intro: "Peplink makes multi-WAN routers that combine or fail over between fibre, 4G/5G and satellite links, plus rugged mobile routers for vehicles, vessels and remote sites. Licence bundles and modem versions are confirmed per model before payment.",
+    customers: ["Offices", "Clinics", "Branches", "Fleets and vessels"], categories: ["business-routers", "4g-routers"],
+    warranty: STD_WARRANTY, installation: "Recommended — configuration of WAN links and failover by our team.", solutions: ["internet-backup", "office-network"] }),
+  b({ slug: "cobham-sailor", name: "Cobham SAILOR", tier: 2, dept: ["networking"], positioning: "Commercial marine VHF and GMDSS radios", match: ["Cobham"],
+    intro: "SAILOR marine radios are built for commercial vessels, including GMDSS-compliant VHF DSC systems. Systems are quoted with the exact control units, handsets and cabling your vessel needs.",
+    customers: ["Commercial vessels", "Offshore support", "Ports"], categories: ["marine-radios"],
+    warranty: STD_WARRANTY, installation: "Required — marine electronics technician; licence and MMSI programming needed.", solutions: [] }),
+  b({ slug: "furuno", name: "Furuno", tier: 2, dept: ["networking"], positioning: "Marine radios and bridge electronics",
+    intro: "Furuno supplies marine communication and navigation electronics, including GMDSS VHF radiotelephones. Prices and type approval are confirmed for each vessel before ordering.",
+    customers: ["Commercial vessels", "Fishing fleets", "Offshore support"], categories: ["marine-radios"],
+    warranty: STD_WARRANTY, installation: "Required — marine electronics technician.", solutions: [] }),
+  b({ slug: "icom", name: "ICOM", tier: 2, dept: ["networking"], positioning: "Marine VHF handhelds, fixed radios and GMDSS portables",
+    intro: "ICOM marine radios range from buoyant leisure handhelds to fixed DSC radios and GMDSS survival-craft portables. Operators need the appropriate ship station licence and certificate.",
+    customers: ["Leisure boats", "Commercial vessels", "Marinas", "Offshore crews"], categories: ["marine-radios"],
+    warranty: STD_WARRANTY, installation: "Handhelds need no installation; fixed radios need an antenna and DC supply fitted.", solutions: [] }),
+  b({ slug: "jrc", name: "JRC", tier: 3, dept: ["networking"], positioning: "Commercial bridge radios and navigation systems",
+    intro: "JRC (Japan Radio Co.) makes Class A VHF radios, MF/HF radios and bridge navigation instruments such as Doppler speed logs for commercial vessels. These are configured systems sold by quotation.",
+    customers: ["Ship owners", "Ship managers", "Marine engineers"], categories: ["marine-radios", "marine-navigation"],
+    warranty: STD_WARRANTY, installation: "Required — marine electronics engineer; some sensors need dry-docking.", solutions: [] }),
+);
