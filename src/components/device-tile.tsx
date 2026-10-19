@@ -20,7 +20,7 @@ export function DeviceTile({
 }: { product: Pick<Product, "icon" | "accent" | "name"> & { image?: string }; className?: string; size?: "sm" | "md" | "lg" }) {
   if (product.image) {
     return (
-      <div className={cn("flex items-center justify-center overflow-hidden rounded-lg bg-white p-3", className)}>
+      <div className={cn("flex items-center justify-center overflow-hidden rounded-lg bg-card p-3", className)}>
         <img src={product.image} alt={product.name} loading="lazy" className="max-h-full max-w-full object-contain" />
       </div>
     );
