@@ -1,6 +1,7 @@
 import type { IconKey, Product, ProductLabel } from "./catalog";
 import { powerRows } from "./power-catalogue";
 import { solarRows } from "./solar-catalogue";
+import { cctvPowerRows } from "./cctv-catalogue";
 import type { NetworkingRow } from "./networking-catalogue";
 
 const DELIVERY = "Delivery timing and supplier availability are confirmed on WhatsApp before payment.";
@@ -360,4 +361,4 @@ export function buildPowerProduct([brand, slug, name, model, category, price, qu
   };
 }
 
-export const powerProducts: Product[] = [...powerRows, ...solarRows].map(buildPowerProduct);
+export const powerProducts: Product[] = [...powerRows, ...solarRows, ...cctvPowerRows].map(buildPowerProduct);
