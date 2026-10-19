@@ -51,7 +51,6 @@ export const solutions: Solution[] = [
       f("How many nodes does a duplex need?", "Usually one per floor, plus a third for a large wing or an outdoor area. We confirm the count from a floor plan or site visit."),
     ],
     review: { by: "WiFi Store technical team", on: "2026-10-19", sources: [
-      { label: "TP-Link: what is a mesh WiFi system", url: "https://www.tp-link.com/us/support/faq/1914/" },
       { label: "IEEE 802.11 WiFi overview (Wi-Fi Alliance)", url: "https://www.wi-fi.org/discover-wi-fi" },
     ] } },
   { slug: "internet-backup", group: "Home", title: "Internet backup",
