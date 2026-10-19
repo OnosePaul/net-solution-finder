@@ -32,3 +32,7 @@
 - [x] Align speed test branding with the store without changing the storefront or measurements.
 
 - [x] WordPress-style staff dashboard (/admin): overview, orders, products & prices, articles, speed tests, staff roles
+
+- [ ] Unlimited-internet guide: dated tariff comparison — needs verified plan prices from the team
+- [ ] Guides 6–20 from the content plan — not yet written
+- [ ] Verify enquiry/sale tracking and mobile form test after publish
