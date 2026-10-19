@@ -34,6 +34,7 @@
 - [x] WordPress-style staff dashboard (/admin): overview, orders, products & prices, articles, speed tests, staff roles
 
 - [ ] Airtel and FiberOne tariffs — pending verification on official pages
-- [ ] Source-specific power figure checks (CCTV and Starlink guides)
-- [ ] Guides 6–20 from the content plan — not yet written
-- [ ] Verify enquiry/sale tracking and mobile form test after publish
+- [x] Source-specific power figure checks — Starlink Standard/Mini and G5 Bullet verified from manufacturer sheets; generic house-brand rows labelled as estimates
+- [ ] Guide backlog: 7 outstanding (ranks 6,7,8,9,11,18,20); 4 existing pages need upgrading (10,14,15,19)
+- [x] Mobile form test and enquiry tracking in preview (lead saved, lead_saved event)
+- [ ] Publish, then recheck live pages and tracking — awaiting publish
