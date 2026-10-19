@@ -2,6 +2,7 @@ import type { CountryCode } from "./countries";
 import { products, type Product } from "./catalog";
 import { solarRows } from "./solar-catalogue";
 import { cctvSecurityRows, cctvNetworkRows } from "./cctv-catalogue";
+import { networkingImportRows } from "./networking-import-catalogue";
 
 /**
  * Controlled brand ecosystem. Tier decides how a brand is sold:
@@ -469,5 +470,26 @@ for (const name of [...new Set(cctvAll.map((r) => r[0]))].filter((n) => n !== "G
     categories: cats, warranty: STD_WARRANTY,
     installation: net ? "Optional — our team can install and terminate." : "Recommended — positioning and app setup by a CCTV technician.",
     solutions: net ? ["office-network"] : solar ? ["solar-cctv"] : ["office-cctv"],
+  }));
+}
+
+// Manufacturer pages use only the imported range, not unverified company claims.
+for (const name of new Set(networkingImportRows.map(r => r[0]))) {
+  const cats = [...new Set(networkingImportRows.filter(r => r[0] === name).map(r => r[4]))];
+  const existing = brands.find(br => (br.match ?? [br.name]).some(n => n.toLowerCase() === name.toLowerCase()));
+  if (existing) {
+    existing.categories = [...new Set([...existing.categories, ...cats])];
+    continue;
+  }
+  const list = cats.map(c => c.replace(/-/g, " ")).join(", ");
+  brands.push(b({
+    slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    name, tier: 2, dept: ["networking"], categories: cats,
+    positioning: `${name} network equipment and accessories`,
+    intro: `Browse the ${name} range listed by WiFi Store, including ${list}. Match the exact model, hardware revision and required connections to your installation. Stock, delivery, warranty and included parts must be confirmed before payment.`,
+    customers: ["IT teams", "Installers", "Owners of compatible equipment"],
+    warranty: "Exact warranty period and coverage are confirmed before payment.",
+    installation: "Depends on the exact product and installation; request model-specific advice.",
+    solutions: ["office-network"], countries: [],
   }));
 }

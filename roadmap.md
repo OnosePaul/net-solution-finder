@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Import 1,327 exact-model networking products; exclude 106 existing listings, 79 repeated offers and 1,725 unclear/configuration-dependent rows
+- [x] Add rounded supplied prices, optimized photos, brand coverage and cautious buying answers; stock and country availability remain unverified
+- [x] Validate 39 tests, sample product/category/brand pages, photo loading, WhatsApp enquiries, mobile layout and all imported sitemap URLs
+
 - [x] Align store search addresses and all 2,552 sitemap entries with user-selected wifistore.ng; tests and server-rendered checks passed
 - [ ] Publish corrected wifistore.ng search addresses — awaiting publication of the domain correction
 
