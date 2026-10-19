@@ -12,7 +12,7 @@ import { slugify, useAdmin } from "@/lib/admin-context";
 type Article = Database["public"]["Tables"]["articles"]["Row"];
 
 export const Route = createFileRoute("/admin/articles")({
-  head: () => ({ meta: [{ title: "Articles | WiFi Store dashboard" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: 'Articles | WiFi Store staff' }, { name: 'description', content: 'Manage draft and published store articles.' }, { property: 'og:title', content: 'Articles | WiFi Store staff' }, { property: 'og:description', content: 'Manage draft and published store articles.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }),
   component: ArticlesAdmin,
 });
 

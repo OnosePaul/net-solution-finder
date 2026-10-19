@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_visibility_checks: {
+        Row: {
+          accurate: boolean
+          appeared: boolean
+          checked_on: string
+          cited_url: string
+          created_at: string
+          id: string
+          notes: string
+          platform: string
+          question: string
+        }
+        Insert: {
+          accurate?: boolean
+          appeared?: boolean
+          checked_on?: string
+          cited_url?: string
+          created_at?: string
+          id?: string
+          notes?: string
+          platform: string
+          question: string
+        }
+        Update: {
+          accurate?: boolean
+          appeared?: boolean
+          checked_on?: string
+          cited_url?: string
+          created_at?: string
+          id?: string
+          notes?: string
+          platform?: string
+          question?: string
+        }
+        Relationships: []
+      }
       articles: {
         Row: {
           body: string
@@ -50,12 +86,40 @@ export type Database = {
         }
         Relationships: []
       }
+      commerce_events: {
+        Row: {
+          channel: string
+          created_at: string
+          event: string
+          id: string
+          page_type: string
+          path: string
+        }
+        Insert: {
+          channel: string
+          created_at?: string
+          event: string
+          id?: string
+          page_type: string
+          path: string
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          event?: string
+          id?: string
+          page_type?: string
+          path?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           assigned_to: string | null
           budget: string | null
           city: string | null
           company: string | null
+          confirmed_revenue: number
           country: string | null
           created_at: string
           details: Json
@@ -70,6 +134,7 @@ export type Database = {
           phone: string | null
           priority: string
           ref: string
+          revenue_confirmed_on: string | null
           service: string | null
           status: Database["public"]["Enums"]["lead_status"]
           updated_at: string
@@ -79,6 +144,7 @@ export type Database = {
           budget?: string | null
           city?: string | null
           company?: string | null
+          confirmed_revenue?: number
           country?: string | null
           created_at?: string
           details?: Json
@@ -93,6 +159,7 @@ export type Database = {
           phone?: string | null
           priority?: string
           ref: string
+          revenue_confirmed_on?: string | null
           service?: string | null
           status?: Database["public"]["Enums"]["lead_status"]
           updated_at?: string
@@ -102,6 +169,7 @@ export type Database = {
           budget?: string | null
           city?: string | null
           company?: string | null
+          confirmed_revenue?: number
           country?: string | null
           created_at?: string
           details?: Json
@@ -116,9 +184,58 @@ export type Database = {
           phone?: string | null
           priority?: string
           ref?: string
+          revenue_confirmed_on?: string | null
           service?: string | null
           status?: Database["public"]["Enums"]["lead_status"]
           updated_at?: string
+        }
+        Relationships: []
+      }
+      product_evidence: {
+        Row: {
+          conditions: string
+          fulfilment: string
+          gtin: string | null
+          mpn: string | null
+          primary_question: string
+          reviewer: string
+          short_answer: string
+          slug: string
+          source_kind: string
+          specification_source: string
+          supplier_confirmed_on: string | null
+          updated_at: string
+          verified_on: string | null
+        }
+        Insert: {
+          conditions?: string
+          fulfilment?: string
+          gtin?: string | null
+          mpn?: string | null
+          primary_question?: string
+          reviewer?: string
+          short_answer?: string
+          slug: string
+          source_kind?: string
+          specification_source?: string
+          supplier_confirmed_on?: string | null
+          updated_at?: string
+          verified_on?: string | null
+        }
+        Update: {
+          conditions?: string
+          fulfilment?: string
+          gtin?: string | null
+          mpn?: string | null
+          primary_question?: string
+          reviewer?: string
+          short_answer?: string
+          slug?: string
+          source_kind?: string
+          specification_source?: string
+          supplier_confirmed_on?: string | null
+          updated_at?: string
+          verified_on?: string | null
         }
         Relationships: []
       }
@@ -143,6 +260,66 @@ export type Database = {
           price?: number | null
           slug?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      seo_pages: {
+        Row: {
+          conditions: string
+          description: string
+          distinct_value: boolean
+          editorial_review: boolean
+          id: string
+          kind: string
+          primary_question: string
+          product_slugs: string[]
+          reviewer: string
+          short_answer: string
+          slug: string
+          source_url: string
+          status: string
+          technical_review: boolean
+          title: string
+          updated_at: string
+          verified_on: string | null
+        }
+        Insert: {
+          conditions?: string
+          description?: string
+          distinct_value?: boolean
+          editorial_review?: boolean
+          id?: string
+          kind?: string
+          primary_question?: string
+          product_slugs?: string[]
+          reviewer?: string
+          short_answer?: string
+          slug: string
+          source_url?: string
+          status?: string
+          technical_review?: boolean
+          title?: string
+          updated_at?: string
+          verified_on?: string | null
+        }
+        Update: {
+          conditions?: string
+          description?: string
+          distinct_value?: boolean
+          editorial_review?: boolean
+          id?: string
+          kind?: string
+          primary_question?: string
+          product_slugs?: string[]
+          reviewer?: string
+          short_answer?: string
+          slug?: string
+          source_url?: string
+          status?: string
+          technical_review?: boolean
+          title?: string
+          updated_at?: string
+          verified_on?: string | null
         }
         Relationships: []
       }

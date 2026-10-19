@@ -29,6 +29,20 @@
       "when": 1791577578804,
       "tag": "0003_admin_dashboard",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792413968936,
+      "tag": "0004_seo_evidence_publishing_measurement",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792414412314,
+      "tag": "0005_enforce_verified_search_pages_and_revenue",
+      "breakpoints": true
     }
   ]
 }

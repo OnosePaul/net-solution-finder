@@ -18,6 +18,7 @@ const NAV = [
   { to: "/admin/orders", label: "Orders & enquiries", icon: ShoppingBag },
   { to: "/admin/products", label: "Products & prices", icon: Package },
   { to: "/admin/articles", label: "Articles", icon: FileText },
+  { to: "/admin/seo", label: "SEO & AI discovery", icon: Activity },
   { to: "/admin/speed-tests", label: "Speed tests", icon: Gauge },
   { to: "/admin/users", label: "Staff & roles", icon: Users, adminOnly: true },
 ] as const;
@@ -48,7 +49,7 @@ function AdminLayout() {
 
   if (session === undefined || (session && roles === null)) return <div className="p-10 text-sm text-muted-foreground">Loading dashboard…</div>;
   if (!session) return null;
-  if (roles!.length === 0)
+  if (!roles || roles.length === 0)
     return (
       <div className="mx-auto max-w-lg p-10">
         <h1 className="font-display text-2xl font-bold">No staff access yet</h1>
@@ -60,11 +61,11 @@ function AdminLayout() {
       </div>
     );
 
-  const isAdmin = roles!.includes("admin");
+  const isAdmin = roles.includes("admin");
   const items = NAV.filter((n) => !("adminOnly" in n) || isAdmin);
 
   return (
-    <AdminContext.Provider value={{ session, roles: roles!, isAdmin }}>
+    <AdminContext.Provider value={{ session, roles, isAdmin }}>
       <div className="flex min-h-screen bg-muted/40">
         <aside className={`${menu ? "flex" : "hidden"} fixed inset-y-0 left-0 z-40 w-60 flex-col bg-foreground text-background md:sticky md:top-0 md:flex md:h-screen`}>
           <Link to="/admin" className="flex items-center gap-2 px-4 py-4 font-display font-bold" onClick={() => setMenu(false)}>

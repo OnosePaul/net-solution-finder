@@ -9,13 +9,7 @@ import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/search")({
   validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : "" }),
-  head: () => ({
-    meta: [
-      { title: "Search | WiFi Store" },
-      { name: "description", content: "Search routers, WiFi, CCTV, solar and backup power products." },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => ({ meta: [{ title: 'Search | WiFi Store' }, { name: 'description', content: 'Search routers, CCTV and backup power products.' }, { property: 'og:title', content: 'Search | WiFi Store' }, { property: 'og:description', content: 'Search routers, CCTV and backup power products.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }),
   component: SearchPage,
 });
 

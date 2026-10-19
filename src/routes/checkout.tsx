@@ -12,13 +12,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { submitLead } from "@/lib/leads";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({
-    meta: [
-      { title: "Checkout | WiFi Store" },
-      { name: "description", content: "Complete your order by bank transfer and WhatsApp confirmation." },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => ({ meta: [{ title: 'Checkout | WiFi Store' }, { name: 'description', content: 'Submit an order for bank transfer and WhatsApp confirmation.' }, { property: 'og:title', content: 'Checkout | WiFi Store' }, { property: 'og:description', content: 'Submit an order for bank transfer and WhatsApp confirmation.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }),
   component: Checkout,
 });
 

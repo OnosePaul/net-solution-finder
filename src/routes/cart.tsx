@@ -6,13 +6,7 @@ import { effectivePrice, formatNaira, productBySlug } from "@/data/catalog";
 import { INSTALLATION_FEE, useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({
-    meta: [
-      { title: "Your cart | WiFi Store" },
-      { name: "description", content: "Review the devices and installation services in your cart." },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => ({ meta: [{ title: 'Your cart | WiFi Store' }, { name: 'description', content: 'Review products and installation before checkout.' }, { property: 'og:title', content: 'Your cart | WiFi Store' }, { property: 'og:description', content: 'Review products and installation before checkout.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }),
   component: CartPage,
 });
 

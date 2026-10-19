@@ -23,6 +23,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
 import { CountryProvider } from "@/lib/country";
 import { FloatingWhatsApp } from "@/components/wa-button";
+import { trackEvent } from '@/lib/analytics';
+import { categories } from '@/data/catalog';
 
 function NotFoundComponent() {
   return (
@@ -119,6 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
+    scripts: [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'WiFi Store', url: 'https://net-solution-finder.lovable.app', telephone: '+2349025073903', contactPoint: { '@type': 'ContactPoint', telephone: '+2349025073903', contactType: 'sales and support' } }) }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -143,6 +146,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { pathname } = useLocation();
+  useEffect(() => { trackEvent('page_view', categories.some(c => `/${c.slug}` === pathname) ? { page_type: 'category' } : {}); }, [pathname]);
   if (pathname === "/speed-test" || (pathname === "/" && isSpeedTestHost(currentHost())))
     return (
       <QueryClientProvider client={queryClient}>

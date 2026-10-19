@@ -1,25 +1,36 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, type SearchSchemaInput } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ProductCard } from "@/components/product-card";
 import { SafetyNotices } from "@/components/safety-notices";
 import { Crumbs, breadcrumbLd, pageHead } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
 import {
-  categoryBySlug, departmentById, deptRoute, effectivePrice, filterFacets, productsInCategory,
+  categoryBySlug, departmentById, deptRoute, effectivePrice, filterFacets, productsInCategory, isHidden,
 } from "@/data/catalog";
+import { Button } from "@/components/ui/button";
+import { CataloguePagination } from "@/components/catalogue-pagination";
+import { pageNumber, paginate, withPrice } from "@/lib/seo-quality";
+import { publicCatalogueState } from "@/lib/catalogue.functions";
 import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/$category")({
-  loader: ({ params }) => {
+  validateSearch: (s: SearchSchemaInput & { page?: unknown }) => ({ ...(s.page == null ? {} : { page: pageNumber(s.page) }) }),
+  loaderDeps: ({ search }) => ({ page: search.page ?? 1 }),
+  loader: async ({ params, deps }) => {
     const category = categoryBySlug(params.category);
     if (!category) throw notFound();
-    return { category };
+    if (category.canonical) throw redirect({ to: "/$category", params: { category: category.canonical.slice(1) }, statusCode: 301 });
+    const state = await publicCatalogueState();
+    const all = productsInCategory(category.slug).filter(p => !state.overrides.some(o => o.slug === p.slug && o.hidden)).map(p => withPrice(p, state.overrides.find(o => o.slug === p.slug)?.price));
+    const paged = paginate(all, deps.page);
+    if (deps.page > paged.pages) throw notFound();
+    return { category, all, page: deps.page };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Not found | WiFi Store" }, { name: "robots", content: "noindex" }] };
     const c = loaderData.category;
     const d = departmentById(c.dept);
-    const base = pageHead(`${c.name} in Nigeria — ${c.tagline} | WiFi Store`, `${c.tagline}. Prices in naira, honest limits on every product, and installation in Lagos.`, c.canonical ?? `/${c.slug}`);
+    const base = pageHead(`${c.name} in Nigeria${loaderData.page > 1 ? ` — Page ${loaderData.page}` : ""} | WiFi Store`, `${c.tagline}. Prices in naira, honest limits on every product, and installation in Lagos.`, `/${c.slug}${loaderData.page > 1 ? `?page=${loaderData.page}` : ""}`);
     return {
       ...base,
       scripts: [breadcrumbLd([{ name: "Home", path: "/" }, { name: d.name, path: `/${d.slug}` }, { name: c.name, path: `/${c.slug}` }])],
@@ -29,9 +40,10 @@ export const Route = createFileRoute("/$category")({
 });
 
 function CategoryPage() {
-  const { category } = Route.useLoaderData();
+  const { category, all } = Route.useLoaderData();
+  const { page } = Route.useSearch();
   const dept = departmentById(category.dept);
-  const all = productsInCategory(category.slug);
+
   const facets = filterFacets[category.facets];
   const [active, setActive] = useState<string[]>([]);
   const [sort, setSort] = useState("recommended");
@@ -45,7 +57,7 @@ function CategoryPage() {
   }, [category.slug]);
 
   const list = useMemo(() => {
-    const f = all.filter((p) => active.every((t) => p.tags.includes(t))
+    const f = all.filter((p) => !isHidden(p) && active.every((t) => p.tags.includes(t))
       && (!brandSel.length || brandSel.includes(p.brand))
       && (!level || (level === "pro") === (p.quoteOnly || p.labels.some((l) => ["Enterprise-grade", "Best for offices", "Best for small business", "Installer favourite"].includes(l)))));
     if (sort === "low") return [...f].sort((a, b) => effectivePrice(a) - effectivePrice(b));
@@ -53,6 +65,7 @@ function CategoryPage() {
     return f;
   }, [all, active, sort, brandSel, level]);
 
+  const paged = paginate(list, page ?? 1);
   const toggle = (t: string) => setActive((a) => (a.includes(t) ? a.filter((x) => x !== t) : [...a, t]));
   const usable = facets.map((g) => ({ ...g, options: g.options.filter((o) => all.some((p) => p.tags.includes(o.tag))) })).filter((g) => g.options.length);
 
@@ -65,6 +78,8 @@ function CategoryPage() {
       </nav>
       <h1 className="mt-3 font-display text-3xl font-bold md:text-4xl">{category.name}</h1>
       <p className="mt-2 max-w-2xl text-muted-foreground">{category.tagline}.</p>
+      <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Choose by exact model, connected equipment and installation requirements. Compare power input, interfaces and compatibility; confirm regional variants and current availability before ordering.</p>
+      <Button asChild variant="link" className="px-0"><Link to="/compare">Compare products</Link></Button>
       <SafetyNotices dept={category.dept} className="mt-5 max-w-3xl" />
 
       {all.length === 0 ? (
@@ -81,8 +96,8 @@ function CategoryPage() {
                 <p className="eyebrow text-muted-foreground">Brand</p>
                 <div className="mt-2 flex flex-wrap gap-1.5 lg:flex-col lg:items-start">
                   {brandNames.map((b) => (
-                    <button key={b} aria-pressed={brandSel.includes(b)} onClick={() => setBrandSel((x) => x.includes(b) ? x.filter((y) => y !== b) : [...x, b])}
-                      className={`rounded-full border px-3 py-1 text-sm ${brandSel.includes(b) ? "border-foreground bg-foreground text-background" : "bg-card hover:border-foreground"}`}>{b}</button>
+                    <Button variant="outline" size="sm" key={b} aria-pressed={brandSel.includes(b)} onClick={() => setBrandSel((x) => x.includes(b) ? x.filter((y) => y !== b) : [...x, b])}
+                      className={`rounded-full border px-3 py-1 text-sm ${brandSel.includes(b) ? "border-foreground bg-foreground text-background" : "bg-card hover:border-foreground"}`}>{b}</Button>
                   ))}
                 </div>
               </div>
@@ -91,8 +106,8 @@ function CategoryPage() {
               <p className="eyebrow text-muted-foreground">For</p>
               <div className="mt-2 flex flex-wrap gap-1.5 lg:flex-col lg:items-start">
                 {([["home", "Home & personal"], ["pro", "Business & enterprise"]] as const).map(([v, l]) => (
-                  <button key={v} aria-pressed={level === v} onClick={() => setLevel(level === v ? "" : v)}
-                    className={`rounded-full border px-3 py-1 text-sm ${level === v ? "border-foreground bg-foreground text-background" : "bg-card hover:border-foreground"}`}>{l}</button>
+                  <Button variant="outline" size="sm" key={v} aria-pressed={level === v} onClick={() => setLevel(level === v ? "" : v)}
+                    className={`rounded-full border px-3 py-1 text-sm ${level === v ? "border-foreground bg-foreground text-background" : "bg-card hover:border-foreground"}`}>{l}</Button>
                 ))}
               </div>
             </div>
@@ -101,19 +116,19 @@ function CategoryPage() {
                 <p className="eyebrow text-muted-foreground">{g.heading}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5 lg:flex-col lg:items-start">
                   {g.options.map((o) => (
-                    <button
+                    <Button variant="outline" size="sm"
                       key={o.tag}
                       onClick={() => toggle(o.tag)}
                       aria-pressed={active.includes(o.tag)}
                       className={`rounded-full border px-3 py-1 text-sm transition-colors ${active.includes(o.tag) ? "border-foreground bg-foreground text-background" : "bg-card hover:border-foreground"}`}
                     >
                       {o.label}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
             ))}
-            {(active.length > 0 || brandSel.length > 0 || level) && <button onClick={() => { setActive([]); setBrandSel([]); setLevel(""); }} className="text-sm underline">Clear filters</button>}
+            {(active.length > 0 || brandSel.length > 0 || level) && <Button variant="outline" size="sm" onClick={() => { setActive([]); setBrandSel([]); setLevel(""); }} className="text-sm underline">Clear filters</Button>}
           </aside>
           <div>
             <div className="mb-4 flex items-center justify-between text-sm">
@@ -125,8 +140,9 @@ function CategoryPage() {
               </select>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {list.map((p) => <ProductCard key={p.slug} product={p} />)}
+              {paged.items.map((p) => <ProductCard key={p.slug} product={p} />)}
             </div>
+            <CataloguePagination current={paged.current} pages={paged.pages} />
             {list.length === 0 && <p className="text-sm text-muted-foreground">No products match those filters.</p>}
           </div>
         </div>

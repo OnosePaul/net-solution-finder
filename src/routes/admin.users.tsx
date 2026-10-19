@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAdmin } from "@/lib/admin-context";
 
 export const Route = createFileRoute("/admin/users")({
-  head: () => ({ meta: [{ title: "Staff & roles | WiFi Store dashboard" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: 'Staff & roles | WiFi Store staff' }, { name: 'description', content: 'Manage staff access and roles.' }, { property: 'og:title', content: 'Staff & roles | WiFi Store staff' }, { property: 'og:description', content: 'Manage staff access and roles.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }),
   component: UsersAdmin,
 });
 

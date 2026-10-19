@@ -37,6 +37,9 @@ export function SiteFooter() {
           <Link to="/refund-policy" className="hover:text-foreground">Return & refund policy</Link>
           <Link to="/business-enquiries" className="hover:text-foreground">Business enquiries</Link>
           <Link to="/guides" className="hover:text-foreground">Guides</Link>
+          <Link to="/about" className="hover:text-foreground">About WiFi Store</Link>
+          <Link to="/compare" className="hover:text-foreground">Compare products</Link>
+          <Link to="/collections" className="hover:text-foreground">Collections</Link>
           <Link to="/articles" className="hover:text-foreground">Articles</Link>
           <Link to="/bundles" className="hover:text-foreground">Bundles</Link>
           <Link to="/cctv-builder" className="hover:text-foreground">CCTV builder</Link>

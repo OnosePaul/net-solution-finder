@@ -7,7 +7,7 @@ import { formatNaira, products } from "@/data/catalog";
 import { isOpenLead, label } from "@/lib/admin-context";
 
 export const Route = createFileRoute("/admin/")({
-  head: () => ({ meta: [{ title: "Dashboard | WiFi Store" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: 'Store overview | WiFi Store staff' }, { name: 'description', content: 'Review orders, product updates and speed tests.' }, { property: 'og:title', content: 'Store overview | WiFi Store staff' }, { property: 'og:description', content: 'Review orders, product updates and speed tests.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }),
   component: Dashboard,
 });
 

@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate, redirect } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Check, CircleAlert, ShoppingCart, Wrench, X } from "lucide-react";
 import { toast } from "sonner";
@@ -9,7 +9,9 @@ import { ProductCard } from "@/components/product-card";
 import { SpeedTestBanner } from "@/components/speed-test-banner";
 import { SafetyNotices } from "@/components/safety-notices";
 import { WaButton } from "@/components/wa-button";
-import { breadcrumbLd, pageHead } from "@/components/page-bits";
+import { breadcrumbLd, pageHead, SITE_URL } from "@/components/page-bits";
+import { publicCatalogueState } from '@/lib/catalogue.functions';
+import { availability, productQuestions, productStructuredData, verifiedEvidence, withPrice, productEnquiry } from '@/lib/seo-quality';
 import {
   categoryBySlug, departmentById, deptRoute, effectivePrice, formatNaira, isHidden, productBySlug, productsInCategory, type Product,
 } from "@/data/catalog";
@@ -20,30 +22,33 @@ import { trackEvent } from "@/lib/analytics";
 import { useOverridesVersion } from "@/lib/overrides";
 
 export const Route = createFileRoute("/product/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const product = productBySlug(params.slug);
     if (!product) throw notFound();
-    return { product };
+    const state = await publicCatalogueState();
+    const override = state.overrides.find(o => o.slug === product.slug);
+    const evidence = state.evidence.find(e => e.slug === product.slug);
+    return { product: withPrice(product, override?.price), evidence, hidden: override?.hidden === true };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Product not found | WiFi Store" }, { name: "robots", content: "noindex" }] };
     const p = loaderData.product;
-    const c = categoryBySlug(p.category)!;
-    const base = pageHead(`${p.name} — price in Nigeria | WiFi Store`, `${p.benefit} ${p.whoFor}`, `/product/${p.slug}`, "product");
+    const c = categoryBySlug(p.category);
+    if (!c) return { meta: [{ title: 'Unavailable | WiFi Store' }, { name: 'robots', content: 'noindex' }] };
+    const price = p.discountPrice ?? p.price;
+    const base = pageHead(`${p.name}${!p.quoteOnly && price > 0 ? ' — Price in Nigeria' : ` — ${c.name}`} | WiFi Store`, `${p.benefit} ${p.whoFor}`, `/product/${p.slug}`, "product", p.image);
+    if (loaderData.hidden) base.meta.push({ name: 'robots', content: 'noindex' });
     const scripts = [
       {
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.sku, brand: { "@type": "Brand", name: p.brand },
-          description: p.benefit, category: c.name,
-          ...(p.quoteOnly ? {} : { offers: { "@type": "Offer", priceCurrency: "NGN", price: effectivePrice(p), ...(p.stock == null ? {} : { availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" }) } }),
-        }),
+        children: JSON.stringify(productStructuredData(p, price, c.name, `${SITE_URL}/product/${p.slug}`, loaderData.evidence)),
       },
       breadcrumbLd([{ name: "Home", path: "/" }, { name: c.name, path: `/${c.slug}` }, { name: p.name, path: `/product/${p.slug}` }]),
     ];
-    if (p.faqs.length) scripts.push({
+    const faqs = productQuestions(p, price, loaderData.evidence);
+    if (faqs.length) scripts.push({
       type: "application/ld+json",
-      children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }),
+      children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }),
     });
     return { ...base, scripts };
   },
@@ -58,8 +63,9 @@ const installCopy: Record<Product["installation"], string> = {
 };
 
 function ProductPage() {
-  const { product: p } = Route.useLoaderData();
-  const category = categoryBySlug(p.category)!;
+  const { product: p, evidence, hidden } = Route.useLoaderData();
+  const category = categoryBySlug(p.category);
+  if (!category) return null;
   const dept = departmentById(category.dept);
   const brand = brandForProduct(p);
   const { add } = useCart();
@@ -67,7 +73,9 @@ function ProductPage() {
   const navigate = useNavigate();
   const [install, setInstall] = useState(p.installation === "required");
   useOverridesVersion();
-  const available = p.countries.includes(country.code) && !isHidden(p);
+  const available = p.countries.includes(country.code) && !isHidden(p) && !hidden;
+  const faqs = productQuestions(p, effectivePrice(p), evidence);
+  const status = availability(p, evidence, country.code);
   const inStock = p.stock == null || p.stock > 0;
 
   useEffect(() => { trackEvent("product_viewed", { slug: p.slug }); setInstall(p.installation === "required"); }, [p.slug, p.installation]);
@@ -94,7 +102,7 @@ function ProductPage() {
       </nav>
 
       <div className="mt-5 grid gap-8 lg:grid-cols-2">
-        <DeviceTile product={p} size="lg" className="aspect-square w-full lg:sticky lg:top-40 lg:self-start" />
+        <DeviceTile product={p} size="lg" priority className="aspect-square w-full lg:sticky lg:top-40 lg:self-start" />
         <div>
           <p className="eyebrow text-muted-foreground">{brand ? <Link to="/brands/$slug" params={{ slug: brand.slug }} className="underline">{p.brand}</Link> : p.brand} · {p.model} · SKU {p.sku}</p>
           <h1 className="mt-2 font-display text-3xl font-bold md:text-4xl">{p.name}</h1>
@@ -112,7 +120,7 @@ function ProductPage() {
             {p.discountPrice != null && <span className="text-muted-foreground line-through">{formatNaira(p.price)}</span>}
           </div>
           <p className={`mt-1 text-sm font-medium ${available && inStock ? "text-success" : "text-warning"}`}>
-            {p.quoteOnly ? "Enterprise item — sourced for approved projects with the right licensing and support" : !available ? `Not yet available in ${country.name} — enquire on WhatsApp` : p.stock == null ? p.delivery : inStock ? `In stock (${p.stock}) · ${p.delivery}` : "Out of stock"}
+            {hidden ? 'Not currently offered — ask about alternatives' : `${status} · Stock, delivery and installation in ${country.name} are confirmed before payment.`}
           </p>
 
           {p.installation !== "not needed" && available && !p.quoteOnly && (
@@ -129,7 +137,8 @@ function ProductPage() {
               <Button size="lg" disabled={!available || !inStock} onClick={() => addToCart(false)}><ShoppingCart /> Add to cart</Button>
               <Button size="lg" variant="outline" disabled={!available || !inStock} onClick={() => addToCart(true)}>Buy now</Button>
             </>)}
-            <WaButton size="lg" place="product" message={`Hello WiFi Store, I have a question about ${p.name} (${p.sku}).`}>Ask a specialist</WaButton>
+            <WaButton size="lg" place="product" message={productEnquiry(p, SITE_URL)}>Ask a specialist</WaButton>
+            <Button size="lg" variant="outline" asChild><Link to="/compare" search={{ a: p.slug }}>Compare</Link></Button>
           </div>
 
           <SafetyNotices dept={category.dept} className="mt-5" />
@@ -166,6 +175,7 @@ function ProductPage() {
           </Section>
 
           <Section title="Technical specifications">
+            <p className="mb-3 text-sm text-muted-foreground">Confirm the exact hardware revision, regional variant and required accessories before payment.</p>
             <table className="w-full text-sm">
               <tbody>
                 {p.specs.map((s) => (
@@ -179,6 +189,8 @@ function ProductPage() {
             </table>
           </Section>
 
+          {verifiedEvidence(evidence) && evidence && <Section title="Sources and verification"><p className="text-sm">{evidence.source_kind === 'original_test' ? 'WiFi Store test evidence' : 'Manufacturer specification source'}: <a href={evidence.specification_source} target="_blank" rel="noreferrer" className="underline">{p.brand} {p.model}</a>. Reviewed by {evidence.reviewer} on {evidence.verified_on}.</p>{evidence.conditions && <p className="mt-2 text-sm text-muted-foreground">{evidence.conditions}</p>}</Section>}
+
           <Section title="What is included">
             <ul className="list-disc pl-5 text-sm">{p.inBox.map((i) => <li key={i}>{i}</li>)}</ul>
           </Section>
@@ -190,6 +202,7 @@ function ProductPage() {
 
           <Section title="Delivery and warranty">
             <p className="text-sm">{p.delivery}. Warranty: {p.warranty}. Payment is by bank transfer, confirmed on WhatsApp.</p>
+            <Link to="/refund-policy" className="mt-2 inline-block text-sm underline">Return, refund & exchange policy</Link>
           </Section>
 
           <Section title="Reviews">
@@ -197,9 +210,9 @@ function ProductPage() {
           </Section>
 
           <Section title="FAQs">
-            {p.faqs.length ? (
+            {faqs.length ? (
               <Accordion type="single" collapsible>
-                {p.faqs.map((f) => (
+                {faqs.map((f) => (
                   <AccordionItem key={f.q} value={f.q}>
                     <AccordionTrigger>{f.q}</AccordionTrigger>
                     <AccordionContent>{f.a}</AccordionContent>
