@@ -53,7 +53,7 @@ export const guides: Guide[] = [
     faqs: [{ q: "Can you guarantee runtime?", a: "No — only estimate it. A site survey confirms actual performance." }] },
   { slug: "best-inverter-for-starlink", title: "Choosing an inverter or power station for Starlink", summary: "Starlink's power needs and what to buy for outages or off-grid sites.",
     sections: [
-      { h: "Know the draw", p: ["Starlink kits typically draw around 50–100 W depending on model and weather. Add your router or mesh."] },
+      { h: "Know the draw", p: ["Starlink lists an average 75–100 W for the Standard kit and 25–40 W for the Mini. Add your router or mesh."] },
       { h: "Power station vs inverter", p: ["A portable power station is plug-and-play for short outages. For daily off-grid use, an inverter with lithium battery and solar panels is better value."] },
     ],
     links: [{ label: "Solar for Starlink", to: "/solutions/solar-for-starlink" }, { label: "Solar calculator", to: "/solar-calculator" }],

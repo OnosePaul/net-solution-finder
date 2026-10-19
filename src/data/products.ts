@@ -506,7 +506,7 @@ export const sampleProducts: Product[] = [
     category: "portable-power-stations", alsoIn: ["solar-generators"], price: 539000,
     benefit: "Plug-and-play backup for router, laptop, TV and Starlink — no installation.", problemSolved: "You need quiet backup without an inverter installation.",
     whoFor: "Renters, remote workers and Starlink users.", bestFor: ["Router + laptop", "Starlink for a few hours"], notIdealFor: ["Fridges all night", "Whole-house backup"],
-    beforeYouBuy: ["Runtime = capacity ÷ load; Starlink typically draws 50–75 W.", "Solar panel sold separately."],
+    beforeYouBuy: ["Runtime = capacity ÷ load; Starlink lists an average 75–100 W for the Standard kit and 25–40 W for the Mini.", "Solar panel sold separately."],
     users: "—", coverage: "—", voltage: "AC 230V, USB, 12V DC outputs", installation: "not needed",
     labels: ["Portable", "Starlink-compatible", "Solar-compatible"], specs: [{ label: "Capacity", value: "768 Wh LiFePO4" }, { label: "Output", value: "800 W AC" }],
     alternatives: ["bluetti-eb3a"], tags: ["portable", "lithium", "starlink", "router-load"], icon: "power", accent: 2,
