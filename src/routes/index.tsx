@@ -157,7 +157,6 @@ function QuickFinder() {
     <section className="rounded-2xl border bg-card p-6 md:p-10">
       <p className="eyebrow text-muted-foreground">Find My Solution</p>
       <h2 className="mt-1 font-display text-2xl font-bold md:text-3xl">Two quick questions</h2>
-      <p className="mt-2 text-sm text-muted-foreground">A short start. The full question tool with recommendations is coming next.</p>
       <p className="mt-6 text-sm font-semibold">1. What are you trying to achieve?</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {(Object.keys(goals) as (keyof typeof goals)[]).map((g) => (
