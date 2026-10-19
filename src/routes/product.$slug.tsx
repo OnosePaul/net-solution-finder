@@ -207,14 +207,14 @@ function ProductPage() {
 
           <Section title="FAQs">
             {faqs.length ? (
-              <Accordion type="single" collapsible>
+              <div className="divide-y rounded-lg border">
                 {faqs.map((f) => (
-                  <AccordionItem key={f.q} value={f.q}>
-                    <AccordionTrigger>{f.q}</AccordionTrigger>
-                    <AccordionContent>{f.a}</AccordionContent>
-                  </AccordionItem>
+                  <details key={f.q} className="group p-4" open>
+                    <summary className="cursor-pointer font-medium">{f.q}</summary>
+                    <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
+                  </details>
                 ))}
-              </Accordion>
+              </div>
             ) : <p className="text-sm text-muted-foreground">Have a question? Ask a specialist on WhatsApp.</p>}
           </Section>
 
