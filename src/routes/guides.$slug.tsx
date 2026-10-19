@@ -82,7 +82,7 @@ const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB"
 
 function GuideTemplate({ g }: { g: GuideDoc }) {
   const items = g.products.map((x) => ({ ...x, p: products.find((p) => p.slug === x.slug) })).filter((x) => x.p);
-  const toc = [...g.sections.map((s) => ({ id: s.id, h: s.h })), { id: "products", h: "Recommended equipment" }, { id: "faqs", h: "Customer questions" }, { id: "sources", h: "Sources and review" }];
+  const toc = [...g.sections.map((s) => ({ id: s.id, h: s.h })), ...(g.tariffs ? [{ id: "prices", h: "Verified plan prices" }] : []), { id: "products", h: "Recommended equipment" }, { id: "faqs", h: "Customer questions" }, { id: "sources", h: "Sources and review" }];
   return (
     <article className="container-page max-w-3xl py-10">
       <Crumbs items={[{ label: "Guides", to: "/guides" }, { label: g.h1 }]} />
@@ -113,6 +113,22 @@ function GuideTemplate({ g }: { g: GuideDoc }) {
           {s.list && <ul className="mt-3 list-disc space-y-1 pl-5">{s.list.map((l) => <li key={l}>{l}</li>)}</ul>}
         </section>
       ))}
+
+      {g.tariffs && <section id="prices" className="mt-10 scroll-mt-24">
+        <h2 className="font-display text-2xl font-semibold">Verified plan prices</h2>
+        {g.tariffs.map((tb) => (
+          <div key={tb.caption} className="mt-6">
+            <div className="overflow-x-auto rounded-lg border">
+              <table className="w-full min-w-[520px] text-sm">
+                <caption className="p-3 text-left font-display font-semibold">{tb.caption}</caption>
+                <thead><tr className="border-y bg-muted/50 text-left">{tb.head.map((h) => <th key={h} scope="col" className="p-3">{h}</th>)}</tr></thead>
+                <tbody>{tb.rows.map((r) => <tr key={r[0]} className="border-b last:border-0">{r.map((c, i) => i === 0 ? <th key={i} scope="row" className="p-3 text-left font-medium">{c}</th> : <td key={i} className="p-3">{c}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-sm text-muted-foreground">{tb.note} Verified {fmt(tb.verified)} on <a href={tb.source.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">{tb.source.label}</a>.</p>
+          </div>
+        ))}
+      </section>}
 
       <section id="products" className="mt-10 scroll-mt-24">
         <h2 className="font-display text-2xl font-semibold">Recommended equipment</h2>
