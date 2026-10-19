@@ -16,7 +16,7 @@ type D = {
   specs: [string, string][];
   users?: string; coverage?: string; labels?: ProductLabel[];
   install?: Product["installation"]; alsoIn?: string[]; quote?: boolean; diff?: Difficulty;
-  nets?: string[]; volt?: string; rec?: string[]; accent?: 1 | 2 | 3; warranty?: string; compat?: string[]; box?: string[]; faqs?: { q: string; a: string }[];
+  nets?: string[]; volt?: string; backup?: string; rec?: string[]; accent?: 1 | 2 | 3; warranty?: string; compat?: string[]; box?: string[]; faqs?: { q: string; a: string }[];
 };
 
 const make = (brand: string, slug: string, name: string, model: string, d: D): Product => ({
@@ -26,7 +26,7 @@ const make = (brand: string, slug: string, name: string, model: string, d: D): P
   ...(d.alsoIn ? { alsoIn: d.alsoIn } : {}), ...(d.quote ? { quoteOnly: true } : {}), ...(d.diff ? { difficulty: d.diff } : {}),
   stock: d.quote ? 0 : 8, warranty: d.warranty ?? "12 months (manufacturer, via supplier)", delivery: LAGOS, countries: ["NG"],
   benefit: d.benefit, problemSolved: d.problem, whoFor: d.who, bestFor: d.best, notIdealFor: d.notFor, beforeYouBuy: d.before,
-  users: d.users ?? "—", coverage: d.coverage ?? "—", powerBackup: d.volt ? `${d.volt} — pair with a matching router UPS` : "—",
+  users: d.users ?? "—", coverage: d.coverage ?? "—", powerBackup: d.backup ?? (d.volt ? `${d.volt} — pair with a matching router UPS` : "—"),
   supportedNetworks: d.nets ?? [], compatibleWith: d.compat ?? [], voltage: d.volt ?? "—",
   requiredAccessories: [], recommendedAccessories: d.rec ?? [], installation: d.install ?? "optional",
   labels: d.labels ?? [], useCase: d.benefit, specs: d.specs.map(([label, value]) => ({ label, value })),
@@ -422,9 +422,9 @@ export const connectivityProducts: Product[] = [
   ub("ubiquiti-g5-bullet", "Ubiquiti UniFi Protect G5 Bullet Camera", "UVC-G5-Bullet", {
     cat: "ip-cameras", alsoIn: ["bullet-cameras", "outdoor-cameras"], price: 190000, icon: "camera", tags: ["poe", "outdoor"],
     benefit: "2K PoE camera recorded in UniFi Protect.", problem: "Cameras managed in the same UniFi app.", who: "UniFi sites.",
-    best: ["Gates and entrances"], notFor: ["Non-UniFi recorders"], before: ["Needs a UniFi Protect recorder (UDM-Pro, CloudKey Gen2+ or UNVR).", POE_AT], specs: [["Resolution", "2K (4 MP)"], ["Rating", "IP65"], ["Power", "PoE (802.3af)"], ["Network", "Gigabit Ethernet (RJ45)"]],
+    best: ["Gates and entrances"], notFor: ["Non-UniFi recorders"], before: ["Needs a UniFi Protect recorder (UDM-Pro, CloudKey Gen2+ or UNVR).", POE_AT], specs: [["Resolution", "2K (4 MP)"], ["Rating", "IP55"], ["Power", "PoE (802.3af)"], ["Network", "10/100 Mbps Ethernet (RJ45)"]],
     diff: "Intermediate", install: "required", labels: ["Supports remote monitoring"],
-    volt: "PoE (802.3af) from a PoE switch, UniFi gateway port or injector", nets: ["UniFi Protect"], compat: ["UniFi Dream Machine Pro / SE", "Cloud Key Gen2 Plus", "UniFi NVR (UNVR)", "UniFi PoE switches"],
+    volt: "PoE (802.3af) from a PoE switch, UniFi gateway port or injector", backup: "The camera has no battery. To keep recording during power cuts, put the PoE source (switch, UniFi console port or injector) and the Protect recorder on a UPS or inverter; add the router only if you need remote viewing during outages.", nets: ["UniFi Protect"], compat: ["UniFi Dream Machine Pro / SE", "Cloud Key Gen2 Plus", "UniFi NVR (UNVR)", "UniFi PoE switches"],
     box: ["G5 Bullet camera", "Mounting hardware (screws and anchors)", "Quick-start guide", "No PoE injector or recorder — buy separately if you do not already have them"],
     faqs: [
       { q: "Where does the G5 Bullet record footage?", a: "It records to a UniFi Protect console with storage, such as a UniFi Dream Machine Pro/SE, Cloud Key Gen2 Plus or UniFi NVR. It is not designed for third-party NVRs, so plan the recorder and hard drive with the camera." },
