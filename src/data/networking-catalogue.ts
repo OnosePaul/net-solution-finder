@@ -1,5 +1,5 @@
 // Generated from supplier networking spreadsheet (1,018 listings). Prices ~3% below the supplier listing. Regenerate, don't hand-edit.
-export type NetworkingRow = [brand: string, slug: string, name: string, model: string, category: string, price: number, quote: 0 | 1];
+export type NetworkingRow = [brand: string, slug: string, name: string, model: string, category: string, price: number, quote: 0 | 1, overview?: string];
 export const networkingRows: NetworkingRow[] = [
   ["Fortinet", "fortinet-fortigate-40f-nextgen-firewall-fg-40f", "Fortinet FortiGate 40F NextGEN Firewall (FG-40F)", "FG-40F", "firewalls", 645500, 0],
   ["TP-Link", "tp-link-tl-mr3040-portable-battery-powered-3g-3-75g-wireless-n-router", "TP-Link TL-MR3040 Portable Battery Powered 3G/3.75G Wireless N Router", "TL-MR3040", "5g-routers", 48500, 0],

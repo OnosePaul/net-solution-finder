@@ -1,5 +1,6 @@
 import type { IconKey, Product, ProductLabel } from "./catalog";
 import { networkingRows } from "./networking-catalogue";
+import { businessRows } from "./business-catalogue";
 
 /**
  * Networking range imported from the supplier catalogue (Sept 2026). The sheet carries name,
@@ -42,6 +43,13 @@ const tpl: Record<string, T> = {
   "network-antennas": { icon: "ap", kind: "antenna", tags: ["antenna"], benefit: "Antenna for better WiFi or 4G signal.", problem: "Weak signal.", who: "Homes and sites.", best: ["Weak signal areas"], notFor: ["No signal at all"], before: ["Check connector type."], install: "recommended" },
   "ethernet-cables": { icon: "cable", kind: "cabling accessory", tags: ["cable", "cat6"], benefit: "Cabling or connectors for wired networks.", problem: "You need reliable wired links.", who: "Installers and offices.", best: ["Structured cabling"], notFor: ["Outdoor runs unless rated"], before: ["Check category (Cat5e/6/6A) and length."], install: "optional" },
   "network-racks": { icon: "rack", kind: "network rack", tags: ["rack", "cabinet"], benefit: "Rack or cabinet to organise network equipment.", problem: "Equipment is loose and hard to manage.", who: "Offices and server rooms.", best: ["Server rooms"], notFor: ["Home use"], before: ["Check depth fits your equipment."], install: "recommended" },
+  "voip-pbx": { icon: "monitor", kind: "IP PBX / VoIP gateway", tags: ["voip", "pbx", "sip", "business", "telephony"], benefit: "Office phone system or gateway that connects IP phones, SIM lines and analogue lines.", problem: "Your team shares mobile numbers and calls get missed or can't be transferred.", who: "Offices, hotels, schools, hospitals and call centres.", best: ["Office phone systems", "Connecting GSM or analogue lines to IP phones"], notFor: ["A single home phone"], before: ["Count your extensions, concurrent calls and external lines (SIP, GSM/LTE or analogue) before choosing a model.", "Expansion modules only fit the PBX models they are made for.", "Setup, dial plans and trunks should be configured by an experienced installer."], install: "recommended", labels: ["Best for business"] },
+  "ip-cameras": { icon: "camera", kind: "IP camera", tags: ["cctv", "ip", "poe", "security"], benefit: "Network CCTV camera for homes, shops and business premises.", problem: "You can't see what happens at your gate, shop floor or office.", who: "Homes, shops, offices and estates.", best: ["Entrances and perimeters", "Shops and receptions"], notFor: ["Use without a recorder, app or power source"], before: ["Most models need a PoE switch or power supply and a compatible NVR or app.", "Detail depends on distance, lens and lighting — night colour needs some ambient or built-in light.", "Recording people may be subject to privacy and surveillance laws — use signage."], install: "recommended" },
+  nvrs: { icon: "recorder", kind: "network video recorder", tags: ["cctv", "nvr", "recorder", "security"], benefit: "Records and plays back IP cameras on site, with remote viewing.", problem: "Your camera footage isn't stored safely or can't be reviewed.", who: "Homes, shops and businesses running IP cameras.", best: ["Recording IP cameras"], notFor: ["Analogue (coaxial) cameras — use a DVR"], before: ["Hard drives are usually sold separately — size storage to the days of footage you need.", "Check channel count, PoE ports and camera resolution support."], install: "recommended" },
+  dvrs: { icon: "recorder", kind: "digital video recorder", tags: ["cctv", "dvr", "analogue", "security"], benefit: "Records analogue/HD-coax CCTV cameras with remote viewing.", problem: "Your coaxial cameras need a reliable recorder.", who: "Sites with analogue or HD-TVI cameras.", best: ["Upgrading analogue CCTV"], notFor: ["IP cameras — use an NVR"], before: ["Hard drives are usually sold separately.", "Check it supports your cameras' format and resolution."], install: "recommended" },
+  "video-intercoms": { icon: "doorbell", kind: "door / intercom system", tags: ["intercom", "door", "access", "security"], benefit: "IP video door station or intercom for controlled entry.", problem: "You can't see or speak to visitors before letting them in.", who: "Offices, estates and apartment buildings.", best: ["Gates and reception doors"], notFor: ["Sites without a network connection at the door"], before: ["Needs PoE or power and network cabling to the door.", "Door release needs a compatible electric lock and wiring by an installer."], install: "required", labels: ["Requires installation"] },
+  "ups-systems": { icon: "battery", kind: "UPS / UPS battery", tags: ["ups", "backup", "power"], benefit: "Battery backup that keeps network and office equipment running through short outages.", problem: "Power cuts reboot your router, switches and computers.", who: "Offices, server rooms and home offices.", best: ["Routers, switches, PCs and servers"], notFor: ["Long outages on their own — pair with an inverter or generator", "ACs and pumps"], before: ["Runtime depends on the load — ask us to size it.", "Replacement batteries only fit the UPS models listed by the manufacturer."], install: "optional" },
+  "surge-protection": { icon: "power", kind: "surge protector / power strip", tags: ["surge", "power", "extension"], benefit: "Protects equipment from spikes and adds outlets where you need them.", problem: "Power surges damage routers, PCs and TVs.", who: "Homes, offices and server rooms.", best: ["Desks and media points"], notFor: ["Replacing a UPS — it gives no backup power"], before: ["Check plug type and total load against the rating.", "A surge protector does not protect against long outages."], install: "not needed" },
   "network-monitoring": { icon: "monitor", kind: "monitoring accessory", tags: ["monitoring", "ups"], benefit: "Remote monitoring for UPS or network equipment.", problem: "You can't see equipment status remotely.", who: "IT teams.", best: ["Server rooms"], notFor: ["Home use"], before: ["Check compatibility with your UPS model."], install: "recommended", labels: ["Supports remote monitoring"] },
 };
 
@@ -90,7 +98,9 @@ function specsFromName(name: string) {
   return s;
 }
 
-export const networkingProducts: Product[] = networkingRows.map(([brand, slug, name, model, category, price, quote]) => {
+const firstSentence = (t: string) => { const m = t.match(/^(.{40,220}?[.!?])\s/); return m ? m[1]! : t.length <= 220 ? t : `${t.slice(0, 217).replace(/\s\S*$/, "")}…`; };
+
+export const networkingProducts: Product[] = [...networkingRows, ...businessRows].map(([brand, slug, name, model, category, price, quote, overview]) => {
   const t = brand === "RF Elements" ? (/Adapt/i.test(name) ? RF_ADAPTER : RF_ANTENNA) : (tpl[category] ?? tpl["network-accessories"]!);
   const pro = PRO.has(brand) || price > 400000;
   const labels: ProductLabel[] = [...(t.labels ?? [])];
@@ -117,7 +127,8 @@ export const networkingProducts: Product[] = networkingRows.map(([brand, slug, n
     // Availability is confirmed before payment; imported supplier rows do not carry verified stock.
     ...(quote ? { stock: 0 } : {}),
     warranty: "Manufacturer warranty via supplier (period confirmed per model)", delivery: LAGOS, countries: ["NG"],
-    benefit: `${t.benefit}`, problemSolved: t.problem, whoFor: t.who, bestFor: t.best, notIdealFor: t.notFor,
+    benefit: overview ? firstSentence(overview) : t.benefit,
+    ...(overview && overview.length > 0 ? { overview } : {}), problemSolved: t.problem, whoFor: t.who, bestFor: t.best, notIdealFor: t.notFor,
     beforeYouBuy: [...t.before, CONFIRM],
     users: "Depends on model and use — ask a specialist", coverage: "Depends on layout and installation", powerBackup: "—",
     supportedNetworks: [], compatibleWith: [], voltage: "As supplied by the manufacturer",

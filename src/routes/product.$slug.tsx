@@ -99,6 +99,7 @@ function ProductPage() {
           <p className="eyebrow text-muted-foreground">{brand ? <Link to="/brands/$slug" params={{ slug: brand.slug }} className="underline">{p.brand}</Link> : p.brand} · {p.model} · SKU {p.sku}</p>
           <h1 className="mt-2 font-display text-3xl font-bold md:text-4xl">{p.name}</h1>
           <p className="mt-3 text-lg">{p.benefit}</p>
+          {p.overview && p.overview !== p.benefit && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.overview}</p>}
           {p.labels.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {p.labels.map((l) => <span key={l} className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium">{l}</span>)}

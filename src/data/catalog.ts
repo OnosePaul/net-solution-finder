@@ -74,6 +74,8 @@ export type Difficulty = "Beginner" | "Intermediate" | "Advanced" | "Professiona
 export type Product = {
   // general
   slug: string;
+  /** Optional manufacturer-style overview shown under the headline benefit. */
+  overview?: string;
   name: string;
   brand: string;
   model: string;
@@ -224,6 +226,7 @@ export const categories: Category[] = [
   c("conference-phones", "Conference Phones", "networking", "communications", "basic", "Audio conference phones for meeting rooms"),
   c("dect-phones", "Cordless & DECT Phones", "networking", "communications", "basic", "Cordless business handsets and DECT systems"),
   c("phone-accessories", "Phone Accessories", "networking", "communications", "basic", "Base stations, extension modules and conference accessories"),
+  c("voip-pbx", "IP PBX & VoIP Gateways", "networking", "communications", "enterprise", "Office phone systems, GSM/LTE and analogue VoIP gateways"),
   c("network-accessories", "Network & AV Accessories", "networking", "business", "basic", "KVM, HDMI switchers and installation parts"),
   c("vpn-routers", "VPN Routers", "networking", "business", "enterprise", "Secure links between branches"),
   c("network-monitoring", "Network Monitoring", "networking", "business", "enterprise", "See uptime and usage across sites"),
@@ -414,6 +417,7 @@ export const searchSynonyms: { terms: string[]; categories: string[] }[] = [
   { terms: ["gps", "navigator"], categories: ["gps-navigators"] },
   { terms: ["pdu", "power strip", "extension", "power cable"], categories: ["rack-pdus", "surge-protection", "power-cables"] },
   { terms: ["ip phone", "voip phone", "sip phone", "office phone", "hotel phone"], categories: ["ip-phones"] },
+  { terms: ["pbx", "ip pbx", "ipbx", "pabx", "phone system", "voip gateway", "gsm gateway", "fxo", "fxs", "ucm"], categories: ["voip-pbx"] },
   { terms: ["conference phone", "meeting room phone"], categories: ["conference-phones"] },
   { terms: ["dect phone", "cordless phone", "wireless office phone"], categories: ["dect-phones"] },
   { terms: ["phone base station", "phone extension module"], categories: ["phone-accessories"] },
