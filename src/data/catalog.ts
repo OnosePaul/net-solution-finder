@@ -8,6 +8,7 @@ import { securityProducts } from "./products-security";
 import { powerProducts } from "./products-power";
 import { radioProducts } from "./products-radio";
 import { reviewedPriceBySlug } from "./price-review";
+import { businessImages } from "./business-images";
 
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
@@ -367,6 +368,7 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .concat(powerProducts)
   .concat(radioProducts)
   .filter((p) => !duplicateSlugs.has(p.slug))
+  .map((p): Product => { const image = businessImages[p.slug]; return image ? { ...p, image } : p; })
   .map((p): Product => {
     const reviewed = reviewedPriceBySlug[p.slug];
     const withAnswers = suppliedAccessPointSlugs.has(p.slug) && p.faqs.length === 0
