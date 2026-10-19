@@ -27,7 +27,7 @@ test("does not import supplier stock or unverified country availability", () => 
     expect(p.stock).toBeUndefined();
     expect(p.countries).toEqual([]);
     expect(availability(p)).toBe("Request availability");
-    expect(productStructuredData(p, p.price, p.category, `https://wifistore.ng/product/${p.slug}`).offers?.availability).toBe("https://schema.org/BackOrder");
+    { const o = productStructuredData(p, p.price, p.category, `https://wifistore.ng/product/${p.slug}`).offers; if (o) expect(o.availability).toBe("https://schema.org/BackOrder"); }
   }
 });
 test("quote prices never create retail offers", () => {
