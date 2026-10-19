@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Align store search addresses and sitemap with user-selected wifistore.ng; validate before publication
+
 - [x] Audit the SEO/AEO brief against the current catalogue, URLs and available production analytics; audit and URL map delivered
 - [x] Implement accurate product metadata, commercial answers, enquiry context and structured data
 - [x] Add crawlable pagination, controlled publishing gates and catalogue comparison
