@@ -111,6 +111,7 @@ export const upgradedGuides: GuideDoc[] = [
     faqs: [
       { q: "Will a 3-pack cover my whole house?", a: "It depends on layout and materials. We will not promise full coverage without seeing the house or a floor plan." },
       { q: "Can I reach the boys' quarters?", a: "Often, with a node near the nearest wall or an outdoor point-to-point link. A cable run is most reliable where possible." },
+      { q: "Do I need a new router for mesh?", a: "Not always. Many mesh systems can work alongside your existing router or replace its WiFi; we can check your current equipment." },
     ],
     sources: [DECO, UI_HELP],
     related: [{ label: "Large house solution", to: "/solutions/wifi-for-large-house" }, { label: "Two-storey solution", to: "/solutions/wifi-for-two-storey-house" }, { label: "How to extend WiFi", to: "/guides/how-to-extend-wifi" }],
@@ -179,6 +180,7 @@ export const upgradedGuides: GuideDoc[] = [
     faqs: [
       { q: "Can you guarantee runtime?", a: "No — only estimate it. A site survey confirms actual performance." },
       { q: "Is solar alone enough?", a: "Not at night. Solar needs a battery to keep cameras recording after dark." },
+      { q: "Should the router be on backup too?", a: "Only if you want remote viewing during outages. Recording continues locally without it as long as the cameras and recorder have power." },
     ],
     sources: [VICTRON, HIK],
     related: [{ label: "Solar calculator", to: "/solar-calculator" }, { label: "CCTV backup solution", to: "/solutions/cctv-backup-power" }, { label: "Choosing CCTV cameras", to: "/guides/best-cctv-camera-for-home" }],
@@ -212,6 +214,7 @@ export const upgradedGuides: GuideDoc[] = [
     faqs: [
       { q: "How many hours will it run?", a: "Use the calculator for an estimate; actual runtime depends on battery, sunlight, kit and usage." },
       { q: "Is a modified sine wave inverter OK?", a: "Pure sine wave inverters are the safer choice for networking equipment." },
+      { q: "Will a power station run Starlink Mini longer?", a: "Usually, because the Mini draws less power than the Standard kit. Check the Mini figure on Starlink's specifications page and divide usable capacity by total load." },
     ],
     sources: [STARLINK_SPECS, VICTRON],
     related: [{ label: "Solar for Starlink", to: "/solutions/solar-for-starlink" }, { label: "Solar calculator", to: "/solar-calculator" }, { label: "Starlink vs MTN FibreX vs 5G", to: "/guides/starlink-vs-mtn-fibrex-vs-5g-nigeria" }],
