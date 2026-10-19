@@ -22,9 +22,12 @@ export const octoberProducts: Product[] = octoberRows.map((row) => {
   if (model === "A10000" || model === "A20000") before.unshift("This is an automatic voltage regulator, not a surge strip or backup battery. Confirm input range, connected load and electrician installation.");
   const use = isBattery ? "Compatible battery storage or replacement" : category === "solar-panels" ? "Solar charging with compatible equipment" : base.useCase;
   const benefit = `${name}. ${isBattery ? "Battery storage for matching equipment." : category === "solar-panels" ? "Solar panel for a compatible charging system." : base.benefit}`;
+  const { overview: _overview, stock: _stock, ...details } = base;
+  const image = octoberImages[slug];
+  if (!image) throw new Error(`Missing imported product photo: ${slug}`);
   return {
-    ...base, category, image: octoberImages[slug], benefit, overview: undefined,
-    countries: [], stock: undefined,
+    ...details, category, image, benefit,
+    countries: [],
     delivery: "Stock, delivery area and installation availability are confirmed on WhatsApp before payment.",
     installation: isSolar ? "required" : base.installation,
     beforeYouBuy: before, useCase: use,
