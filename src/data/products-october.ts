@@ -11,9 +11,8 @@ export const octoberProducts: Product[] = octoberRows.map((row) => {
   const isBattery = category === "solar-batteries" || category === "lithium-batteries";
   const isSolar = ["solar-panels", "solar-generators", "hybrid-inverters"].includes(category);
   const templateCategory = isBattery ? "network-accessories" : category === "solar-panels" ? "network-accessories" : isSolar ? "inverters" : category;
-  const templateRow = [...row] as typeof row;
-  templateRow[4] = templateCategory;
-  const base = powerCategories.has(category) ? buildPowerProduct(templateRow) : buildNetworkingProduct(row);
+  const templateRow: typeof row = [brand, slug, name, model, templateCategory, price, quote];
+  const base = powerCategories.has(category) ? buildPowerProduct(templateRow) : buildNetworkingProduct(templateRow);
   const before = [...base.beforeYouBuy];
   if (isBattery) before.unshift("This is a battery or battery pack, not a complete UPS. Confirm chemistry, voltage, connector and compatibility with the exact supported equipment.", "Usable capacity and runtime depend on load, discharge limits, battery age and configuration.");
   if (isSolar) before.unshift("Solar output and backup runtime are not guaranteed; a qualified installer must survey the site and confirm load, panel placement and electrical protection.");

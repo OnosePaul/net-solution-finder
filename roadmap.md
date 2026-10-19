@@ -1,7 +1,7 @@
 # Roadmap
 
-- [ ] Import the October product spreadsheet, deduplicate against existing models, and optimize supplied photos
-- [ ] Verify new product pages, photo loading, pricing and sitemap entries
+- [x] Import the October product spreadsheet, deduplicate against existing models, and optimize supplied photos
+- [x] Verify new product pages, photo loading, pricing and sitemap entries
 
 - [x] Import and deduplicate the uploaded safety and security catalogue
 - [x] Map products and brands into existing catalogue navigation
