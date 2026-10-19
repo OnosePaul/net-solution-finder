@@ -2,11 +2,18 @@ import { describe, test, expect } from 'bun:test';
 import { products, productBySlug } from './catalog';
 import { paginate, productStructuredData, productQuestions, publicationIssues, availability, withPrice, productEnquiry } from '../lib/seo-quality';
 import { referralChannel } from '../lib/referral';
+import { SITE_URL, pageHead } from '../components/page-bits';
 
 const sample = products[0];
 if (!sample) throw new Error('Catalogue fixture is missing');
 const reviewed = { title: 'Reviewed model comparison', description: 'A meaningful comparison for a real customer need.', primary_question: 'Which model suits this requirement?', short_answer: 'These exact models suit different requirements; check the installation and compatibility conditions before buying.', conditions: 'Verify the hardware revision and connected equipment.', source_url: 'https://example.com/specification', reviewer: 'Test fixture reviewer', verified_on: '2026-10-19', distinct_value: true, editorial_review: true, technical_review: true, product_slugs: products.slice(0, 2).map(p => p.slug), kind: 'comparison' };
 describe('Evidence-led SEO rules', () => {
+  test('store search addresses prioritize wifistore.ng and preserve page paths', () => {
+    expect(SITE_URL).toBe('https://wifistore.ng');
+    const head = pageHead('Access points', 'Wireless access points', '/access-points?page=2');
+    expect(head.links[0].href).toBe('https://wifistore.ng/access-points?page=2');
+    expect(head.meta.find(m => m.property === 'og:url')?.content).toBe('https://wifistore.ng/access-points?page=2');
+  });
   test('product enquiries include the exact product and page URL', () => {
     const message = productEnquiry({ name: 'Starlink Gen 3 Standard Kit', model: 'Gen3', sku: 'WS-STAR', slug: 'starlink-gen-3-standard-kit' }, 'https://wifistore.ng');
     expect(message).toContain('Starlink Gen 3 Standard Kit');

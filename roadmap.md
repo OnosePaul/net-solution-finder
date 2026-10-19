@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Align store search addresses and all 2,552 sitemap entries with user-selected wifistore.ng; tests and server-rendered checks passed
+- [ ] Publish corrected wifistore.ng search addresses — awaiting publication of the domain correction
+
 - [x] Audit the SEO/AEO brief against the current catalogue, URLs and available production analytics; audit and URL map delivered
 - [x] Implement accurate product metadata, commercial answers, enquiry context and structured data
 - [x] Add crawlable pagination, controlled publishing gates and catalogue comparison
