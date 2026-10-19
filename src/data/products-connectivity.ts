@@ -120,20 +120,6 @@ export const connectivityProducts: Product[] = [
     before: [OMADA_CTRL, POE_AT], specs: [["WiFi", "AC1350 dual-band"], ["Power", "802.3af PoE"]],
     users: "Up to ~50 connected clients", coverage: "Roughly one open-plan office area", install: "recommended", labels: ["Best for offices", "Installer favourite"],
   }),
-  om("tp-link-omada-er605", "TP-Link Omada ER605 Multi-WAN VPN Gateway", "ER605", {
-    cat: "business-routers", price: 62000, icon: "router", tags: ["gigabit", "managed", "controller", "wall"],
-    benefit: "Combines up to four internet lines with failover and VPN.", problem: "Business stops when one internet line drops.",
-    who: "Small offices using two ISPs or Starlink + 4G.", best: ["Load balancing and failover", "Site-to-site VPN"], notFor: ["Homes with one connection"],
-    before: ["Has no WiFi — add Omada access points.", OMADA_CTRL], specs: [["WAN", "Up to 4 × Gigabit WAN"], ["VPN", "IPsec, OpenVPN, L2TP"]],
-    users: "Up to ~100 users", install: "recommended", labels: ["Best for small business", "Compatible with Starlink"],
-  }),
-  om("tp-link-omada-tl-sg2210p", "TP-Link Omada SG2210P 8-Port Smart PoE+ Switch", "TL-SG2210P", {
-    cat: "poe-switches", alsoIn: ["managed-switches"], price: 88000, icon: "switch", tags: ["ports-8", "poe", "gigabit", "managed", "sfp", "controller"],
-    benefit: "Managed PoE+ switch to power access points and cameras.", problem: "You need VLANs and PoE for APs in one box.",
-    who: "Offices building an Omada network.", best: ["4–8 APs or cameras", "Guest VLANs"], notFor: ["Large camera systems — check the 61 W PoE budget"],
-    before: ["Total PoE budget is 61 W.", OMADA_CTRL], specs: [["Ports", "8 × Gigabit PoE+, 2 × SFP"], ["PoE budget", "61 W"]],
-    install: "recommended", labels: ["Best for offices"],
-  }),
   // ───────── Tenda ─────────
   tn("tenda-ac10", "Tenda AC10 AC1200 Gigabit Router", "AC10", {
     cat: "wifi-routers", price: 29000, icon: "router", tags: ["fibre", "wifi5", "indoor", "users-10", "home"],
@@ -256,12 +242,6 @@ export const connectivityProducts: Product[] = [
     best: ["Carrier aggregation areas"], notFor: ["Areas without 4G+"], before: [SPEED], specs: [["Network", "4G LTE Cat7"], ["WiFi", "AC1200 dual-band"], ["LAN", "4 × Gigabit"]],
     users: "Up to ~64 devices (fewer for good speed)", nets: SIM, labels: ["Best for small business"], volt: "12V DC", rec: UPS,
   }),
-  hw("huawei-e5576", "Huawei E5576 4G Pocket MiFi", "E5576-320", {
-    cat: "mifi", price: 28000, icon: "mifi", tags: ["4g", "sim", "portable", "mtn", "airtel", "glo", "9mobile"],
-    benefit: "Slim battery MiFi for travel.", problem: "Internet on the go.", who: "Travellers and students.",
-    best: ["2–5 devices"], notFor: ["Households"], before: [SPEED], specs: [["Network", "4G LTE Cat4"], ["Battery", "1500 mAh"]],
-    users: "Up to ~16 devices (fewer for good speed)", nets: SIM, labels: ["Portable", "Best for students"],
-  }),
   hw("huawei-e6878-870", "Huawei 5G Mobile WiFi E6878-870", "E6878-870", {
     cat: "mifi", price: 260000, icon: "mifi", tags: ["5g", "4g", "sim", "portable", "wifi6"],
     benefit: "5G pocket hotspot with WiFi 6.", problem: "You need fast mobile internet on the move.", who: "Business travellers.",
@@ -316,11 +296,6 @@ export const connectivityProducts: Product[] = [
     benefit: "Outdoor 5G unit for better signal on the roof.", problem: "Weak 5G signal indoors.", who: "Homes and offices at the edge of 5G coverage.",
     best: ["Roof mounting"], notFor: ["Indoor use only"], before: ["Needs roof mounting and a cable run.", "Powered by PoE — pair with an indoor router."],
     specs: [["Network", "5G / 4G"], ["Rating", "IP65"], ["Power", "PoE injector"]], nets: SIM5, install: "recommended", labels: ["Requires installation"],
-  }),
-  zt("zte-f670l", "ZTE ZXHN F670L GPON ONT", "F670L", {
-    cat: "fibre-gpon", price: 30000, icon: "fibre", tags: ["fibre", "gpon"],
-    benefit: "Dual-band GPON ONT for fibre lines.", problem: "Replace or upgrade an ONT.", who: "Fibre subscribers and ISPs.",
-    best: ["GPON networks"], notFor: ["EPON networks"], before: ["Must be authorised by your ISP."], specs: [["Fibre", "GPON"], ["Ports", "4 × Gigabit"], ["WiFi", "AC1200"]], install: "recommended",
   }),
   zt("zte-mf283u", "ZTE MF283U 4G Router", "MF283U", {
     cat: "4g-routers", price: 45000, icon: "router", tags: ["4g", "sim", "indoor", "users-10"],
@@ -402,12 +377,6 @@ export const connectivityProducts: Product[] = [
     diff: "Professional installation recommended", install: "required", labels: ["Available by quotation"],
   }),
   // ───────── Ubiquiti ─────────
-  ub("ubiquiti-ucg-ultra", "Ubiquiti UniFi Cloud Gateway Ultra", "UCG-Ultra", {
-    cat: "business-routers", price: 175000, icon: "router", tags: ["gigabit", "managed", "controller"],
-    benefit: "Compact UniFi gateway with the controller built in.", problem: "Start a UniFi network without a separate CloudKey.", who: "Homes and small offices.",
-    best: ["Up to ~30 UniFi devices"], notFor: ["Large sites"], before: ["No WiFi — add UniFi APs.", "No PoE out — add a PoE switch."], specs: [["Ports", "4 × Gigabit LAN, 1 × 2.5G WAN"], ["Controller", "Built-in"]],
-    users: "Up to ~300 clients", diff: "Intermediate", install: "recommended", labels: ["Installer favourite", "Compatible with Starlink"],
-  }),
   ub("ubiquiti-udm-pro", "Ubiquiti UniFi Dream Machine Pro", "UDM-Pro", {
     cat: "business-routers", alsoIn: ["firewalls"], price: 520000, icon: "firewall", tags: ["managed", "controller", "sfp"],
     benefit: "Rack gateway with controller, firewall and NVR bay.", problem: "Central control for a whole office network.", who: "Offices, hotels, schools.",
@@ -443,12 +412,6 @@ export const connectivityProducts: Product[] = [
     benefit: "24-port managed PoE switch for larger UniFi sites.", problem: "Power many APs and cameras centrally.", who: "Offices, schools, hotels.",
     best: ["Up to 16 PoE devices"], notFor: ["Home networks"], before: [UNIFI_CTRL, "95 W PoE budget across 16 ports."], specs: [["Ports", "24 × Gigabit (16 PoE), 2 × SFP"], ["Mount", "1U rack"]],
     diff: "Intermediate", install: "recommended", labels: ["Best for business"],
-  }),
-  ub("ubiquiti-uck-g2-plus", "Ubiquiti UniFi CloudKey Gen2 Plus", "UCK-G2-PLUS", {
-    cat: "network-monitoring", price: 260000, icon: "monitor", tags: ["controller", "managed"],
-    benefit: "Dedicated UniFi controller with storage for Protect cameras.", problem: "Manage UniFi without a Dream Machine.", who: "UniFi sites using third-party gateways.",
-    best: ["Managing APs and switches"], notFor: ["Sites already on a UniFi gateway"], before: ["Powered by PoE or USB-C."], specs: [["Storage", "1 TB HDD"], ["Power", "PoE / USB-C"]],
-    diff: "Intermediate", install: "recommended",
   }),
   ub("ubiquiti-loco-m5", "Ubiquiti airMAX NanoStation Loco M5", "LocoM5", {
     cat: "outdoor-access-points", price: 58000, icon: "ap", tags: ["outdoor"],
