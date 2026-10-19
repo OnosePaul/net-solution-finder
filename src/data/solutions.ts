@@ -50,7 +50,7 @@ export const solutions: Solution[] = [
       f("Where should the upstairs node go?", "Place it within one or two rooms of the stairwell, raised off the floor and away from metal. If the upstairs signal is weak, move it closer to the stairs or run a cable."),
       f("How many nodes does a duplex need?", "Usually one per floor, plus a third for a large wing or an outdoor area. We confirm the count from a floor plan or site visit."),
     ],
-    review: { by: "WiFi Store technical team", on: "2026-10-19", sources: [
+    review: { by: "Onose Paul, Project Manager", on: "2026-10-19", sources: [
       { label: "IEEE 802.11 WiFi overview (Wi-Fi Alliance)", url: "https://www.wi-fi.org/discover-wi-fi" },
     ] } },
   { slug: "internet-backup", group: "Home", title: "Internet backup",
@@ -77,7 +77,7 @@ export const solutions: Solution[] = [
       f("Wired or wireless — which should I choose?", "Wired (ethernet from the Starlink router to each mesh node or access point) gives the most stable speed and is best for duplexes, offices and compounds. Wireless mesh is quicker to set up but each wireless hop reduces speed, especially through concrete."),
       f("Should I use bypass mode?", "Use bypass mode when your own mesh or router handles all WiFi, so you avoid double NAT. Leave it off if you want to keep Starlink WiFi or use Starlink Mesh nodes."),
     ],
-    review: { by: "WiFi Store technical team", on: "2026-10-19", sources: [
+    review: { by: "Onose Paul, Project Manager", on: "2026-10-19", sources: [
       { label: "Starlink support: ethernet connections and adapters", url: "https://www.starlink.com/support" },
       { label: "Starlink specifications by kit", url: "https://www.starlink.com/specifications" },
     ] } },

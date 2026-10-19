@@ -191,5 +191,5 @@ export const isGuideIndexable = (g: GuideDoc) => !!g.review?.by && !!g.review.on
 /** Guide plan URL map: rank, guide, keyword cluster, destination and status. */
 export const guideUrlMap = [
   ...guideDocs.map((g) => ({ rank: g.rank, guide: g.h1, keywords: g.keywords, destination: `/guides/${g.slug}`, action: g.upgrades ? "Upgrade existing guide (URL kept)" : "New guide", status: isGuideIndexable(g) ? "Published" : "Awaiting technical review" })),
-  { rank: 4, guide: "How to extend Starlink Wi-Fi across a duplex, compound or another building", keywords: "extend starlink wifi; starlink wifi extender", destination: "/solutions/starlink-wifi-extension", action: "Upgrade existing solution page", status: "Awaiting named technical reviewer" },
+  { rank: 4, guide: "How to extend Starlink Wi-Fi across a duplex, compound or another building", keywords: "extend starlink wifi; starlink wifi extender", destination: "/solutions/starlink-wifi-extension", action: "Upgrade existing solution page", status: "Published" },
 ];
