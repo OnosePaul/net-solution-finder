@@ -32,7 +32,7 @@ export const networkingImportProducts: Product[] = networkingImportRows.map((row
   return {
     ...base, name,
     sku: `WS-NET-${p.slug.toUpperCase()}`,
-    image: networkingImportImages[p.slug],
+    ...(networkingImportImages[p.slug] ? { image: networkingImportImages[p.slug] } : {}),
     countries: [],
     delivery: "Delivery location, cost and lead time are confirmed before payment",
     warranty: "Warranty period and coverage for the exact model must be confirmed before payment",
