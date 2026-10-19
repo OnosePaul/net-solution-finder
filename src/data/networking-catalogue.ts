@@ -11,8 +11,6 @@ export const networkingRows: NetworkingRow[] = [
   ["Teltonika", "teltonika-rut950-lte-4g-router", "Teltonika RUT950 LTE 4G Router", "RUT950", "4g-routers", 272000, 0],
   ["Cisco", "cisco-sf110-110-24-24-port-unmanaged-network-switch", "Cisco SF110 110-24 24-Port Unmanaged Network Switch", "SF110", "managed-switches", 165500, 0],
   ["Cisco", "cisco-sf302-08pp-8-port-10-100-poe-managed-switch", "Cisco SF302-08PP 8-port 10 100 PoE Managed Switch", "SF302-08PP", "poe-switches", 480500, 0],
-  ["Starlink", "starlink-business-high-performance-kit", "Starlink Business High Performance Kit", "Business High Performance", "starlink-accessories", 2260500, 0],
-  ["Starlink", "starlink-wedge-flat-high-performance-kit", "Starlink Wedge Flat High Performance Kit", "Wedge Flat High", "starlink-accessories", 2260500, 0],
   ["Starlink", "starlink-satellite-150ft-replacement-internet-cable-v2-gen2", "Starlink Satellite 150ft Replacement Internet Cable V2 Gen2", "150ft", "starlink-accessories", 145500, 0],
   ["NETGEAR", "netgear-nighthawk-ac1900-smart-wifi-router-r7000", "NETGEAR Nighthawk AC1900 Smart WiFi Router - R7000", "R7000", "wifi-routers", 283500, 0],
   ["Fortinet", "fortinet-fortigate-100f-network-security", "FORTINET FortiGate 100F Network Security", "100F", "firewalls", 2677500, 0],
