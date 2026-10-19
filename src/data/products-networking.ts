@@ -3,6 +3,7 @@ import { networkingRows, type NetworkingRow } from "./networking-catalogue";
 import { businessRows } from "./business-catalogue";
 import { sellerRows } from "./seller-catalogue";
 import { maritimeNetworkRows } from "./maritime-catalogue";
+import { cctvNetworkRows } from "./cctv-catalogue";
 import { businessImages } from "./business-images";
 
 /**
@@ -150,4 +151,4 @@ export function buildNetworkingProduct([brand, slug, name, model, category, pric
   };
 }
 
-export const networkingProducts: Product[] = [...networkingRows, ...businessRows, ...sellerRows, ...maritimeNetworkRows].map(buildNetworkingProduct);
+export const networkingProducts: Product[] = [...networkingRows, ...businessRows, ...sellerRows, ...maritimeNetworkRows, ...cctvNetworkRows].map(buildNetworkingProduct);
