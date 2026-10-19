@@ -143,7 +143,7 @@ function GuideTemplate({ g }: { g: GuideDoc }) {
       <section className="mt-10">
         <h2 className="font-display text-2xl font-semibold">{g.next.label}</h2>
         <WaButton className="mt-4" place={`guide-${g.slug}`} message={g.next.message}>Chat on WhatsApp</WaButton>
-        <div className="mt-6"><EnquiryForm kind="consultation" prefix={`Guide: ${g.h1}`} fields={[{ name: "name", label: "Your name", required: true }, { name: "phone", label: "Phone or WhatsApp", type: "tel", required: true }, { name: "location", label: "Area / address", required: true }, { name: "need", label: "What do you need help with?", type: "textarea" }]} /></div>
+        <div className="mt-6"><EnquiryForm kind={`consultation request from the guide "${g.h1}"`} prefix="GDE" fields={[{ name: "service", label: "I need", type: "select", options: ["Consultation", "Site survey", "Product quotation", "Installation"], required: true }, { name: "name", label: "Your name", required: true }, { name: "phone", label: "Phone or WhatsApp", type: "tel", required: true }, { name: "location", label: "Area / address", required: true }, { name: "need", label: "What do you need help with?", type: "textarea" }]} /></div>
       </section>
     </article>
   );
