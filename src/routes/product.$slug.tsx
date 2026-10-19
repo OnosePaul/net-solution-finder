@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { Check, CircleAlert, ShoppingCart, Wrench, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { DeviceTile } from "@/components/device-tile";
 import { ProductCard } from "@/components/product-card";
 import { SpeedTestBanner } from "@/components/speed-test-banner";
