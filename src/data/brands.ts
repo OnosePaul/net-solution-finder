@@ -364,6 +364,7 @@ export const brands: Brand[] = [
     ["yeastar", "Yeastar", 2, "IP PBX phone systems and GSM/LTE VoIP gateways", ["voip-pbx"]],
     ["legrand", "Legrand", 2, "Floor boxes, sockets and power outlets", ["network-accessories", "surge-protection"]],
     ["wavlink", "Wavlink", 1, "Budget WiFi access points and range extenders", ["access-points", "outdoor-access-points"]],
+    ["comfast", "Comfast", 1, "Budget outdoor access points and wireless bridges", ["outdoor-access-points", "access-points"]],
     ["targus", "Targus", 1, "USB hubs and laptop accessories", ["network-accessories"]],
     ["atolla", "Atolla", 1, "Powered USB hubs", ["network-accessories"]],
     ["baseus", "Baseus", 1, "Charging and display cables", ["network-accessories"]],
