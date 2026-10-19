@@ -25,7 +25,9 @@ describe('Evidence-led SEO rules', () => {
   test('unknown stock is not represented as in stock', () => {
     const p = { ...sample, countries: [], stock: undefined };
     expect(availability(p)).toBe('Request availability');
-    expect(productStructuredData(p, 650000, 'Routers', 'https://example.com/product').offers).not.toHaveProperty('availability');
+    const offer = productStructuredData(p, 650000, 'Routers', 'https://example.com/product').offers;
+    expect(offer.availability).toBe('https://schema.org/BackOrder');
+    expect(offer.hasMerchantReturnPolicy.merchantReturnDays).toBe(2);
   });
   test('NGN offer and buying answer use the same effective price', () => {
     const p = withPrice({ ...sample, discountPrice: 12000, quoteOnly: false }, 650000);
