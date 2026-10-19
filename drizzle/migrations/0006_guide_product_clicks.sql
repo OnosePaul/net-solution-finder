@@ -1,0 +1,2 @@
+ALTER TABLE public.commerce_events DROP CONSTRAINT IF EXISTS commerce_events_event_check;
+ALTER TABLE public.commerce_events ADD CONSTRAINT commerce_events_event_check CHECK (event IN ('page_view','whatsapp_clicked','add_to_cart','checkout_started','lead_saved','guide_product_clicked'));
