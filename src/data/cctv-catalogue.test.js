@@ -5,7 +5,7 @@ import { cctvSecurityRows, cctvNetworkRows, cctvPowerRows } from "./cctv-catalog
 const rows = [...cctvSecurityRows, ...cctvNetworkRows, ...cctvPowerRows];
 
 test("October CCTV list adds 110 products with unique slugs and rounded prices", () => {
-  expect(rows.length).toBe(109);
+  expect(rows.length).toBe(110);
   const slugs = products.map((p) => p.slug);
   expect(new Set(slugs).size).toBe(slugs.length);
   for (const r of rows) { expect(slugs).toContain(r[1]); expect(r[5] % 1000).toBe(0); }
