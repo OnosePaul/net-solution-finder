@@ -81,14 +81,14 @@ export const connectivityProducts: Product[] = [
     users: "Up to ~20 active devices", coverage: "One floor indoors", nets: SIM5, labels: ["MTN-compatible", "Airtel-compatible"], volt: "12V DC", rec: UPS,
   }),
   tp("tp-link-archer-t3u", "TP-Link Archer T3U AC1300 USB WiFi Adapter", "Archer T3U", {
-    cat: "wifi-extenders", price: 14000, icon: "extender", tags: ["wifi5", "indoor", "home"],
+    cat: "wifi-adapters", price: 14000, icon: "extender", tags: ["wifi5", "indoor", "home"],
     benefit: "Adds fast dual-band WiFi to a desktop or old laptop.", problem: "Your PC has no WiFi or only slow 2.4 GHz.",
     who: "Desktop PC and older laptop users.", best: ["Desktops without WiFi"], notFor: ["Improving router coverage — use an extender"],
     before: ["Needs a USB 3.0 port for full speed.", "Driver may be needed on older Windows."], specs: [["WiFi", "AC1300 dual-band"], ["Interface", "USB 3.0"]],
     labels: ["Best for students"],
   }),
   tp("tp-link-tl-pa7017-kit", "TP-Link TL-PA7017 KIT AV1000 Powerline Kit", "TL-PA7017 KIT", {
-    cat: "wifi-extenders", price: 48000, icon: "extender", tags: ["indoor", "home"],
+    cat: "powerline-adapters", price: 48000, icon: "extender", tags: ["indoor", "home"],
     benefit: "Sends wired internet through your home's electrical wiring.", problem: "Thick walls block WiFi and you can't run a cable.",
     who: "Homes with concrete walls between rooms.", best: ["A TV or PC in a far room"], notFor: ["Different electrical circuits or across meters", "Surge protectors — plug straight into the wall"],
     before: ["Speed varies a lot with wiring quality.", "Both adaptors must be on the same electrical circuit."], specs: [["Standard", "HomePlug AV2, AV1000"], ["Port", "1 × Gigabit each"]],

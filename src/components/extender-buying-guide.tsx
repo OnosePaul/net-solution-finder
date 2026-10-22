@@ -41,6 +41,7 @@ export function ExtenderBuyingGuide({ products }: { products: Product[] }) {
     <h2 className="mt-8 font-display text-2xl font-bold">WiFi extender questions</h2>
     <div className="mt-3 divide-y border-y">{questions.map(f => <details key={f.q} open className="py-4"><summary className="cursor-pointer font-semibold">{f.q}</summary><p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{f.a}</p></details>)}</div>
     <div className="mt-6 flex flex-wrap gap-3">
+      <Button asChild variant="outline"><Link to="/guides/$slug" params={{ slug: 'how-to-extend-wifi' }}>WiFi coverage buying guide</Link></Button>
       <Button asChild variant="outline"><Link to="/solutions/$slug" params={{ slug: 'wifi-for-two-storey-house' }}>WiFi upstairs</Link></Button>
       <Button asChild variant="outline"><Link to="/solutions/$slug" params={{ slug: 'starlink-wifi-extension' }}>Extend Starlink WiFi</Link></Button>
       <Button asChild variant="outline"><Link to="/solutions/$slug" params={{ slug: 'weak-wifi' }}>Solve weak WiFi</Link></Button>
