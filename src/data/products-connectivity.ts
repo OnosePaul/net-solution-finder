@@ -175,7 +175,7 @@ export const connectivityProducts: Product[] = [
     before: ["Fast Ethernet (100 Mbps) ports.", "Check total camera draw vs 58 W budget."], specs: [["Ports", "4 × PoE + 1 uplink (10/100)"], ["PoE budget", "58 W"]],
   }),
   tn("tenda-u9", "Tenda U9 AC650 USB WiFi Adapter", "U9", {
-    cat: "wifi-extenders", price: 7500, icon: "extender", tags: ["wifi5", "home"],
+    cat: "wifi-adapters", price: 7500, icon: "extender", tags: ["wifi5", "home"],
     benefit: "Tiny dual-band adapter for PCs without WiFi.", problem: "Desktop has no WiFi.", who: "Students and home users.",
     best: ["Desktops"], notFor: ["Heavy downloading far from the router"], before: ["Driver install may be needed."], specs: [["WiFi", "AC650 dual-band"], ["Interface", "USB 2.0"]],
     labels: ["Best for students", "Best budget option"],
@@ -217,7 +217,7 @@ export const connectivityProducts: Product[] = [
     best: ["Printers, decoders"], notFor: ["Fast fibre plans — 100 Mbps ports"], before: ["100 Mbps only."], specs: [["Ports", "5 × 10/100"]], labels: ["Best budget option"],
   }),
   mc("mercusys-mu6h", "Mercusys MU6H AC650 High-Gain USB Adapter", "MU6H", {
-    cat: "wifi-extenders", price: 8500, icon: "extender", tags: ["wifi5", "home"],
+    cat: "wifi-adapters", price: 8500, icon: "extender", tags: ["wifi5", "home"],
     benefit: "USB WiFi adapter with an external antenna.", problem: "PC far from the router.", who: "Students and desktop users.",
     best: ["Desktops in other rooms"], notFor: ["Replacing a mesh system"], before: ["Driver may be needed."], specs: [["WiFi", "AC650 dual-band"], ["Antenna", "5 dBi"]],
     labels: ["Best for students"],
