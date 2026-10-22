@@ -1,5 +1,10 @@
 # Roadmap
 
+- [ ] Strengthen /wifi-extenders buying guidance, comparison, FAQs and homepage discovery without competing URLs
+- [ ] Correct non-extender listings and verify category relevance, prices, links and mobile rendering
+- [ ] Check verified Search Console coverage and establish Nigeria extender baseline; Merchant Center access remains external
+- [ ] Publish extender improvements and evaluate organic performance after 60–90 days — awaiting publication
+
 - [x] Import 1,327 exact-model networking products; exclude 106 existing listings, 79 repeated offers and 1,725 unclear/configuration-dependent rows
 - [x] Add rounded supplied prices, optimized photos, brand coverage and cautious buying answers; stock and country availability remain unverified
 - [x] Validate 39 tests, sample product/category/brand pages, photo loading, WhatsApp enquiries, mobile layout and all imported sitemap URLs
