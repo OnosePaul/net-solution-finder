@@ -353,4 +353,6 @@ export const reviewedPriceBySlug: Record<string, number> = {
   "mercury-maverick-650va-line-interactive-ups": 78000,
   "huawei-e3372h": 107000,
   "grandstream-gsc3570": 237000,
+  // Owner-set price (22 Oct 2026).
+  "synology-4-bay-diskstation-ds923-diskless": 1300000,
 };
