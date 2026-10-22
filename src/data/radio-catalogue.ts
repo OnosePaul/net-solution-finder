@@ -1,5 +1,5 @@
 // Generated from a supplier radio spreadsheet (September 2026). Regenerate; do not hand-edit.
-export type RadioRow = [brand: string, slug: string, name: string, model: string, category: string, price: number, quote: 0 | 1];
+export type RadioRow = [brand: string, slug: string, name: string, model: string, category: string, price: number, quote: 0 | 1, inBox?: string[]];
 export const radioRows: RadioRow[] = [
   ["Iridium", "iridium-extreme-9575-satellite-phone", "Iridium Extreme 9575 Satellite Phone", "Extreme 9575 Satellite Phone", "satellite-phones", 2241000, 0],
   ["Sattrans", "sattrans-office-docking-unit-for-iridium-9575-satellite-phone", "Sattrans Office Docking Unit for Iridium 9575 Satellite Phone", "Office Docking Unit for Iridium 9575 Satellite Phone", "satellite-phones", 1601000, 0],

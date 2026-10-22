@@ -12,7 +12,7 @@ export const maritimeNetworkRows: NetworkingRow[] = [
 
 export const maritimeRadioRows: RadioRow[] = [
   ["Cobham", "cobham-sailor-6248-vhf-marine-radio", "Cobham SAILOR 6248 VHF Marine Radio", "SAILOR 6248", "marine-radios", 0, 1],
-  ["Cobham", "cobham-sailor-7222-vhf-dsc-class-a-marine-radio", "Cobham SAILOR 7222 VHF DSC Class A Marine Radio", "SAILOR 7222", "marine-radios", 0, 1],
+  ["Cobham", "cobham-sailor-7222-vhf-dsc-class-a-marine-radio", "Cobham SAILOR 7222 VHF DSC Class A Marine Radio", "SAILOR 7222", "marine-radios", 0, 1, ["SAILOR 7224 VHF control unit", "SAILOR 6201 handset with cradle", "SAILOR 7226 VHF transceiver unit", "Transceiver power cable (2.5 m)"]],
   ["Furuno", "furuno-fm-8900s-vhf-radiotelephone", "Furuno FM-8900S VHF Radiotelephone", "FM-8900S", "marine-radios", 0, 1],
   ["ICOM", "icom-ic-m510-marine-vhf-dsc-radio", "ICOM IC-M510 Marine VHF DSC Radio with Smartphone Control", "IC-M510", "marine-radios", 1800000, 0],
   ["ICOM", "icom-ic-m87-vhf-pmr-marine-handheld", "ICOM IC-M87 VHF PMR Marine Handheld Radio", "IC-M87", "marine-radios", 0, 1],
