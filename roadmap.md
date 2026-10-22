@@ -3,7 +3,9 @@
 - [x] Strengthen /wifi-extenders buying guidance, comparison, FAQs and homepage discovery; link existing reviewed coverage/upstairs/Starlink pages instead of competing URLs
 - [x] Correct six non-extender listings, retain product URLs and verify category filters, links and mobile rendering
 - [x] Confirm linked Search Console account and both verified covering properties
-- [ ] Establish Nigeria extender baseline — awaiting selection between https://wifistore.ng/ and sc-domain:wifistore.ng; Merchant Center configuration requires account access
+- [x] Establish Nigeria extender baseline using selected https://wifistore.ng/ property: 21 Sep–18 Oct 2026, exact “wifi extender” 7 impressions, 0 clicks, average position 3.86; insufficient sample to claim stable top-10 placement
+- [x] Inspect Google-indexed extender URL: submitted/indexed, self-canonical, last crawl 3 Oct; historical breadcrumb URL warnings require recheck after publication
+- [ ] Merchant Center configuration — requires account access
 - [ ] Publish extender improvements and evaluate organic performance after 60–90 days — awaiting publication
 
 - [x] Import 1,327 exact-model networking products; exclude 106 existing listings, 79 repeated offers and 1,725 unclear/configuration-dependent rows
