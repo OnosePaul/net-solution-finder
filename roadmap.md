@@ -1,5 +1,11 @@
 # Roadmap
 
+- [x] Strengthen /wifi-extenders buying guidance, comparison, FAQs and homepage discovery; link existing reviewed coverage/upstairs/Starlink pages instead of competing URLs
+- [x] Correct six non-extender listings, retain product URLs and verify category filters, links and mobile rendering
+- [x] Confirm linked Search Console account and both verified covering properties
+- [ ] Establish Nigeria extender baseline — awaiting selection between https://wifistore.ng/ and sc-domain:wifistore.ng; Merchant Center configuration requires account access
+- [ ] Publish extender improvements and evaluate organic performance after 60–90 days — awaiting publication
+
 - [x] Import 1,327 exact-model networking products; exclude 106 existing listings, 79 repeated offers and 1,725 unclear/configuration-dependent rows
 - [x] Add rounded supplied prices, optimized photos, brand coverage and cautious buying answers; stock and country availability remain unverified
 - [x] Validate 39 tests, sample product/category/brand pages, photo loading, WhatsApp enquiries, mobile layout and all imported sitemap URLs

@@ -8,7 +8,7 @@ import { SectionHead, pageHead } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
 import { categoryBySlug, productBySlug, type Product } from "@/data/catalog";
 import { guideDocs, isGuideIndexable } from "@/data/guide-docs";
-import { industries, problemPrompts, reviews, services } from "@/data/site";
+import { industries, problemPrompts, services } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
 import heroDevices from "@/assets/hero-devices.jpg";
 import { isSpeedTestHost } from "@/lib/speed-provider";
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const popularCats = ["4g-routers", "5g-routers", "mifi", "mesh-wifi", "access-points", "starlink-accessories", "cctv-cameras", "solar-cctv", "nvrs", "hybrid-inverters", "lithium-batteries", "router-ups"];
+const popularCats = ["wifi-extenders", "4g-routers", "5g-routers", "mesh-wifi", "access-points", "starlink-accessories", "cctv-cameras", "solar-cctv", "nvrs", "hybrid-inverters", "lithium-batteries", "router-ups"];
 
 const pick = (slugs: string[]) => slugs.map(productBySlug).filter(Boolean) as Product[];
 
@@ -74,7 +74,6 @@ function HomePage() {
         </section>
         <Installation />
         <Guides />
-        <Reviews />
         <EnterpriseCta />
       </div>
     </>
@@ -250,23 +249,6 @@ function Guides() {
           </Link>
         ))}
       </div>
-    </section>
-  );
-}
-
-function Reviews() {
-  return (
-    <section>
-      <SectionHead eyebrow="Customers" title="What customers say" />
-      <div className="grid gap-4 md:grid-cols-3">
-        {reviews.map((r) => (
-          <figure key={r.name} className="rounded-lg border bg-card p-5">
-            <blockquote className="text-sm">“{r.text}”</blockquote>
-            <figcaption className="mt-3 text-xs text-muted-foreground">{r.name} · {r.place}</figcaption>
-          </figure>
-        ))}
-      </div>
-      <p className="mt-2 text-xs text-muted-foreground">Sample reviews shown until real customer reviews are collected.</p>
     </section>
   );
 }

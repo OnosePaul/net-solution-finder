@@ -14,6 +14,7 @@
 - `src/data/catalog.ts` owns categories, products, synonyms and facets; other views draw from this catalogue.
 - Cart state lives in `src/lib/cart.tsx` React context, persisted to localStorage — no backend orders yet.
 - Category slugs stay at root via `src/routes/$category.tsx`; filters stay local to avoid thin indexable URLs.
+- Category-specific extender buying content uses `ExtenderBuyingGuide` on the existing category route; catalogue-derived price ranges and crawlable links avoid competing keyword pages.
 - `src/lib/analytics.ts` keeps local search logs alongside sanitized commercial measurement.
 - Catalogue: categories carry `dept` + `sub` (subgroup) in `src/data/catalog.ts`; products live in `src/data/products.ts`; planned content (solutions, industries, guides, services) in `src/data/site.ts` — keeps SEO slugs flat while grouping navigation.
 - Department safety notices live on the department and render via `SafetyNotices dept=...` — one source for mandatory warnings.
