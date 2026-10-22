@@ -50,3 +50,6 @@
 - [ ] Guide backlog: 7 outstanding (ranks 6,7,8,9,11,18,20); 4 existing pages need upgrading (10,14,15,19)
 - [x] Mobile form test and enquiry tracking in preview (lead saved, lead_saved event)
 - [ ] Publish, then recheck live pages and tracking — awaiting publish
+
+- [x] Storage items on request: Synology DS923+ repriced to ₦1,300,000, Seagate IronWolf 8TB added at ₦600,000, Samsung T5 2TB portable SSD added at ₦250,000; drive-specific buying guidance added so bare drives are not described as diskless NAS units, Samsung brand page covers cameras and portable storage
+- [ ] 512GB internal drive at ₦150,000 — blocked on the brand and model from the business

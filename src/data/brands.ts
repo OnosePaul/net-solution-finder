@@ -259,7 +259,6 @@ export const brands: Brand[] = [
     ["arlo", "Arlo", 1, "Wireless smart-home cameras", ["wifi-cameras"]],
     ["lorex", "Lorex", 1, "Home monitoring and add-on cameras", ["baby-monitor-cameras"]],
     ["engenius", "EnGenius", 2, "Network-connected security cameras", ["dome-cameras", "indoor-cameras"]],
-    ["samsung-security", "Samsung", 2, "Professional and home IP cameras", ["bullet-cameras", "ptz-cameras"]],
     ["belkin", "Belkin", 1, "Connected home cameras", ["wifi-cameras"]],
     ["canon-security", "Canon", 2, "Professional network cameras", ["dome-cameras"]],
     ["swann", "Swann", 1, "Home and small-business surveillance", ["hidden-cameras"]],
@@ -279,6 +278,11 @@ export const brands: Brand[] = [
     warranty: STD_WARRANTY, installation: tier === 1 ? "Optional; check each product page." : "Professional setup is recommended for integrated systems.",
     solutions: ["home-security", "shop-security", "office-cctv"],
   })),
+  // Samsung is listed for cameras and for portable storage, so the page covers both.
+  b({ slug: "samsung-security", name: "Samsung", tier: 2, dept: ["security", "networking"], positioning: "Professional IP cameras and portable storage",
+    intro: "Samsung supplies professional and home IP cameras, plus portable solid-state drives for carrying and backing up large files. Exact model, region and warranty are confirmed on WhatsApp before payment.",
+    customers: ["Homes", "Shops", "Offices", "Creators"], categories: ["bullet-cameras", "ptz-cameras", "nas-storage"],
+    warranty: STD_WARRANTY, installation: "Cameras need positioning and app setup by a technician; portable drives need none.", solutions: ["home-security", "office-cctv"] }),
 
   // Radio, satellite and GPS range
   ...([
