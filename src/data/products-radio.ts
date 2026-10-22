@@ -123,7 +123,7 @@ const specsFromName = (name: string) => {
   return specs;
 };
 
-export const radioProducts: Product[] = [...radioRows, ...maritimeRadioRows].map(([brand, slug, name, model, category, price, quote]) => {
+export const radioProducts: Product[] = [...radioRows, ...maritimeRadioRows].map(([brand, slug, name, model, category, price, quote, box]) => {
   const t = templates[category];
   if (!t) throw new Error(`Missing radio template for ${category}`);
   const labels: ProductLabel[] = [...(t.labels ?? [])];
@@ -144,12 +144,13 @@ export const radioProducts: Product[] = [...radioRows, ...maritimeRadioRows].map
     requiredAccessories: [], recommendedAccessories: [], installation: t.installation,
     labels, useCase: `${brand} ${t.kind} for ${t.best[0]?.toLowerCase() ?? "communication"}.`,
     specs: [{ label: "Brand", value: brand }, { label: "Model", value: model }, { label: "Product type", value: t.kind }, ...specsFromName(name)],
-    inBox: ["Product and accessories supplied with the confirmed model"], alternatives: [],
+    inBox: box && box.length ? box : ["Product and accessories supplied with the confirmed model"], alternatives: [],
     faqs: [
       { q: `How much is the ${name} in Nigeria?`, a: `The ${name} is ${priceText} at WiFi Store. Current availability and the final price are confirmed on WhatsApp before payment.` },
       { q: `What is the ${brand} ${model} used for?`, a: `${t.benefit} It suits ${t.best.join(" and ").toLowerCase()}.` },
       { q: `Does the ${brand} ${model} need professional setup?`, a: t.installation === "recommended" ? "Professional fitting is recommended so the antenna, power and channels are set up correctly." : t.installation === "required" ? "Yes. It must be installed by a qualified technician." : "Most customers can set it up themselves; professional radios may need frequency programming." },
       { q: `What should I check before buying the ${brand} ${model}?`, a: before.join(" ") },
+      ...(box && box.length ? [{ q: `What is included in the ${brand} ${model} package?`, a: `The ${name} is supplied as a package containing ${box.join(", ")}. Ask us to confirm the full parts list, approvals and warranty for your vessel before payment.` }] : []),
     ],
     relatedGuides: [], tags: [...t.tags, price > 500000 || quote ? "business" : "home"], icon: t.icon,
     accent: quote || price > 500000 ? 2 : 1,
