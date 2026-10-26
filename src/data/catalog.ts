@@ -8,6 +8,7 @@ import { securityProducts } from "./products-security";
 import { powerProducts } from "./products-power";
 import { radioProducts } from "./products-radio";
 import { reviewedPriceBySlug } from "./price-review";
+import { enterpriseUpdates } from "./enterprise-updates";
 import { businessImages } from "./business-images";
 import { octoberImages } from "./october-images";
 import { maritimeImages } from "./maritime-catalogue";
@@ -382,7 +383,21 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .filter((p) => !duplicateSlugs.has(p.slug))
   .map((p): Product => { const image = businessImages[p.slug] ?? p.image ?? octoberImages[p.slug] ?? maritimeImages[p.slug]; return image ? { ...p, image } : p; })
   .map((p): Product => {
-    const reviewed = reviewedPriceBySlug[p.slug];
+    const up = enterpriseUpdates[p.slug];
+    if (!up) return p;
+    const quote = up.price > 5000000;
+    const priceText = `₦${up.price.toLocaleString("en-NG")}`;
+    const { discountPrice: _d, ...rest } = p;
+    return {
+      ...rest, price: up.price, overview: up.overview, benefit: up.overview.split(/(?<=\.)\s/)[0]!,
+      ...(quote ? { quoteOnly: true } : {}),
+      faqs: p.faqs.map((f, i) => i === 0 && /how much/i.test(f.q)
+        ? { ...f, a: quote ? `The ${p.brand} ${p.model} is priced on quotation because licensing and configuration vary. Send your requirements on WhatsApp for a quote.` : `The ${p.brand} ${p.model} costs ${priceText} at WiFi Store, with delivery across Nigeria. The final price and availability are confirmed on WhatsApp before you pay by bank transfer.` }
+        : f),
+    };
+  })
+  .map((p): Product => {
+    const reviewed = enterpriseUpdates[p.slug] ? undefined : reviewedPriceBySlug[p.slug];
     const withAnswers = suppliedAccessPointSlugs.has(p.slug) && p.faqs.length === 0
       ? {
           ...p,
