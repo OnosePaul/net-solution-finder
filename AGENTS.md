@@ -38,3 +38,4 @@
 - Category and brand pagination uses validated page search parameters with self-canonicals; all other filter selections remain local state to avoid indexing filter combinations.
 - Sanitized commerce_events records path, page type, event and referral channel only; saved-lead events occur after successful lead insertion, keeping WhatsApp clicks distinct from enquiries and revenue.
 - Dynamic sitemap URLs derive from catalogue and published content, excluding aliases and hidden items; preserve historical dates of unknown provenance, add new dates only from page-specific timestamps.
+- Enterprise list rows live in src/data/enterprise-catalogue.ts (NetworkingRow + per-slug templates) built by products-networking.ts — one builder for all networking imports.

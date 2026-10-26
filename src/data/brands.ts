@@ -3,6 +3,7 @@ import { products, type Product } from "./catalog";
 import { solarRows } from "./solar-catalogue";
 import { cctvSecurityRows, cctvNetworkRows } from "./cctv-catalogue";
 import { networkingImportRows } from "./networking-import-catalogue";
+import { enterpriseRows } from "./enterprise-catalogue";
 
 /**
  * Controlled brand ecosystem. Tier decides how a brand is sold:
@@ -494,6 +495,28 @@ for (const name of new Set(networkingImportRows.map(r => r[0]))) {
     customers: ["IT teams", "Installers", "Owners of compatible equipment"],
     warranty: "Exact warranty period and coverage are confirmed before payment.",
     installation: "Depends on the exact product and installation; request model-specific advice.",
+    solutions: ["office-network"], countries: [],
+  }));
+}
+
+// Brands from the October enterprise list without a page yet.
+for (const name of new Set(enterpriseRows.map((r) => r[0]))) {
+  if (name === "Generic") continue;
+  const rows = enterpriseRows.filter((r) => r[0] === name);
+  const cats = [...new Set(rows.map((r) => r[4]))];
+  const existing = brands.find((br) => (br.match ?? [br.name]).some((n) => n.toLowerCase() === name.toLowerCase()));
+  if (existing) { existing.categories = [...new Set([...existing.categories, ...cats])]; continue; }
+  const lightning = cats.includes("surge-protection");
+  brands.push(b({
+    slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    name, tier: 2, dept: [lightning ? "power" : "networking"], categories: cats,
+    positioning: lightning ? `${name} lightning protection in Nigeria` : `${name} enterprise WiFi in Nigeria`,
+    intro: lightning
+      ? `WiFi Store lists ${rows.length} ${name} Prevectron lightning air terminals for buildings, masts and rooftop equipment. Protection radius depends on height and the site design, so every system is designed, earthed and installed by a qualified installer.`
+      : `WiFi Store lists ${rows.length} ${name} access points for offices, schools, hotels and outdoor areas. Coverage depends on the building, so we confirm the model, PoE power and number of units for your site before payment.`,
+    customers: lightning ? ["Commercial buildings", "Telecom sites", "Estates"] : ["Offices", "Hotels", "Schools"],
+    warranty: "Exact warranty period and coverage are confirmed before payment.",
+    installation: "Required — installed by a qualified technician.",
     solutions: ["office-network"], countries: [],
   }));
 }
