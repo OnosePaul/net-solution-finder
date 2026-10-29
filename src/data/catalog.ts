@@ -14,6 +14,7 @@ import { octoberImages } from "./october-images";
 import { maritimeImages } from "./maritime-catalogue";
 import { octoberProducts } from "./products-october";
 import { networkingImportProducts } from "./products-networking-import";
+import { mikrotikProducts } from "./products-mikrotik";
 
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
@@ -380,6 +381,7 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .concat(radioProducts)
   .concat(octoberProducts)
   .concat(networkingImportProducts)
+  .concat(mikrotikProducts)
   .filter((p) => !duplicateSlugs.has(p.slug))
   .map((p): Product => { const image = businessImages[p.slug] ?? p.image ?? octoberImages[p.slug] ?? maritimeImages[p.slug]; return image ? { ...p, image } : p; })
   .map((p): Product => {

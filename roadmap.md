@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Add 13 missing models from the 61-model MikroTik request; skip 48 existing model/name matches and preserve prices and photos
+- [x] Verify model-specific guidance, quote-only unknown prices, catalogue uniqueness, sample product pages/photos and sitemap coverage; 19 tests passed
+
 - [x] Strengthen /wifi-extenders buying guidance, comparison, FAQs and homepage discovery; link existing reviewed coverage/upstairs/Starlink pages instead of competing URLs
 - [x] Correct six non-extender listings, retain product URLs and verify category filters, links and mobile rendering
 - [x] Confirm linked Search Console account and both verified covering properties
