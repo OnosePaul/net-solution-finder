@@ -1712,7 +1712,7 @@ export const ubiquitiRows = [
     "slug": "ubiquiti-u5g-max",
     "name": "Ubiquiti UniFi 5G Max (U5G-Max)",
     "category": "5g-routers",
-    "overview": "A high-performance 5G (3.4 Gbps) modem for any UniFi deployment. Instantly adopt through any UniFi PoE port, it delivers automatic setup, dual SIM/eSIM, and seamless failover. Certified with AT&T, T-Mobile*, and Verizon**. *T-Mobile Home Internet SIMs aren't supported. Data-only plan required. **Certified for Verizon Business fixed 5G / gateway data plans.",
+    "overview": "5G NR/LTE modem with a 2.5 GbE PoE connection and dual SIM/eSIM options for compatible UniFi deployments. Nigerian carrier bands, SIM support and host compatibility must be confirmed before purchase; cellular speed depends on the network and signal.",
     "specs": [
       {
         "label": "Networking Interface",
@@ -1742,7 +1742,7 @@ export const ubiquitiRows = [
     "slug": "ubiquiti-u5g-max-outdoor",
     "name": "Ubiquiti UniFi 5G Max Outdoor (U5G-Max-Outdoor)",
     "category": "5g-routers",
-    "overview": "A full-performance 5G (3.4 Gbps) modem for UniFi consoles and Cloud Gateways, designed for outdoor use with directional antennas, remote SIM*, and dual SIM for seamless failover. Certified with AT&T, T-Mobile**, and Verizon***. *Remote SIM coming in a future update. **T-Mobile Home Internet SIMs aren't supported. Data-only plan required. ***Certified for Verizon Business fixed 5G / gateway data plans.",
+    "overview": "Outdoor 5G NR/LTE modem with directional antennas, a 2.5 GbE PoE connection and dual SIM options for compatible UniFi consoles and Cloud Gateways. Nigerian carrier support requires verification; remote SIM support was listed as a future update, not an included working feature.",
     "specs": [
       {
         "label": "Networking Interface",
@@ -2151,9 +2151,9 @@ export const ubiquitiRows = [
   {
     "model": "USW-FLEX-3",
     "slug": "ubiquiti-usw-flex-3",
-    "name": "Ubiquiti Flex (USW-FLEX-3)",
+    "name": "Ubiquiti Flex 3-Pack (USW-FLEX-3)",
     "category": "poe-switches",
-    "overview": "Flexible 5-port, Layer 2 PoE switch for indoor and outdoor use, that can be powered with PoE++. Note . 46W total PoE availability when powered with a PoE++ switch or a 60W PoE adapter (sold separately).",
+    "overview": "Three-pack of five-port UniFi Flex Layer 2 PoE switches for indoor and outdoor installations. Each unit's PoE budget depends on its input source; the 46 W budget requires PoE++ or a compatible 60 W adapter, sold separately.",
     "specs": [
       {
         "label": "Uplink",
@@ -2324,7 +2324,7 @@ export const ubiquitiRows = [
     "slug": "ubiquiti-ai-key",
     "name": "Ubiquiti AI Key (AI-KEY)",
     "category": "security-accessories",
-    "overview": "Edge AI appliance that enhances any UniFi Protect deployment with proactive, AI-driven threat detection and alerting, capable of analyzing up to 1,800 smart detection events per hour. AI Key Setup Guide",
+    "overview": "Edge AI appliance for compatible UniFi Protect deployments, adding AI-driven analysis and alerting. This is an accessory, not a camera or a replacement recording system; available features depend on the Protect configuration.",
     "specs": [
       {
         "label": "Networking Interface",
@@ -2772,7 +2772,7 @@ export const ubiquitiRows = [
     "slug": "ubiquiti-umr-ultra",
     "name": "Ubiquiti Mobile Router Ultra (UMR-Ultra)",
     "category": "4g-routers",
-    "overview": "Ultra-compact managed LTE mobile router for IoT applications with integrated LTE, wired WAN, WiFi, automatic failover, and DC power input support. The UMR series is a standalone mobile router, manageable via WiFi, Ethernet, or remotely with an optional Mobility Cloud subscription mobility.ui.com , no UniFi Console required. Setup and manage without a UniFi Console. Lean More Power adapter and cable not included; please use a 10W USB-C or ATX power supply.",
+    "overview": "Compact standalone LTE Cat 4 router with wired WAN, WiFi and automatic failover for mobile and IoT deployments. No UniFi Console is required; remote management may need an optional Mobility Cloud subscription. Power adapter and cable are not included, and Nigerian LTE compatibility must be checked for the exact regional model.",
     "specs": [
       {
         "label": "Networking Interface",
