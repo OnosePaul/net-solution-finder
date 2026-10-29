@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Import only missing Ubiquiti/UniFi/UISP models; verify official identities, categories, descriptions and photos
+- [ ] Verify Ubiquiti quote-only prices, no unverified availability, catalogue uniqueness, sample pages and sitemap
+
 - [x] Add 13 missing models from the 61-model MikroTik request; skip 48 existing model/name matches and preserve prices and photos
 - [x] Verify model-specific guidance, quote-only unknown prices, catalogue uniqueness, sample product pages/photos and sitemap coverage; 19 tests passed
 
