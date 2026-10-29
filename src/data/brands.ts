@@ -158,7 +158,7 @@ export const brands: Brand[] = [
     ["hpe-aruba", "HPE Aruba", ["networking"], "Enterprise WiFi and switching", ["access-points", "managed-switches"]],
     ["huawei-enterprise", "Huawei Enterprise", ["networking"], "Campus, data-centre and ISP networks", ["managed-switches", "access-points", "fibre-gpon"]],
     ["juniper", "Juniper", ["networking"], "Carrier and enterprise routing", ["business-routers", "managed-switches", "firewalls"]],
-    ["ruijie", "Ruijie", ["networking"], "Cloud-managed campus networks", ["access-points", "managed-switches"]],
+    ["ruijie", "Ruijie", ["networking", "power"], "Ruijie and Reyee WiFi, routing, switching and network accessories", ["access-points", "outdoor-access-points", "wifi-routers", "business-routers", "network-switches", "managed-switches", "poe-switches", "sfp-modules", "network-antennas", "network-accessories", "power-supplies"]],
     ["fiberhome", "FiberHome", ["networking"], "Fibre and GPON for operators", ["fibre-gpon"]],
     ["nokia", "Nokia", ["networking"], "Operator fibre and IP networks", ["fibre-gpon"]],
     ["axis", "Axis", ["security"], "Premium IP surveillance", ["ip-cameras", "ptz-cameras"]],
