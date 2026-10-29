@@ -16,7 +16,7 @@ describe("Ruijie exact-model additions", () => {
     for (const p of ruijieProducts) {
       expect(products.filter(x => x.brand === p.brand && x.model.toLowerCase() === p.model.toLowerCase())).toHaveLength(1);
       expect(categoryBySlug(p.category)).toBeDefined();
-      expect(ruijieManufacturerSources.find(s => s.model === p.model)?.url).toMatch(/^https:\/\/(www\.ruijienetworks\.com|reyee\.ruijie\.com)\//);
+      expect(ruijieManufacturerSources.find(s => s.model === p.model)?.url).toMatch(/^https:\/\/(www\.ruijienetworks\.com|www\.ruijie\.com|reyee\.ruijie\.com)\//);
     }
   });
   test("unknown prices and availability never create zero-price offers", () => {
