@@ -39,3 +39,4 @@
 - Sanitized commerce_events records path, page type, event and referral channel only; saved-lead events occur after successful lead insertion, keeping WhatsApp clicks distinct from enquiries and revenue.
 - Dynamic sitemap URLs derive from catalogue and published content, excluding aliases and hidden items; preserve historical dates of unknown provenance, add new dates only from page-specific timestamps.
 - Enterprise list rows live in src/data/enterprise-catalogue.ts (NetworkingRow + per-slug templates) built by products-networking.ts — one builder for all networking imports.
+- MikroTik model-only additions use products-mikrotik.ts over the shared networking builder with model-specific facts and hosted manufacturer photos; unknown prices and countries remain quote-only and unverified rather than assumed.
