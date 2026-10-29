@@ -1,4 +1,8 @@
 import photo0 from "@/assets/ruijie/ruijie-rg-rap62-od.webp.asset.json";
+import photo7 from "@/assets/ruijie/ruijie-rg-rap2266.webp.asset.json";
+import photo12 from "@/assets/ruijie/ruijie-rg-ant20s-90.webp.asset.json";
+import photo16 from "@/assets/ruijie/ruijie-rg-nis-pa120-54.webp.asset.json";
+import photo47 from "@/assets/ruijie/ruijie-rg-nbs3100-8gt2sfp-p.webp.asset.json";
 import photo1 from "@/assets/ruijie/ruijie-rg-ap680-l.webp.asset.json";
 import photo2 from "@/assets/ruijie/ruijie-rg-rap2260-e.webp.asset.json";
 import photo3 from "@/assets/ruijie/ruijie-rg-rap6260-g.webp.asset.json";
@@ -293,7 +297,8 @@ export const ruijieRows: RuijieRow[] = [
       }
     ],
     "inBox": [],
-    "warning": "RG-RAP2266 is a ceiling-mount indoor AP, not a wall-plate model; choose RG-RAP62-Wall if wall-plate mounting is required."
+    "warning": "RG-RAP2266 is a ceiling-mount indoor AP, not a wall-plate model; choose RG-RAP62-Wall if wall-plate mounting is required.",
+    "image": photo7.url
   },
   {
     "model": "Mini-GBIC-GT",
@@ -443,7 +448,8 @@ export const ruijieRows: RuijieRow[] = [
         "value": "RG-AirMetro"
       }
     ],
-    "inBox": []
+    "inBox": [],
+    "image": photo12.url
   },
   {
     "model": "RG-POE-AT30",
@@ -553,7 +559,8 @@ export const ruijieRows: RuijieRow[] = [
         "value": "AC/DC"
       }
     ],
-    "inBox": []
+    "inBox": [],
+    "image": photo16.url
   },
   {
     "model": "RG-PA600I-P-F",
@@ -2198,7 +2205,8 @@ export const ruijieRows: RuijieRow[] = [
         "value": "125 W"
       }
     ],
-    "inBox": []
+    "inBox": [],
+    "image": photo47.url
   },
   {
     "model": "RG-NBS3200-24SFP/8GT4XS",
