@@ -466,9 +466,10 @@ const photos = [photo0.url, photo1.url, photo2.url, photo3.url, photo4.url, phot
 export const mikrotikProducts: Product[] = additions.map(item => {
   const base = buildNetworkingProduct(["MikroTik", item.slug, item.name, item.model, item.category, 0, 1, item.overview]);
   const { stock: _stock, ...rest } = base;
+  const image = photos[item.photoIndex];
   const before = [item.warning, "Confirm exact model, availability, warranty and delivery charge before payment."];
   return {
-    ...rest, image: photos[item.photoIndex], quoteOnly: true, countries: [],
+    ...rest, ...(image ? { image } : {}), quoteOnly: true, countries: [],
     sku: `WS-MT-${item.model.toUpperCase()}`,
     warranty: "Warranty terms confirmed for this exact model before payment",
     delivery: "Lagos: 1–2 working days; outside Lagos: 3–5 working days after availability is confirmed. Delivery charge varies by location.",
