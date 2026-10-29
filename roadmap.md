@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Add 50 verified missing Ruijie/Reyee models with 49 optimized manufacturer photos; preserve two existing AP listings, exact revisions and quotation-only unknown prices
+- [x] Validate Ruijie categories, manufacturer evidence, photos, quotations, search metadata, brand browsing and all 50 sitemap entries; 16 cross-import tests passed
+- [ ] Ruijie 10G-SR listing awaits an exact manufacturer SKU to distinguish it from XG-SFP-SR-MM850; RG-PA600I-P-F photo awaits an exact-model manufacturer image
+
 - [x] Add 77 verified missing Ubiquiti models with optimized manufacturer photos; skip 44 existing matches and preserve distinct packages/non-PoE variants
 - [x] Verify Ubiquiti quote-only prices, no unverified availability, catalogue uniqueness, sample pages/photos and all 77 sitemap entries; 20 tests passed
 - [ ] Six Ubiquiti models await exact manufacturer evidence: UA-Lock-Electric (legacy URL now points to another SKU), UVC-G4-PTZ, UACC-OM-MM-1G-D-2, RocketM2, POE-24-12W-G-WH, POE-24-12W-WH

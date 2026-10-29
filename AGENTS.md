@@ -41,3 +41,4 @@
 - Enterprise list rows live in src/data/enterprise-catalogue.ts (NetworkingRow + per-slug templates) built by products-networking.ts — one builder for all networking imports.
 - MikroTik model-only additions use products-mikrotik.ts over the shared networking builder with model-specific facts and hosted manufacturer photos; unknown prices and countries remain quote-only and unverified rather than assumed.
 - Ubiquiti model additions use ubiquiti-catalogue.ts and products-ubiquiti.ts with exact colour/length/package variants and manufacturer evidence in ubiquiti-sources.ts; device-type guidance prevents accessories being sold as cameras, radios or UPS units.
+- Ruijie/Reyee model additions use ruijie-catalogue.ts and products-ruijie.ts over the shared networking builder, with exact-model manufacturer evidence in ruijie-sources.ts; revisions stay distinct and accessories use device-specific guidance rather than router or backup-power claims.
