@@ -55,10 +55,19 @@ export function productQuestions(p: Product, price: number, e?: Evidence | null)
 export function productEnquiry(p: Pick<Product, 'name' | 'model' | 'sku' | 'slug'>, origin: string) {
   return `Hello WiFi Store, I have a question about ${p.name} (${p.model}, ${p.sku}). ${origin}/product/${p.slug}`;
 }
+/** Hosted (/__l5e/...) and site-relative photos become absolute wifistore.ng URLs; https URLs pass through. */
+export function absoluteImage(src?: string) {
+  if (!src) return undefined;
+  if (src.startsWith('https://')) return src;
+  if (src.startsWith('/')) return `https://wifistore.ng${src}`;
+  return undefined;
+}
 export function productStructuredData(p: Product, price: number, category: string, url: string, e?: Evidence | null) {
   const status = availability(p, e);
-  // Unverified stock is declared as BackOrder (confirmed before payment), never InStock.
-  const schemaStatus = status === 'In stock' ? 'https://schema.org/InStock' : status === 'Out of stock' ? 'https://schema.org/OutOfStock' : 'https://schema.org/BackOrder';
+  // Only verified states are declared. Unverified stock omits availability rather than claiming BackOrder;
+  // BackOrder is reserved for supplier-confirmed "Available to order" evidence.
+  const schemaStatus = status === 'In stock' ? 'https://schema.org/InStock' : status === 'Out of stock' ? 'https://schema.org/OutOfStock' : status === 'Available to order' ? 'https://schema.org/BackOrder' : undefined;
+  const image = absoluteImage(p.image);
   const returnPolicy = {
     '@type': 'MerchantReturnPolicy', applicableCountry: 'NG',
     returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 2,
@@ -77,9 +86,9 @@ export function productStructuredData(p: Product, price: number, category: strin
   return {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, model: p.model, sku: p.sku,
     brand: { '@type': 'Brand', name: p.brand }, description: p.benefit, category, url,
-    ...(p.image?.startsWith('https://') ? { image: [p.image] } : {}),
+    ...(image ? { image: [image] } : {}),
     ...(verifiedEvidence(e) && e?.mpn ? { mpn: e.mpn } : {}),
     ...(verifiedEvidence(e) && e?.gtin && /^(\d{8}|\d{12}|\d{13}|\d{14})$/.test(e.gtin) ? { gtin: e.gtin } : {}),
-    ...(!p.quoteOnly && price > 0 ? { offers: { '@type': 'Offer', priceCurrency: 'NGN', price, url, seller: { '@type': 'Organization', name: 'WiFi Store' }, availability: schemaStatus, hasMerchantReturnPolicy: returnPolicy, shippingDetails } } : {}),
+    ...(!p.quoteOnly && price > 0 ? { offers: { '@type': 'Offer', priceCurrency: 'NGN', price, url, seller: { '@type': 'Organization', name: 'WiFi Store' }, ...(schemaStatus ? { availability: schemaStatus } : {}), hasMerchantReturnPolicy: returnPolicy, shippingDetails } } : {}),
   };
 }

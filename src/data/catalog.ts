@@ -17,6 +17,7 @@ import { networkingImportProducts } from "./products-networking-import";
 import { mikrotikProducts } from "./products-mikrotik";
 import { ubiquitiProducts } from "./products-ubiquiti";
 import { ruijieProducts } from "./products-ruijie";
+import { verifiedPhotos } from "./verified-photos";
 
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
@@ -387,7 +388,9 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   .concat(ubiquitiProducts)
   .concat(ruijieProducts)
   .filter((p) => !duplicateSlugs.has(p.slug))
-  .map((p): Product => { const image = businessImages[p.slug] ?? p.image ?? octoberImages[p.slug] ?? maritimeImages[p.slug]; return image ? { ...p, image } : p; })
+  // No warehouse stock feed exists: placeholder stock counts are dropped so pages and schema never claim stock.
+  .map((p): Product => { if (p.stock == null) return p; const { stock: _s, ...rest } = p; return rest; })
+  .map((p): Product => { const image = verifiedPhotos[p.slug] ?? businessImages[p.slug] ?? p.image ?? octoberImages[p.slug] ?? maritimeImages[p.slug]; return image ? { ...p, image } : p; })
   .map((p): Product => {
     const up = enterpriseUpdates[p.slug];
     if (!up) return p;

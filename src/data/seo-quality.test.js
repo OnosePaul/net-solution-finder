@@ -26,10 +26,14 @@ describe('Evidence-led SEO rules', () => {
     const p = { ...sample, countries: [], stock: undefined };
     expect(availability(p)).toBe('Request availability');
     const offer = productStructuredData(p, 650000, 'Routers', 'https://example.com/product').offers;
-    expect(offer.availability).toBe('https://schema.org/BackOrder');
+    expect(offer).not.toHaveProperty('availability');
     expect(offer.hasMerchantReturnPolicy.merchantReturnDays).toBe(2);
     expect(offer.shippingDetails[0].deliveryTime.transitTime.maxValue).toBe(2);
     expect(offer.shippingDetails[1].deliveryTime.transitTime.maxValue).toBe(5);
+  });
+  test('hosted product photos are published as absolute image URLs', () => {
+    const ld = productStructuredData({ ...sample, image: '/__l5e/assets-v1/abc/photo.webp' }, 650000, 'Routers', 'https://example.com/product');
+    expect(ld.image).toEqual(['https://wifistore.ng/__l5e/assets-v1/abc/photo.webp']);
   });
   test('NGN offer and buying answer use the same effective price', () => {
     const p = withPrice({ ...sample, discountPrice: 12000, quoteOnly: false }, 650000);
