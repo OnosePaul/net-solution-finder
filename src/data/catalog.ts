@@ -18,6 +18,8 @@ import { mikrotikProducts } from "./products-mikrotik";
 import { ubiquitiProducts } from "./products-ubiquiti";
 import { ruijieProducts } from "./products-ruijie";
 import { verifiedPhotos } from "./verified-photos";
+import { marketplaceUsdBySlug } from "./marketplace-prices";
+import { applyMarketplacePrice } from "./marketplace-price-rules";
 
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
@@ -437,7 +439,8 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
         ? { ...f, a: `The ${p.brand} ${p.model} costs ${priceText} at WiFi Store. Final price, availability and delivery are confirmed on WhatsApp before you pay by bank transfer.` }
         : f),
     };
-  });
+  })
+  .map((p): Product => applyMarketplacePrice(p, marketplaceUsdBySlug[p.slug]));
 
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
