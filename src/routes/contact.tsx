@@ -39,13 +39,16 @@ function Contact() {
               <Phone className="mt-0.5 size-4 text-primary" /> {WHATSAPP_DISPLAY} (calls and WhatsApp)
             </li>
             <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 size-4 text-primary" /> Lagos, Nigeria — installation in Lagos,
-              device delivery nationwide
+              <MapPin className="mt-0.5 size-4 text-primary" /> 98 Awolowo Way, Ikeja
+              (Opposite MAN House, Adjacent SLOT HQ), Lagos, Nigeria
             </li>
             <li className="flex items-start gap-3">
-              <Clock className="mt-0.5 size-4 text-primary" /> Monday to Saturday, 9am – 6pm
+              <Clock className="mt-0.5 size-4 text-primary" /> Mon–Sat, 9am–6pm WAT · Sunday closed
             </li>
           </ul>
+          <p className="mt-6 text-sm text-muted-foreground">
+            WiFi Store is a brand of Palmer Technologies.
+          </p>
         </div>
 
         <div className="rounded-2xl surface-ink p-8">
