@@ -46,6 +46,9 @@ function Contact() {
               <Clock className="mt-0.5 size-4 text-primary" /> Mon–Sat, 9am–6pm WAT · Sunday closed
             </li>
           </ul>
+          <p className="mt-6 text-sm text-muted-foreground">
+            WiFi Store is a brand of Palmer Technologies.
+          </p>
         </div>
 
         <div className="rounded-2xl surface-ink p-8">
