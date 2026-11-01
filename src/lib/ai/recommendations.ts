@@ -12,7 +12,10 @@ export function packageTotal(products: Recommendation[]) {
 }
 
 export function canCartPackage(products: Recommendation[]) {
-  return products.length > 0 && products.every((p) => p.countryVerified && p.price !== null && p.price > 0);
+  return (
+    products.length > 0 &&
+    products.every((p) => p.countryVerified && p.price !== null && p.price > 0)
+  );
 }
 
 export function selectRecommendations(
