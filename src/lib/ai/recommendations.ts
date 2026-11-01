@@ -1,18 +1,37 @@
 import type { findCatalogueItems } from "./catalogue-search";
 
 export type AdviserProduct = ReturnType<typeof findCatalogueItems>[number];
-export type Recommendation = AdviserProduct & { reason: string };
+export type Recommendation = AdviserProduct & { reason: string; quantity?: number };
+
+export function packageQuantity(p: Recommendation) {
+  return Number.isInteger(p.quantity) && (p.quantity ?? 0) > 0 ? Math.min(p.quantity ?? 1, 20) : 1;
+}
+
+export function packageTotal(products: Recommendation[]) {
+  return products.reduce((sum, p) => sum + (p.price ?? 0) * packageQuantity(p), 0);
+}
+
+export function canCartPackage(products: Recommendation[]) {
+  return products.length > 0 && products.every((p) => p.countryVerified && p.price !== null && p.price > 0);
+}
 
 export function selectRecommendations(
   catalogue: AdviserProduct[],
-  selections: { slug: string; reason: string }[],
+  selections: { slug: string; reason: string; quantity?: number }[],
+  budget: number | null = null,
 ): Recommendation[] {
   const seen = new Set<string>();
-  return selections.flatMap(({ slug, reason }) => {
+  let total = 0;
+  return selections.flatMap(({ slug, reason, quantity }) => {
     const product = catalogue.find((p) => p.slug === slug);
     if (!product || seen.has(slug) || !reason.trim()) return [];
+    const recommendation = { ...product, reason: reason.trim(), quantity };
+    const qty = packageQuantity(recommendation);
+    const cost = (product.price ?? 0) * qty;
+    if (budget !== null && (product.price === null || total + cost > budget)) return [];
+    total += cost;
     seen.add(slug);
-    return [{ ...product, reason: reason.trim() }];
+    return [{ ...recommendation, quantity: qty }];
   });
 }
 
@@ -47,7 +66,7 @@ export function adviserHandoff(
     recommendations.length ? "Products discussed (not a confirmed compatible bundle):" : "",
     ...recommendations.map(
       (p) =>
-        `${p.name} — ${p.price === null ? "Request price" : `₦${p.price.toLocaleString("en-NG")}`}\nhttps://wifistore.ng/product/${p.slug}`,
+        `${packageQuantity(p)} × ${p.name} — ${p.price === null ? "Request price" : `₦${p.price.toLocaleString("en-NG")} each`}\nhttps://wifistore.ng/product/${p.slug}`,
     ),
     "Conversation:",
     context.transcript.slice(-6000),

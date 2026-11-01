@@ -134,12 +134,12 @@ export async function handleSolutionChat(request: Request) {
       }),
       recommendProducts: tool({
         description:
-          "Show product cards for the best problem-matched options from this turn's catalogue search. Choose only searched slugs, explain each fit and prerequisites; do not present alternatives as a required bundle.",
+          "Show one simple proposed starter package from searched products, with quantities and short reasons. Choose complementary items, not multiple alternative routers or APs. Combined item total must fit the budget. Prefer country-verified priced products when suitable; never invent availability or compatibility.",
         inputSchema: z.object({
-          selections: z.array(z.object({ slug: z.string(), reason: z.string() })),
+          selections: z.array(z.object({ slug: z.string(), reason: z.string(), quantity: z.number() })),
         }),
         execute: async ({ selections }) => ({
-          products: selectRecommendations([...searchedProducts.values()], selections),
+          products: selectRecommendations([...searchedProducts.values()], selections, body.budget),
         }),
       }),
     };
