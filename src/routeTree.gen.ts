@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CategoryRouteImport } from './routes/$category'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
-import { Route as AiSolutionExpertsRouteImport } from './routes/ai-solution-experts'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BudgetShopperRouteImport } from './routes/budget-shopper'
 import { Route as BundlesRouteImport } from './routes/bundles'
@@ -35,6 +34,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SolarBackupPowerRouteImport } from './routes/solar-backup-power'
 import { Route as SolarCalculatorRouteImport } from './routes/solar-calculator'
 import { Route as SpeedTestRouteImport } from './routes/speed-test'
+import { Route as WifistoreSolutionExpertRouteImport } from './routes/wifistore-solution-expert'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAiConversationsRouteImport } from './routes/admin.ai-conversations'
 import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
@@ -81,11 +81,6 @@ const AboutRoute = AboutRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AiSolutionExpertsRoute = AiSolutionExpertsRouteImport.update({
-  id: '/ai-solution-experts',
-  path: '/ai-solution-experts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -191,6 +186,11 @@ const SolarCalculatorRoute = SolarCalculatorRouteImport.update({
 const SpeedTestRoute = SpeedTestRouteImport.update({
   id: '/speed-test',
   path: '/speed-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WifistoreSolutionExpertRoute = WifistoreSolutionExpertRouteImport.update({
+  id: '/wifistore-solution-expert',
+  path: '/wifistore-solution-expert',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -334,7 +334,6 @@ export interface FileRoutesByFullPath {
   '/$category': typeof CategoryRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
-  '/ai-solution-experts': typeof AiSolutionExpertsRoute
   '/auth': typeof AuthRoute
   '/budget-shopper': typeof BudgetShopperRoute
   '/bundles': typeof BundlesRoute
@@ -356,6 +355,7 @@ export interface FileRoutesByFullPath {
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
   '/speed-test': typeof SpeedTestRoute
+  '/wifistore-solution-expert': typeof WifistoreSolutionExpertRoute
   '/admin/ai-conversations': typeof AdminAiConversationsRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/orders': typeof AdminOrdersRoute
@@ -388,7 +388,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$category': typeof CategoryRoute
   '/about': typeof AboutRoute
-  '/ai-solution-experts': typeof AiSolutionExpertsRoute
   '/auth': typeof AuthRoute
   '/budget-shopper': typeof BudgetShopperRoute
   '/bundles': typeof BundlesRoute
@@ -408,6 +407,7 @@ export interface FileRoutesByTo {
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
   '/speed-test': typeof SpeedTestRoute
+  '/wifistore-solution-expert': typeof WifistoreSolutionExpertRoute
   '/admin/ai-conversations': typeof AdminAiConversationsRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/orders': typeof AdminOrdersRoute
@@ -442,7 +442,6 @@ export interface FileRoutesById {
   '/$category': typeof CategoryRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
-  '/ai-solution-experts': typeof AiSolutionExpertsRoute
   '/auth': typeof AuthRoute
   '/budget-shopper': typeof BudgetShopperRoute
   '/bundles': typeof BundlesRoute
@@ -464,6 +463,7 @@ export interface FileRoutesById {
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
   '/speed-test': typeof SpeedTestRoute
+  '/wifistore-solution-expert': typeof WifistoreSolutionExpertRoute
   '/admin/ai-conversations': typeof AdminAiConversationsRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/orders': typeof AdminOrdersRoute
@@ -499,7 +499,6 @@ export interface FileRouteTypes {
     | '/$category'
     | '/about'
     | '/admin'
-    | '/ai-solution-experts'
     | '/auth'
     | '/budget-shopper'
     | '/bundles'
@@ -521,6 +520,7 @@ export interface FileRouteTypes {
     | '/solar-backup-power'
     | '/solar-calculator'
     | '/speed-test'
+    | '/wifistore-solution-expert'
     | '/admin/ai-conversations'
     | '/admin/articles'
     | '/admin/orders'
@@ -553,7 +553,6 @@ export interface FileRouteTypes {
     | '/'
     | '/$category'
     | '/about'
-    | '/ai-solution-experts'
     | '/auth'
     | '/budget-shopper'
     | '/bundles'
@@ -573,6 +572,7 @@ export interface FileRouteTypes {
     | '/solar-backup-power'
     | '/solar-calculator'
     | '/speed-test'
+    | '/wifistore-solution-expert'
     | '/admin/ai-conversations'
     | '/admin/articles'
     | '/admin/orders'
@@ -606,7 +606,6 @@ export interface FileRouteTypes {
     | '/$category'
     | '/about'
     | '/admin'
-    | '/ai-solution-experts'
     | '/auth'
     | '/budget-shopper'
     | '/bundles'
@@ -628,6 +627,7 @@ export interface FileRouteTypes {
     | '/solar-backup-power'
     | '/solar-calculator'
     | '/speed-test'
+    | '/wifistore-solution-expert'
     | '/admin/ai-conversations'
     | '/admin/articles'
     | '/admin/orders'
@@ -662,7 +662,6 @@ export interface RootRouteChildren {
   CategoryRoute: typeof CategoryRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
-  AiSolutionExpertsRoute: typeof AiSolutionExpertsRoute
   AuthRoute: typeof AuthRoute
   BudgetShopperRoute: typeof BudgetShopperRoute
   BundlesRoute: typeof BundlesRoute
@@ -684,6 +683,7 @@ export interface RootRouteChildren {
   SolarBackupPowerRoute: typeof SolarBackupPowerRoute
   SolarCalculatorRoute: typeof SolarCalculatorRoute
   SpeedTestRoute: typeof SpeedTestRoute
+  WifistoreSolutionExpertRoute: typeof WifistoreSolutionExpertRoute
   ApiSolutionChatRoute: typeof ApiSolutionChatRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   BrandsSlugRoute: typeof BrandsSlugRoute
@@ -729,13 +729,6 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ai-solution-experts': {
-      id: '/ai-solution-experts'
-      path: '/ai-solution-experts'
-      fullPath: '/ai-solution-experts'
-      preLoaderRoute: typeof AiSolutionExpertsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -883,6 +876,13 @@ declare module '@tanstack/react-router' {
       path: '/speed-test'
       fullPath: '/speed-test'
       preLoaderRoute: typeof SpeedTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wifistore-solution-expert': {
+      id: '/wifistore-solution-expert'
+      path: '/wifistore-solution-expert'
+      fullPath: '/wifistore-solution-expert'
+      preLoaderRoute: typeof WifistoreSolutionExpertRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -1133,7 +1133,6 @@ const rootRouteChildren: RootRouteChildren = {
   CategoryRoute: CategoryRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
-  AiSolutionExpertsRoute: AiSolutionExpertsRoute,
   AuthRoute: AuthRoute,
   BudgetShopperRoute: BudgetShopperRoute,
   BundlesRoute: BundlesRoute,
@@ -1155,6 +1154,7 @@ const rootRouteChildren: RootRouteChildren = {
   SolarBackupPowerRoute: SolarBackupPowerRoute,
   SolarCalculatorRoute: SolarCalculatorRoute,
   SpeedTestRoute: SpeedTestRoute,
+  WifistoreSolutionExpertRoute: WifistoreSolutionExpertRoute,
   ApiSolutionChatRoute: ApiSolutionChatRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
   BrandsSlugRoute: BrandsSlugRoute,

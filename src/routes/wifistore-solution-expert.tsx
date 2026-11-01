@@ -33,7 +33,7 @@ import logo from "@/assets/wifistore-logo.png.asset.json";
 import { AdviserRecommendations } from "@/components/adviser-recommendations";
 import { adviserHandoff, readRecommendations } from "@/lib/ai/recommendations";
 
-export const Route = createFileRoute("/ai-solution-experts")({
+export const Route = createFileRoute("/wifistore-solution-expert")({
   head: () =>
     pageHead(
       "AI Solution Experts — WiFi, Security & Power | WiFi Store",
