@@ -29,7 +29,8 @@ describe("existing listings repriced to the sheet markup", () => {
     const get = (s) => products.find((p) => p.slug === s);
     expect(effectivePrice(get("cisco-cp-7821"))).toBe(150000);
     expect(effectivePrice(get("cisco-mr76"))).toBe(2160000);
-    expect(get("cisco-catalyst-9300-48-port-poe-modular-uplinks-network-essentials-c9300-48p-e").quoteOnly).toBe(true);
+    expect(get("cisco-catalyst-9300-48-port-poe-modular-uplinks-network-essentials-c9300-48p-e").quoteOnly).toBeUndefined();
+    expect(products.filter((p) => p.price > 5_000_000 && p.quoteOnly)).toHaveLength(0);
     for (const s of Object.keys(enterpriseUpdates)) expect(get(s).overview).toBe(enterpriseUpdates[s].overview);
   });
 });
