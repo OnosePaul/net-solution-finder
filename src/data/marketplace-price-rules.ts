@@ -22,6 +22,7 @@ export function applyMarketplacePrice(product: Product, usd: number | undefined)
   return {
     ...rest,
     price,
+    labels: product.labels?.filter((label) => label !== "Available by quotation") ?? [],
     beforeYouBuy: [...product.beforeYouBuy, "This item price excludes delivery and import charges. Confirm the final total and availability before payment."],
     faqs: hasPriceAnswer
       ? product.faqs.map((faq) => /how much|\bprice\b|\bcost\b/i.test(faq.q) ? { ...faq, a: answer } : faq)
