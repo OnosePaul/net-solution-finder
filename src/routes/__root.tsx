@@ -122,7 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
-    scripts: [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'WiFi Store', url: SITE_URL, telephone: '+2349025073903', contactPoint: { '@type': 'ContactPoint', telephone: '+2349025073903', contactType: 'sales and support' } }) }],
+    scripts: [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'WiFi Store', parentOrganization: { '@type': 'Organization', name: 'Palmer Technologies' }, url: SITE_URL, telephone: '+2349025073903', address: { '@type': 'PostalAddress', streetAddress: '98 Awolowo Way, Ikeja', addressLocality: 'Ikeja', addressRegion: 'Lagos', addressCountry: 'NG' }, contactPoint: { '@type': 'ContactPoint', telephone: '+2349025073903', contactType: 'sales and support' } }) }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
