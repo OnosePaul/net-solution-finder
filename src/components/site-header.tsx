@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Menu, Search, ShoppingCart, X } from "lucide-react";
+import { Menu, Search, ShoppingCart, Wallet, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -96,6 +96,7 @@ export function SiteHeader() {
         <Logo />
         <div className="hidden flex-1 md:block">{searchBox}</div>
         <div className="ml-auto flex items-center gap-1 md:ml-0">
+          <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex"><Link to="/budget-shopper"><Wallet /> Budget shopper</Link></Button>
           <Button asChild size="sm" className="hidden bg-signal text-signal-foreground hover:bg-signal/90 sm:inline-flex">
             <Link to="/find-my-solution">Find My Solution</Link>
           </Button>
@@ -129,7 +130,7 @@ export function SiteHeader() {
           <div className="container-page space-y-4 py-4">
             <div className="md:hidden">{searchBox}</div>
             <div className="grid grid-cols-2 gap-2">
-              {[{ to: "/", label: "Home" }, ...mainNav, { to: "/business-enquiries", label: "Business Enquiries" }, { to: "/contact", label: "Contact" }].map((l) => (
+              {[{ to: "/", label: "Home" }, { to: "/budget-shopper", label: "Budget shopper" }, ...mainNav, { to: "/business-enquiries", label: "Business Enquiries" }, { to: "/contact", label: "Contact" }].map((l) => (
                 <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="rounded-lg border bg-card px-3 py-2.5 text-sm font-medium">
                   {l.label}
                 </Link>

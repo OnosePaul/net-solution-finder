@@ -11,6 +11,8 @@
 
 ## Project rules
 
+- Budget shopper uses catalogue-derived priced options and a pure budget-cap helper; selections are enquiry shortlists, not automatic compatible system bundles, so unverified compatibility and ancillary costs are never assumed.
+
 - `src/data/catalog.ts` owns categories, products, synonyms and facets; other views draw from this catalogue.
 - Cart state lives in `src/lib/cart.tsx` React context, persisted to localStorage — no backend orders yet.
 - Category slugs stay at root via `src/routes/$category.tsx`; filters stay local to avoid thin indexable URLs.

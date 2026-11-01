@@ -14,6 +14,7 @@ import { Route as CategoryRouteImport } from './routes/$category'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BudgetShopperRouteImport } from './routes/budget-shopper'
 import { Route as BundlesRouteImport } from './routes/bundles'
 import { Route as BusinessEnquiriesRouteImport } from './routes/business-enquiries'
 import { Route as CartRouteImport } from './routes/cart'
@@ -82,6 +83,11 @@ const AdminRoute = AdminRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BudgetShopperRoute = BudgetShopperRouteImport.update({
+  id: '/budget-shopper',
+  path: '/budget-shopper',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BundlesRoute = BundlesRouteImport.update({
@@ -311,6 +317,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
+  '/budget-shopper': typeof BudgetShopperRoute
   '/bundles': typeof BundlesRoute
   '/business-enquiries': typeof BusinessEnquiriesRoute
   '/cart': typeof CartRoute
@@ -361,6 +368,7 @@ export interface FileRoutesByTo {
   '/$category': typeof CategoryRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/budget-shopper': typeof BudgetShopperRoute
   '/bundles': typeof BundlesRoute
   '/business-enquiries': typeof BusinessEnquiriesRoute
   '/cart': typeof CartRoute
@@ -411,6 +419,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
+  '/budget-shopper': typeof BudgetShopperRoute
   '/bundles': typeof BundlesRoute
   '/business-enquiries': typeof BusinessEnquiriesRoute
   '/cart': typeof CartRoute
@@ -464,6 +473,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/auth'
+    | '/budget-shopper'
     | '/bundles'
     | '/business-enquiries'
     | '/cart'
@@ -514,6 +524,7 @@ export interface FileRouteTypes {
     | '/$category'
     | '/about'
     | '/auth'
+    | '/budget-shopper'
     | '/bundles'
     | '/business-enquiries'
     | '/cart'
@@ -563,6 +574,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/auth'
+    | '/budget-shopper'
     | '/bundles'
     | '/business-enquiries'
     | '/cart'
@@ -615,6 +627,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
+  BudgetShopperRoute: typeof BudgetShopperRoute
   BundlesRoute: typeof BundlesRoute
   BusinessEnquiriesRoute: typeof BusinessEnquiriesRoute
   CartRoute: typeof CartRoute
@@ -685,6 +698,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/budget-shopper': {
+      id: '/budget-shopper'
+      path: '/budget-shopper'
+      fullPath: '/budget-shopper'
+      preLoaderRoute: typeof BudgetShopperRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bundles': {
@@ -1053,6 +1073,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
+  BudgetShopperRoute: BudgetShopperRoute,
   BundlesRoute: BundlesRoute,
   BusinessEnquiriesRoute: BusinessEnquiriesRoute,
   CartRoute: CartRoute,
