@@ -16,6 +16,17 @@ export function SiteFooter() {
             WhatsApp {WHATSAPP_DISPLAY}
           </a>
           <p className="mt-2 text-xs text-muted-foreground">Payment by bank transfer, confirmed on WhatsApp.</p>
+          <div className="mt-4 space-y-1.5 border-t pt-4 text-xs text-muted-foreground">
+            <p>WiFi Store is a brand of Palmer Technologies.</p>
+            <p>Visit us at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos, Nigeria.</p>
+            <p>Mon–Sat, 9am–6pm WAT · Sunday closed</p>
+            <p>
+              Call or WhatsApp:{" "}
+              <a href={whatsappLink("Hello WiFi Store")} target="_blank" rel="noreferrer" className="font-semibold text-whatsapp">
+                {WHATSAPP_DISPLAY}
+              </a>
+            </p>
+          </div>
         </div>
         {departments.map((d) => (
           <div key={d.id}>
