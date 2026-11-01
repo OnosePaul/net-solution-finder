@@ -38,7 +38,7 @@ export const Route = createFileRoute("/wifistore-solution-expert")({
     pageHead(
       "AI Solution Experts — WiFi, Security & Power | WiFi Store",
       "Ask WiFi Store AI advisers about internet, CCTV and backup power, with catalogue-based recommendations and staff follow-up.",
-      "/ai-solution-experts",
+      "/wifistore-solution-expert",
     ),
   component: () => (
     <div className="container-page py-8">
