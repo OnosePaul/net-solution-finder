@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Add catalogue-grounded AI solution advisers for internet, security and power — awaiting conversation and history preferences
+- [x] Add and verify catalogue-grounded AI advisers: one conversation, staff-only saved transcripts, budget and WhatsApp handoff; real internet/security/power replies, follow-up, Stop, mobile layout and signed-in dashboard readback passed; preview only
 
 - [x] Add and verify budget shopper with existing catalogue products, capped item totals and WhatsApp enquiry; five tests and desktop/mobile flow passed, preview only
 

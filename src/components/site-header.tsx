@@ -20,6 +20,7 @@ export const mainNav = [
   { to: "/installation-services", label: "Installation Services" },
   { to: "/brands", label: "Brands" },
   { to: "/guides", label: "Guides" },
+  { to: "/ai-solution-experts", label: "AI solution experts" },
 ] as const;
 
 export function Logo() {
