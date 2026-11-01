@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Apply seven independently verified exact-model new USD offers with approved conversion and markup; private listing evidence retained
+- [ ] Complete individual listing verification for remaining 303 quotation rows — initial broad searches were incomplete; current exact-model/condition/currency/package evidence is still missing
+- [x] Validate seven selling prices and Product schema end-to-end, exclusions and vendor-free content; 30 catalogue tests passed, preview pages returned 200
+
 - [x] Add 50 verified missing Ruijie/Reyee models with 49 optimized manufacturer photos; preserve two existing AP listings, exact revisions and quotation-only unknown prices
 - [x] Validate Ruijie categories, manufacturer evidence, photos, quotations, search metadata, brand browsing and all 50 sitemap entries; 16 cross-import tests passed
 - [ ] Ruijie 10G-SR listing awaits an exact manufacturer SKU to distinguish it from XG-SFP-SR-MM850; RG-PA600I-P-F photo awaits an exact-model manufacturer image

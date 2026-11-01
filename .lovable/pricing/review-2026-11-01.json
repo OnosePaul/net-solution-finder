@@ -1,0 +1,100 @@
+{
+  "accepted": [
+    {
+      "slug": "cisco-pvdm4-128",
+      "usd": 499,
+      "sourceUrl": "https://www.amazon.com/Cisco-128-Channel-Voice-DSP-Module/dp/B00K6ET9KW",
+      "checkedAt": "2026-11-01T18:33:56.195752+00:00",
+      "condition": "New buying option",
+      "basis": "Item price; excludes delivery/import costs",
+      "nairaPerUsd": 1600,
+      "markupPercent": 20,
+      "sellingPrice": 958000
+    },
+    {
+      "slug": "mikrotik-xq-da0003",
+      "usd": 74,
+      "sourceUrl": "https://www.amazon.com/MikroTik-QSFP28-Direct-Attach-Cable/dp/B0BCFH5P8R",
+      "checkedAt": "2026-11-01T18:33:56.195956+00:00",
+      "condition": "New buying option",
+      "basis": "Item price; excludes delivery/import costs",
+      "nairaPerUsd": 1600,
+      "markupPercent": 20,
+      "sellingPrice": 142000
+    },
+    {
+      "slug": "mikrotik-ccr2004-1g-12s-2xs",
+      "usd": 499.76,
+      "sourceUrl": "https://www.amazon.com/Mikrotik-CCR2004-1G-12S-2XS-Ethernet-Router/dp/B087X9QKGH",
+      "checkedAt": "2026-11-01T18:33:56.196187+00:00",
+      "condition": "New buying option",
+      "basis": "Item price; excludes delivery/import costs",
+      "nairaPerUsd": 1600,
+      "markupPercent": 20,
+      "sellingPrice": 960000
+    },
+    {
+      "slug": "mikrotik-rb962uigs-5hact2hnt",
+      "usd": 113,
+      "sourceUrl": "https://www.amazon.com/MikroTik-RB962UiGS-5HacT2HnT-RouterBOARD-Concurrent-Triple/dp/B07PXM86P8",
+      "checkedAt": "2026-11-01T18:33:56.196376+00:00",
+      "condition": "New buying option",
+      "basis": "Item price; excludes delivery/import costs",
+      "nairaPerUsd": 1600,
+      "markupPercent": 20,
+      "sellingPrice": 217000
+    },
+    {
+      "slug": "mikrotik-crs326-4c-20g-2q-rm",
+      "usd": 871.03,
+      "sourceUrl": "https://www.amazon.com/Mikrotik-CRS326-4C-Management-RouterOS-redundant/dp/B0D33Z32Y8",
+      "checkedAt": "2026-11-01T18:33:56.196511+00:00",
+      "condition": "New buying option",
+      "basis": "Item price; excludes delivery/import costs",
+      "nairaPerUsd": 1600,
+      "markupPercent": 20,
+      "sellingPrice": 1672000
+    },
+    {
+      "slug": "ubiquiti-u6-enterprise-iw",
+      "usd": 248.98,
+      "sourceUrl": "https://www.amazon.com/AP-UBIQUITI-U6-Enterprise-POE/dp/B0C9YQRWDR",
+      "checkedAt": "2026-11-01T18:33:56.196676+00:00",
+      "condition": "New buying option",
+      "basis": "Item price; excludes delivery/import costs",
+      "nairaPerUsd": 1600,
+      "markupPercent": 20,
+      "sellingPrice": 478000
+    },
+    {
+      "slug": "ubiquiti-u7-iw",
+      "usd": 174.99,
+      "sourceUrl": "https://www.amazon.com/Wireless-Access-Point-UbiQuiti-U7-IW/dp/B0F2T2T8JS",
+      "checkedAt": "2026-11-01T18:33:56.196817+00:00",
+      "condition": "New buying option",
+      "basis": "Item price; excludes delivery/import costs",
+      "nairaPerUsd": 1600,
+      "markupPercent": 20,
+      "sellingPrice": 336000
+    }
+  ],
+  "rejectedExamples": [
+    {
+      "slug": "cisco-c9200l-24p-4x-e",
+      "reason": "2245 USD offer is Used: Very Good, not new"
+    },
+    {
+      "slug": "mikrotik-ccr1072-1g-8s-wired-router-white-ccr1072-1g-8s",
+      "reason": "2149.22 USD offer is Used: Very Good"
+    },
+    {
+      "slug": "netgear-ms108eup-8-port-poe-poe-compliant-2-5g-managed-network-switch",
+      "reason": "Current offer lists 120 volts; region/power package unresolved"
+    },
+    {
+      "slug": "mikrotik-rb952ui-5ac2nd-tc",
+      "reason": "Prior evidence identified US regional version; compatibility unresolved"
+    }
+  ],
+  "limitations": "Broad initial search batches are incomplete; generic unresolved entries do not prove each model lacks marketplace offers. Only seven independently fetched exact-model new offers applied."
+}
