@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CategoryRouteImport } from './routes/$category'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
-import { Route as AiSolutionExpertsRouteImport } from './routes/ai-solution-experts'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BudgetShopperRouteImport } from './routes/budget-shopper'
 import { Route as BundlesRouteImport } from './routes/bundles'
@@ -82,11 +81,6 @@ const AboutRoute = AboutRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AiSolutionExpertsRoute = AiSolutionExpertsRouteImport.update({
-  id: '/ai-solution-experts',
-  path: '/ai-solution-experts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -340,7 +334,6 @@ export interface FileRoutesByFullPath {
   '/$category': typeof CategoryRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
-  '/ai-solution-experts': typeof AiSolutionExpertsRoute
   '/auth': typeof AuthRoute
   '/budget-shopper': typeof BudgetShopperRoute
   '/bundles': typeof BundlesRoute
@@ -395,7 +388,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$category': typeof CategoryRoute
   '/about': typeof AboutRoute
-  '/ai-solution-experts': typeof AiSolutionExpertsRoute
   '/auth': typeof AuthRoute
   '/budget-shopper': typeof BudgetShopperRoute
   '/bundles': typeof BundlesRoute
@@ -450,7 +442,6 @@ export interface FileRoutesById {
   '/$category': typeof CategoryRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
-  '/ai-solution-experts': typeof AiSolutionExpertsRoute
   '/auth': typeof AuthRoute
   '/budget-shopper': typeof BudgetShopperRoute
   '/bundles': typeof BundlesRoute
@@ -508,7 +499,6 @@ export interface FileRouteTypes {
     | '/$category'
     | '/about'
     | '/admin'
-    | '/ai-solution-experts'
     | '/auth'
     | '/budget-shopper'
     | '/bundles'
@@ -563,7 +553,6 @@ export interface FileRouteTypes {
     | '/'
     | '/$category'
     | '/about'
-    | '/ai-solution-experts'
     | '/auth'
     | '/budget-shopper'
     | '/bundles'
@@ -617,7 +606,6 @@ export interface FileRouteTypes {
     | '/$category'
     | '/about'
     | '/admin'
-    | '/ai-solution-experts'
     | '/auth'
     | '/budget-shopper'
     | '/bundles'
@@ -674,7 +662,6 @@ export interface RootRouteChildren {
   CategoryRoute: typeof CategoryRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
-  AiSolutionExpertsRoute: typeof AiSolutionExpertsRoute
   AuthRoute: typeof AuthRoute
   BudgetShopperRoute: typeof BudgetShopperRoute
   BundlesRoute: typeof BundlesRoute
@@ -742,13 +729,6 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ai-solution-experts': {
-      id: '/ai-solution-experts'
-      path: '/ai-solution-experts'
-      fullPath: '/ai-solution-experts'
-      preLoaderRoute: typeof AiSolutionExpertsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -1153,7 +1133,6 @@ const rootRouteChildren: RootRouteChildren = {
   CategoryRoute: CategoryRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
-  AiSolutionExpertsRoute: AiSolutionExpertsRoute,
   AuthRoute: AuthRoute,
   BudgetShopperRoute: BudgetShopperRoute,
   BundlesRoute: BundlesRoute,
