@@ -11,6 +11,8 @@
 
 ## Project rules
 
+- AI solution advice streams through the AI SDK Responses boundary with catalogue-search tools; anonymous transcript capabilities are hashed server-side and saved conversations have staff-only RLS reads, keeping customer transcripts out of public access.
+
 - Budget shopper uses catalogue-derived priced options and a pure budget-cap helper; selections are enquiry shortlists, not automatic compatible system bundles, so unverified compatibility and ancillary costs are never assumed.
 
 - `src/data/catalog.ts` owns categories, products, synonyms and facets; other views draw from this catalogue.

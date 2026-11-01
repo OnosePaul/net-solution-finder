@@ -41,6 +41,7 @@ import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminSeoRouteImport } from './routes/admin.seo'
 import { Route as AdminSpeedTestsRouteImport } from './routes/admin.speed-tests'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
+import { Route as ApiSolutionChatRouteImport } from './routes/api/solution-chat'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
 import { Route as BrandsIndexRouteImport } from './routes/brands.index'
@@ -220,6 +221,11 @@ const AdminUsersRoute = AdminUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AdminRoute,
 } as any)
+const ApiSolutionChatRoute = ApiSolutionChatRouteImport.update({
+  id: '/api/solution-chat',
+  path: '/api/solution-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
   id: '/articles/',
   path: '/articles/',
@@ -343,6 +349,7 @@ export interface FileRoutesByFullPath {
   '/admin/seo': typeof AdminSeoRoute
   '/admin/speed-tests': typeof AdminSpeedTestsRoute
   '/admin/users': typeof AdminUsersRoute
+  '/api/solution-chat': typeof ApiSolutionChatRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/brands/$slug': typeof BrandsSlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
@@ -392,6 +399,7 @@ export interface FileRoutesByTo {
   '/admin/seo': typeof AdminSeoRoute
   '/admin/speed-tests': typeof AdminSpeedTestsRoute
   '/admin/users': typeof AdminUsersRoute
+  '/api/solution-chat': typeof ApiSolutionChatRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/brands/$slug': typeof BrandsSlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
@@ -445,6 +453,7 @@ export interface FileRoutesById {
   '/admin/seo': typeof AdminSeoRoute
   '/admin/speed-tests': typeof AdminSpeedTestsRoute
   '/admin/users': typeof AdminUsersRoute
+  '/api/solution-chat': typeof ApiSolutionChatRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/brands/$slug': typeof BrandsSlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
@@ -499,6 +508,7 @@ export interface FileRouteTypes {
     | '/admin/seo'
     | '/admin/speed-tests'
     | '/admin/users'
+    | '/api/solution-chat'
     | '/articles/$slug'
     | '/brands/$slug'
     | '/collections/$slug'
@@ -548,6 +558,7 @@ export interface FileRouteTypes {
     | '/admin/seo'
     | '/admin/speed-tests'
     | '/admin/users'
+    | '/api/solution-chat'
     | '/articles/$slug'
     | '/brands/$slug'
     | '/collections/$slug'
@@ -600,6 +611,7 @@ export interface FileRouteTypes {
     | '/admin/seo'
     | '/admin/speed-tests'
     | '/admin/users'
+    | '/api/solution-chat'
     | '/articles/$slug'
     | '/brands/$slug'
     | '/collections/$slug'
@@ -647,6 +659,7 @@ export interface RootRouteChildren {
   SolarBackupPowerRoute: typeof SolarBackupPowerRoute
   SolarCalculatorRoute: typeof SolarCalculatorRoute
   SpeedTestRoute: typeof SpeedTestRoute
+  ApiSolutionChatRoute: typeof ApiSolutionChatRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   BrandsSlugRoute: typeof BrandsSlugRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
@@ -889,6 +902,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminUsersRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/api/solution-chat': {
+      id: '/api/solution-chat'
+      path: '/api/solution-chat'
+      fullPath: '/api/solution-chat'
+      preLoaderRoute: typeof ApiSolutionChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/articles/': {
       id: '/articles/'
       path: '/articles'
@@ -1093,6 +1113,7 @@ const rootRouteChildren: RootRouteChildren = {
   SolarBackupPowerRoute: SolarBackupPowerRoute,
   SolarCalculatorRoute: SolarCalculatorRoute,
   SpeedTestRoute: SpeedTestRoute,
+  ApiSolutionChatRoute: ApiSolutionChatRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
   BrandsSlugRoute: BrandsSlugRoute,
   GuidesSlugRoute: GuidesSlugRoute,
