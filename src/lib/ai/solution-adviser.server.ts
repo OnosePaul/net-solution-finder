@@ -22,6 +22,9 @@ export async function handleSolutionChat(request: Request) {
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body.accessToken)))).map(x => x.toString(16).padStart(2, '0')).join('');
     // Privileged storage is used only for this anonymous capability-bound transcript; never exposed publicly.
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const serviceState = await supabaseAdmin.from('ai_service_state').select('state,message').eq('name', 'solution-adviser').maybeSingle();
+    if (serviceState.error) throw new Error('AI service status could not be checked.');
+    if (serviceState.data && serviceState.data.state !== 'active') return Response.json({ error: serviceState.data.message ?? 'The adviser is paused. Please contact WiFi Store.' }, { status: 403 });
     const existing = await supabaseAdmin.from('ai_solution_conversations').select('access_hash,status,error').eq('id', body.conversationId).maybeSingle();
     if (existing.error) throw new Error('Conversation storage could not be checked.');
     if (existing.data && existing.data.access_hash !== hash) return Response.json({ error: "Conversation access denied." }, { status: 403 });
@@ -42,6 +45,8 @@ export async function handleSolutionChat(request: Request) {
       try { const json = await response.json(); message = json.message ?? json.error?.message ?? message; } catch { /* retain safe fallback */ }
       upstreamError = { status: response.status, message };
       if ([402,403].includes(response.status)) {
+        const stateSaved = await supabaseAdmin.from('ai_service_state').upsert({ name: 'solution-adviser', state: response.status === 402 ? 'paused' : 'denied', message, updated_at: new Date().toISOString() });
+        if (stateSaved.error) throw new Error('AI service availability could not be saved.');
         const result = await supabaseAdmin.from('ai_solution_conversations').update({ status: response.status === 402 ? 'paused' : 'denied', error: message }).eq('id', body.conversationId).eq('access_hash', hash);
         if (result.error) throw new Error('AI availability state could not be saved.');
       }
@@ -56,6 +61,6 @@ export async function handleSolutionChat(request: Request) {
   } catch (error) {
     if (request.signal.aborted) return new Response(null, { status: 499 });
     if (APICallError.isInstance(error)) return Response.json({ error: 'The AI service is unavailable. Please contact WiFi Store.' }, { status: error.statusCode ?? 502 });
-    return Response.json({ error: error instanceof z.ZodError ? 'Please check your question and budget.' : error instanceof Error ? error.message : 'The adviser could not start.' }, { status: 400 });
+    return Response.json({ error: error instanceof z.ZodError ? 'Please check your question and budget.' : 'The adviser could not save or complete this conversation. Please contact WiFi Store.' }, { status: error instanceof z.ZodError ? 400 : 503 });
   }
 }
