@@ -12,8 +12,9 @@ export function marketplaceSellingPrice(usd: number): number {
 }
 
 export function applyMarketplacePrice(product: Product, usd: number | undefined): Product {
-  // This review fills missing prices only; existing commercial prices remain unchanged.
-  if (usd === undefined || product.price > 0) return product;
+  // The owner's exported list also includes quotation-only items with hidden legacy prices.
+  // Only exact-slug researched entries can replace those; already displayed prices stay unchanged.
+  if (usd === undefined || (product.price > 0 && !product.quoteOnly)) return product;
   const price = marketplaceSellingPrice(usd);
   const { quoteOnly: _quote, discountPrice: _discount, ...rest } = product;
   const answer = `The ${product.brand} ${product.model} costs ₦${price.toLocaleString("en-NG")} at WiFi Store. This is the item price only; delivery and import charges are excluded. Confirm the final total and availability on WhatsApp before payment by bank transfer.`;

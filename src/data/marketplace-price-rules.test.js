@@ -28,6 +28,10 @@ describe("owner-approved overseas item pricing", () => {
     const product = { price: 0, quoteOnly: true, slug: "unverified" };
     expect(applyMarketplacePrice(product, undefined)).toBe(product);
   });
+  test("replaces a hidden legacy quotation price when exact-model evidence exists", () => {
+    const product = { price: 1159000, quoteOnly: true, brand: "Cisco", model: "PVDM4-128=", faqs: [], beforeYouBuy: [] };
+    expect(applyMarketplacePrice(product, 499).price).toBe(958000);
+  });
   test("shows verified prices even when they exceed five million", () => {
     const product = { price: 0, quoteOnly: true, discountPrice: 1, brand: "Test", model: "Exact", faqs: [], beforeYouBuy: [] };
     const result = applyMarketplacePrice(product, 3000);
