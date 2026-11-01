@@ -83,16 +83,14 @@ export async function handleSolutionChat(request: Request) {
           })
           .eq("id", body.conversationId)
           .eq("access_hash", hash)
-      : await supabaseAdmin
-          .from("ai_solution_conversations")
-          .insert({
-            id: body.conversationId,
-            access_hash: hash,
-            adviser: body.adviser,
-            country: body.country,
-            budget: body.budget,
-            messages: JSON.parse(JSON.stringify(messages)),
-          });
+      : await supabaseAdmin.from("ai_solution_conversations").insert({
+          id: body.conversationId,
+          access_hash: hash,
+          adviser: body.adviser,
+          country: body.country,
+          budget: body.budget,
+          messages: JSON.parse(JSON.stringify(messages)),
+        });
     if (saved.error) throw new Error("Your question could not be saved. Please try again.");
     const publicClient = createClient(url, publicKey, {
       auth: { persistSession: false, autoRefreshToken: false },
@@ -149,14 +147,12 @@ export async function handleSolutionChat(request: Request) {
         }
         upstreamError = { status: response.status, message };
         if ([402, 403].includes(response.status)) {
-          const stateSaved = await supabaseAdmin
-            .from("ai_service_state")
-            .upsert({
-              name: "solution-adviser",
-              state: response.status === 402 ? "paused" : "denied",
-              message,
-              updated_at: new Date().toISOString(),
-            });
+          const stateSaved = await supabaseAdmin.from("ai_service_state").upsert({
+            name: "solution-adviser",
+            state: response.status === 402 ? "paused" : "denied",
+            message,
+            updated_at: new Date().toISOString(),
+          });
           if (stateSaved.error) throw new Error("AI service availability could not be saved.");
           const result = await supabaseAdmin
             .from("ai_solution_conversations")
