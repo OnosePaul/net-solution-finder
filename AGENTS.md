@@ -12,6 +12,7 @@
 ## Project rules
 
 - AI solution advice streams through the AI SDK Responses boundary with catalogue-search tools; anonymous transcript capabilities are hashed server-side and saved conversations have staff-only RLS reads, keeping customer transcripts out of public access.
+- AI product cards come from a recommendation tool validated against that turn's searched catalogue; WhatsApp support and assessment handoffs include product links without implying a booking, keeping recommendations and human review grounded.
 
 - Budget shopper uses catalogue-derived priced options and a pure budget-cap helper; selections are enquiry shortlists, not automatic compatible system bundles, so unverified compatibility and ancillary costs are never assumed.
 

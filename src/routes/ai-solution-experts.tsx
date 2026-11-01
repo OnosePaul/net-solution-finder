@@ -30,6 +30,8 @@ import { Reasoning, ReasoningTrigger, ReasoningContent } from "@/components/ai-e
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { useCountry } from "@/lib/country";
 import logo from "@/assets/wifistore-logo.png.asset.json";
+import { AdviserRecommendations } from "@/components/adviser-recommendations";
+import { adviserHandoff, readRecommendations } from "@/lib/ai/recommendations";
 
 export const Route = createFileRoute("/ai-solution-experts")({
   head: () =>
@@ -134,6 +136,20 @@ function Adviser() {
           .join("\n")}`,
     )
     .join("\n");
+  const recommended =
+    [...messages]
+      .reverse()
+      .flatMap((m) =>
+        m.parts.flatMap((part) =>
+          isToolUIPart(part) &&
+          part.state === "output-available" &&
+          (part.type === "tool-recommendProducts" ||
+            (part.type === "dynamic-tool" && part.toolName === "recommendProducts"))
+            ? [readRecommendations(part.output)]
+            : [],
+        ),
+      )[0] ?? [];
+  const handoffContext = { adviser, country: country.name, budget, transcript };
   return (
     <div className="mx-auto max-w-4xl">
       <header className="mt-7 text-center">
@@ -209,32 +225,49 @@ function Adviser() {
                           <ReasoningContent>{part.text}</ReasoningContent>
                         </Reasoning>
                       );
-                    if (isToolUIPart(part))
+                    if (isToolUIPart(part)) {
+                      const recommending =
+                        part.type === "tool-recommendProducts" ||
+                        (part.type === "dynamic-tool" && part.toolName === "recommendProducts");
                       return (
-                        <Tool key={i} defaultOpen={false}>
-                          {part.type === "dynamic-tool" ? (
-                            <ToolHeader
-                              type="dynamic-tool"
-                              toolName={part.toolName}
-                              state={part.state}
-                              title="Search WiFi Store catalogue"
-                            />
-                          ) : (
-                            <ToolHeader
-                              type={part.type}
-                              state={part.state}
-                              title="Search WiFi Store catalogue"
-                            />
+                        <div key={i}>
+                          <Tool key={i} defaultOpen={false}>
+                            {part.type === "dynamic-tool" ? (
+                              <ToolHeader
+                                type="dynamic-tool"
+                                toolName={part.toolName}
+                                state={part.state}
+                                title={
+                                  recommending
+                                    ? "Choose relevant products"
+                                    : "Search WiFi Store catalogue"
+                                }
+                              />
+                            ) : (
+                              <ToolHeader
+                                type={part.type}
+                                state={part.state}
+                                title={
+                                  recommending
+                                    ? "Choose relevant products"
+                                    : "Search WiFi Store catalogue"
+                                }
+                              />
+                            )}
+                            <ToolContent>
+                              <ToolInput input={part.input} />
+                              <ToolOutput
+                                output={"output" in part ? part.output : undefined}
+                                errorText={"errorText" in part ? part.errorText : undefined}
+                              />
+                            </ToolContent>
+                          </Tool>
+                          {recommending && part.state === "output-available" && (
+                            <AdviserRecommendations products={readRecommendations(part.output)} />
                           )}
-                          <ToolContent>
-                            <ToolInput input={part.input} />
-                            <ToolOutput
-                              output={"output" in part ? part.output : undefined}
-                              errorText={"errorText" in part ? part.errorText : undefined}
-                            />
-                          </ToolContent>
-                        </Tool>
+                        </div>
                       );
+                    }
                     return null;
                   })}
                 </MessageContent>
@@ -293,13 +326,31 @@ function Adviser() {
         our team before payment. Questions and answers are saved privately for WiFi Store staff
         review; don’t share passwords or payment details.
       </p>
-      <WaButton
-        place="ai_solution_expert"
-        className="mt-5 h-auto whitespace-normal py-3"
-        message={`Hello WiFi Store, I need your ${adviser} team to review my project. Country: ${country.name}. Budget: ${budget || "not specified"}. ${transcript.slice(-10000)}`}
-      >
-        Speak to our team on WhatsApp
-      </WaButton>
+      <section className="mt-6 border-t pt-5">
+        <h2 className="font-semibold">
+          {messages.length ? "Not satisfied with the advice?" : "Prefer to speak with someone?"}
+        </h2>
+        <div className="mt-3 flex flex-wrap gap-3">
+          <WaButton
+            place="ai_human_support"
+            className="h-auto whitespace-normal py-3"
+            message={adviserHandoff("support", handoffContext, recommended)}
+          >
+            Speak to human support
+          </WaButton>
+          <WaButton
+            place="ai_site_assessment"
+            className="h-auto whitespace-normal py-3"
+            message={adviserHandoff("assessment", handoffContext, recommended)}
+          >
+            Request a technician site assessment
+          </WaButton>
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Our team will confirm service coverage, assessment fees and appointment availability on
+          WhatsApp. A technician is not booked until confirmed.
+        </p>
+      </section>
     </div>
   );
 }
