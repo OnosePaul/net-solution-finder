@@ -27,6 +27,7 @@
 
 - Power range: `src/data/power-catalogue.ts` (generated rows) and `solar-catalogue.ts` + `src/data/products-power.ts` (templated descriptions, buying warnings, 4 AEO FAQs) — keeps supplier data neutral and stock omitted.
 - Pricing: all prices round to the nearest ₦1,000 in `src/data/catalog.ts`; live-reviewed prices (3% below highest trusted Nigerian listing) live in `src/data/price-review.ts` and override source rows — one place to refresh market prices.
+- Missing-price marketplace reviews use a separate exact-slug USD map and `marketplace-price-rules.ts`, applied after catalogue imports; source evidence stays outside public data and staff overrides retain priority — prevents vendor disclosure and accidental repricing of existing priced listings.
 - Networking imports use neutral rows and shared builders; `products-networking-import.ts` adds category cautions and hosted photos without treating spreadsheet stock as verified availability.
 - Speed test lives at /speed-test (served at fast.wifistore.ng via host check in __root beforeLoad); measurement/ISP/readings endpoints are under /api/public/speed and readings are stored server-side only in speed_readings (no client policies) — keeps contributions anonymous and rate-limited.
 - Staff dashboard is `/admin` (layout `src/routes/admin.tsx`, children `admin.*.tsx`, no store chrome); price/hide edits live in `product_overrides` and are applied over catalogue files through `effectivePrice`/`isHidden` via `OverridesProvider` — catalogue files stay the source of truth, the dashboard only overrides.
