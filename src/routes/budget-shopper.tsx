@@ -4,7 +4,7 @@ import { Camera, CircleAlert, Minus, Plus, ShoppingBag, Wallet, Wifi, Zap } from
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Crumbs, pageHead } from "@/components/page-bits";
+import { Crumbs, pageHead, SITE_URL } from "@/components/page-bits";
 import { DeviceTile } from "@/components/device-tile";
 import { WaButton } from "@/components/wa-button";
 import { SafetyNotices } from "@/components/safety-notices";
@@ -82,7 +82,7 @@ function BudgetShopper() {
         </article>)}</div>
         <div className="mt-7 border-y py-6"><div className="flex flex-wrap justify-between gap-3"><p>Selected products: <strong>{formatNaira(total)}</strong></p><p className="text-success">Budget remaining: {formatNaira(budget - total)}</p></div>
           <p className="mt-3 text-sm text-muted-foreground">Selections are not a confirmed compatible bundle. We’ll check exact models, stock and all additional costs before payment.</p>
-          <WaButton className="mt-4 h-auto min-h-11 whitespace-normal py-3" place="budget_shopper" message={`Hello WiFi Store, my budget is ${formatNaira(budget)} for ${goal.label}. Country: ${country.name}; space: ${place}; use: ${usage}. ${selected.length ? `Selected products: ${selected.map(p => `${quantities[p.slug]} x ${p.name} (${formatNaira(p.price)} each)`).join('; ')}. Item total: ${formatNaira(total)}.` : "Please help me choose suitable products."} Please confirm compatibility, availability and full delivery/installation costs within my overall budget.`}>Confirm my selection on WhatsApp</WaButton>
+          <WaButton className="mt-4 h-auto min-h-11 whitespace-normal py-3" place="budget_shopper" message={`Hello WiFi Store, my budget is ${formatNaira(budget)} for ${goal.label}. Country: ${country.name}; space: ${place}; use: ${usage}. ${selected.length ? `Selected products:\n${selected.map(p => `${quantities[p.slug]} x ${p.name} (${formatNaira(p.price)} each)\n${SITE_URL}/product/${p.slug}`).join('\n\n')}\nItem total: ${formatNaira(total)}.` : "Please help me choose suitable products."} Please confirm compatibility, availability and full delivery/installation costs within my overall budget.`}>Confirm my selection on WhatsApp</WaButton>
         </div>
       </>}
       <SafetyNotices dept={dept} className="mt-6" />
