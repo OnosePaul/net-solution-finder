@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Add catalogue-grounded AI solution advisers for internet, security and power — awaiting conversation and history preferences
+
 - [x] Add and verify budget shopper with existing catalogue products, capped item totals and WhatsApp enquiry; five tests and desktop/mobile flow passed, preview only
 
 - [x] Apply seven independently verified exact-model new USD offers with approved conversion and markup; private listing evidence retained
