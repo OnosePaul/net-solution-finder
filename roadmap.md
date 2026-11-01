@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Simplify AI replies into proposed packages with quantities, totals and guarded Add all to cart; verify real recommendations and cart readback
+
 - [x] Show problem-matched AI product recommendations and human-support/site-assessment WhatsApp handoffs; real recommendations, dissatisfied follow-up, product links, mobile layout and five tests verified in preview; publication pending
 
 - [x] Add and verify catalogue-grounded AI advisers: one conversation, staff-only saved transcripts, budget and WhatsApp handoff; real internet/security/power replies, follow-up, Stop, mobile layout and signed-in dashboard readback passed; preview only
