@@ -123,7 +123,7 @@ function AiExpertInvitation() {
           </div>
         </div>
         <Button asChild size="lg" className="h-auto min-h-12 w-full shrink-0 whitespace-normal md:w-auto">
-          <Link to="/ai-solution-experts">Ask the AI Solution Expert <ArrowRight /></Link>
+          <Link to="/wifistore-solution-expert">Ask the AI Solution Expert <ArrowRight /></Link>
         </Button>
       </div>
     </section>
