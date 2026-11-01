@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Check all 310 unpriced rows against Amazon, eBay and AliExpress; apply only evidenced exact-model prices with approved conversion and markup
+- [ ] Validate selling prices, matching price answers and structured data; leave unclear models and unavailable evidence quotation-only
+
 - [x] Add 50 verified missing Ruijie/Reyee models with 49 optimized manufacturer photos; preserve two existing AP listings, exact revisions and quotation-only unknown prices
 - [x] Validate Ruijie categories, manufacturer evidence, photos, quotations, search metadata, brand browsing and all 50 sitemap entries; 16 cross-import tests passed
 - [ ] Ruijie 10G-SR listing awaits an exact manufacturer SKU to distinguish it from XG-SFP-SR-MM850; RG-PA600I-P-F photo awaits an exact-model manufacturer image
