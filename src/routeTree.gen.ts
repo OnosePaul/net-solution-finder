@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CategoryRouteImport } from './routes/$category'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AiSolutionExpertsRouteImport } from './routes/ai-solution-experts'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BudgetShopperRouteImport } from './routes/budget-shopper'
 import { Route as BundlesRouteImport } from './routes/bundles'
@@ -35,6 +36,7 @@ import { Route as SolarBackupPowerRouteImport } from './routes/solar-backup-powe
 import { Route as SolarCalculatorRouteImport } from './routes/solar-calculator'
 import { Route as SpeedTestRouteImport } from './routes/speed-test'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAiConversationsRouteImport } from './routes/admin.ai-conversations'
 import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
@@ -79,6 +81,11 @@ const AboutRoute = AboutRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiSolutionExpertsRoute = AiSolutionExpertsRouteImport.update({
+  id: '/ai-solution-experts',
+  path: '/ai-solution-experts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -189,6 +196,11 @@ const SpeedTestRoute = SpeedTestRouteImport.update({
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAiConversationsRoute = AdminAiConversationsRouteImport.update({
+  id: '/ai-conversations',
+  path: '/ai-conversations',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminArticlesRoute = AdminArticlesRouteImport.update({
@@ -322,6 +334,7 @@ export interface FileRoutesByFullPath {
   '/$category': typeof CategoryRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
+  '/ai-solution-experts': typeof AiSolutionExpertsRoute
   '/auth': typeof AuthRoute
   '/budget-shopper': typeof BudgetShopperRoute
   '/bundles': typeof BundlesRoute
@@ -343,6 +356,7 @@ export interface FileRoutesByFullPath {
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
   '/speed-test': typeof SpeedTestRoute
+  '/admin/ai-conversations': typeof AdminAiConversationsRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
@@ -374,6 +388,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$category': typeof CategoryRoute
   '/about': typeof AboutRoute
+  '/ai-solution-experts': typeof AiSolutionExpertsRoute
   '/auth': typeof AuthRoute
   '/budget-shopper': typeof BudgetShopperRoute
   '/bundles': typeof BundlesRoute
@@ -393,6 +408,7 @@ export interface FileRoutesByTo {
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
   '/speed-test': typeof SpeedTestRoute
+  '/admin/ai-conversations': typeof AdminAiConversationsRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
@@ -426,6 +442,7 @@ export interface FileRoutesById {
   '/$category': typeof CategoryRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
+  '/ai-solution-experts': typeof AiSolutionExpertsRoute
   '/auth': typeof AuthRoute
   '/budget-shopper': typeof BudgetShopperRoute
   '/bundles': typeof BundlesRoute
@@ -447,6 +464,7 @@ export interface FileRoutesById {
   '/solar-backup-power': typeof SolarBackupPowerRoute
   '/solar-calculator': typeof SolarCalculatorRoute
   '/speed-test': typeof SpeedTestRoute
+  '/admin/ai-conversations': typeof AdminAiConversationsRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
@@ -481,6 +499,7 @@ export interface FileRouteTypes {
     | '/$category'
     | '/about'
     | '/admin'
+    | '/ai-solution-experts'
     | '/auth'
     | '/budget-shopper'
     | '/bundles'
@@ -502,6 +521,7 @@ export interface FileRouteTypes {
     | '/solar-backup-power'
     | '/solar-calculator'
     | '/speed-test'
+    | '/admin/ai-conversations'
     | '/admin/articles'
     | '/admin/orders'
     | '/admin/products'
@@ -533,6 +553,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$category'
     | '/about'
+    | '/ai-solution-experts'
     | '/auth'
     | '/budget-shopper'
     | '/bundles'
@@ -552,6 +573,7 @@ export interface FileRouteTypes {
     | '/solar-backup-power'
     | '/solar-calculator'
     | '/speed-test'
+    | '/admin/ai-conversations'
     | '/admin/articles'
     | '/admin/orders'
     | '/admin/products'
@@ -584,6 +606,7 @@ export interface FileRouteTypes {
     | '/$category'
     | '/about'
     | '/admin'
+    | '/ai-solution-experts'
     | '/auth'
     | '/budget-shopper'
     | '/bundles'
@@ -605,6 +628,7 @@ export interface FileRouteTypes {
     | '/solar-backup-power'
     | '/solar-calculator'
     | '/speed-test'
+    | '/admin/ai-conversations'
     | '/admin/articles'
     | '/admin/orders'
     | '/admin/products'
@@ -638,6 +662,7 @@ export interface RootRouteChildren {
   CategoryRoute: typeof CategoryRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
+  AiSolutionExpertsRoute: typeof AiSolutionExpertsRoute
   AuthRoute: typeof AuthRoute
   BudgetShopperRoute: typeof BudgetShopperRoute
   BundlesRoute: typeof BundlesRoute
@@ -704,6 +729,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-solution-experts': {
+      id: '/ai-solution-experts'
+      path: '/ai-solution-experts'
+      fullPath: '/ai-solution-experts'
+      preLoaderRoute: typeof AiSolutionExpertsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -858,6 +890,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/ai-conversations': {
+      id: '/admin/ai-conversations'
+      path: '/ai-conversations'
+      fullPath: '/admin/ai-conversations'
+      preLoaderRoute: typeof AdminAiConversationsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/articles': {
@@ -1039,6 +1078,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminAiConversationsRoute: typeof AdminAiConversationsRoute
   AdminArticlesRoute: typeof AdminArticlesRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
   AdminProductsRoute: typeof AdminProductsRoute
@@ -1049,6 +1089,7 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminAiConversationsRoute: AdminAiConversationsRoute,
   AdminArticlesRoute: AdminArticlesRoute,
   AdminOrdersRoute: AdminOrdersRoute,
   AdminProductsRoute: AdminProductsRoute,
@@ -1092,6 +1133,7 @@ const rootRouteChildren: RootRouteChildren = {
   CategoryRoute: CategoryRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
+  AiSolutionExpertsRoute: AiSolutionExpertsRoute,
   AuthRoute: AuthRoute,
   BudgetShopperRoute: BudgetShopperRoute,
   BundlesRoute: BundlesRoute,
