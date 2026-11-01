@@ -20,6 +20,7 @@ import { useCountry } from "@/lib/country";
 import { trackEvent } from "@/lib/analytics";
 import { useOverridesVersion } from "@/lib/overrides";
 import { whatsappLink } from "@/lib/whatsapp";
+import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: async ({ params }) => {
@@ -72,11 +73,15 @@ function ProductPage() {
   const { country } = useCountry();
   const navigate = useNavigate();
   const [install, setInstall] = useState(p.installation === "required");
+  const [orderConfirmation, setOrderConfirmation] = useState<"buy" | "reserve" | null>(null);
   useOverridesVersion();
   const available = p.countries.includes(country.code) && !isHidden(p) && !hidden;
   const faqs = productQuestions(p, effectivePrice(p), evidence);
   const status = availability(p, evidence, country.code);
   const inStock = p.stock == null || p.stock > 0;
+  const confirmationMessage = orderConfirmation === "reserve"
+    ? `Hello WiFi Store, I would like to reserve ${p.name} (${p.model}) for inspection and payment at your Ikeja store. Please confirm availability, the price and that it is held before I travel. ${SITE_URL}/product/${p.slug}`
+    : `Hello WiFi Store, I would like to buy ${p.name} (${p.model}), listed at ${formatNaira(effectivePrice(p))}. Please confirm availability, pricing, delivery details and payment options. ${SITE_URL}/product/${p.slug}`;
 
   useEffect(() => { trackEvent("product_viewed", { slug: p.slug }); setInstall(p.installation === "required"); }, [p.slug, p.installation]);
 
@@ -137,7 +142,7 @@ function ProductPage() {
               <Button size="lg" asChild><Link to="/business-enquiries">Request a quotation</Link></Button>
             ) : (<>
               <Button size="lg" disabled={!available || !inStock} onClick={() => addToCart(false)}><ShoppingCart /> Add to cart</Button>
-              <WaButton size="lg" place="product_buy_now" message={`Hello WiFi Store, I would like to buy ${p.name} (${p.model}), listed at ${formatNaira(effectivePrice(p))}. Please confirm availability and payment details. ${SITE_URL}/product/${p.slug}`}>Buy now</WaButton>
+              <Button size="lg" className="bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90" onClick={() => setOrderConfirmation("buy")}>Buy now</Button>
             </>)}
             <WaButton size="lg" place="product" message={productEnquiry(p, SITE_URL)}>Ask a specialist</WaButton>
             <Button size="lg" variant="outline" asChild><Link to="/compare" search={{ a: p.slug }}>Compare</Link></Button>
@@ -145,10 +150,8 @@ function ProductPage() {
 
           {!hidden && country.code === "NG" && (
             <div className="mt-4">
-              <Button size="lg" variant="outline" className="h-auto min-h-12 w-full whitespace-normal py-3 text-center" asChild>
-                <a href={whatsappLink(`Hello WiFi Store, I would like to reserve ${p.name} (${p.model}) for inspection and payment at your Ikeja store. Please confirm availability, the price and that it is held before I travel. ${SITE_URL}/product/${p.slug}`)} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_clicked", { place: "product_store_reservation" })}>
+              <Button size="lg" variant="outline" className="h-auto min-h-12 w-full whitespace-normal py-3 text-center" onClick={() => setOrderConfirmation("reserve")}>
                   <Store /> Reserve, inspect & pay at store
-                </a>
               </Button>
               <p className="mt-2 text-center text-sm text-muted-foreground">No online payment required to request a reservation. We’ll confirm the item is held before you travel.</p>
               <div className="mt-4 flex items-start gap-3 border-y py-4">
@@ -254,6 +257,24 @@ function ProductPage() {
           {alternatives.length > 0 && <Mini title="Alternatives" items={alternatives} />}
         </aside>
       </div>
+
+      <AlertDialog open={orderConfirmation !== null} onOpenChange={(open) => { if (!open) setOrderConfirmation(null); }}>
+        <AlertDialogContent className="w-[calc(100%-2rem)] rounded-lg">
+          <AlertDialogHeader>
+            <AlertDialogTitle>All orders are handled by Palmer Technologies</AlertDialogTitle>
+            <AlertDialogDescription>
+              WiFi Store is a brand of Palmer Technologies. Proceed to WhatsApp to confirm product availability, pricing, delivery details and payment options before we finalise your order.
+              {orderConfirmation === "reserve" && " For store collection, wait for confirmation that your item is held before you travel."}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction asChild className="bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90">
+              <a href={whatsappLink(confirmationMessage)} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_clicked", { place: orderConfirmation === "reserve" ? "product_store_reservation" : "product_buy_now" })}>Proceed to WhatsApp</a>
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {related.length > 0 && (
         <section className="mt-14">
