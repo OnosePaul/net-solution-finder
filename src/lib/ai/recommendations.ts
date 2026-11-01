@@ -28,7 +28,7 @@ export function selectRecommendations(
   return selections.flatMap(({ slug, reason, quantity }) => {
     const product = catalogue.find((p) => p.slug === slug);
     if (!product || seen.has(slug) || !reason.trim()) return [];
-    const recommendation = { ...product, reason: reason.trim(), quantity };
+    const recommendation = { ...product, reason: reason.trim(), quantity: quantity ?? 1 };
     const qty = packageQuantity(recommendation);
     const cost = (product.price ?? 0) * qty;
     if (budget !== null && (product.price === null || total + cost > budget)) return [];
