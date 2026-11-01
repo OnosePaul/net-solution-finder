@@ -425,6 +425,18 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
     if (!withAnswers.price) return withAnswers;
     const r = (n: number) => Math.max(1000, Math.round(n / 1000) * 1000);
     return { ...withAnswers, price: r(withAnswers.price), ...(withAnswers.discountPrice ? { discountPrice: r(withAnswers.discountPrice) } : {}) };
+  })
+  // Owner decision (Nov 2026): items priced above ₦5m show their price instead of "Price on quotation".
+  .map((p): Product => {
+    if (!p.quoteOnly || !(p.price > 5_000_000)) return p;
+    const { quoteOnly: _q, ...rest } = p;
+    const priceText = `₦${p.price.toLocaleString("en-NG")}`;
+    return {
+      ...rest,
+      faqs: p.faqs.map((f) => /how much|price/i.test(f.q) && /quot/i.test(f.a)
+        ? { ...f, a: `The ${p.brand} ${p.model} costs ${priceText} at WiFi Store. Final price, availability and delivery are confirmed on WhatsApp before you pay by bank transfer.` }
+        : f),
+    };
   });
 
 
