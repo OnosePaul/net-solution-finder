@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound, useNavigate, redirect } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Check, CircleAlert, ShoppingCart, Wrench, X } from "lucide-react";
+import { Check, CircleAlert, MapPin, ShoppingCart, Store, Wrench, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { DeviceTile } from "@/components/device-tile";
@@ -19,6 +19,7 @@ import { INSTALLATION_FEE, useCart } from "@/lib/cart";
 import { useCountry } from "@/lib/country";
 import { trackEvent } from "@/lib/analytics";
 import { useOverridesVersion } from "@/lib/overrides";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: async ({ params }) => {
@@ -129,16 +130,38 @@ function ProductPage() {
             </label>
           )}
 
+          {!hidden && country.code === "NG" && <p className="mt-3 flex items-start gap-2 text-sm font-medium text-success"><Store className="mt-0.5 size-4 shrink-0" /> Ikeja store pickup — confirm availability before travelling</p>}
+
           <div className="mt-4 flex flex-wrap gap-2">
             {p.quoteOnly ? (
               <Button size="lg" asChild><Link to="/business-enquiries">Request a quotation</Link></Button>
             ) : (<>
               <Button size="lg" disabled={!available || !inStock} onClick={() => addToCart(false)}><ShoppingCart /> Add to cart</Button>
-              <Button size="lg" variant="outline" disabled={!available || !inStock} onClick={() => addToCart(true)}>Buy now</Button>
+              <WaButton size="lg" place="product_buy_now" message={`Hello WiFi Store, I would like to buy ${p.name} (${p.model}), listed at ${formatNaira(effectivePrice(p))}. Please confirm availability and payment details. ${SITE_URL}/product/${p.slug}`}>Buy now</WaButton>
             </>)}
             <WaButton size="lg" place="product" message={productEnquiry(p, SITE_URL)}>Ask a specialist</WaButton>
             <Button size="lg" variant="outline" asChild><Link to="/compare" search={{ a: p.slug }}>Compare</Link></Button>
           </div>
+
+          {!hidden && country.code === "NG" && (
+            <div className="mt-4">
+              <Button size="lg" variant="outline" className="h-auto min-h-12 w-full whitespace-normal py-3 text-center" asChild>
+                <a href={whatsappLink(`Hello WiFi Store, I would like to reserve ${p.name} (${p.model}) for inspection and payment at your Ikeja store. Please confirm availability, the price and that it is held before I travel. ${SITE_URL}/product/${p.slug}`)} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_clicked", { place: "product_store_reservation" })}>
+                  <Store /> Reserve, inspect & pay at store
+                </a>
+              </Button>
+              <p className="mt-2 text-center text-sm text-muted-foreground">No online payment required to request a reservation. We’ll confirm the item is held before you travel.</p>
+              <div className="mt-4 flex items-start gap-3 border-y py-4">
+                <MapPin className="mt-1 size-5 shrink-0 text-primary" />
+                <div className="min-w-0 text-sm leading-relaxed">
+                  <p className="font-semibold">WiFi Store · a brand of Palmer Technologies</p>
+                  <p>98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos, Nigeria.</p>
+                  <p className="mt-1 text-muted-foreground">Mon–Sat, 9am–6pm WAT · Sunday closed</p>
+                  <p className="mt-2">WhatsApp / call: <a href={whatsappLink(`Hello WiFi Store, I have a question about ${p.name}. ${SITE_URL}/product/${p.slug}`)} target="_blank" rel="noreferrer" className="font-medium text-primary underline" onClick={() => trackEvent("whatsapp_clicked", { place: "product_store_contact" })}>09025073903</a> · <a href="tel:+2349025073903" className="underline">Call</a></p>
+                </div>
+              </div>
+            </div>
+          )}
 
           <SafetyNotices dept={category.dept} className="mt-5" />
 
