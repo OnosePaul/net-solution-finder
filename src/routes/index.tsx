@@ -8,9 +8,10 @@ import { SectionHead, pageHead } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
 import { categoryBySlug, productBySlug, type Product } from "@/data/catalog";
 import { guideDocs, isGuideIndexable } from "@/data/guide-docs";
-import { industries, problemPrompts, services } from "@/data/site";
+import { industries, services } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
 import heroDevices from "@/assets/hero-devices.jpg";
+import storeLogo from "@/assets/wifistore-logo.png.asset.json";
 import { isSpeedTestHost } from "@/lib/speed-provider";
 import { SpeedTest, speedHead } from "@/routes/speed-test";
 import { SpeedTestBanner } from "@/components/speed-test-banner";
@@ -41,7 +42,7 @@ function HomePage() {
     <>
       <Hero />
       <div className="container-page space-y-20 py-16">
-        <ProblemSelector />
+        <AiExpertInvitation />
         <PopularCategories />
         <SpeedTestBanner />
         <QuickFinder />
@@ -108,16 +109,22 @@ function Hero() {
   );
 }
 
-function ProblemSelector() {
+function AiExpertInvitation() {
   return (
-    <section>
-      <SectionHead eyebrow="Start with the problem" title="What do you need to fix?" />
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-        {problemPrompts.map((p) => (
-          <a key={p.text} href={p.to} onClick={() => trackEvent("problem_selected", { problem: p.text })} className="group flex items-center justify-between gap-3 rounded-lg border bg-card px-4 py-3.5 text-sm font-medium transition-colors hover:border-foreground">
-            “{p.text}” <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
-          </a>
-        ))}
+    <section aria-labelledby="ai-expert-heading" className="border-y py-8 md:py-10">
+      <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-start gap-4">
+          <img src={storeLogo.url} alt="" width="48" height="48" className="size-12 shrink-0" />
+          <div>
+            <p className="eyebrow text-primary">Internet · Security · Power</p>
+            <h2 id="ai-expert-heading" className="mt-2 font-display text-2xl font-bold md:text-3xl">AI Solution Expert</h2>
+            <p className="mt-3 max-w-2xl text-muted-foreground">What do you need to fix? Ask about weak WiFi, CCTV or backup power for your home or business.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Our team confirms availability, compatibility and installation requirements before you order.</p>
+          </div>
+        </div>
+        <Button asChild size="lg" className="h-auto min-h-12 w-full shrink-0 whitespace-normal md:w-auto">
+          <Link to="/ai-solution-experts">Ask the AI Solution Expert <ArrowRight /></Link>
+        </Button>
       </div>
     </section>
   );
