@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_solution_conversations: {
+        Row: {
+          access_hash: string
+          adviser: string
+          budget: number | null
+          country: string
+          created_at: string
+          error: string | null
+          id: string
+          messages: Json
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          access_hash: string
+          adviser?: string
+          budget?: number | null
+          country?: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          messages?: Json
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          access_hash?: string
+          adviser?: string
+          budget?: number | null
+          country?: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          messages?: Json
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       ai_visibility_checks: {
         Row: {
           accurate: boolean
