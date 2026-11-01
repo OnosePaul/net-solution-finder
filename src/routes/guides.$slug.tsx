@@ -31,7 +31,8 @@ export const Route = createFileRoute("/guides/$slug")({
         ...h,
         meta: [...h.meta, ...(isGuideIndexable(doc) ? [] : [{ name: "robots", content: "noindex" }])],
         scripts: [
-          { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: doc.h1, description: doc.description, datePublished: doc.published, dateModified: doc.updated, author: { "@type": "Organization", name: doc.author }, publisher: { "@type": "Organization", name: "WiFi Store", url: SITE_URL }, mainEntityOfPage: new URL(path, SITE_URL).href }) },
+          { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: doc.h1, description: doc.description, datePublished: doc.published, dateModified: doc.updated, author: { "@type": "Organization", name: doc.author }, ...(doc.review ? { reviewedBy: { "@type": "Person", name: doc.review.by, jobTitle: doc.review.role }, lastReviewed: doc.review.on } : {}), publisher: { "@type": "Organization", name: "WiFi Store", url: SITE_URL }, mainEntityOfPage: new URL(path, SITE_URL).href }) },
+          ...(doc.faqs.length ? [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: doc.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }] : []),
           crumbsLd,
         ],
       };
