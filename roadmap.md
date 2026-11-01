@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Add and verify budget shopper with existing catalogue products, capped item totals and WhatsApp enquiry; publication pending
+- [x] Add and verify budget shopper with existing catalogue products, capped item totals and WhatsApp enquiry; five tests and desktop/mobile flow passed, preview only
 
 - [x] Apply seven independently verified exact-model new USD offers with approved conversion and markup; private listing evidence retained
 - [ ] Complete individual listing verification for remaining 303 quotation rows — initial broad searches were incomplete; current exact-model/condition/currency/package evidence is still missing
