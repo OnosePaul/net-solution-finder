@@ -1,5 +1,10 @@
 import { expect, test } from "bun:test";
-import { adviserHandoff, selectRecommendations } from "./recommendations";
+import {
+  adviserHandoff,
+  selectRecommendations,
+  packageTotal,
+  canCartPackage,
+} from "./recommendations";
 import { findCatalogueItems } from "./catalogue-search";
 
 const products = findCatalogueItems(
@@ -46,4 +51,23 @@ test("both handoffs include every recommended product's direct link", () => {
       ),
     ).toContain("https://wifistore.ng/product/router-ups");
   }
+});
+test("package quantities contribute to total and combined budget cap", () => {
+  const selected = selectRecommendations(
+    products,
+    [{ slug: "router-ups", reason: "Backup", quantity: 2 }],
+    100000,
+  );
+  expect(packageTotal(selected)).toBe(100000);
+  expect(
+    selectRecommendations(products, [{ slug: "router-ups", reason: "Backup", quantity: 2 }], 99999),
+  ).toEqual([]);
+});
+test("add all requires priced products with verified country availability", () => {
+  const selected = selectRecommendations(products, [{ slug: "router-ups", reason: "Backup" }]);
+  expect(canCartPackage(selected)).toBe(false);
+  expect(canCartPackage(selected.map((p) => ({ ...p, countryVerified: true })))).toBe(true);
+  expect(canCartPackage(selected.map((p) => ({ ...p, countryVerified: true, price: null })))).toBe(
+    false,
+  );
 });
