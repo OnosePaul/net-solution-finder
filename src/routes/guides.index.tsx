@@ -17,7 +17,7 @@ function Guides() {
   return (
     <div className="container-page py-10">
       <Crumbs items={[{ label: "Guides" }]} />
-      <h1 className="mt-3 font-display text-3xl font-bold md:text-5xl">Guides</h1>
+      <h1 className="mt-3 font-display text-3xl font-bold md:text-5xl">Practical internet, security and power buying guides</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">Honest buying advice — theoretical vs real speeds, maximum vs recommended users, and when you need a site survey.</p>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {[...guideDocs.filter((d) => !d.upgrades).map((d) => ({ slug: d.slug, title: d.h1, summary: d.description })), ...guides.map((g) => { const d = guideDocs.find((x) => x.slug === g.slug && x.review); return d ? { slug: g.slug, title: d.h1, summary: d.description } : g; })].map((g) => (
