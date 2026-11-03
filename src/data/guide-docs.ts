@@ -160,7 +160,7 @@ export const guideDocs: GuideDoc[] = [
     ],
     sources: [{ label: "MTN Nigeria: FibreX", url: "https://www.mtn.ng/broadband/fibrex/" }, { label: "ipNX Nigeria: home broadband plans", url: "https://www.ipnxnigeria.ng/home-broadband-plans/" }, { label: "Starlink Nigeria: service plans", url: "https://starlink.com/ng/service-plans" }, MTN, AIRTEL, NCC, SPEED],
     related: [{ label: "Working from home internet", to: "/guides/best-internet-for-working-from-home-nigeria" }, { label: "Starlink vs fibre vs 5G", to: "/guides/starlink-vs-mtn-fibrex-vs-5g-nigeria" }, { label: "4G routers", to: "/4g-routers" }],
-    author: "WiFi Store editorial team", review: { by: "Onose Paul", role: "Project Manager", on: "2026-10-19" }, published: "2026-10-19", updated: "2026-10-19",
+    author: "WiFi Store editorial team", review: { by: "Onose Paul", role: "Project Manager", on: "2026-10-19" }, published: "2026-10-19", updated: "2026-11-03",
     next: { label: "Get help choosing a plan and router", message: "Hello WiFi Store, I read \"Unlimited internet in Nigeria\" and want help choosing a plan and router. My area, current connection, monthly budget and main use are:", enquiry: "unlimited-internet" },
   },
   {
