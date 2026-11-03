@@ -5,6 +5,7 @@ import { formatNaira, type Product } from '@/data/catalog';
 
 type Guide = {
   heading: string; intro: string; description: string;
+  decision: { heading: string; steps: { h: string; p: string }[]; avoid: string };
   table: { caption: string; head: string[]; rows: string[][] };
   checks: { h: string; p: string }[];
   faqs: { q: string; a: string }[];
@@ -18,6 +19,15 @@ const DELIVERY = { h: 'Delivery and availability', p: 'Lagos: 1–2 working days
 export const cellularGuides: Record<string, Guide> = {
   mifi: {
     heading: 'How to choose a MiFi in Nigeria',
+    decision: {
+      heading: 'Buying a MiFi for commuting, study or a small flat?',
+      steps: [
+        { h: 'For a phone and laptop on the move', p: 'Start with a pocket hotspot, not an outdoor CPE. Check its charging connector, replaceable-battery policy and the exact model’s supported bands. Carrying a power bank does not remove the need to manage heat while charging.' },
+        { h: 'For video calls and evening study at home', p: 'Try your intended SIM in the room where you work, both in the daytime and during busy evening hours. Compare the same call or download near a window. Stronger WiFi bars alone do not prove that the mobile-network connection is good.' },
+        { h: 'For a shared flat or all-day office', p: 'Compare a mains-powered SIM router before buying a pocket hotspot. Count simultaneous calls, streaming and uploads rather than just connected phones; a hotspot’s maximum device count is not a capacity promise.' },
+      ],
+      avoid: 'Do not choose by “unlocked”, “5G WiFi” or battery hours alone. Unlocked describes the SIM restriction; 5 GHz WiFi is the local wireless band and is not proof of a 5G cellular modem. Confirm the exact cellular specification.',
+    },
     intro: 'Portable 4G and 5G MiFi hotspots share one SIM connection with phones and laptops. Compare network support, battery, connected-device limits and price before you buy.',
     description: 'Buy MiFi and pocket WiFi in Nigeria: compare 4G and 5G hotspots from Huawei, ZTE, TP-Link and Tenda by network support, battery and price. Delivery across Nigeria.',
     table: { caption: 'MiFi types compared', head: ['Type', 'Best for', 'What to check'], rows: [
@@ -42,6 +52,15 @@ export const cellularGuides: Record<string, Guide> = {
   },
   '5g-routers': {
     heading: 'How to choose a 5G router in Nigeria',
+    decision: {
+      heading: 'Before replacing your connection with a 5G router',
+      steps: [
+        { h: 'Separate mobile signal from indoor WiFi', p: 'Test your intended operator at the installation point and in the rooms that need internet. If the connection is poor beside the router, investigate the SIM, plan, signal or network congestion first. If it works beside the router but not upstairs, address WiFi distribution rather than buying a second SIM router.' },
+        { h: 'Choose indoor or outdoor from the signal test', p: 'Use an indoor CPE when a practical window position has a usable connection. If outside reception is better, ask for an outdoor-CPE assessment covering safe mounting, the cable entry, weather protection and compatible PoE. An indoor router must not be mounted outside unless its manufacturer permits it.' },
+        { h: 'Price the complete installation', p: 'Separate the router price from the SIM plan, mounting, cabling, indoor access points and backup power. For office failover, verify how the exact router detects WAN failure and whether existing calls or VPN sessions must reconnect; dual SIM alone does not mean two active connections.' },
+      ],
+      avoid: 'A WiFi 6 or “5G WiFi” router without a cellular modem cannot accept a 5G SIM connection by itself. Check cellular bands, SIM support, regional variant and lock status; n78 support alone is not an operator compatibility guarantee.',
+    },
     intro: '5G routers and CPEs turn a 5G SIM into home or office internet. Compare indoor and outdoor units, 5G band support, Ethernet ports and price.',
     description: 'Buy 5G routers in Nigeria: compare indoor and outdoor 5G CPEs from Huawei, ZTE, TP-Link, Tenda and Teltonika by band support, ports and price. Delivery across Nigeria.',
     table: { caption: 'Indoor and outdoor 5G routers compared', head: ['Type', 'Best for', 'What to check'], rows: [
@@ -74,6 +93,9 @@ export function CellularBuyingGuide({ slug, products }: { slug: string; products
     <h2 className="font-display text-2xl font-bold">{g.heading}</h2>
     <p className="mt-3 max-w-3xl text-muted-foreground">{g.intro}</p>
     {priced.length > 0 && <p className="mt-3 text-sm">Listed prices range from {formatNaira(Math.min(...priced))} to {formatNaira(Math.max(...priced))}. Confirm the exact model, availability and final price before payment.</p>}
+    <h2 className="mt-8 font-display text-2xl font-bold">{g.decision.heading}</h2>
+    <ol className="mt-4 grid list-decimal gap-5 pl-5 text-sm md:grid-cols-3 md:gap-8">{g.decision.steps.map(s => <li key={s.h}><h3 className="font-semibold">{s.h}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{s.p}</p></li>)}</ol>
+    <p className="mt-5 max-w-3xl border-l-2 border-primary pl-4 text-sm leading-relaxed">{g.decision.avoid}</p>
     <div className="mt-5 overflow-x-auto">
       <table className="w-full min-w-[620px] text-left text-sm">
         <caption className="sr-only">{g.table.caption}</caption>

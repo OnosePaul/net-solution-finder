@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Differentiate the five priority pages with practical diagnosis, purchase trade-offs and verified setup answers; preserve URLs and validate preview content
+
 - [x] Simplify AI replies into proposed packages with quantities, totals and guarded Add all to cart; broad office request produced a package, cart readback and seven tests passed in preview; publication pending
 
 - [x] Show problem-matched AI product recommendations and human-support/site-assessment WhatsApp handoffs; real recommendations, dissatisfied follow-up, product links, mobile layout and five tests verified in preview; publication pending

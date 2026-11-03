@@ -21,6 +21,14 @@ export function ExtenderBuyingGuide({ products }: { products: Product[] }) {
     <h2 className="font-display text-2xl font-bold">Choose the right WiFi coverage solution</h2>
     <p className="mt-3 max-w-3xl text-muted-foreground">Start with the existing router, the number of weak rooms and whether you can run Ethernet cable. Advertised wireless rates are not guaranteed internet speeds or a promise of whole-house coverage.</p>
     {priced.length > 0 && <p className="mt-3 text-sm">Listed WiFi extender prices range from {formatNaira(Math.min(...priced))} to {formatNaira(Math.max(...priced))}. Confirm the exact model, availability and final price before payment.</p>}
+    <h2 className="mt-8 font-display text-2xl font-bold">Check the weak room before buying an extender</h2>
+    <ol className="mt-4 grid list-decimal gap-5 pl-5 text-sm md:grid-cols-3 md:gap-8">
+      <li><h3 className="font-semibold">Compare beside the router and in the weak room</h3><p className="mt-2 leading-relaxed text-muted-foreground">Use the same phone or laptop and the same task in both places. If both are slow, investigate the internet connection or router load first. An extender will not repair a congested mobile network, an exhausted data plan or an ISP outage.</p></li>
+      <li><h3 className="font-semibold">Find a usable relay position</h3><p className="mt-2 leading-relaxed text-muted-foreground">Check a socket between the router and destination before ordering. If the connection is already poor there, putting a repeater in that socket passes on a weak link. Try moving the router or assess Ethernet cabling instead.</p></li>
+      <li><h3 className="font-semibold">Choose the connection back to the router</h3><p className="mt-2 leading-relaxed text-muted-foreground">For one weak room, a wireless repeater can be a practical compromise. For work calls across concrete floors, consider a wired access point. For coordinated WiFi across several rooms, compare mesh—but confirm node compatibility and whether its backhaul will be wired or wireless.</p></li>
+    </ol>
+    <h3 className="mt-6 font-semibold">What to send WiFi Store for a model recommendation</h3>
+    <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">Send your router model, the number of floors, the weak room, whether Ethernet can be run and your budget. Include your Starlink kit generation if relevant. This helps distinguish a repeater purchase from an access-point installation; coverage is not confirmed without checking the building.</p>
     <div className="mt-5 overflow-x-auto">
       <table className="w-full min-w-[620px] text-left text-sm">
         <caption className="sr-only">WiFi repeater, mesh and wired access point comparison</caption>
