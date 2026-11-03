@@ -13,7 +13,7 @@ function Articles() {
   return (
     <div className="container-page py-10">
       <Crumbs items={[{ label: "Articles" }]} />
-      <h1 className="mt-3 font-display text-3xl font-bold md:text-5xl">Articles</h1>
+      <h1 className="mt-3 font-display text-3xl font-bold md:text-5xl">Internet, security and power articles</h1>
       {list.length === 0 ? <p className="mt-6 text-muted-foreground">No articles yet.</p> : (
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((a) => (

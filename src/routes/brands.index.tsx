@@ -11,7 +11,7 @@ function Page() {
   return (
     <div className="container-page py-10">
       <Crumbs items={[{ label: "Brands" }]} />
-      <h1 className="mt-3 font-display text-3xl font-bold md:text-5xl">Brands</h1>
+      <h1 className="mt-3 font-display text-3xl font-bold md:text-5xl">Networking, security and power equipment brands</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">We don't list every brand. Each one here is chosen because it can be supplied, supported and repaired locally — and each is placed in a tier so you know how it's sold.</p>
       {([1, 2, 3] as BrandTier[]).map((t) => {
         const list = brands.filter((b) => b.tier === t && b.launch);
