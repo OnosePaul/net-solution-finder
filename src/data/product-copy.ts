@@ -328,6 +328,11 @@ function joinList(items: string[]): string {
   return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 
+function bestForPhrase(p: CopySource): string | null {
+  const items = (p.bestFor ?? []).map(smartLower).map((i) => i.replace(/ and /gi, ", "));
+  return items.length ? joinList(items.slice(0, 3)) : null;
+}
+
 function specDetails(p: CopySource): string[] {
   return (p.specs ?? [])
     .filter((s) => !["Brand", "Model", "Segment"].includes(s.label) && s.value)
