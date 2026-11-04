@@ -360,8 +360,6 @@ interface BuildOptions {
 
 function identity(
   displayName: string,
-  brand: string,
-  model: string,
   noun: string,
   variant: number,
 ): string {
@@ -369,9 +367,9 @@ function identity(
     case 0:
       return `The ${displayName} is ${noun}.`;
     case 1:
-      return `${cap(noun)}, built as the ${brand} ${model}.`;
+      return `${cap(noun)}, built as the ${displayName}.`;
     default:
-      return `The ${brand} ${model}: ${noun}.`;
+      return `${displayName}: ${noun}.`;
   }
 }
 
