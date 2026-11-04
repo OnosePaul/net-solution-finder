@@ -15,6 +15,7 @@ export interface CopySource {
   brand: string;
   model: string;
   category: string;
+  sku?: string;
   benefit?: string;
   overview?: string;
   whoFor?: string;
