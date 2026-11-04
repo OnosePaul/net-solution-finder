@@ -373,7 +373,7 @@ const duplicateSlugs = new Set([
   "netgear-d7800-nighthawk-x4s-ac2600-simultaneous-dual-band",
 ]);
 
-export const products: Product[] = [...sampleProducts, ...connectivityProducts]
+const productRows: Product[] = [...sampleProducts, ...connectivityProducts]
   .map((p): Product => {
     const price = sheetPriceBySlug[p.slug];
     if (price == null) return p;
