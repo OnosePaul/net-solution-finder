@@ -41,10 +41,11 @@ test("every product has an overview", () => {
 
 test("drilldown pages carry model-specific copy", () => {
   for (const slug of drilldownSlugs) {
-    const p = products.find((x) => x.slug === slug)!;
-    expect(p.benefit.length, slug).toBeGreaterThan(60);
+    const p = products.find((x) => x.slug === slug);
+    expect(p, slug).toBeDefined();
+    expect((p.benefit || "").length, slug).toBeGreaterThan(60);
     expect((p.whoFor ?? "").length, slug).toBeGreaterThan(0);
-    expect(p.overview.length, slug).toBeGreaterThan(60);
+    expect((p.overview || "").length, slug).toBeGreaterThan(60);
   }
 });
 
