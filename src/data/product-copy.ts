@@ -468,10 +468,10 @@ function buildFields(
     const wv = opts.whoVariant % 3;
     fields.whoFor =
       wv === 0
-        ? `Choose the ${p.model} if you need ${usePhrase}.`
+        ? `Choose the ${p.model} for ${usePhrase}.`
         : wv === 1
           ? `A fit for ${usePhrase}, the ${p.model}.`
-          : `The ${p.model} suits buyers who need ${usePhrase}.`;
+          : `The ${p.model} suits ${usePhrase}.`;
   }
 
   if (opts.setByb) {
