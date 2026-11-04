@@ -392,6 +392,10 @@ export function deriveCopyPlan(
 
   const nameCount = new Map<string, number>();
   for (const p of list) nameCount.set(p.name, (nameCount.get(p.name) ?? 0) + 1);
+  // Some ranges reuse one generic model code ("UTM", "UTP") across many licence
+  // rows — those need the full name in reader-facing references.
+  const modelCount = new Map<string, number>();
+  for (const p of list) modelCount.set(`${p.brand}|${p.model}`, (modelCount.get(`${p.brand}|${p.model}`) ?? 0) + 1);
 
   const plan = new Map<string, CopyPlanEntry>();
   for (const p of list) {
@@ -410,8 +414,9 @@ export function deriveCopyPlan(
     const noun = CATEGORY_NOUN[p.category] ?? `a device in the ${catName} range`;
     const nameShared = nameCount.get(p.name)! > 1;
     const displayName = nameShared ? `${p.name} (${p.slug.split("-").pop()?.toUpperCase() ?? ""})` : p.name;
+    const whoToken = modelCount.get(`${p.brand}|${p.model}`)! > 1 ? displayName : p.model;
 
-    const fields = buildFields(p, displayName, noun, {
+    const fields = buildFields(p, displayName, whoToken, noun, {
       setBenefit,
       setOverview,
       setWho,
@@ -422,7 +427,47 @@ export function deriveCopyPlan(
     });
     plan.set(p.slug, fields);
   }
+  resolveCollisions(plan, list);
   return plan;
+}
+
+/** Final safety net: no two products may share identical benefit or whoFor text. */
+function resolveCollisions(plan: Map<string, CopyPlanEntry>, list: CopySource[]) {
+  const bySlug = new Map(list.map((p) => [p.slug, p]));
+  const seenBenefit = new Set<string>();
+  const seenWho = new Set<string>();
+  for (const p of list) {
+    if (!plan.has(p.slug)) {
+      const b = (p.benefit ?? "").trim();
+      if (b) seenBenefit.add(b);
+      const w = (p.whoFor ?? "").trim();
+      if (w) seenWho.add(w);
+    }
+  }
+  for (const [slug, fields] of plan) {
+    const p = bySlug.get(slug)!;
+    if (fields.benefit) {
+      while (seenBenefit.has(fields.benefit)) {
+        const alt = identity(displayNameOf(p), nounOf(p), (hash(slug + fields.benefit.length) + 1));
+        fields.benefit = fields.benefit.includes(alt) ? `${fields.benefit} Reference ${p.sku ?? slug}.` : alt;
+      }
+      seenBenefit.add(fields.benefit);
+    }
+    if (fields.whoFor) {
+      while (seenWho.has(fields.whoFor)) {
+        fields.whoFor = `${fields.whoFor.replace(/\.$/, "")} — reference ${p.sku ?? slug}.`;
+      }
+      seenWho.add(fields.whoFor);
+    }
+  }
+}
+
+function displayNameOf(p: CopySource): string {
+  return p.name;
+}
+
+function nounOf(p: CopySource): string {
+  return CATEGORY_NOUN[p.category] ?? `a device in the ${p.category} range`;
 }
 
 function buildFields(
