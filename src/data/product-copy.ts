@@ -450,11 +450,13 @@ function resolveCollisions(plan: Map<string, CopyPlanEntry>, list: CopySource[])
   for (const [slug, fields] of plan) {
     const p = bySlug.get(slug)!;
     if (fields.benefit) {
-      while (seenBenefit.has(fields.benefit)) {
-        const alt = identity(displayNameOf(p), nounOf(p), (hash(slug + fields.benefit.length) + 1));
-        fields.benefit = fields.benefit.includes(alt) ? `${fields.benefit} Reference ${p.sku ?? slug}.` : alt;
+      let ben = fields.benefit;
+      while (seenBenefit.has(ben)) {
+        const alt = identity(displayNameOf(p), nounOf(p), hash(slug + ben.length) + 1);
+        ben = ben.includes(alt) ? `${ben} Reference ${p.sku ?? slug}.` : alt;
       }
-      seenBenefit.add(fields.benefit);
+      fields.benefit = ben;
+      seenBenefit.add(ben);
     }
     if (fields.whoFor) {
       let who = fields.whoFor;
