@@ -530,8 +530,8 @@ function buildFields(
     const pool = cat ?? GENERIC_CAVEATS;
     const start = opts.bybVariant % pool.length;
     fields.beforeYouBuy = [
-      pool[start],
-      pool[(start + 1) % pool.length],
+      pool[start] ?? GENERIC_CAVEATS[0]!,
+      pool[(start + 1) % pool.length] ?? GENERIC_CAVEATS[0]!,
       UNIVERSAL_TAIL,
     ];
   }

@@ -16,7 +16,7 @@ const drilldownSlugs = [
 ];
 
 test("no two products share identical benefit copy", () => {
-  const seen = new Set<string>();
+  const seen = new Set();
   for (const p of products) {
     const b = (p.benefit ?? "").trim();
     if (!b) continue;
@@ -26,7 +26,7 @@ test("no two products share identical benefit copy", () => {
 });
 
 test("no two products share an identical meta description (benefit + whoFor)", () => {
-  const seen = new Set<string>();
+  const seen = new Set();
   for (const p of products) {
     const m = `${(p.benefit ?? "").trim()} ${(p.whoFor ?? "").trim()}`.trim();
     if (!m) continue;
