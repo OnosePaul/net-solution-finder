@@ -385,6 +385,7 @@ export function deriveCopyPlan(
   const benefitRanks = new RankIndex(list, (p) => (p.benefit ?? "").trim());
   const whoRanks = new RankIndex(list, (p) => (p.whoFor ?? "").trim());
   const bybRanks = new RankIndex(list, (p) => JSON.stringify(p.beforeYouBuy ?? []));
+  const overviewRanks = new RankIndex(list, (p) => (p.overview ?? "").trim());
 
   const nameCount = new Map<string, number>();
   for (const p of list) nameCount.set(p.name, (nameCount.get(p.name) ?? 0) + 1);
@@ -394,10 +395,13 @@ export function deriveCopyPlan(
     const benefit = (p.benefit ?? "").trim();
     const isDupBenefit = benefitRanks.inGroup(p.slug);
     const thin = benefit.length < 80;
+    const setBenefit = isDupBenefit || thin;
     const noOverview = !(p.overview ?? "").trim();
-    const isDupWho = whoRanks.inGroup(p.slug);
-    const isDupByb = bybRanks.inGroup(p.slug);
-    if (!isDupBenefit && !thin && !noOverview && !isDupWho && !isDupByb) continue;
+    const dupOverview = overviewRanks.inGroup(p.slug);
+    const setOverview = noOverview || dupOverview;
+    const setWho = whoRanks.inGroup(p.slug) || !(p.whoFor ?? "").trim();
+    const setByb = bybRanks.inGroup(p.slug);
+    if (!setBenefit && !setOverview && !setWho && !setByb) continue;
 
     const catName = categoryNames?.get(p.category) ?? p.category;
     const noun = CATEGORY_NOUN[p.category] ?? `a device in the ${catName} range`;
@@ -405,11 +409,13 @@ export function deriveCopyPlan(
     const displayName = nameShared ? `${p.name} (${p.slug.split("-").pop()?.toUpperCase() ?? ""})` : p.name;
 
     const fields = buildFields(p, displayName, noun, {
+      setBenefit,
+      setOverview,
+      setWho,
+      setByb,
       benefitVariant: isDupBenefit ? benefitRanks.rank(p.slug) : hash(p.slug),
-      whoVariant: isDupWho ? whoRanks.rank(p.slug) : hash(p.slug + ":w"),
-      bybVariant: isDupByb ? bybRanks.rank(p.slug) : hash(p.slug + ":b"),
-      skipOverview: !noOverview && !isDupBenefit && !thin,
-      keepByb: !isDupByb && !isDupBenefit && !thin,
+      whoVariant: whoRanks.inGroup(p.slug) ? whoRanks.rank(p.slug) : hash(p.slug + ":w"),
+      bybVariant: bybRanks.inGroup(p.slug) ? bybRanks.rank(p.slug) : hash(p.slug + ":b"),
     });
     plan.set(p.slug, fields);
   }
