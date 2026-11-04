@@ -344,7 +344,7 @@ function labelPhrase(p: CopySource): string | null {
 
 // --- plan --------------------------------------------------------------------
 
-export interface CopyPlanEntry extends CopyFields {}
+export type CopyPlanEntry = CopyFields;
 
 interface BuildOptions {
   whoVariant: number;
