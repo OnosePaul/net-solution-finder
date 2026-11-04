@@ -426,30 +426,41 @@ function buildFields(
   p: CopySource,
   displayName: string,
   noun: string,
-  opts: { benefitVariant: number; whoVariant: number; bybVariant: number; skipOverview: boolean; keepByb: boolean },
+  opts: {
+    setBenefit: boolean;
+    setOverview: boolean;
+    setWho: boolean;
+    setByb: boolean;
+    benefitVariant: number;
+    whoVariant: number;
+    bybVariant: number;
+  },
 ): CopyPlanEntry {
   const id = identity(displayName, p.brand, p.model, noun, opts.benefitVariant);
   const details = specDetails(p);
   const bestFor = (p.bestFor ?? []).map(smartLower);
   const usePhrase = bestFor.length ? joinList(bestFor.slice(0, 3)) : null;
 
-  let benefit = id;
-  if (details.length) benefit = `${id} Key detail — ${details[0]}.`;
-  else {
-    const lp = labelPhrase(p);
-    if (lp) benefit = `${id} It is ${lp}.`;
+  const fields: CopyPlanEntry = {};
+
+  if (opts.setBenefit) {
+    let benefit = id;
+    if (details.length) benefit = `${id} Key detail — ${details[0]}.`;
+    else {
+      const lp = labelPhrase(p);
+      if (lp) benefit = `${id} It is ${lp}.`;
+    }
+    fields.benefit = benefit;
   }
 
-  const fields: CopyPlanEntry = { benefit };
-
-  if (!opts.skipOverview) {
+  if (opts.setOverview) {
     let ov = id;
     if (details.length) ov += ` Key details: ${details.join("; ")}.`;
     if (usePhrase) ov += ` Typical use: ${usePhrase}.`;
     fields.overview = ov;
   }
 
-  if (usePhrase) {
+  if (opts.setWho && usePhrase) {
     const wv = opts.whoVariant % 3;
     fields.whoFor =
       wv === 0
@@ -459,23 +470,15 @@ function buildFields(
           : `The ${p.model} suits buyers who need ${usePhrase}.`;
   }
 
-  if (!opts.keepByb) {
+  if (opts.setByb) {
     const cat = CATEGORY_CAVEATS[p.category];
-    if (cat) {
-      const start = opts.bybVariant % cat.length;
-      fields.beforeYouBuy = [
-        cat[start],
-        cat[(start + 1) % cat.length],
-        UNIVERSAL_TAIL,
-      ];
-    } else {
-      const start = opts.bybVariant % GENERIC_CAVEATS.length;
-      fields.beforeYouBuy = [
-        GENERIC_CAVEATS[start],
-        GENERIC_CAVEATS[(start + 1) % GENERIC_CAVEATS.length],
-        UNIVERSAL_TAIL,
-      ];
-    }
+    const pool = cat ?? GENERIC_CAVEATS;
+    const start = opts.bybVariant % pool.length;
+    fields.beforeYouBuy = [
+      pool[start],
+      pool[(start + 1) % pool.length],
+      UNIVERSAL_TAIL,
+    ];
   }
   return fields;
 }
