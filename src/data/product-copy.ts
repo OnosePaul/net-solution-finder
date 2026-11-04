@@ -26,9 +26,9 @@ export interface CopySource {
 }
 
 export interface CopyFields {
-  benefit: string;
+  benefit?: string;
   overview?: string;
-  whoFor: string;
+  whoFor?: string;
   beforeYouBuy?: string[];
 }
 
