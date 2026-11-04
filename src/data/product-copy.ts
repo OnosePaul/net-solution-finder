@@ -474,6 +474,7 @@ function nounOf(p: CopySource): string {
 function buildFields(
   p: CopySource,
   displayName: string,
+  whoToken: string,
   noun: string,
   opts: {
     setBenefit: boolean;
@@ -485,7 +486,7 @@ function buildFields(
     bybVariant: number;
   },
 ): CopyPlanEntry {
-  const id = identity(displayName, p.brand, p.model, noun, opts.benefitVariant);
+  const id = identity(displayName, noun, opts.benefitVariant);
   const details = specDetails(p);
   const usePhrase = bestForPhrase(p);
 
