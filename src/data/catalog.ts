@@ -443,6 +443,17 @@ export const products: Product[] = [...sampleProducts, ...connectivityProducts]
   })
   .map((p): Product => applyMarketplacePrice(p, marketplaceUsdBySlug[p.slug]));
 
+const baseProducts: Product[] = productRows;
+
+// Per-product copy: replaces templated/duplicated benefit, overview, whoFor and
+// before-you-buy text with unique, spec-grounded wording (see product-copy.ts).
+const copyPlan = deriveCopyPlan(productRows, new Map(categories.map((c) => [c.slug, c.name])));
+
+export const products: Product[] = baseProducts.map((p) => {
+  const copy = copyPlan.get(p.slug);
+  if (!copy) return p;
+  return { ...p, ...copy } as Product;
+});
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
