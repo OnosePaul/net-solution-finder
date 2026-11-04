@@ -186,23 +186,23 @@ const CATEGORY_CAVEATS: Record<string, string[]> = {
   ],
   "inverters": [
     "Add up the total wattage of the appliances you plan to run and confirm the inverter rating covers it.",
-    "Confirm battery capacity separately — the inverter alone does not determine backup time.",
+    "Confirm battery capacity separately — the inverter alone does not determine backup time; a site survey is the only way to confirm runtime.",
   ],
   "hybrid-inverters": [
-    "A solar or inverter system's output depends on your panels, batteries and loads — a site assessment is the only way to size it correctly.",
+    "A solar or inverter system's output depends on your panels, batteries and loads — a site survey is the only way to size and confirm it correctly.",
     "Confirm the inverter's rating against the appliances you plan to run at the same time.",
   ],
   "lithium-batteries": [
     "Confirm the battery voltage and communication protocol match your inverter before buying.",
-    "Backup time depends on your loads and system size, not on the battery alone.",
+    "Backup time depends on your loads, battery size and the whole system — a site survey is the only way to confirm runtime.",
   ],
   "tubular-batteries": [
     "Confirm the battery voltage and capacity match your inverter before buying.",
-    "Tubular batteries need periodic maintenance and correct ventilation at the installation site.",
+    "Backup time depends on your loads and the whole system — a site survey is the only way to confirm runtime. Tubular batteries also need periodic maintenance and correct ventilation.",
   ],
   "solar-batteries": [
     "Confirm the battery voltage and communication protocol match your inverter before buying.",
-    "Backup time depends on your loads and system size, not on the battery alone.",
+    "Backup time depends on your loads and the whole system — a site survey is the only way to confirm runtime.",
   ],
   "portable-power-stations": [
     "Check the station's output rating against the appliances you plan to run — high-draw appliances may exceed it.",
@@ -273,8 +273,12 @@ const CATEGORY_CAVEATS: Record<string, string[]> = {
     "Confirm the lighting area and brightness meet your needs before buying.",
   ],
   "solar-panels": [
-    "Panel output depends on sunlight hours, orientation and shading — a site assessment is the only way to size a system correctly.",
+    "Panel output depends on sunlight hours, orientation and shading — a site survey is the only way to size a system correctly.",
     "Confirm the panel's voltage and connector type match your charge controller.",
+  ],
+  "solar-generators": [
+    "Solar generator runtime depends on the loads you connect and available sunlight — a site survey is the only way to confirm it.",
+    "Confirm the output rating covers the appliances you plan to run.",
   ],
   "power-banks": [
     "Check the capacity against the devices you plan to charge and how many times you need to charge them.",
