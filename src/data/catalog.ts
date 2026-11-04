@@ -20,6 +20,7 @@ import { ruijieProducts } from "./products-ruijie";
 import { verifiedPhotos } from "./verified-photos";
 import { marketplaceUsdBySlug } from "./marketplace-prices";
 import { applyMarketplacePrice } from "./marketplace-price-rules";
+import { deriveCopyPlan } from "./product-copy";
 
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
