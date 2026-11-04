@@ -315,7 +315,8 @@ function hash(s: string): number {
 
 /** Lowercase the first character unless the second character is uppercase (acronym guard). */
 function smartLower(s: string): string {
-  if (s.length >= 2 && s[1] >= "A" && s[1] <= "Z") return s;
+  const second = s.charAt(1);
+  if (second && second >= "A" && second <= "Z") return s;
   return s.charAt(0).toLowerCase() + s.slice(1);
 }
 
@@ -325,8 +326,9 @@ function cap(s: string): string {
 
 function joinList(items: string[]): string {
   if (items.length === 0) return "";
-  if (items.length === 1) return items[0];
-  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+  if (items.length === 1) return items[0] ?? "";
+  const last = items[items.length - 1] ?? "";
+  return `${items.slice(0, -1).join(", ")} and ${last}`;
 }
 
 function bestForPhrase(p: CopySource): string | null {
@@ -455,10 +457,12 @@ function resolveCollisions(plan: Map<string, CopyPlanEntry>, list: CopySource[])
       seenBenefit.add(fields.benefit);
     }
     if (fields.whoFor) {
-      while (seenWho.has(fields.whoFor)) {
-        fields.whoFor = `${fields.whoFor.replace(/\.$/, "")} — reference ${p.sku ?? slug}.`;
+      let who = fields.whoFor;
+      while (seenWho.has(who)) {
+        who = `${who.replace(/\.$/, "")} — reference ${p.sku ?? slug}.`;
       }
-      seenWho.add(fields.whoFor);
+      fields.whoFor = who;
+      seenWho.add(who);
     }
   }
 }
