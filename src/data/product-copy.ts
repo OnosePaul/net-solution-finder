@@ -116,15 +116,6 @@ const CATEGORY_NOUN: Record<string, string> = {
   "junction-boxes": "a junction box for protecting electrical connections",
 };
 
-const GENERIC_NOUN = "a device listed under {cat} in the WiFi Store range";
-
-const LABEL_PHRASE: { test: RegExp; phrase: string }[] = [
-  { test: /budget/i, phrase: "one of our budget picks in this range" },
-  { test: /installer/i, phrase: "an installer favourite in this range" },
-  { test: /business/i, phrase: "a pick for business setups in this range" },
-  { test: /premium|pro\b/i, phrase: "a higher-spec pick in this range" },
-];
-
 // Honest, category-appropriate buying caveats. These are guidance about what to
 // check, not claims about the product.
 const CATEGORY_CAVEATS: Record<string, string[]> = {
@@ -134,7 +125,7 @@ const CATEGORY_CAVEATS: Record<string, string[]> = {
   ],
   "business-routers": [
     "Confirm the number of users and connections your network needs before choosing a gateway.",
-    "Check which management platform or controller your setup uses so the router fits your existing workflow.",
+    "Check which management platform or controller your setup uses so the gateway fits your existing workflow.",
   ],
   "4g-routers": [
     "Confirm the network bands your SIM provider uses in your area before buying.",
@@ -154,7 +145,7 @@ const CATEGORY_CAVEATS: Record<string, string[]> = {
   ],
   "mesh-wifi": [
     "Check how many units your floor plan needs — one unit covers its own area, not a whole building.",
-    "Confirm that your main router or modem can hand the connection to the mesh system.",
+    "Confirm that your main router or modem can hand the connection over to the mesh system.",
   ],
   "access-points": [
     "An access point needs a wired data connection and power at its mounting location — confirm both before buying.",
@@ -306,6 +297,13 @@ const GENERIC_CAVEATS = [
 
 const UNIVERSAL_TAIL = "Confirm the exact model, included accessories and warranty before payment.";
 
+const LABEL_PHRASE: { test: RegExp; phrase: string }[] = [
+  { test: /budget/i, phrase: "one of our budget picks in this range" },
+  { test: /installer/i, phrase: "an installer favourite in this range" },
+  { test: /business/i, phrase: "a pick for business setups in this range" },
+  { test: /premium|pro\b/i, phrase: "a higher-spec pick in this range" },
+];
+
 // --- helpers -----------------------------------------------------------------
 
 function hash(s: string): number {
@@ -344,47 +342,49 @@ function labelPhrase(p: CopySource): string | null {
   return null;
 }
 
-function nounFor(p: CopySource): string {
-  const noun = CATEGORY_NOUN[p.category];
-  if (noun) return noun;
-  // Caller supplies category names via the plan step; the fallback is generic.
-  return GENERIC_NOUN.replace("{cat}", p.category);
-}
-
-function identity(p: CopySource, variant: number, catName: string): string {
-  const noun = nounFor(p).replace("{cat}", catName);
-  const withVariant = p.variantSuffix ? `${p.name} (${p.variantSuffix})` : p.name;
-  switch (variant % 3) {
-    case 0:
-      return `The ${withVariant} is ${noun}.`;
-    case 1: {
-      const short = noun.replace(/^an? /, "");
-      return `${cap(noun)}, built as the ${p.brand} ${p.model}.`;
-    }
-    default:
-      return `The ${p.brand} ${p.model}: ${noun}.`;
-  }
-}
-
 // --- plan --------------------------------------------------------------------
 
 export interface CopyPlanEntry extends CopyFields {}
+
+interface BuildOptions {
+  whoVariant: number;
+  bybVariant: number;
+  skipOverview: boolean;
+  keepByb: boolean;
+}
+
+function identity(
+  displayName: string,
+  brand: string,
+  model: string,
+  noun: string,
+  variant: number,
+): string {
+  switch (variant % 3) {
+    case 0:
+      return `The ${displayName} is ${noun}.`;
+    case 1:
+      return `${cap(noun)}, built as the ${brand} ${model}.`;
+    default:
+      return `The ${brand} ${model}: ${noun}.`;
+  }
+}
 
 /**
  * Compute per-product copy for every product whose current fields are shared
  * with other products (duplicate template text) or missing. Returns a map of
  * slug → replacement fields; products not in the map keep their curated copy.
+ *
+ * `categoryNames` maps category slug → display name for the generic fallback.
  */
-export function deriveCopyPlan(list: CopySource[]): Map<string, CopyPlanEntry> {
-  const catNameBySlug = new Map<string, string>();
-  for (const p of list) catNameBySlug.set(p.category, (p as CopySource & { categoryName?: string }).categoryName ?? p.category);
-
+export function deriveCopyPlan(
+  list: CopySource[],
+  categoryNames?: Map<string, string>,
+): Map<string, CopyPlanEntry> {
   // Duplicate ranks: which position each product holds inside its identical-text group.
-  const ranks = {
-    benefit: dupRanks(list, (p) => (p.benefit ?? "").trim()),
-    whoFor: dupRanks(list, (p) => (p.whoFor ?? "").trim()),
-    beforeYouBuy: dupRanks(list, (p) => JSON.stringify(p.beforeYouBuy ?? [])),
-  };
+  const benefitRanks = new RankIndex(list, (p) => (p.benefit ?? "").trim());
+  const whoRanks = new RankIndex(list, (p) => (p.whoFor ?? "").trim());
+  const bybRanks = new RankIndex(list, (p) => JSON.stringify(p.beforeYouBuy ?? []));
 
   const nameCount = new Map<string, number>();
   for (const p of list) nameCount.set(p.name, (nameCount.get(p.name) ?? 0) + 1);
@@ -392,18 +392,22 @@ export function deriveCopyPlan(list: CopySource[]): Map<string, CopyPlanEntry> {
   const plan = new Map<string, CopyPlanEntry>();
   for (const p of list) {
     const benefit = (p.benefit ?? "").trim();
-    const isDupBenefit = ranks.benefit.get(p.slug)! > 0 || groupSize(ranks.benefit, p.slug) > 1;
+    const isDupBenefit = benefitRanks.inGroup(p.slug);
     const thin = benefit.length < 80;
     const noOverview = !(p.overview ?? "").trim();
-    const isDupWho = groupSize(ranks.whoFor, p.slug) > 1;
-    const isDupByb = groupSize(ranks.beforeYouBuy, p.slug) > 1;
+    const isDupWho = whoRanks.inGroup(p.slug);
+    const isDupByb = bybRanks.inGroup(p.slug);
     if (!isDupBenefit && !thin && !noOverview && !isDupWho && !isDupByb) continue;
 
-    const rank = ranks.benefit.get(p.slug) ?? 0;
-    const variant = isDupBenefit ? rank : hash(p.slug);
-    const fields = buildFields(p, variant, catNameBySlug.get(p.category) ?? p.category, nameCount.get(p.name)! > 1, {
-      whoVariant: isDupWho ? (ranks.whoFor.get(p.slug) ?? 0) : hash(p.slug + ":w"),
-      bybVariant: isDupByb ? (ranks.beforeYouBuy.get(p.slug) ?? 0) : hash(p.slug + ":b"),
+    const catName = categoryNames?.get(p.category) ?? p.category;
+    const noun = CATEGORY_NOUN[p.category] ?? `a device in the ${catName} range`;
+    const nameShared = nameCount.get(p.name)! > 1;
+    const displayName = nameShared ? `${p.name} (${p.slug.split("-").pop()?.toUpperCase() ?? ""})` : p.name;
+
+    const fields = buildFields(p, displayName, noun, {
+      benefitVariant: isDupBenefit ? benefitRanks.rank(p.slug) : hash(p.slug),
+      whoVariant: isDupWho ? whoRanks.rank(p.slug) : hash(p.slug + ":w"),
+      bybVariant: isDupByb ? bybRanks.rank(p.slug) : hash(p.slug + ":b"),
       skipOverview: !noOverview && !isDupBenefit && !thin,
       keepByb: !isDupByb && !isDupBenefit && !thin,
     });
@@ -412,44 +416,13 @@ export function deriveCopyPlan(list: CopySource[]): Map<string, CopyPlanEntry> {
   return plan;
 }
 
-function groupSize(ranks: Map<string, number>, slug: string): number {
-  // dupRanks stores group size alongside each slug via the rank lookup below.
-  return dupGroupSizes.get(slug) ?? (ranks.get(slug) !== undefined ? 1 : 1);
-}
-
-const dupGroupSizes = new Map<string, number>();
-
-function dupRanks(list: CopySource[], key: (p: CopySource) => string): Map<string, number> {
-  const groups = new Map<string, string[]>();
-  list.forEach((p) => {
-    const k = key(p);
-    if (!k) return;
-    (groups.get(k) ?? groups.set(k, []).get(k))!.push(p.slug);
-  });
-  const ranks = new Map<string, number>();
-  for (const members of groups.values()) {
-    if (members.length < 2) continue;
-    members.forEach((slug, i) => {
-      ranks.set(slug, i);
-      dupGroupSizes.set(slug, members.length);
-    });
-  }
-  return ranks;
-}
-
 function buildFields(
   p: CopySource,
-  variant: number,
-  catName: string,
-  nameShared: boolean,
-  opts: { whoVariant: number; bybVariant: number; skipOverview: boolean; keepByb: boolean },
+  displayName: string,
+  noun: string,
+  opts: { benefitVariant: number; whoVariant: number; bybVariant: number; skipOverview: boolean; keepByb: boolean },
 ): CopyPlanEntry {
-  const p2: CopySource & { variantSuffix?: string } = p;
-  if (nameShared) {
-    const tail = p.slug.split("-").pop() ?? "";
-    if (tail && tail.length <= 4) p2.variantSuffix = tail.toUpperCase();
-  }
-  const id = identity(p2, variant, catName);
+  const id = identity(displayName, p.brand, p.model, noun, opts.benefitVariant);
   const details = specDetails(p);
   const bestFor = (p.bestFor ?? []).map(smartLower);
   const usePhrase = bestFor.length ? joinList(bestFor.slice(0, 3)) : null;
@@ -482,13 +455,51 @@ function buildFields(
 
   if (!opts.keepByb) {
     const cat = CATEGORY_CAVEATS[p.category];
-    const pool = cat ?? GENERIC_CAVEATS;
-    const start = cat ? opts.bybVariant % pool.length : 0;
-    const picks = cat
-      ? [pool[start % pool.length], pool[(start + 1) % pool.length]]
-      : [pool[opts.bybVariant % pool.length], pool[(opts.bybVariant + 1) % pool.length], UNIVERSAL_TAIL];
-    const byb = [...new Set([...picks, UNIVERSAL_TAIL])].slice(0, 3);
-    fields.beforeYouBuy = byb;
+    if (cat) {
+      const start = opts.bybVariant % cat.length;
+      fields.beforeYouBuy = [
+        cat[start],
+        cat[(start + 1) % cat.length],
+        UNIVERSAL_TAIL,
+      ];
+    } else {
+      const start = opts.bybVariant % GENERIC_CAVEATS.length;
+      fields.beforeYouBuy = [
+        GENERIC_CAVEATS[start],
+        GENERIC_CAVEATS[(start + 1) % GENERIC_CAVEATS.length],
+        UNIVERSAL_TAIL,
+      ];
+    }
   }
   return fields;
+}
+
+/** Tracks which products sit in identical-text groups and their position inside the group. */
+class RankIndex {
+  private groupOf = new Map<string, string[]>();
+  private rankOf = new Map<string, number>();
+
+  constructor(list: CopySource[], key: (p: CopySource) => string) {
+    const groups = new Map<string, string[]>();
+    for (const p of list) {
+      const k = key(p);
+      if (!k) continue;
+      (groups.get(k) ?? groups.set(k, []).get(k))!.push(p.slug);
+    }
+    for (const members of groups.values()) {
+      if (members.length < 2) continue;
+      members.forEach((slug, i) => {
+        this.groupOf.set(slug, members);
+        this.rankOf.set(slug, i);
+      });
+    }
+  }
+
+  inGroup(slug: string): boolean {
+    return this.groupOf.has(slug);
+  }
+
+  rank(slug: string): number {
+    return this.rankOf.get(slug) ?? 0;
+  }
 }
