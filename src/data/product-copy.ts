@@ -443,8 +443,7 @@ function buildFields(
 ): CopyPlanEntry {
   const id = identity(displayName, p.brand, p.model, noun, opts.benefitVariant);
   const details = specDetails(p);
-  const bestFor = (p.bestFor ?? []).map(smartLower);
-  const usePhrase = bestFor.length ? joinList(bestFor.slice(0, 3)) : null;
+  const usePhrase = bestForPhrase(p);
 
   const fields: CopyPlanEntry = {};
 
