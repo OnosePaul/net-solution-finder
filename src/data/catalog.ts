@@ -21,6 +21,7 @@ import { applyMarketplacePrice } from "./marketplace-price-rules";
 import { deriveCopyPlan } from "./product-copy";
 import { applyRouterContent } from './router-content';
 import { DELIVERY_ESTIMATE } from '@/lib/commerce-policy';
+import { applyPriorityProductContent } from './priority-product-content';
 
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
@@ -138,7 +139,7 @@ const copyPlan = deriveCopyPlan(productRows, new Map(categories.map((c) => [c.sl
 
 export const products: Product[] = baseProducts.map((p) => {
   const copy = copyPlan.get(p.slug);
-  return { ...applyRouterContent(copy ? { ...p, ...copy } : p), delivery: DELIVERY_ESTIMATE };
+  return { ...applyPriorityProductContent(applyRouterContent(copy ? { ...p, ...copy } : p)), delivery: DELIVERY_ESTIMATE };
 });
 
 const productIndex = new Map(products.map((p) => [p.slug, p]));
