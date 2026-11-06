@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Uploaded Nov 6 coverage export: inspect indexing totals and reason trends, reconcile with API evidence and update recovery report
+
 - [ ] Priority 1: await persisted checkout orders, retain cart/form on failure, expose retry and test success/failure
 - [ ] Priority 2: obtain accessible Search Console group comparisons and indexing evidence; identify unavailable deployment/Googlebot/manual/security evidence
 - [ ] Priority 3: representative mobile/desktop lab baselines and preview comparisons plus real-user vitals; no deployment authorised
