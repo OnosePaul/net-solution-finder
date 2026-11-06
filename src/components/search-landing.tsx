@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { ProductCard } from '@/components/product-card';
 import { WaButton } from '@/components/wa-button';
-import { DeviceTile } from '@/components/device-tile';
+import { ComparisonTable as BaseComparisonTable } from '@/components/comparison-table';
 import { SITE_URL } from '@/components/page-bits';
 import { productBySlug, type Product, formatNaira } from '@/data/catalog';
 import { withPrice, type SearchPage } from '@/lib/seo-quality';
@@ -19,7 +19,5 @@ export function SearchLanding({ page, overrides = [] }: { page: SearchPage; over
 }
 
 export function ComparisonTable({ items }: { items: Product[] }) {
-  return <div className="mt-8 overflow-x-auto"><table className="w-full min-w-[560px] text-sm"><thead><tr><th className="w-1/4 border-b p-3 text-left">Model</th>{items.map(p => <th key={p.slug} className="w-[37.5%] border-b p-3 text-left"><DeviceTile product={p} className="mb-3 h-36 w-full" /><Link to="/product/$slug" params={{ slug: p.slug }} className="underline">{p.name}</Link></th>)}</tr></thead><tbody>
-    {(['Price','Exact model','Best for','Limitations','Power input','Additional equipment','Warranty'] as const).map(label => <tr key={label} className="border-b align-top"><th className="p-3 text-left font-medium text-muted-foreground">{label}</th>{items.map(p => <td key={p.slug} className="p-3">{label === 'Price' ? p.quoteOnly || p.price <= 0 ? 'Request quotation' : formatNaira(p.discountPrice ?? p.price) : label === 'Exact model' ? `${p.brand} ${p.model}` : label === 'Best for' ? p.bestFor.join('; ') : label === 'Limitations' ? p.beforeYouBuy.join(' ') : label === 'Power input' ? p.voltage : label === 'Additional equipment' ? p.requiredAccessories.map(s => productBySlug(s)?.name ?? s).join(', ') || 'Confirm included accessories before payment' : p.warranty}</td>)}</tr>)}
-  </tbody></table></div>;
+  return <BaseComparisonTable items={items} accessoryName={slug => productBySlug(slug)?.name ?? slug} />;
 }

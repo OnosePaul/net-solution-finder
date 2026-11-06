@@ -1,7 +1,9 @@
 import { useOverridesVersion } from "@/lib/overrides";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { effectivePrice, productBySlug } from "@/data/catalog";
+import { effectivePrice } from "@/lib/product-pricing";
+import { useQuery } from "@tanstack/react-query";
+import { cartPrices } from "@/lib/catalogue-views.functions";
 
 export type CartLine = { slug: string; qty: number; installation?: boolean };
 
@@ -11,6 +13,7 @@ type CartValue = {
   subtotal: number;
   installationTotal: number;
   total: number;
+  resolving: boolean;
   add: (slug: string, qty?: number, installation?: boolean) => void;
   setQty: (slug: string, qty: number) => void;
   toggleInstallation: (slug: string) => void;
@@ -28,6 +31,8 @@ const CartContext = (g.__wsCartContext ??= createContext<CartValue | null>(null)
 export function CartProvider({ children }: { children: ReactNode }) {
   const overridesVersion = useOverridesVersion();
   const [lines, setLines] = useState<CartLine[]>([]);
+  const slugs = [...new Set(lines.map(l => l.slug))].sort();
+  const prices = useQuery({ queryKey: ["cart-prices", slugs], queryFn: () => cartPrices({ data: { slugs } }), enabled: slugs.length > 0, staleTime: 30_000 });
 
   useEffect(() => {
     try {
@@ -79,7 +84,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     let installationTotal = 0;
     let count = 0;
     for (const line of lines) {
-      const product = productBySlug(line.slug);
+      const product = prices.data?.find(p => p.slug === line.slug);
       if (!product) continue;
       subtotal += effectivePrice(product) * line.qty;
       if (line.installation) installationTotal += INSTALLATION_FEE;
@@ -87,7 +92,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
     return {
       lines,
-      count,
+      count: prices.isPending && slugs.length ? lines.reduce((sum, l) => sum + l.qty, 0) : count,
+      resolving: slugs.length > 0 && prices.isPending,
       subtotal,
       installationTotal,
       total: subtotal + installationTotal,
@@ -97,7 +103,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       remove,
       clear,
     };
-  }, [lines, overridesVersion, add, setQty, toggleInstallation, remove, clear]);
+  }, [lines, prices.data, prices.isPending, slugs.length, overridesVersion, add, setQty, toggleInstallation, remove, clear]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
