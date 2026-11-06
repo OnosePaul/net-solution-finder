@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { effectivePrice } from "@/lib/product-pricing";
 import { useQuery } from "@tanstack/react-query";
 import { cartPrices } from "@/lib/catalogue-views.functions";
+import type { CartProductData } from '@/lib/catalogue-selection';
 
 export type CartLine = { slug: string; qty: number; installation?: boolean };
 
@@ -14,6 +15,8 @@ type CartValue = {
   installationTotal: number;
   total: number;
   resolving: boolean;
+  resolutionError: boolean;
+  products: CartProductData[];
   add: (slug: string, qty?: number, installation?: boolean) => void;
   setQty: (slug: string, qty: number) => void;
   toggleInstallation: (slug: string) => void;
@@ -94,6 +97,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       lines,
       count: prices.isPending && slugs.length ? lines.reduce((sum, l) => sum + l.qty, 0) : count,
       resolving: slugs.length > 0 && prices.isPending,
+      resolutionError: prices.isError,
+      products: prices.data ?? [],
       subtotal,
       installationTotal,
       total: subtotal + installationTotal,
@@ -103,7 +108,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       remove,
       clear,
     };
-  }, [lines, prices.data, prices.isPending, slugs.length, overridesVersion, add, setQty, toggleInstallation, remove, clear]);
+  }, [lines, prices.data, prices.isPending, prices.isError, slugs.length, overridesVersion, add, setQty, toggleInstallation, remove, clear]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

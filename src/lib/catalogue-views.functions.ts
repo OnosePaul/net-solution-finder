@@ -44,7 +44,7 @@ export const cartPrices = createServerFn({ method: 'GET' })
     const { productBySlug } = await import('@/data/catalog');
     return [...new Set(data.slugs)].flatMap(slug => {
       const p = productBySlug(slug);
-      return p ? [{ slug, price: p.price, ...(p.discountPrice == null ? {} : { discountPrice: p.discountPrice }) }] : [];
+      return p ? [{ ...cardData(p), installation: p.installation }] : [];
     });
   });
 

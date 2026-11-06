@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DeviceTile } from "@/components/device-tile";
-import { effectivePrice, formatNaira, productBySlug } from "@/data/catalog";
+import { effectivePrice, formatNaira } from "@/lib/product-pricing";
 import { INSTALLATION_FEE, useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/cart")({
@@ -12,6 +12,7 @@ export const Route = createFileRoute("/cart")({
 
 function CartPage() {
   const cart = useCart();
+  if (cart.resolving || cart.resolutionError) return <div role={cart.resolutionError ? 'alert' : 'status'} className="container-page py-10">{cart.resolutionError ? 'Cart prices could not be loaded. Please refresh before ordering.' : 'Loading your cart…'}</div>;
 
   if (cart.lines.length === 0) {
     return (
@@ -32,7 +33,7 @@ function CartPage() {
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_20rem]">
         <ul className="space-y-4">
           {cart.lines.map((line) => {
-            const product = productBySlug(line.slug);
+            const product = cart.products.find(p => p.slug === line.slug);
             if (!product) return null;
             return (
               <li key={line.slug} className="flex gap-4 rounded-2xl border bg-card p-4 shadow-card">

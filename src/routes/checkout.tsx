@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { effectivePrice, formatNaira, productBySlug } from "@/data/catalog";
+import { effectivePrice, formatNaira } from "@/lib/product-pricing";
 import { INSTALLATION_FEE, useCart } from "@/lib/cart";
 import { trackEvent } from "@/lib/analytics";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -39,7 +39,7 @@ function Checkout() {
   const orderText = () => {
     const lines = cart.lines
       .map((l) => {
-        const p = productBySlug(l.slug);
+        const p = cart.products.find(p => p.slug === l.slug);
         if (!p) return "";
         return `• ${p.name} ×${l.qty} — ${formatNaira(effectivePrice(p) * l.qty)}${
           l.installation ? ` + installation (${formatNaira(INSTALLATION_FEE)})` : ""
@@ -72,6 +72,8 @@ function Checkout() {
     window.open(whatsappLink(`${message}\nReference: ${ref}`), "_blank", "noopener");
     cart.clear();
   };
+
+  if (cart.resolving || cart.resolutionError) return <div role={cart.resolutionError ? 'alert' : 'status'} className="container-page py-10">{cart.resolutionError ? 'Order prices could not be loaded. Please refresh before ordering.' : 'Loading your order…'}</div>;
 
   if (placed) {
     return (
@@ -164,7 +166,7 @@ function Checkout() {
           <h2 className="font-display text-lg font-semibold">Order summary</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {cart.lines.map((l) => {
-              const p = productBySlug(l.slug);
+              const p = cart.products.find(p => p.slug === l.slug);
               if (!p) return null;
               return (
                 <li key={l.slug} className="flex justify-between gap-3">
