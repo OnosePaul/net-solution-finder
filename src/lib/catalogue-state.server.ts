@@ -1,5 +1,5 @@
 import type { Database } from '@/integrations/supabase/types';
-export async function readPublicCatalogueState() {
+async function publicCatalogueClient() {
   const { createClient } = await import('@supabase/supabase-js');
   const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
   const url = process.env['SUPABASE_URL'];
@@ -13,6 +13,18 @@ export async function readPublicCatalogueState() {
       return fetch(input, { ...init, headers });
     } },
   });
+  return client;
+}
+
+export async function readPublicOverrides() {
+  const client = await publicCatalogueClient();
+  const { data, error } = await client.from('product_overrides').select('slug,price,hidden,note');
+  if (error) throw new Error('Catalogue updates could not be loaded. Please retry.');
+  return { overrides: data ?? [] };
+}
+
+export async function readPublicCatalogueState() {
+  const client = await publicCatalogueClient();
   const [overrides, evidence, pages] = await Promise.all([
     client.from('product_overrides').select('slug,price,hidden,note'),
     client.from('product_evidence').select('*'),
