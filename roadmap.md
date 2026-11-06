@@ -1,5 +1,10 @@
 # Roadmap
 
+- [ ] SEO recovery Nov 6: audit router identities, full catalogue repetition, current technical SEO and Search Console evidence
+- [ ] SEO recovery Nov 6: verified router-specific content, 4G/5G/MiFi guidance and concise factual cards in preview; preserve prices, images and records
+- [ ] SEO recovery Nov 6: report duplicate decisions and MR600 URL proposal without migrations; verify shopping, search, filters, mobile, schema and tests
+- [ ] SEO recovery Nov 6: production publication, any consolidation or URL migration — blocked on explicit approval; no production changes authorised
+
 - [x] Architecture: removed full-product imports from shared chrome, homepage, departments, product/category/brand/reviewed detail reads and cart/checkout; checked eager graph and central browser flow request no full catalogue; preserved initial HTML, metadata, redirects and prices
 - [x] Architecture: replaced unbounded comparison dropdowns with up to 20 searched models plus clear-selection; desktop/mobile keyboard selection, reload/history, four accessibility audits and search-to-checkout passed; 106 tests passed, publication/performance scores pending
 
