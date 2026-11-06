@@ -67,8 +67,6 @@ function ProductPage() {
   const { slug } = Route.useParams();
   const { data: { product: p, evidence, hidden, brand, required, recommended, alternatives, related } } = useSuspenseQuery(productQuery(slug));
   const category = categoryBySlug(p.category);
-  if (!category) return null;
-  const dept = departmentById(category.dept);
   const { add } = useCart();
   const { country } = useCountry();
   const navigate = useNavigate();
@@ -84,6 +82,9 @@ function ProductPage() {
     : `Hello WiFi Store, I would like to buy ${p.name} (${p.model}), listed at ${formatNaira(effectivePrice(p))}. Please confirm availability, pricing, delivery details and payment options. ${SITE_URL}/product/${p.slug}`;
 
   useEffect(() => { trackEvent("product_viewed", { slug: p.slug }); setInstall(p.installation === "required"); }, [p.slug, p.installation]);
+
+  if (!category) return null;
+  const dept = departmentById(category.dept);
 
   const addToCart = (go: boolean) => {
     add(p.slug, 1, install);
