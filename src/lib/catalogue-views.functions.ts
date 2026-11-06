@@ -12,6 +12,22 @@ export const homeProducts = createServerFn({ method: 'GET' }).handler(async () =
   });
 });
 
+export const departmentProducts = createServerFn({ method: 'GET' })
+  .inputValidator(z.object({ id: z.enum(['networking', 'security', 'power']) }))
+  .handler(async ({ data }) => {
+    const [{ productsInCategory, categories, departmentById }, { readPublicCatalogueState }, { withPrice }] = await Promise.all([import('@/data/catalog'), import('./catalogue-state.server'), import('./seo-quality')]);
+    const state = await readPublicCatalogueState();
+    const d = departmentById(data.id);
+    const cats = categories.filter(c => c.dept === data.id || d.shared.includes(c.slug));
+    const counts = Object.fromEntries(cats.map(c => [c.slug, productsInCategory(c.slug).length]));
+    const selected = [...new Set(cats.filter(c => c.dept === data.id && !c.canonical).flatMap(c => productsInCategory(c.slug)))].slice(0, 8);
+    const popular = selected.flatMap(p => {
+      const edit = state.overrides.find(o => o.slug === p.slug);
+      return edit?.hidden ? [] : [cardData(withPrice(p, edit?.price))];
+    });
+    return { counts, popular };
+  });
+
 export const catalogueOptions = createServerFn({ method: 'GET' })
   .inputValidator(z.object({ q: z.string().max(180), limit: z.number().int().min(1).max(20) }))
   .handler(async ({ data }) => {
