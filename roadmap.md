@@ -1,10 +1,16 @@
 # Roadmap
 
-- [ ] Priority 1: await persisted checkout orders, retain cart/form on failure, expose retry and test success/failure
-- [ ] Priority 2: obtain accessible Search Console group comparisons and indexing evidence; identify unavailable deployment/Googlebot/manual/security evidence
-- [ ] Priority 3: representative mobile/desktop lab baselines and preview comparisons plus real-user vitals; no deployment authorised
-- [ ] Priority 4: select a small impression/sales-led enrichment batch using verified manufacturer evidence; measure before scaling
-- [ ] Priority 5: reconcile delivery/return metadata against business rules, preserve unresolved variants and validate available merchant data
+- [x] Uploaded Nov 6 coverage export inspected: Chart ends Oct 23 (3,976 indexed / 1,347 unindexed), reasons reconciled; not evidence of post-collapse totals
+
+- [x] Priority 1: checkout awaits persistence, retains cart/form on failure and retries; actual saved QA order read back by staff and deleted; three logic tests and mobile screenshots passed
+- [x] Priority 2: Search Console page/query comparisons show broad non-branded collapse; homepage indexed; dated coverage export recorded; source commits distinguished from publication
+- [ ] Priority 2 remaining: current indexing totals, Manual Actions/Security Issues screenshots, production release ledger and verified Googlebot logs — unavailable; uploaded chart predates collapse
+- [x] Priority 3: eight mobile/desktop Lighthouse live/localhost runs plus metric-series-collapsed field vitals recorded; footer shifts and Vite-development transfer differences documented
+- [ ] Priority 3 deployment gate: equivalent production-mode hosted-preview scores, repeated shift traces and comparison-page validation — cannot certify no regression from Vite-development lab scores
+- [x] Priority 4: verified two impression-led models (FortiGate90G/DS923+), preserved prices/photos/URLs; itel/ZTE exact evidence pending
+- [ ] Priority 4 measurement: post-publication 7/14-day readings and verified photos — blocked on publication approval and exact images; do not scale batch
+- [x] Priority 5: delivery text and disjoint regions reconciled; unsupported return window/free-return/handling removed; JSON-LD checks passed and unresolved variants preserved
+- [ ] Priority 5 external validation: Merchant Center/feed and exact unit variant evidence — unavailable; no merchant eligibility verdict claimed
 
 - [x] SEO recovery Nov 6: audited seven router identities, all 4,985 records for model-normalised repetition, live technical checks and selected Search Console evidence; five priority pages still unindexed, root cause unconfirmed
 - [x] SEO recovery Nov 6: seven differentiated router records, 4G guidance, cautious 5G/MiFi answers and factual card summaries in preview; all commercial/identity fields preserved
