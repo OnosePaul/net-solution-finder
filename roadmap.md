@@ -1,5 +1,9 @@
 # Roadmap
 
+- [ ] Performance: record repeated live Lighthouse and real-user baselines; identify blocking resources, LCP and startup costs
+- [ ] Performance: optimize fonts, responsive hero/logo delivery and shared startup without changing content or design; fix measured contrast failures
+- [ ] Performance: verify mobile/desktop shopping, navigation, forms, SEO and automated controls; record tests and production comparison (deployment requires approval)
+
 - [x] Differentiate the five priority pages with practical diagnosis, purchase trade-offs and verified setup answers; 15 existing tests and desktop/mobile checks passed, URLs preserved, no browser errors
 - [ ] Publish differentiated priority content and measure indexing/performance in Search Console — awaiting publication; recovery remains unverified
 
