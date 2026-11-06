@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { DeviceTile } from "@/components/device-tile";
-import { categoryBySlug, effectivePrice, formatNaira, isHidden, type Product } from "@/data/catalog";
+import { categoryBySlug, type Product } from "@/data/catalog-metadata";
+import { effectivePrice, formatNaira, isHidden } from "@/lib/product-pricing";
 import { useOverridesVersion } from "@/lib/overrides";
 
 export function ProductCard({ product }: { product: Product }) {
