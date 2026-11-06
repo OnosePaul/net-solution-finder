@@ -1,5 +1,7 @@
 // Live price review (September 2026): 3% below the highest trustworthy Nigerian listing, rounded to the nearest ₦1,000.
 export const reviewedPriceBySlug: Record<string, number> = {
+  // Owner-confirmed selling price, 6 November 2026.
+  "zte-mu5001": 540000,
   "mikrotik-crs112-8g-4s": 295000,
   "mikrotik-netmetal-ax": 275000,
   "cloud-router-switch-crs328-24p-4s-rm-router": 770000,
