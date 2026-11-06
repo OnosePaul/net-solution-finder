@@ -18,6 +18,33 @@ const DELIVERY = { h: 'Delivery and availability', p: 'Lagos: 1–2 working days
 
 /** Buyer guidance for SIM-based categories. Statements stay general where band use varies by operator and site. */
 export const cellularGuides: Record<string, Guide> = {
+  '4g-routers': {
+    heading: 'How to choose a fixed 4G router in Nigeria',
+    intro: 'Fixed 4G LTE routers share mobile internet over WiFi and Ethernet. Compare modem capability, wired ports and the exact regional model; choose a battery-powered MiFi instead for travel.',
+    description: 'Compare 4G LTE and 4G+ routers in Nigeria by modem capability, WiFi and Ethernet. Check regional bands, SIM restrictions, signal and backup power before buying.',
+    decision: { heading: 'Choose from the connection you actually need', steps: [
+      { h: 'A desk or small shop', p: 'A fixed indoor SIM router suits a permanent workstation. MR200 offers AC750 local WiFi; MR400 offers AC1200. Both have a published 150 Mbps LTE download ceiling, not a promised internet speed.' },
+      { h: '4G+ and wired Gigabit devices', p: 'MR600 adds Cat6 carrier aggregation and Gigabit Ethernet. Confirm the supported aggregation combinations and whether your operator provides them locally. Higher WiFi rates alone do not upgrade the cellular modem.' },
+      { h: 'Weak indoor reception or power cuts', p: 'Compare reception near a safe window with the intended working area. Select an antenna only after checking frequency and connector; outdoor equipment needs an explicit weather rating. Size backup power from the adaptor and actual load.' },
+    ], avoid: 'A generic B311 or B535 family name does not identify a regional variant. Ask for the label before relying on a suffix-specific band list. No model name alone guarantees MTN, Airtel, Glo or 9mobile compatibility.' },
+    table: { caption: 'Recorded TP-Link router differences', head: ['Model', 'Cellular modem', 'Local connections'], rows: [
+      ['Archer MR200', '4G LTE, up to 150 Mbps theoretical download', 'AC750 WiFi; 10/100 Mbps Ethernet'],
+      ['Archer MR400', '4G LTE, up to 150 Mbps theoretical download', 'AC1200 WiFi; 10/100 Mbps Ethernet'],
+      ['Archer MR600', '4G+ Cat6, up to 300 Mbps theoretical download', 'AC1200 WiFi; Gigabit Ethernet'],
+    ] },
+    checks: [
+      { h: 'Bands, SIM lock and APN', p: 'Check the exact hardware revision and regional LTE band list against your intended network at your address. Confirm unlock status and APN separately; advertised LTE support is not universal operator approval.' },
+      { h: 'Signal and antennas', p: 'Mobile reception and local WiFi are separate links. An appropriately matched external antenna may help reception at a better mounting position, but it cannot remove congestion or data-plan limits.' },
+      { h: 'Ethernet and CCTV', p: 'Use wired ports for a workstation or recorder when suitable. Remote CCTV access also depends on the app, recorder and SIM provider’s addressing; CGNAT can prevent inbound connections.' },
+      { h: 'Backup power', p: 'Match voltage, current, polarity and plug size before choosing a mini UPS. Keep any required switch, access point and recorder powered too; battery runtime is not established by the router name.' }, DELIVERY,
+    ],
+    faqs: [
+      { q: 'Fixed 4G router or MiFi: which is better for me?', a: 'Choose a fixed router for a permanent indoor position and wired devices. Choose a verified battery-powered hotspot for travel. Check the exact ports and power source rather than assuming every SIM device is portable.' },
+      { q: 'Will a 4G+ router always be faster than a 4G router?', a: 'No. Carrier aggregation helps only when the unit and local network support compatible carriers. Signal, congestion and plan limits still affect actual throughput.' },
+      { q: 'Can I use a 5G SIM in a 4G router?', a: 'A 4G router cannot connect to 5G cellular service. Whether the SIM can use the operator’s 4G service depends on the plan, bands, lock status and provisioning.' },
+    ], links: [{ label: 'Portable MiFi hotspots', to: 'mifi' }, { label: '5G cellular routers', to: '5g-routers' }, { label: 'Router backup power', to: 'router-ups' }],
+    ask: 'Hello WiFi Store, please help me choose a fixed 4G router. My network, address and wired devices are:',
+  },
   mifi: {
     heading: 'How to choose a MiFi in Nigeria',
     decision: {
@@ -43,7 +70,7 @@ export const cellularGuides: Record<string, Guide> = {
       DELIVERY,
     ],
     faqs: [
-      { q: 'Which MiFi works with MTN, Airtel, Glo and 9mobile?', a: 'An unlocked MiFi that supports the LTE bands your network uses in your area will work. Band 3 (1800 MHz) is widely used for 4G in Nigeria; check the exact model’s band list and whether the unit is network-locked before buying.' },
+      { q: 'Which MiFi works with MTN, Airtel, Glo and 9mobile?', a: 'Compare the exact regional model’s bands with your network at the locations you use. Unlock status alone is insufficient: confirm the SIM plan, APN and network provisioning before payment.' },
       { q: 'How many devices can connect to a MiFi?', a: 'Each model lists a maximum, often 10 to 32 devices, but speed is shared. For more than a few heavy users, a 4G/5G router on mains power usually gives a steadier connection.' },
       { q: 'Is a 5G MiFi worth it?', a: 'Only where your network has 5G coverage at your location. Outside 5G areas a 5G MiFi falls back to 4G, so test coverage before paying extra.' },
       { q: 'Can I use a MiFi while it charges?', a: 'Most models can, but continuous charging adds heat. For all-day home or office use, a mains-powered 4G or 5G router is more suitable.' },
@@ -76,7 +103,7 @@ export const cellularGuides: Record<string, Guide> = {
       DELIVERY,
     ],
     faqs: [
-      { q: 'Do 5G routers work with MTN and Airtel 5G in Nigeria?', a: 'Routers that support band n78 (3.5 GHz) and are not locked to another network can be used with 5G SIMs on that band. Check the exact model’s band list and confirm 5G coverage at your address first.' },
+      { q: 'Do 5G routers work with MTN and Airtel 5G in Nigeria?', a: 'Confirm the exact regional variant, supported 5G mode and bands, SIM lock and operator provisioning. n78 support alone is not a compatibility guarantee. Test the intended service at your installation address first.' },
       { q: 'Will a 5G router work where there is no 5G?', a: 'Most 5G routers fall back to 4G LTE, but you then get 4G speeds. If there is no 5G where you live, a good 4G router can cost less.' },
       { q: 'Indoor or outdoor 5G router: which should I buy?', a: 'Choose indoor when the signal is strong near a window. Choose outdoor when indoor signal is weak; it needs mounting, weatherproof cabling and usually PoE power, so installation is recommended.' },
       { q: 'Does a 5G router need power backup?', a: 'Yes, if you want internet during power cuts. Put the router, and any switch or access point it feeds, on a UPS or inverter sized for their power draw.' },
@@ -94,8 +121,9 @@ export function CellularBuyingGuide({ slug, products }: { slug: string; products
     <h2 className="font-display text-2xl font-bold">{g.heading}</h2>
     <p className="mt-3 max-w-3xl text-muted-foreground">{g.intro}</p>
     {priced.length > 0 && <p className="mt-3 text-sm">Listed prices range from {formatNaira(Math.min(...priced))} to {formatNaira(Math.max(...priced))}. Confirm the exact model, availability and final price before payment.</p>}
-    <h2 className="mt-8 font-display text-2xl font-bold">{g.decision.heading}</h2>
-    <ol className="mt-4 grid list-decimal gap-5 pl-5 text-sm md:grid-cols-3 md:gap-8">{g.decision.steps.map(s => <li key={s.h}><h3 className="font-semibold">{s.h}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{s.p}</p></li>)}</ol>
+    <h3 className="mt-8 font-display text-xl font-bold">{g.decision.heading}</h3>
+    <ol className="mt-4 grid list-decimal gap-5 pl-5 text-sm md:grid-cols-3 md:gap-8">{g.decision.steps.map(s => <li key={s.h}><h4 className="font-semibold">{s.h}</h4><p className="mt-2 leading-relaxed text-muted-foreground">{s.p}</p></li>)}</ol>
+    {slug === '4g-routers' && <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">{['tp-link-archer-mr200', 'tp-link-archer-mr400', 'hexanet-4g-router-a12'].filter(model => products.some(p => p.slug === model)).map(model => <Link key={model} to="/product/$slug" params={{ slug: model }} className="underline">{products.find(p => p.slug === model)?.name}</Link>)}</p>}
     <p className="mt-5 max-w-3xl border-l-2 border-primary pl-4 text-sm leading-relaxed">{g.decision.avoid}</p>
     <div tabIndex={0} role="region" aria-label={g.table.caption} className="mt-5 overflow-x-auto focus-visible:outline-2 focus-visible:outline-ring">
       <table className="w-full min-w-[620px] text-left text-sm">

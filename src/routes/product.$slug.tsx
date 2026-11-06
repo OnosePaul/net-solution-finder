@@ -203,6 +203,8 @@ function ProductPage() {
             </table>
           </Section>
 
+          {['4g-routers', '5g-routers', 'mifi'].includes(p.category) && <Section title="Mobile internet buying guidance"><p className="text-sm"><Link to="/$category" params={{ category: p.category }} className="underline">Compare {category.name.toLowerCase()} and their connection requirements</Link></p><p className="mt-2 text-sm"><Link to="/guides/$slug" params={{ slug: 'unlimited-internet-nigeria' }} className="underline">Understand Nigerian internet plans, data caps and speed limits</Link></p></Section>}
+
           {verifiedEvidence(evidence) && evidence && <Section title="Sources and verification"><p className="text-sm">{evidence.source_kind === 'original_test' ? 'WiFi Store test evidence' : 'Manufacturer specification source'}: <a href={evidence.specification_source} target="_blank" rel="noreferrer" className="underline">{p.brand} {p.model}</a>. Reviewed by {evidence.reviewer} on {evidence.verified_on}.</p>{evidence.conditions && <p className="mt-2 text-sm text-muted-foreground">{evidence.conditions}</p>}</Section>}
 
           <Section title="What is included">

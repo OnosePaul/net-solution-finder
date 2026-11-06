@@ -19,6 +19,7 @@ import { verifiedPhotos } from "./verified-photos";
 import { marketplaceUsdBySlug } from "./marketplace-prices";
 import { applyMarketplacePrice } from "./marketplace-price-rules";
 import { deriveCopyPlan } from "./product-copy";
+import { applyRouterContent } from './router-content';
 
 import { sheetPriceBySlug } from "./sheet-catalogue";
 
@@ -136,8 +137,7 @@ const copyPlan = deriveCopyPlan(productRows, new Map(categories.map((c) => [c.sl
 
 export const products: Product[] = baseProducts.map((p) => {
   const copy = copyPlan.get(p.slug);
-  if (!copy) return p;
-  return { ...p, ...copy } as Product;
+  return applyRouterContent(copy ? { ...p, ...copy } : p);
 });
 
 const productIndex = new Map(products.map((p) => [p.slug, p]));
