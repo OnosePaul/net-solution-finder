@@ -26,7 +26,7 @@ const g = globalThis as { __wsCartContext?: React.Context<CartValue | null> };
 const CartContext = (g.__wsCartContext ??= createContext<CartValue | null>(null));
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  useOverridesVersion();
+  const overridesVersion = useOverridesVersion();
   const [lines, setLines] = useState<CartLine[]>([]);
 
   useEffect(() => {
@@ -97,7 +97,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       remove,
       clear,
     };
-  }, [lines, add, setQty, toggleInstallation, remove, clear]);
+  }, [lines, overridesVersion, add, setQty, toggleInstallation, remove, clear]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

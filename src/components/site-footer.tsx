@@ -12,7 +12,7 @@ export function SiteFooter() {
           <p className="mt-3 max-w-sm text-sm text-muted-foreground">
             Internet, security and power solutions for homes, businesses and remote sites across Africa. Starting in Nigeria.
           </p>
-          <a href={whatsappLink("Hello WiFi Store")} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-semibold text-whatsapp">
+          <a href={whatsappLink("Hello WiFi Store")} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-semibold text-whatsapp-text">
             WhatsApp {WHATSAPP_DISPLAY}
           </a>
           <p className="mt-2 text-xs text-muted-foreground">Payment by bank transfer, confirmed on WhatsApp.</p>
@@ -22,7 +22,7 @@ export function SiteFooter() {
             <p>Mon–Sat, 9am–6pm WAT · Sunday closed</p>
             <p>
               Call or WhatsApp:{" "}
-              <a href={whatsappLink("Hello WiFi Store")} target="_blank" rel="noreferrer" className="font-semibold text-whatsapp">
+              <a href={whatsappLink("Hello WiFi Store")} target="_blank" rel="noreferrer" className="font-semibold text-whatsapp-text">
                 {WHATSAPP_DISPLAY}
               </a>
             </p>
