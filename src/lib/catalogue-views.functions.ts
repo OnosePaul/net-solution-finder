@@ -3,8 +3,8 @@ import { z } from 'zod';
 import { cardData, HOME_PRODUCT_SLUGS, visibleSelection } from './catalogue-selection';
 
 export const homeProducts = createServerFn({ method: 'GET' }).handler(async () => {
-  const [{ productBySlug }, { readPublicCatalogueState }, { withPrice }] = await Promise.all([import('@/data/catalog'), import('./catalogue-state.server'), import('./seo-quality')]);
-  const state = await readPublicCatalogueState();
+  const [{ productBySlug }, { readPublicOverrides }, { withPrice }] = await Promise.all([import('@/data/catalog'), import('./catalogue-state.server'), import('./seo-quality')]);
+  const state = await readPublicOverrides();
   return HOME_PRODUCT_SLUGS.flatMap(slug => {
     const product = productBySlug(slug);
     const override = state.overrides.find(o => o.slug === slug);
@@ -15,8 +15,8 @@ export const homeProducts = createServerFn({ method: 'GET' }).handler(async () =
 export const departmentProducts = createServerFn({ method: 'GET' })
   .inputValidator(z.object({ id: z.enum(['networking', 'security', 'power']) }))
   .handler(async ({ data }) => {
-    const [{ productsInCategory, categories, departmentById }, { readPublicCatalogueState }, { withPrice }] = await Promise.all([import('@/data/catalog'), import('./catalogue-state.server'), import('./seo-quality')]);
-    const state = await readPublicCatalogueState();
+    const [{ productsInCategory, categories, departmentById }, { readPublicOverrides }, { withPrice }] = await Promise.all([import('@/data/catalog'), import('./catalogue-state.server'), import('./seo-quality')]);
+    const state = await readPublicOverrides();
     const d = departmentById(data.id);
     const cats = categories.filter(c => c.dept === data.id || d.shared.includes(c.slug));
     const counts = Object.fromEntries(cats.map(c => [c.slug, productsInCategory(c.slug).length]));
@@ -31,8 +31,8 @@ export const departmentProducts = createServerFn({ method: 'GET' })
 export const catalogueOptions = createServerFn({ method: 'GET' })
   .inputValidator(z.object({ q: z.string().max(180), limit: z.number().int().min(1).max(20) }))
   .handler(async ({ data }) => {
-    const [{ searchProducts, products }, { readPublicCatalogueState }] = await Promise.all([import('@/data/catalog'), import('./catalogue-state.server')]);
-    const state = await readPublicCatalogueState();
+    const [{ searchProducts, products }, { readPublicOverrides }] = await Promise.all([import('@/data/catalog'), import('./catalogue-state.server')]);
+    const state = await readPublicOverrides();
     const hidden = new Set(state.overrides.filter(o => o.hidden).map(o => o.slug));
     const matches = data.q.trim() ? searchProducts(data.q) : products;
     return visibleSelection(matches, hidden, data.limit).map(p => ({ slug: p.slug, name: p.name }));
@@ -67,8 +67,8 @@ export const productDetail = createServerFn({ method: 'GET' })
 export const categoryProducts = createServerFn({ method: 'GET' })
   .inputValidator(z.object({ slug: z.string().max(180) }))
   .handler(async ({ data }) => {
-    const [{ productsInCategory }, { readPublicCatalogueState }, { withPrice }] = await Promise.all([import('@/data/catalog'), import('./catalogue-state.server'), import('./seo-quality')]);
-    const state = await readPublicCatalogueState();
+    const [{ productsInCategory }, { readPublicOverrides }, { withPrice }] = await Promise.all([import('@/data/catalog'), import('./catalogue-state.server'), import('./seo-quality')]);
+    const state = await readPublicOverrides();
     return productsInCategory(data.slug).flatMap(p => {
       const edit = state.overrides.find(o => o.slug === p.slug);
       return edit?.hidden ? [] : [withPrice(p, edit?.price)];
@@ -78,10 +78,10 @@ export const categoryProducts = createServerFn({ method: 'GET' })
 export const brandProducts = createServerFn({ method: 'GET' })
   .inputValidator(z.object({ slug: z.string().max(180) }))
   .handler(async ({ data }) => {
-    const [{ brandBySlug, productsForBrand, tierInfo }, { readPublicCatalogueState }, { withPrice }] = await Promise.all([import('@/data/brands'), import('./catalogue-state.server'), import('./seo-quality')]);
+    const [{ brandBySlug, productsForBrand, tierInfo }, { readPublicOverrides }, { withPrice }] = await Promise.all([import('@/data/brands'), import('./catalogue-state.server'), import('./seo-quality')]);
     const brand = brandBySlug(data.slug);
     if (!brand) return null;
-    const state = await readPublicCatalogueState();
+    const state = await readPublicOverrides();
     const items = productsForBrand(brand).flatMap(p => {
       const edit = state.overrides.find(o => o.slug === p.slug);
       return edit?.hidden ? [] : [cardData(withPrice(p, edit?.price))];
