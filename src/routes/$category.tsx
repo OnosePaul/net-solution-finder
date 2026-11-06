@@ -94,7 +94,7 @@ function CategoryPage() {
       </nav>
       <h1 className="mt-3 font-display text-3xl font-bold md:text-4xl">{category.slug === 'wifi-extenders' ? 'Buy WiFi Extenders & Repeaters in Nigeria' : category.name}</h1>
       <p className="mt-2 max-w-2xl text-muted-foreground">{category.slug === 'wifi-extenders' ? extenderIntro : cellularGuides[category.slug]?.intro ?? `${category.tagline}.`}</p>
-      <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Choose by exact model, connected equipment and installation requirements. Compare power input, interfaces and compatibility; confirm regional variants and current availability before ordering.</p>
+      {!cellularGuides[category.slug] && <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Choose by exact model, connected equipment and installation requirements. Compare power input, interfaces and compatibility; confirm regional variants and current availability before ordering.</p>}
       <Button asChild variant="link" className="px-0"><Link to="/compare">Compare products</Link></Button>
       <SafetyNotices dept={category.dept} className="mt-5 max-w-3xl" />
 

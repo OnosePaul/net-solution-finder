@@ -1,8 +1,10 @@
 # Roadmap
 
-- [ ] SEO recovery Nov 6: audit router identities, full catalogue repetition, current technical SEO and Search Console evidence
-- [ ] SEO recovery Nov 6: verified router-specific content, 4G/5G/MiFi guidance and concise factual cards in preview; preserve prices, images and records
-- [ ] SEO recovery Nov 6: report duplicate decisions and MR600 URL proposal without migrations; verify shopping, search, filters, mobile, schema and tests
+- [x] SEO recovery Nov 6: audited seven router identities, all 4,985 records for model-normalised repetition, live technical checks and selected Search Console evidence; five priority pages still unindexed, root cause unconfirmed
+- [x] SEO recovery Nov 6: seven differentiated router records, 4G guidance, cautious 5G/MiFi answers and factual card summaries in preview; all commercial/identity fields preserved
+- [x] SEO recovery Nov 6: saved report and technical evidence with duplicate decisions and unexecuted MR600 URL proposal; 118 tests, 14 SSR pages, mobile/desktop cart/search/filter/WhatsApp and checkout validation passed; build OK, full lint debt and real order-save failure path remain
+- [ ] SEO recovery Nov 6: catalogue-wide technical enrichment and duplicate decisions — missing exact-model/unit manufacturer evidence for 3,157 sparse-spec records, Huawei variants and MR200 candidate
+- [ ] SEO recovery Nov 6: confirm decline cause — missing CDN/Googlebot logs, production ledger, aggregate indexing and Manual Actions/Security Issues reports
 - [ ] SEO recovery Nov 6: production publication, any consolidation or URL migration — blocked on explicit approval; no production changes authorised
 
 - [x] Architecture: removed full-product imports from shared chrome, homepage, departments, product/category/brand/reviewed detail reads and cart/checkout; checked eager graph and central browser flow request no full catalogue; preserved initial HTML, metadata, redirects and prices

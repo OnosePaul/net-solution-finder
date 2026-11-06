@@ -4,6 +4,7 @@ import { categoryBySlug, type Product } from "@/data/catalog-metadata";
 import { effectivePrice, formatNaira, isHidden } from "@/lib/product-pricing";
 import { useOverridesVersion } from "@/lib/overrides";
 import type { ProductCardData } from '@/lib/catalogue-selection';
+import { productCardSummary } from '@/lib/product-card-summary';
 
 export function ProductCard({ product }: { product: ProductCardData }) {
   useOverridesVersion();
@@ -19,7 +20,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
       <div className="flex flex-1 flex-col gap-1.5 p-4">
         <span className="eyebrow text-muted-foreground">{product.brand} · {category?.name}</span>
         <h3 className="font-display text-base leading-snug font-semibold">{product.name}</h3>
-        <p className="line-clamp-2 text-sm text-muted-foreground">{product.benefit}</p>
+        <p className="line-clamp-2 text-sm text-muted-foreground">{productCardSummary(product)}</p>
         <div className="mt-auto flex items-baseline gap-2 pt-2">
           <span className="font-display text-lg font-bold">{product.quoteOnly || effectivePrice(product) <= 0 ? "Price on quotation" : formatNaira(effectivePrice(product))}</span>
           {product.discountPrice != null && (
