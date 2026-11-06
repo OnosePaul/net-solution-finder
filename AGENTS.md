@@ -22,6 +22,7 @@
 - `src/data/catalog.ts` owns product assembly and search; `catalog-metadata.ts` owns lightweight taxonomy/types/facets and `product-pricing.ts` owns formatting/override reads, so shared chrome never imports the full product graph.
 - Shared/home/department/product/category/brand/comparison reads use bounded server-function DTOs and Query hydration; comparison searches return at most 20 names and selections stay in URL parameters, preserving SSR and keyboard access without catalogue-wide dropdown DOM.
 - Cart state lives in `src/lib/cart.tsx` React context, persisted to localStorage — no backend orders yet.
+- Checkout awaits lead persistence through `saveCheckoutOrder` before success, cart clearing and saved-order analytics; failed/rejected saves retain cart and form for retry, and confirmed orders use an explicit full-message WhatsApp link to avoid async popup blocking.
 - Category slugs stay at root via `src/routes/$category.tsx`; filters stay local to avoid thin indexable URLs.
 - Category-specific extender buying content uses `ExtenderBuyingGuide` on the existing category route; catalogue-derived price ranges and crawlable links avoid competing keyword pages.
 - `src/lib/analytics.ts` keeps local search logs alongside sanitized commercial measurement.
@@ -57,3 +58,5 @@
 - Priority-page differentiation stays in existing category guidance and catalogue/guide records; scenario-specific diagnosis and system dependencies add useful answers without creating competing URLs or implying original testing.
 - Product copy uniqueness: templated/duplicated `benefit`, `overview`, `whoFor` and `beforeYouBuy` are replaced at the end of the `products` chain in `catalog.ts` via `deriveCopyPlan` in `src/data/product-copy.ts`, which rebuilds them from each product's own specs, labels and bestFor data — new imports must stay data-driven (no shared template sentences) or the dedupe logic re-flags them.
 - Exact-model editorial router content is applied after copy derivation through `router-content.ts`, without commercial or URL/image fields; factual card summaries are projected server-side, preserving small client DTOs and preventing generic family data from implying verified regional compatibility.
+- `commerce-policy.ts` owns common delivery estimates and disjoint shipping regions; return markup links the conditional policy without inventing a finite return window, return fees, handling times or delivery fees.
+- Controlled impression-led enrichments use `priority-product-content.ts` after generic derivation; exact manufacturer sources accompany the batch without altering prices, SKUs, URLs or unverified images.

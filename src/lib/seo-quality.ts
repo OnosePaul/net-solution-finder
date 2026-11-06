@@ -1,5 +1,6 @@
 import type { Product } from '@/data/catalog';
 import type { Database } from '@/integrations/supabase/types';
+import { shippingEstimates } from './commerce-policy';
 
 export type Evidence = Database['public']['Tables']['product_evidence']['Row'];
 export type SearchPage = Database['public']['Tables']['seo_pages']['Row'];
@@ -70,19 +71,12 @@ export function productStructuredData(p: Product, price: number, category: strin
   const image = absoluteImage(p.image);
   const returnPolicy = {
     '@type': 'MerchantReturnPolicy', applicableCountry: 'NG',
-    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 2,
-    returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/FreeReturn',
+    // Defect-only remedies and statutory rights are not a universal two-day return window.
+    // Link the actual policy; omit unrepresentable/uncertain eligibility and fee promises.
     merchantReturnLink: 'https://wifistore.ng/refund-policy',
   };
-  const ship = (days: [number, number], region?: string) => ({
-    '@type': 'OfferShippingDetails',
-    shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'NG', ...(region ? { addressRegion: region } : {}) },
-    deliveryTime: { '@type': 'ShippingDeliveryTime',
-      handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
-      transitTime: { '@type': 'QuantitativeValue', minValue: days[0], maxValue: days[1], unitCode: 'DAY' } },
-  });
   // Lagos 1-2 working days; rest of Nigeria 3-5 working days. Fee confirmed on WhatsApp.
-  const shippingDetails = [ship([1, 2], 'LA'), ship([3, 5])];
+  const shippingDetails = shippingEstimates();
   return {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, model: p.model, sku: p.sku,
     brand: { '@type': 'Brand', name: p.brand }, description: p.benefit, category, url,

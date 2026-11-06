@@ -1,5 +1,11 @@
 # Roadmap
 
+- [ ] Priority 1: await persisted checkout orders, retain cart/form on failure, expose retry and test success/failure
+- [ ] Priority 2: obtain accessible Search Console group comparisons and indexing evidence; identify unavailable deployment/Googlebot/manual/security evidence
+- [ ] Priority 3: representative mobile/desktop lab baselines and preview comparisons plus real-user vitals; no deployment authorised
+- [ ] Priority 4: select a small impression/sales-led enrichment batch using verified manufacturer evidence; measure before scaling
+- [ ] Priority 5: reconcile delivery/return metadata against business rules, preserve unresolved variants and validate available merchant data
+
 - [x] SEO recovery Nov 6: audited seven router identities, all 4,985 records for model-normalised repetition, live technical checks and selected Search Console evidence; five priority pages still unindexed, root cause unconfirmed
 - [x] SEO recovery Nov 6: seven differentiated router records, 4G guidance, cautious 5G/MiFi answers and factual card summaries in preview; all commercial/identity fields preserved
 - [x] SEO recovery Nov 6: saved report and technical evidence with duplicate decisions and unexecuted MR600 URL proposal; 118 tests, 14 SSR pages, mobile/desktop cart/search/filter/WhatsApp and checkout validation passed; build OK, full lint debt and real order-save failure path remain

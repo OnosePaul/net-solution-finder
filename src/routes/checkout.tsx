@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Landmark, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,6 +10,7 @@ import { INSTALLATION_FEE, useCart } from "@/lib/cart";
 import { trackEvent } from "@/lib/analytics";
 import { whatsappLink } from "@/lib/whatsapp";
 import { submitLead } from "@/lib/leads";
+import { saveCheckoutOrder } from '@/lib/checkout-save';
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({ meta: [{ title: 'Checkout | WiFi Store' }, { name: 'description', content: 'Submit an order for bank transfer and WhatsApp confirmation.' }, { property: 'og:title', content: 'Checkout | WiFi Store' }, { property: 'og:description', content: 'Submit an order for bank transfer and WhatsApp confirmation.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }),
@@ -19,6 +20,10 @@ export const Route = createFileRoute("/checkout")({
 function Checkout() {
   const cart = useCart();
   const [placed, setPlaced] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const [savedMessage, setSavedMessage] = useState('');
+  const submitting = useRef(false);
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -62,15 +67,26 @@ function Checkout() {
       .join("\n");
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const ref = `WS-${Date.now().toString().slice(-6)}`;
+    if (submitting.current || cart.resolving || cart.resolutionError || !cart.lines.length) return;
+    submitting.current = true;
+    setSaving(true);
+    setSaveFailed(false);
+    const ref = `WS-${crypto.randomUUID()}`;
     const message = orderText();
-    trackEvent("order_submitted", { ref, total: cart.total });
-    void submitLead("order", ref, { name: form.name, phone: form.phone, whatsapp: form.whatsapp, city: form.city, address: `${form.address}, ${form.city}, ${form.state}`, notes: form.notes, total: String(cart.total), order: message });
-    setPlaced(ref);
-    window.open(whatsappLink(`${message}\nReference: ${ref}`), "_blank", "noopener");
-    cart.clear();
+    const saved = await saveCheckoutOrder(
+      () => submitLead("order", ref, { name: form.name, phone: form.phone, whatsapp: form.whatsapp, city: form.city, address: `${form.address}, ${form.city}, ${form.state}`, notes: form.notes, total: String(cart.total), order: message }),
+      () => {
+        setSavedMessage(`${message}\nReference: ${ref}`);
+        setPlaced(ref);
+        cart.clear();
+        trackEvent("order_submitted", { ref, total: cart.total });
+      },
+    );
+    setSaveFailed(!saved);
+    setSaving(false);
+    submitting.current = false;
   };
 
   if (cart.resolving || cart.resolutionError) return <div role={cart.resolutionError ? 'alert' : 'status'} className="container-page py-10">{cart.resolutionError ? 'Order prices could not be loaded. Please refresh before ordering.' : 'Loading your order…'}</div>;
@@ -81,17 +97,17 @@ function Checkout() {
         <div className="mx-auto max-w-xl rounded-2xl border bg-card p-8 text-center shadow-card">
           <h1 className="font-display text-2xl font-bold">Order received</h1>
           <p className="mt-2 text-muted-foreground">
-            Your reference is <strong>{placed}</strong>. We've opened WhatsApp with your order details —
-            send that message and we'll reply with transfer details and confirm delivery.
+            Your order has been saved. Your reference is <strong className="break-all">{placed}</strong>.
+            Continue to WhatsApp with your order details so we can confirm delivery and transfer details.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button asChild className="bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90">
               <a
-                href={whatsappLink(`Hello WiFi Store, my order reference is ${placed}.`)}
+                href={whatsappLink(savedMessage)}
                 target="_blank"
                 rel="noreferrer"
               >
-                <MessageCircle /> Open WhatsApp again
+                <MessageCircle /> Continue to WhatsApp
               </a>
             </Button>
             <Button asChild variant="outline">
@@ -124,7 +140,7 @@ function Checkout() {
 
       <form onSubmit={submit} className="mt-8 grid gap-8 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-4 rounded-2xl border bg-card p-6 shadow-card">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <fieldset disabled={saving} className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="name">Full name</Label>
               <Input id="name" required value={form.name} onChange={set("name")} />
@@ -149,7 +165,7 @@ function Checkout() {
               <Label htmlFor="notes">Anything we should know?</Label>
               <Textarea id="notes" rows={3} value={form.notes} onChange={set("notes")} />
             </div>
-          </div>
+          </fieldset>
 
           <div className="flex items-start gap-3 rounded-xl bg-secondary p-4 text-sm">
             <Landmark className="mt-0.5 size-4 shrink-0 text-primary" />
@@ -188,8 +204,9 @@ function Checkout() {
               <dd>{formatNaira(cart.total)}</dd>
             </div>
           </dl>
-          <Button type="submit" size="lg" className="mt-5 w-full">
-            Place order
+          {saveFailed && <p role="alert" className="mt-4 text-sm text-destructive">We couldn’t confirm your order was saved. Your cart and details are still here. Please retry.</p>}
+          <Button type="submit" size="lg" disabled={saving} className="mt-5 w-full">
+            {saving ? 'Saving order…' : saveFailed ? 'Retry saving order' : 'Place order'}
           </Button>
         </aside>
       </form>
