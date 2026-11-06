@@ -3,25 +3,26 @@ import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
 import { Crumbs, breadcrumbLd, pageHead } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
-import { brandBySlug, productsForBrand, tierInfo } from "@/data/brands";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { CataloguePagination } from "@/components/catalogue-pagination";
 import { pageNumber, paginate, withPrice } from "@/lib/seo-quality";
-import { publicCatalogueState } from "@/lib/catalogue.functions";
-import { categoryBySlug } from "@/data/catalog";
+import { brandProducts } from "@/lib/catalogue-views.functions";
+import { categoryBySlug } from "@/data/catalog-metadata";
 import { countryByCode } from "@/data/countries";
 import { solutions } from "@/data/solutions";
+
+const brandQuery = (slug: string, page: number) => queryOptions({ queryKey: ['brand-products', slug, page], queryFn: async () => {
+  const data = await brandProducts({ data: { slug } });
+  if (!data || page > paginate(data.items, page).pages) throw notFound();
+  return { ...data, page };
+} });
 
 export const Route = createFileRoute("/brands/$slug")({
   validateSearch: (s: SearchSchemaInput & { page?: unknown }) => ({ ...(s.page == null ? {} : { page: pageNumber(s.page) }) }),
   loaderDeps: ({ search }) => ({ page: search.page ?? 1 }),
-  loader: async ({ params, deps }) => {
-    const brand = brandBySlug(params.slug);
-    if (!brand) throw notFound();
-    const state = await publicCatalogueState();
-    const items = productsForBrand(brand).filter(p => !state.overrides.some(o => o.slug === p.slug && o.hidden)).map(p => withPrice(p, state.overrides.find(o => o.slug === p.slug)?.price));
-    if (deps.page > paginate(items, deps.page).pages) throw notFound();
-    return { brand, items, page: deps.page };
-  },
+  loader: ({ params, deps, context }) => context.queryClient.ensureQueryData(brandQuery(params.slug, deps.page)),
+  errorComponent: () => <div role="alert" className="container-page py-10">Brand could not be loaded. Please refresh.</div>,
+  notFoundComponent: () => <div className="container-page py-10">Brand not found.</div>,
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Brand not found | WiFi Store" }, { name: "robots", content: "noindex" }] };
     const b = loaderData.brand;
@@ -32,13 +33,14 @@ export const Route = createFileRoute("/brands/$slug")({
 });
 
 function Page() {
-  const { brand: b, items } = Route.useLoaderData();
+  const { slug } = Route.useParams();
+  const search = Route.useSearch();
+  const { data: { brand: b, items, tier } } = useSuspenseQuery(brandQuery(slug, search.page ?? 1));
   const { page } = Route.useSearch();
   const paged = paginate(items, page ?? 1);
 
   const cats = b.categories.map(categoryBySlug).filter((c) => !!c);
   const sols = b.solutions.map((s) => solutions.find((x) => x.slug === s)).filter((s) => !!s);
-  const tier = tierInfo[b.tier];
 
   return (
     <div className="container-page py-10">

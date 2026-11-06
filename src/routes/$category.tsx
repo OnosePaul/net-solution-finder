@@ -5,30 +5,34 @@ import { SafetyNotices } from "@/components/safety-notices";
 import { Crumbs, breadcrumbLd, pageHead } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
 import {
-  categoryBySlug, departmentById, deptRoute, effectivePrice, filterFacets, productsInCategory, isHidden,
-} from "@/data/catalog";
+  categoryBySlug, departmentById, deptRoute, filterFacets,
+} from "@/data/catalog-metadata";
+import { effectivePrice, isHidden } from "@/lib/product-pricing";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { CataloguePagination } from "@/components/catalogue-pagination";
 import { pageNumber, paginate, withPrice } from "@/lib/seo-quality";
-import { publicCatalogueState } from "@/lib/catalogue.functions";
+import { categoryProducts } from "@/lib/catalogue-views.functions";
 import { trackEvent } from "@/lib/analytics";
 import { ExtenderBuyingGuide, extenderDescription, extenderIntro } from '@/components/extender-buying-guide';
 import { SITE_URL } from '@/components/page-bits';
 import { CellularBuyingGuide, cellularGuides } from '@/components/cellular-buying-guide';
 
+const categoryQuery = (slug: string, page: number) => queryOptions({ queryKey: ['category-products', slug, page], queryFn: async () => {
+  const category = categoryBySlug(slug);
+  if (!category) throw notFound();
+  if (category.canonical) throw redirect({ to: '/$category', params: { category: category.canonical.slice(1) }, statusCode: 301 });
+  const all = await categoryProducts({ data: { slug } });
+  if (page > paginate(all, page).pages) throw notFound();
+  return { category, all, page };
+} });
+
 export const Route = createFileRoute("/$category")({
   validateSearch: (s: SearchSchemaInput & { page?: unknown }) => ({ ...(s.page == null ? {} : { page: pageNumber(s.page) }) }),
   loaderDeps: ({ search }) => ({ page: search.page ?? 1 }),
-  loader: async ({ params, deps }) => {
-    const category = categoryBySlug(params.category);
-    if (!category) throw notFound();
-    if (category.canonical) throw redirect({ to: "/$category", params: { category: category.canonical.slice(1) }, statusCode: 301 });
-    const state = await publicCatalogueState();
-    const all = productsInCategory(category.slug).filter(p => !state.overrides.some(o => o.slug === p.slug && o.hidden)).map(p => withPrice(p, state.overrides.find(o => o.slug === p.slug)?.price));
-    const paged = paginate(all, deps.page);
-    if (deps.page > paged.pages) throw notFound();
-    return { category, all, page: deps.page };
-  },
+  loader: ({ params, deps, context }) => context.queryClient.ensureQueryData(categoryQuery(params.category, deps.page)),
+  errorComponent: () => <div role="alert" className="container-page py-10">Category could not be loaded. Please refresh.</div>,
+  notFoundComponent: () => <div className="container-page py-10">Category not found.</div>,
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Not found | WiFi Store" }, { name: "robots", content: "noindex" }] };
     const c = loaderData.category;
@@ -50,7 +54,9 @@ export const Route = createFileRoute("/$category")({
 });
 
 function CategoryPage() {
-  const { category, all } = Route.useLoaderData();
+  const params = Route.useParams();
+  const search = Route.useSearch();
+  const { data: { category, all } } = useSuspenseQuery(categoryQuery(params.category, search.page ?? 1));
   const { page } = Route.useSearch();
   const dept = departmentById(category.dept);
 

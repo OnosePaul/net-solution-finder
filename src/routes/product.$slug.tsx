@@ -9,12 +9,15 @@ import { SpeedTestBanner } from "@/components/speed-test-banner";
 import { SafetyNotices } from "@/components/safety-notices";
 import { WaButton } from "@/components/wa-button";
 import { breadcrumbLd, pageHead, SITE_URL } from "@/components/page-bits";
-import { publicCatalogueState } from '@/lib/catalogue.functions';
+import { productDetail } from '@/lib/catalogue-views.functions';
+import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
+import type { ProductCardData } from '@/lib/catalogue-selection';
 import { availability, productQuestions, productStructuredData, verifiedEvidence, withPrice, productEnquiry } from '@/lib/seo-quality';
 import {
-  categoryBySlug, departmentById, deptRoute, effectivePrice, formatNaira, isHidden, productBySlug, productsInCategory, type Product,
-} from "@/data/catalog";
-import { brandForProduct } from "@/data/brands";
+  categoryBySlug, departmentById, deptRoute, type Product,
+} from "@/data/catalog-metadata";
+import { effectivePrice, formatNaira, isHidden } from "@/lib/product-pricing";
+
 import { INSTALLATION_FEE, useCart } from "@/lib/cart";
 import { useCountry } from "@/lib/country";
 import { trackEvent } from "@/lib/analytics";
@@ -22,15 +25,12 @@ import { useOverridesVersion } from "@/lib/overrides";
 import { whatsappLink } from "@/lib/whatsapp";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
 
+const productQuery = (slug: string) => queryOptions({ queryKey: ['product-detail', slug], queryFn: async () => { const data = await productDetail({ data: { slug } }); if (!data) throw notFound(); return data; } });
+
 export const Route = createFileRoute("/product/$slug")({
-  loader: async ({ params }) => {
-    const product = productBySlug(params.slug);
-    if (!product) throw notFound();
-    const state = await publicCatalogueState();
-    const override = state.overrides.find(o => o.slug === product.slug);
-    const evidence = state.evidence.find(e => e.slug === product.slug);
-    return { product: withPrice(product, override?.price), evidence, hidden: override?.hidden === true };
-  },
+  loader: ({ params, context }) => context.queryClient.ensureQueryData(productQuery(params.slug)),
+  errorComponent: () => <div role="alert" className="container-page py-10">Product could not be loaded. Please refresh.</div>,
+  notFoundComponent: () => <div className="container-page py-10">Product not found.</div>,
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Product not found | WiFi Store" }, { name: "robots", content: "noindex" }] };
     const p = loaderData.product;
@@ -64,11 +64,11 @@ const installCopy: Record<Product["installation"], string> = {
 };
 
 function ProductPage() {
-  const { product: p, evidence, hidden } = Route.useLoaderData();
+  const { slug } = Route.useParams();
+  const { data: { product: p, evidence, hidden, brand, required, recommended, alternatives, related } } = useSuspenseQuery(productQuery(slug));
   const category = categoryBySlug(p.category);
   if (!category) return null;
   const dept = departmentById(category.dept);
-  const brand = brandForProduct(p);
   const { add } = useCart();
   const { country } = useCountry();
   const navigate = useNavigate();
@@ -84,12 +84,6 @@ function ProductPage() {
     : `Hello WiFi Store, I would like to buy ${p.name} (${p.model}), listed at ${formatNaira(effectivePrice(p))}. Please confirm availability, pricing, delivery details and payment options. ${SITE_URL}/product/${p.slug}`;
 
   useEffect(() => { trackEvent("product_viewed", { slug: p.slug }); setInstall(p.installation === "required"); }, [p.slug, p.installation]);
-
-  const find = (slugs: string[]) => slugs.map(productBySlug).filter(Boolean) as Product[];
-  const required = find(p.requiredAccessories);
-  const recommended = find(p.recommendedAccessories);
-  const alternatives = find(p.alternatives);
-  const related = productsInCategory(p.category).filter((x) => x.slug !== p.slug && !p.alternatives.includes(x.slug)).slice(0, 4);
 
   const addToCart = (go: boolean) => {
     add(p.slug, 1, install);
@@ -311,7 +305,7 @@ function Box({ title, items, icon }: { title: string; items: string[]; icon: "ye
     </div>
   );
 }
-function Mini({ title, items }: { title: string; items: Product[] }) {
+function Mini({ title, items }: { title: string; items: ProductCardData[] }) {
   return (
     <div className="rounded-xl border bg-card p-4">
       <h2 className="font-display font-semibold">{title}</h2>

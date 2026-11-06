@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import { WaButton } from '@/components/wa-button';
-import { formatNaira, type Product } from '@/data/catalog';
+import { formatNaira } from '@/lib/product-pricing';
+import type { Product } from '@/data/catalog-metadata';
 
 export const extenderIntro = 'Improve weak WiFi signals in bedrooms, upstairs rooms and offices with WiFi range extenders from TP-Link, Tenda and Mercusys. Compare models, wireless standards and prices in Nigeria to find the right solution for your home or business.';
 export const extenderDescription = 'Shop WiFi extenders and repeaters in Nigeria from TP-Link, Tenda and Mercusys. Compare prices, coverage and features. Delivery and setup support available.';
