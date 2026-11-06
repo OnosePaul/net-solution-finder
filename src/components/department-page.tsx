@@ -6,16 +6,18 @@ import { SpeedTestBanner } from "@/components/speed-test-banner";
 import { Crumbs } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
 import { Button } from "@/components/ui/button";
-import { categories, departments, productsInCategory, type DepartmentId } from "@/data/catalog";
+import { categories, departmentById, type DepartmentId } from "@/data/catalog-metadata";
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { departmentQuery } from '@/lib/catalogue-queries';
 import { trackEvent } from "@/lib/analytics";
 import { pageHead } from "@/components/page-bits";
 
 export function DepartmentPage({ id }: { id: DepartmentId }) {
-  const d = departments.find((x) => x.id === id)!;
+  const d = departmentById(id);
+  const { data: { counts, popular } } = useSuspenseQuery(departmentQuery(id));
   useEffect(() => trackEvent("department_viewed", { dept: id }), [id]);
   const inDept = categories.filter((c) => c.dept === id && !c.canonical);
   const shared = categories.filter((c) => d.shared.includes(c.slug));
-  const popular = [...new Set(inDept.flatMap((c) => productsInCategory(c.slug)))].slice(0, 8);
 
   return (
     <div className="container-page py-10">
@@ -30,14 +32,14 @@ export function DepartmentPage({ id }: { id: DepartmentId }) {
         return (
           <section key={g.id} className="mt-10">
             <h2 className="font-display text-xl font-semibold">{g.name}</h2>
-            <CategoryGrid cats={cats} />
+            <CategoryGrid cats={cats} counts={counts} />
           </section>
         );
       })}
       {shared.length > 0 && (
         <section className="mt-10">
           <h2 className="font-display text-xl font-semibold">Also used here</h2>
-          <CategoryGrid cats={shared} />
+          <CategoryGrid cats={shared} counts={counts} />
         </section>
       )}
 
@@ -68,11 +70,11 @@ export function DepartmentPage({ id }: { id: DepartmentId }) {
   );
 }
 
-function CategoryGrid({ cats }: { cats: typeof categories }) {
+function CategoryGrid({ cats, counts }: { cats: typeof categories; counts: Record<string, number> }) {
   return (
     <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {cats.map((c) => {
-        const n = productsInCategory(c.slug).length;
+        const n = counts[c.slug] ?? 0;
         return (
           <Link key={c.slug} to="/$category" params={{ category: c.slug }} className="rounded-lg border bg-card p-4 transition-colors hover:border-foreground">
             <h3 className="font-display text-sm font-semibold">{c.name}</h3>
@@ -86,6 +88,6 @@ function CategoryGrid({ cats }: { cats: typeof categories }) {
 }
 
 export function departmentHead(id: DepartmentId) {
-  const d = departments.find((x) => x.id === id)!;
+  const d = departmentById(id);
   return pageHead(`${d.name} — ${d.tagline} | WiFi Store`, d.intro, `/${d.slug}`);
 }

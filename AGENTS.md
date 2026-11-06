@@ -19,7 +19,8 @@
 
 - Budget shopper uses catalogue-derived priced options and a pure budget-cap helper; selections are enquiry shortlists, not automatic compatible system bundles, so unverified compatibility and ancillary costs are never assumed.
 
-- `src/data/catalog.ts` owns categories, products, synonyms and facets; other views draw from this catalogue.
+- `src/data/catalog.ts` owns product assembly and search; `catalog-metadata.ts` owns lightweight taxonomy/types/facets and `product-pricing.ts` owns formatting/override reads, so shared chrome never imports the full product graph.
+- Shared/home/department/product/category/brand/comparison reads use bounded server-function DTOs and Query hydration; comparison searches return at most 20 names and selections stay in URL parameters, preserving SSR and keyboard access without catalogue-wide dropdown DOM.
 - Cart state lives in `src/lib/cart.tsx` React context, persisted to localStorage — no backend orders yet.
 - Category slugs stay at root via `src/routes/$category.tsx`; filters stay local to avoid thin indexable URLs.
 - Category-specific extender buying content uses `ExtenderBuyingGuide` on the existing category route; catalogue-derived price ranges and crawlable links avoid competing keyword pages.

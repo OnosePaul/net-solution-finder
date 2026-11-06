@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Architecture: removed full-product imports from shared chrome, homepage, departments, product/category/brand/reviewed detail reads and cart/checkout; checked eager graph and central browser flow request no full catalogue; preserved initial HTML, metadata, redirects and prices
+- [x] Architecture: replaced unbounded comparison dropdowns with up to 20 searched models plus clear-selection; desktop/mobile keyboard selection, reload/history, four accessibility audits and search-to-checkout passed; 106 tests passed, publication/performance scores pending
+
 - [x] Performance: recorded two live Lighthouse runs per viewport and deduplicated real-user p75 baselines; confirmed hero LCP, blocking fonts and 447 KiB shared catalogue transfer
 - [x] Performance: optimized same-site fonts, responsive hero/logo delivery, speed-test splitting, deferred account SDK, search scheduling and indexed lookups; corrected measured contrast/table keyboard failures; 103 tests passed
 - [x] Performance: mobile/desktop search, cart readback, checkout validation, WhatsApp dialog, real speed test, staff browsing, saved enquiry readback/deletion and initial-HTML SEO verified; 12 page/viewport accessibility audits passed

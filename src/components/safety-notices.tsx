@@ -1,5 +1,5 @@
 import { TriangleAlert } from "lucide-react";
-import { departmentById, type DepartmentId } from "@/data/catalog";
+import { departmentById, type DepartmentId } from "@/data/catalog-metadata";
 
 export function SafetyNotices({ dept, className = "" }: { dept: DepartmentId; className?: string }) {
   const notices = departmentById(dept).notices;

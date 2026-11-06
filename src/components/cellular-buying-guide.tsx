@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import { WaButton } from '@/components/wa-button';
-import { formatNaira, type Product } from '@/data/catalog';
+import { formatNaira } from '@/lib/product-pricing';
+import type { Product } from '@/data/catalog-metadata';
 
 type Guide = {
   heading: string; intro: string; description: string;

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { departments, categoriesInDepartment, deptRoute } from "@/data/catalog";
+import { departments, categoriesInDepartment, deptRoute } from "@/data/catalog-metadata";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/whatsapp";
 import { Logo } from "@/components/site-header";
 

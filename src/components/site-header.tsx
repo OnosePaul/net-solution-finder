@@ -1,9 +1,11 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, Search, ShoppingCart, Wallet, X } from "lucide-react";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { searchProducts } from "@/data/catalog";
+import { useQuery } from "@tanstack/react-query";
+import { productOptionsQuery } from "@/lib/catalogue-queries";
+import { useDebouncedValue } from "@/lib/use-debounced-value";
 import { countries, type CountryCode } from "@/data/countries";
 import { useCart } from "@/lib/cart";
 import { useCountry } from "@/lib/country";
@@ -38,8 +40,9 @@ export function SiteHeader() {
   const navigate = useNavigate();
   const { count } = useCart();
   const { country, setCountry } = useCountry();
-  const deferredQuery = useDeferredValue(query);
-  const suggestions = useMemo(() => deferredQuery.trim().length > 1 ? searchProducts(deferredQuery).slice(0, 5) : [], [deferredQuery]);
+  const deferredQuery = useDebouncedValue(query);
+  const results = useQuery({ ...productOptionsQuery(deferredQuery, 5), enabled: deferredQuery.trim().length > 1 });
+  const suggestions = query === deferredQuery && query.trim().length > 1 ? results.data ?? [] : [];
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();

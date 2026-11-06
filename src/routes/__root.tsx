@@ -26,7 +26,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { CountryProvider } from "@/lib/country";
 import { FloatingWhatsApp } from "@/components/wa-button";
 import { trackEvent } from '@/lib/analytics';
-import { categories } from '@/data/catalog';
+import { categories } from '@/data/catalog-metadata';
 import { SITE_URL } from '@/components/page-bits';
 
 function NotFoundComponent() {

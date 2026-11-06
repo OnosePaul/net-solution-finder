@@ -6,7 +6,10 @@ import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
 import { SectionHead, pageHead } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
-import { categoryBySlug, productBySlug, type Product } from "@/data/catalog";
+import { categoryBySlug } from "@/data/catalog-metadata";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { homeProductsQuery } from "@/lib/catalogue-queries";
+import type { ProductCardData } from "@/lib/catalogue-selection";
 import { guideDocs, isGuideIndexable } from "@/data/guide-docs";
 import { industries, services } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
@@ -25,6 +28,9 @@ const currentHost = createIsomorphicFn()
 const SpeedTest = lazy(() => import('@/components/speed-test').then((module) => ({ default: module.SpeedTest })));
 
 export const Route = createFileRoute("/")({
+  loader: async ({ context }) => { if (!isSpeedTestHost(currentHost())) await context.queryClient.ensureQueryData(homeProductsQuery()); },
+  errorComponent: () => <div role="alert" className="container-page py-10">Products could not be loaded. Please refresh this page.</div>,
+  notFoundComponent: () => <div className="container-page py-10">WiFi Store page not found.</div>,
   head: () => isSpeedTestHost(currentHost()) ? speedHead() : (() => {
     const head = pageHead(
     "WiFi Store — Internet, security and power solutions across Africa",
@@ -38,11 +44,17 @@ export const Route = createFileRoute("/")({
 
 const popularCats = ["wifi-extenders", "4g-routers", "5g-routers", "mesh-wifi", "access-points", "starlink-accessories", "cctv-cameras", "solar-cctv", "nvrs", "hybrid-inverters", "lithium-batteries", "router-ups"];
 
-const pick = (slugs: string[]) => slugs.map(productBySlug).filter(Boolean) as Product[];
+
 
 function HomePage() {
   // fast.wifistore.ng serves the speed test at / with no path extension.
   if (isSpeedTestHost(currentHost())) return <Suspense><SpeedTest /></Suspense>;
+  return <StoreHomePage />;
+}
+
+function StoreHomePage() {
+  const { data: products } = useSuspenseQuery(homeProductsQuery());
+  const pick = (slugs: string[]) => slugs.flatMap(slug => { const p = products.find(p => p.slug === slug); return p ? [p] : []; });
   return (
     <>
       <Hero />
@@ -189,7 +201,7 @@ function QuickFinder() {
 }
 
 function SolutionBand({ icon: Icon, eyebrow, title, items, products: prods, note }: {
-  icon: typeof Home; eyebrow: string; title: string; items: { t: string; d: string; to: string }[]; products: Product[]; note?: string;
+  icon: typeof Home; eyebrow: string; title: string; items: { t: string; d: string; to: string }[]; products: ProductCardData[]; note?: string;
 }) {
   return (
     <section className="grid gap-6 lg:grid-cols-[1fr_2fr]">
