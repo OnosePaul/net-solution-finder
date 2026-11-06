@@ -3,11 +3,10 @@ import { ProductCard } from '@/components/product-card';
 import { WaButton } from '@/components/wa-button';
 import { ComparisonTable as BaseComparisonTable } from '@/components/comparison-table';
 import { SITE_URL } from '@/components/page-bits';
-import { productBySlug, type Product, formatNaira } from '@/data/catalog';
-import { withPrice, type SearchPage } from '@/lib/seo-quality';
+import type { Product } from '@/data/catalog-metadata';
+import type { SearchPage } from '@/lib/seo-quality';
 
-export function SearchLanding({ page, overrides = [] }: { page: SearchPage; overrides?: { slug: string; price: number | null }[] }) {
-  const items = page.product_slugs.map(productBySlug).filter((p): p is Product => !!p).map(p => withPrice(p, overrides.find(o => o.slug === p.slug)?.price));
+export function SearchLanding({ page, items }: { page: SearchPage; items: Product[] }) {
   return <div className="container-page py-10">
     <h1 className="font-display text-3xl font-bold">{page.title}</h1>
     <section className="mt-6 max-w-3xl"><h2 className="font-display text-xl font-semibold">{page.primary_question}</h2><p className="mt-3 leading-relaxed">{page.short_answer}</p><p className="mt-3 text-sm text-muted-foreground">{page.conditions}</p></section>
@@ -19,5 +18,5 @@ export function SearchLanding({ page, overrides = [] }: { page: SearchPage; over
 }
 
 export function ComparisonTable({ items }: { items: Product[] }) {
-  return <BaseComparisonTable items={items} accessoryName={slug => productBySlug(slug)?.name ?? slug} />;
+  return <BaseComparisonTable items={items} />;
 }
