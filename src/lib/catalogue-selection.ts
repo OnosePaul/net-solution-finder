@@ -8,5 +8,5 @@ export function visibleSelection<T extends { slug: string }>(items: T[], hidden:
   return items.filter(p => !hidden.has(p.slug)).slice(0, limit);
 }
 export function cardData(p: Product): ProductCardData {
-  return { slug: p.slug, name: p.name, brand: p.brand, category: p.category, benefit: p.benefit, price: p.price, discountPrice: p.discountPrice, quoteOnly: p.quoteOnly, labels: p.labels, icon: p.icon, accent: p.accent, image: p.image };
+  return { slug: p.slug, name: p.name, brand: p.brand, category: p.category, benefit: p.benefit, price: p.price, ...(p.discountPrice == null ? {} : { discountPrice: p.discountPrice }), ...(p.quoteOnly == null ? {} : { quoteOnly: p.quoteOnly }), labels: p.labels, icon: p.icon, accent: p.accent, ...(p.image ? { image: p.image } : {}) };
 }
