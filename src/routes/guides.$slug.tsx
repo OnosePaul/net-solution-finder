@@ -94,7 +94,7 @@ function GuideTemplate({ g }: { g: GuideDoc }) {
       </p>
       <p className="mt-5 text-lg leading-relaxed">{g.answer}</p>
 
-      <div className="mt-8 overflow-x-auto rounded-lg border">
+      <div tabIndex={0} role="region" aria-label={g.table.caption} className="mt-8 overflow-x-auto rounded-lg border focus-visible:outline-2 focus-visible:outline-ring">
         <table className="w-full min-w-[520px] text-sm">
           <caption className="p-3 text-left font-display font-semibold">{g.table.caption}</caption>
           <thead><tr className="border-y bg-muted/50 text-left">{g.table.head.map((h, i) => <th key={i} scope="col" className="p-3">{h}</th>)}</tr></thead>
@@ -119,7 +119,7 @@ function GuideTemplate({ g }: { g: GuideDoc }) {
         <h2 className="font-display text-2xl font-semibold">Verified plan prices</h2>
         {g.tariffs.map((tb) => (
           <div key={tb.caption} className="mt-6">
-            <div className="overflow-x-auto rounded-lg border">
+            <div tabIndex={0} role="region" aria-label={tb.caption} className="overflow-x-auto rounded-lg border focus-visible:outline-2 focus-visible:outline-ring">
               <table className="w-full min-w-[520px] text-sm">
                 <caption className="p-3 text-left font-display font-semibold">{tb.caption}</caption>
                 <thead><tr className="border-y bg-muted/50 text-left">{tb.head.map((h) => <th key={h} scope="col" className="p-3">{h}</th>)}</tr></thead>
