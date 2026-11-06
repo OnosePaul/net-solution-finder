@@ -27,9 +27,28 @@ describe('Evidence-led SEO rules', () => {
     expect(availability(p)).toBe('Request availability');
     const offer = productStructuredData(p, 650000, 'Routers', 'https://example.com/product').offers;
     expect(offer).not.toHaveProperty('availability');
-    expect(offer.hasMerchantReturnPolicy.merchantReturnDays).toBe(2);
     expect(offer.shippingDetails[0].deliveryTime.transitTime.maxValue).toBe(2);
     expect(offer.shippingDetails[1].deliveryTime.transitTime.maxValue).toBe(5);
+  });
+  test('48-hour defect reporting is not advertised as a universal two-day return window', () => {
+    const policy = productStructuredData(sample, 650000, 'Routers', 'https://example.com/product').offers.hasMerchantReturnPolicy;
+    expect(policy.merchantReturnLink).toBe('https://wifistore.ng/refund-policy');
+    expect(policy).not.toHaveProperty('merchantReturnDays');
+    expect(policy).not.toHaveProperty('returnPolicyCategory');
+    expect(policy).not.toHaveProperty('returnFees');
+  });
+  test('delivery estimates are 1–2 days Lagos and 3–5 outside, without overlapping regions or invented fees', () => {
+    const details = productStructuredData(sample, 650000, 'Routers', 'https://example.com/product').offers.shippingDetails;
+    expect(details[0].shippingDestination.addressRegion).toEqual(['Lagos']);
+    expect(details[1].shippingDestination.addressRegion).not.toContain('Lagos');
+    expect(details[1].shippingDestination.addressRegion).toHaveLength(36);
+    expect(details[0].deliveryTime.transitTime).toMatchObject({ minValue: 1, maxValue: 2 });
+    expect(details[1].deliveryTime.transitTime).toMatchObject({ minValue: 3, maxValue: 5 });
+    for (const detail of details) {
+      expect(detail).not.toHaveProperty('shippingRate');
+      expect(detail.deliveryTime).not.toHaveProperty('handlingTime');
+    }
+    for (const p of products) expect(p.delivery).toContain('outside Lagos: 3–5 working days');
   });
   test('hosted product photos are published as absolute image URLs', () => {
     const ld = productStructuredData({ ...sample, image: '/__l5e/assets-v1/abc/photo.webp' }, 650000, 'Routers', 'https://example.com/product');
