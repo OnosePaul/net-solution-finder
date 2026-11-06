@@ -1,8 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
-import { createClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
 
 export const publicCatalogueState = createServerFn({ method: 'GET' }).handler(async () => {
+  const { createClient } = await import('@supabase/supabase-js');
   const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
   const url = process.env['SUPABASE_URL'];
   if (!key || !url) throw new Error('Public catalogue configuration is unavailable');

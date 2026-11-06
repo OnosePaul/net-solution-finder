@@ -455,7 +455,8 @@ export const products: Product[] = baseProducts.map((p) => {
   return { ...p, ...copy } as Product;
 });
 
-export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
+const productIndex = new Map(products.map((p) => [p.slug, p]));
+export const productBySlug = (slug: string) => productIndex.get(slug);
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
 export const departmentById = (id: DepartmentId) => departments.find((d) => d.id === id)!;
 export const productsInCategory = (slug: string) => {
@@ -466,8 +467,8 @@ export const categoriesInDepartment = (d: Department) =>
   categories.filter((c) => c.dept === d.id || d.shared.includes(c.slug));
 export const effectivePrice = (p: Product) => getOverride(p.slug)?.price ?? p.discountPrice ?? p.price;
 export const isHidden = (p: Product) => getOverride(p.slug)?.hidden === true;
-export const formatNaira = (n: number) =>
-  new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(n);
+const nairaFormatter = new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 });
+export const formatNaira = (n: number) => nairaFormatter.format(n);
 
 /** Everyday words → categories. Checked against the query before plain text matching. */
 export const searchSynonyms: { terms: string[]; categories: string[] }[] = [

@@ -96,7 +96,7 @@ export function CellularBuyingGuide({ slug, products }: { slug: string; products
     <h2 className="mt-8 font-display text-2xl font-bold">{g.decision.heading}</h2>
     <ol className="mt-4 grid list-decimal gap-5 pl-5 text-sm md:grid-cols-3 md:gap-8">{g.decision.steps.map(s => <li key={s.h}><h3 className="font-semibold">{s.h}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{s.p}</p></li>)}</ol>
     <p className="mt-5 max-w-3xl border-l-2 border-primary pl-4 text-sm leading-relaxed">{g.decision.avoid}</p>
-    <div className="mt-5 overflow-x-auto">
+    <div tabIndex={0} role="region" aria-label={g.table.caption} className="mt-5 overflow-x-auto focus-visible:outline-2 focus-visible:outline-ring">
       <table className="w-full min-w-[620px] text-left text-sm">
         <caption className="sr-only">{g.table.caption}</caption>
         <thead className="border-b bg-muted"><tr>{g.table.head.map(h => <th key={h} scope="col" className="p-3 font-semibold">{h}</th>)}</tr></thead>

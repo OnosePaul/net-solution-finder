@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, Search, ShoppingCart, Wallet, X } from "lucide-react";
-import { useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { searchProducts } from "@/data/catalog";
@@ -8,7 +8,7 @@ import { countries, type CountryCode } from "@/data/countries";
 import { useCart } from "@/lib/cart";
 import { useCountry } from "@/lib/country";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
-import logo from "@/assets/wifistore-logo.png.asset.json";
+import logo from "@/assets/performance/store-mark.webp.asset.json";
 
 export const mainNav = [
   { to: "/shop", label: "Shop" },
@@ -38,7 +38,8 @@ export function SiteHeader() {
   const navigate = useNavigate();
   const { count } = useCart();
   const { country, setCountry } = useCountry();
-  const suggestions = query.trim().length > 1 ? searchProducts(query).slice(0, 5) : [];
+  const deferredQuery = useDeferredValue(query);
+  const suggestions = useMemo(() => deferredQuery.trim().length > 1 ? searchProducts(deferredQuery).slice(0, 5) : [], [deferredQuery]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,7 +76,7 @@ export function SiteHeader() {
             <select
               value={country.code}
               onChange={(e) => setCountry(e.target.value as CountryCode)}
-              className="rounded bg-transparent font-medium outline-none [&>option]:text-foreground"
+              className="rounded bg-transparent font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal [&>option]:text-foreground"
             >
               {countries.map((c) => (
                 <option key={c.code} value={c.code}>{c.name}{c.live ? "" : " (enquiries)"}</option>
@@ -101,7 +102,7 @@ export function SiteHeader() {
           <Button asChild size="sm" className="hidden bg-signal text-signal-foreground hover:bg-signal/90 sm:inline-flex">
             <Link to="/find-my-solution">Find My Solution</Link>
           </Button>
-          <Button asChild variant="ghost" size="icon" className="relative">
+          <Button asChild variant="ghost" size="icon" className="relative min-h-11 min-w-11">
             <Link to="/cart" aria-label="Cart">
               <ShoppingCart />
               {count > 0 && (
@@ -109,7 +110,7 @@ export function SiteHeader() {
               )}
             </Link>
           </Button>
-          <Button variant="ghost" size="icon" className="xl:hidden" onClick={() => setOpen((v) => !v)} aria-label="Menu">
+          <Button variant="ghost" size="icon" className="min-h-11 min-w-11 xl:hidden" onClick={() => setOpen((v) => !v)} aria-label="Menu" aria-expanded={open} aria-controls="mobile-navigation">
             {open ? <X /> : <Menu />}
           </Button>
         </div>
@@ -127,7 +128,7 @@ export function SiteHeader() {
       </nav>
 
       {open && (
-        <div className="max-h-[80vh] overflow-y-auto border-t bg-background xl:hidden">
+        <div id="mobile-navigation" className="max-h-[80vh] overflow-y-auto border-t bg-background xl:hidden">
           <div className="container-page space-y-4 py-4">
             <div className="md:hidden">{searchBox}</div>
             <div className="grid grid-cols-2 gap-2">

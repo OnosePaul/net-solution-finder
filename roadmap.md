@@ -1,5 +1,10 @@
 # Roadmap
 
+- [x] Performance: recorded two live Lighthouse runs per viewport and deduplicated real-user p75 baselines; confirmed hero LCP, blocking fonts and 447 KiB shared catalogue transfer
+- [x] Performance: optimized same-site fonts, responsive hero/logo delivery, speed-test splitting, deferred account SDK, search scheduling and indexed lookups; corrected measured contrast/table keyboard failures; 103 tests passed
+- [x] Performance: mobile/desktop search, cart readback, checkout validation, WhatsApp dialog, real speed test, staff browsing, saved enquiry readback/deletion and initial-HTML SEO verified; 12 page/viewport accessibility audits passed
+- [ ] Performance: publication approval and deployed before/after Lighthouse comparison — awaiting user approval; localhost development scores are not production after-scores, 95–100 Performance is not yet verified
+
 - [x] Differentiate the five priority pages with practical diagnosis, purchase trade-offs and verified setup answers; 15 existing tests and desktop/mobile checks passed, URLs preserved, no browser errors
 - [ ] Publish differentiated priority content and measure indexing/performance in Search Console — awaiting publication; recovery remains unverified
 

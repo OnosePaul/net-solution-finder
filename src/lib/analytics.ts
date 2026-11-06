@@ -1,4 +1,3 @@
-import { supabase } from '@/integrations/supabase/client';
 import { referralChannel, pageType } from './referral';
 
 /**
@@ -25,7 +24,9 @@ export function trackEvent(event: StoreEvent, payload: Record<string, unknown> =
       else sessionStorage.setItem('wifistore.referral', channel);
     } catch { /* private browsing */ }
     const kind = typeof payload['page_type'] === 'string' && ['product','category','brand','guide','solution','collection','comparison','other'].includes(payload['page_type']) ? payload['page_type'] as ReturnType<typeof pageType> : pageType(path);
-    void supabase.from('commerce_events').insert({ event, path, page_type: kind, channel }).then(() => {});
+    void import('@/integrations/supabase/client').then(async ({ supabase }) => {
+      await supabase.from('commerce_events').insert({ event, path, page_type: kind, channel });
+    }).catch(() => { /* Analytics must not interrupt shopping. */ });
   }
   try {
     const log = JSON.parse(localStorage.getItem(KEY) ?? "[]") as unknown[];

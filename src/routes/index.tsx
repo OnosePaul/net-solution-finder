@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { industryPages } from "@/data/industries";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { ArrowRight, Building2, Cctv, Home, Sun, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
@@ -10,10 +10,10 @@ import { categoryBySlug, productBySlug, type Product } from "@/data/catalog";
 import { guideDocs, isGuideIndexable } from "@/data/guide-docs";
 import { industries, services } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
-import heroDevices from "@/assets/hero-devices.jpg";
-import storeLogo from "@/assets/wifistore-logo.png.asset.json";
+import { heroMedia } from '@/lib/hero-media';
+import storeLogo from "@/assets/performance/store-mark.webp.asset.json";
 import { isSpeedTestHost } from "@/lib/speed-provider";
-import { SpeedTest, speedHead } from "@/routes/speed-test";
+import { speedHead } from '@/lib/speed-head';
 import { SpeedTestBanner } from "@/components/speed-test-banner";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestHost } from "@tanstack/react-start/server";
@@ -22,12 +22,17 @@ const currentHost = createIsomorphicFn()
   .server(() => getRequestHost())
   .client(() => window.location.host);
 
+const SpeedTest = lazy(() => import('@/components/speed-test').then((module) => ({ default: module.SpeedTest })));
+
 export const Route = createFileRoute("/")({
-  head: () => isSpeedTestHost(currentHost()) ? speedHead() : pageHead(
+  head: () => isSpeedTestHost(currentHost()) ? speedHead() : (() => {
+    const head = pageHead(
     "WiFi Store — Internet, security and power solutions across Africa",
     "Shop routers, WiFi, CCTV, solar and backup power for homes, businesses and remote sites, with installation and honest advice. Nigeria first.",
     "/",
-  ),
+    );
+    return { ...head, links: [...head.links, { rel: 'preload', as: 'image', href: heroMedia.src, imageSrcSet: heroMedia.srcSet, imageSizes: heroMedia.sizes, fetchPriority: 'high' }] };
+  })(),
   component: HomePage,
 });
 
@@ -37,7 +42,7 @@ const pick = (slugs: string[]) => slugs.map(productBySlug).filter(Boolean) as Pr
 
 function HomePage() {
   // fast.wifistore.ng serves the speed test at / with no path extension.
-  if (isSpeedTestHost(currentHost())) return <SpeedTest />;
+  if (isSpeedTestHost(currentHost())) return <Suspense><SpeedTest /></Suspense>;
   return (
     <>
       <Hero />
@@ -103,7 +108,7 @@ function Hero() {
             <WaButton size="sm" place="hero" message="Hello WiFi Store, I need advice.">Chat on WhatsApp</WaButton>
           </div>
         </div>
-        <img src={heroDevices} alt="WiFi router, mesh unit and backup power device" className="aspect-[4/3] w-full rounded-lg object-cover" />
+        <img src={heroMedia.src} srcSet={heroMedia.srcSet} sizes={heroMedia.sizes} alt="WiFi router, mesh unit and backup power device" width={1600} height={1200} loading="eager" fetchPriority="high" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover" />
       </div>
     </section>
   );

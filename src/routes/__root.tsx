@@ -15,6 +15,8 @@ import { isSpeedTestHost } from "@/lib/speed-provider";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import displayFont from '@/assets/performance/bricolage-latin.woff2.asset.json';
+import bodyFont from '@/assets/performance/figtree-latin.woff2.asset.json';
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/lib/cart";
 import { OverridesProvider } from "@/lib/overrides";
@@ -114,12 +116,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap",
-      },
+      { rel: 'preload', as: 'font', type: 'font/woff2', href: displayFont.url, crossOrigin: 'anonymous' },
+      { rel: 'preload', as: 'font', type: 'font/woff2', href: bodyFont.url, crossOrigin: 'anonymous' },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
     scripts: [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'WiFi Store', parentOrganization: { '@type': 'Organization', name: 'Palmer Technologies' }, url: SITE_URL, telephone: '+2349025073903', address: { '@type': 'PostalAddress', streetAddress: '98 Awolowo Way, Ikeja', addressLocality: 'Ikeja', addressRegion: 'Lagos', addressCountry: 'NG' }, contactPoint: { '@type': 'ContactPoint', telephone: '+2349025073903', contactType: 'sales and support' } }) }],

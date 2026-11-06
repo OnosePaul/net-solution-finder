@@ -124,7 +124,7 @@ function ProductPage() {
             <span className="font-display text-3xl font-bold">{p.quoteOnly ? "Price on quotation" : formatNaira(effectivePrice(p))}</span>
             {p.discountPrice != null && <span className="text-muted-foreground line-through">{formatNaira(p.price)}</span>}
           </div>
-          <p className={`mt-1 text-sm font-medium ${available && inStock ? "text-success" : "text-warning"}`}>
+          <p className={`mt-1 text-sm font-medium ${available && inStock ? "text-success-text" : "text-warning"}`}>
             {hidden ? 'Not currently offered — ask about alternatives' : `${status} · Stock, delivery and installation in ${country.name} are confirmed before payment.`}
           </p>
 
@@ -135,7 +135,7 @@ function ProductPage() {
             </label>
           )}
 
-          {!hidden && country.code === "NG" && <p className="mt-3 flex items-start gap-2 text-sm font-medium text-success"><Store className="mt-0.5 size-4 shrink-0" /> Ikeja store pickup — confirm availability before travelling</p>}
+          {!hidden && country.code === "NG" && <p className="mt-3 flex items-start gap-2 text-sm font-medium text-success-text"><Store className="mt-0.5 size-4 shrink-0" /> Ikeja store pickup — confirm availability before travelling</p>}
 
           <div className="mt-4 flex flex-wrap gap-2">
             {p.quoteOnly ? (
