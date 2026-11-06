@@ -15,13 +15,14 @@ export function ProductPicker({ label, value, name, onSelect }: { label: string;
   return <div><p className="text-sm font-medium">{label}</p><Popover open={open} onOpenChange={setOpen}>
     <PopoverTrigger asChild><Button variant="outline" aria-label={label} aria-haspopup="dialog" aria-expanded={open} className="mt-2 h-auto min-h-12 w-full justify-between whitespace-normal text-left"><span className="min-w-0 break-words">{name ?? 'Select a model'}</span><ChevronsUpDown className="shrink-0" /></Button></PopoverTrigger>
     <PopoverContent aria-label={`${label} selection`} className="w-[var(--radix-popover-trigger-width)] max-w-[calc(100vw-2rem)] p-0">
-      <Command shouldFilter={false}><CommandInput aria-label={`Search ${label.toLowerCase()}`} value={query} onValueChange={setQuery} placeholder="Search model or brand…" /><CommandList aria-label={`${label} results`}>
-        {results.isFetching || query !== debounced ? <p role="status" className="p-3 text-sm text-muted-foreground">Loading models…</p> : results.isError ? <div role="alert" className="p-3 text-sm">Models could not be loaded.<Button variant="link" onClick={() => void results.refetch()}>Retry</Button></div> : <CommandGroup>
+      <Command shouldFilter={false}><CommandInput aria-label={`Search ${label.toLowerCase()}`} value={query} onValueChange={setQuery} placeholder="Search model or brand…" />
+        {results.isFetching || query !== debounced ? <p role="status" className="p-3 text-sm text-muted-foreground">Loading models…</p> : results.isError ? <div role="alert" className="p-3 text-sm">Models could not be loaded.<Button variant="link" onClick={() => void results.refetch()}>Retry</Button></div> : null}
+        <CommandList aria-label={`${label} results`}><CommandGroup>
           <CommandItem value="clear-selection" onSelect={() => { onSelect(''); setOpen(false); }}>Clear selection</CommandItem>
-          {results.data?.map(p => <CommandItem key={p.slug} value={p.slug} className="min-h-11" onSelect={() => { onSelect(p.slug); setOpen(false); setQuery(''); }}><Check className={value === p.slug ? 'opacity-100' : 'opacity-0'} /><span>{p.name}</span></CommandItem>)}
-          {!results.data?.length && <p className="p-3 text-sm text-muted-foreground">No matching models.</p>}
-        </CommandGroup>}
+          {query === debounced && results.data?.map(p => <CommandItem key={p.slug} value={p.slug} className="min-h-11" onSelect={() => { onSelect(p.slug); setOpen(false); setQuery(''); }}><Check className={value === p.slug ? 'opacity-100' : 'opacity-0'} /><span>{p.name}</span></CommandItem>)}
+        </CommandGroup>
       </CommandList></Command>
+      {!results.isFetching && !results.isError && !results.data?.length && <p role="status" className="p-3 text-sm text-muted-foreground">No matching models.</p>}
     </PopoverContent>
   </Popover></div>;
 }

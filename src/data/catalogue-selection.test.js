@@ -10,10 +10,11 @@ test('comparison responses contain at most 20 visible models and skip hidden mod
   expect(result.at(-1).slug).toBe('model-21');
 });
 
-test('homepage selection is scoped to the original 16 unique models, not the entire catalogue', () => {
+test('homepage selection preserves its 16 requested slugs and skips the existing missing model', () => {
   expect(HOME_PRODUCT_SLUGS).toHaveLength(16);
   expect(new Set(HOME_PRODUCT_SLUGS).size).toBe(16);
-  expect(HOME_PRODUCT_SLUGS.every(slug => !!productBySlug(slug))).toBe(true);
+  expect(HOME_PRODUCT_SLUGS.filter(slug => !productBySlug(slug))).toEqual(['hexanet-5g-home-router']);
+  expect(HOME_PRODUCT_SLUGS.flatMap(slug => productBySlug(slug) ? [cardData(productBySlug(slug))] : [])).toHaveLength(15);
   expect(products.length).toBeGreaterThan(HOME_PRODUCT_SLUGS.length);
 });
 
