@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { supabase } from "@/integrations/supabase/client";
 
 export type Override = { slug: string; price: number | null; hidden: boolean; note: string | null };
 
@@ -24,11 +23,13 @@ export function removeOverride(slug: string) {
 export function OverridesProvider({ children }: { children: ReactNode }) {
   const [v, setV] = useState(0);
   useEffect(() => {
+    let active = true;
     bump = () => setV((x) => x + 1);
-    void supabase.from("product_overrides").select("slug, price, hidden, note").then(({ data }) => {
-      if (data) applyOverrides(data as Override[], true);
-    });
-    return () => { bump = null; };
+    void import('@/integrations/supabase/client').then(async ({ supabase }) => {
+      const { data } = await supabase.from("product_overrides").select("slug, price, hidden, note");
+      if (active && data) applyOverrides(data as Override[], true);
+    }).catch(() => { /* Preserve server-loaded prices if refresh fails. */ });
+    return () => { active = false; bump = null; };
   }, []);
   return <VersionContext.Provider value={v}>{children}</VersionContext.Provider>;
 }

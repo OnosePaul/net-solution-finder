@@ -11,6 +11,9 @@
 
 ## Project rules
 
+- Performance: same-site variable fonts and responsive hero media retain existing branding; the speed-test component is outside route modules so store visits do not eagerly load its interactive code.
+- Global RPC bearer attachment uses `lazyAttachAuth` in `src/start.ts`, intentionally replacing the generated eager attacher with equivalent session/header behavior; keep CSRF and authentication intact while loading the account SDK only on use.
+
 - AI solution advice streams through the AI SDK Responses boundary with catalogue-search tools; anonymous transcript capabilities are hashed server-side and saved conversations have staff-only RLS reads, keeping customer transcripts out of public access.
 - AI proposed packages come from a recommendation tool validated against that turn's searched catalogue with quantity-aware budget totals; Add all to cart rechecks current prices, hidden state and country verification, while support handoffs include product links without implying a booking or proven compatibility.
 
