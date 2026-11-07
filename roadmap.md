@@ -1,5 +1,12 @@
 # Roadmap
 
+- [ ] Nov 7 recovery: investigate Oct 28 source/live routing and publication evidence; distinguish confirmed facts from unknown causes
+- [ ] Nov 7 recovery: fresh verified-property inspections and sitemap status; current Page Indexing export, Manual Actions/Security Issues require direct reports
+- [ ] Nov 7 recovery: verify ZTE/MikroTik identities before conditional redirects; audit historical 404 examples and canonical sitemap
+- [ ] Nov 7 recovery: validate four traction categories and preserve two-model evidence batch; no catalogue expansion
+- [ ] Nov 7 recovery: repeated production home/MiFi/compare Lighthouse and footer traces; equivalent preview comparison before approval
+- [ ] Nov 7 recovery: finish change register with validation, production status and blockers; no publication
+
 - [x] Uploaded Nov 6 coverage export inspected: Chart ends Oct 23 (3,976 indexed / 1,347 unindexed), reasons reconciled; not evidence of post-collapse totals
 
 - [x] Priority 1: checkout awaits persistence, retains cart/form on failure and retries; actual saved QA order read back by staff and deleted; three logic tests and mobile screenshots passed
