@@ -10,15 +10,25 @@ import { industryPages } from '@/data/industries';
 import { publicationIssues } from '@/lib/seo-quality';
 import { historicalSitemapDates } from '@/data/sitemap-dates';
 import { SITE_URL } from '@/components/page-bits';
+import { readSitemapPages } from '@/lib/sitemap-pages';
 
 export const Route = createFileRoute('/sitemap.xml')({ server: { handlers: { GET: async () => {
   const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
   const url = process.env['SUPABASE_URL'];
   if (!key || !url) return new Response('Sitemap temporarily unavailable', { status: 503 });
   const client = createClient<Database>(url, key, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: (input, init) => { const headers = new Headers(init?.headers); if (key.startsWith('sb_') && headers.get('Authorization') === `Bearer ${key}`) headers.delete('Authorization'); headers.set('apikey', key); return fetch(input, { ...init, headers }); } } });
-  const [overrides, pages, articles] = await Promise.all([client.from('product_overrides').select('slug,hidden'), client.from('seo_pages').select('*').eq('status','published'), client.from('articles').select('slug,published_at').eq('status','published')]);
-  if (overrides.error || pages.error || articles.error) return new Response('Sitemap temporarily unavailable', { status: 503 });
-  const hidden = new Set((overrides.data ?? []).filter(o => o.hidden).map(o => o.slug));
+  let sources;
+  try {
+    sources = await Promise.all([
+      readSitemapPages((from, to) => client.from('product_overrides').select('slug,hidden').order('slug').range(from, to)),
+      readSitemapPages((from, to) => client.from('seo_pages').select('*').eq('status','published').order('slug').range(from, to)),
+      readSitemapPages((from, to) => client.from('articles').select('slug,published_at').eq('status','published').order('slug').range(from, to)),
+    ]);
+  } catch {
+    return new Response('Sitemap temporarily unavailable', { status: 503 });
+  }
+  const [overrides, pages, articles] = sources;
+  const hidden = new Set(overrides.filter(o => o.hidden).map(o => o.slug));
   const paths = new Map<string, string | null>();
   const add = (path: string, modified: string | null = null) => paths.set(path, modified ?? historicalSitemapDates[path] ?? null);
   ['/', '/shop', '/brands', '/solutions', '/industries', '/guides', '/articles', '/bundles', '/business-enquiries', '/contact', '/about', '/refund-policy', '/find-my-solution', '/cctv-builder', '/solar-calculator', '/installation-services', '/internet-networking', '/security-surveillance', '/solar-backup-power'].forEach(p => add(p));
@@ -29,8 +39,8 @@ export const Route = createFileRoute('/sitemap.xml')({ server: { handlers: { GET
   guideDocs.filter(g => isGuideIndexable(g) && !g.upgrades).forEach(g => add(`/guides/${g.slug}`, g.updated));
   solutions.forEach(s => add(`/solutions/${s.slug}`));
   industryPages.forEach(i => add(`/industries/${i.slug}`));
-  (pages.data ?? []).filter(p => !publicationIssues(p, products).length && !p.product_slugs.some(slug => hidden.has(slug))).forEach(p => add(`/${p.kind === 'comparison' ? 'compare' : 'collections'}/${p.slug}`, p.updated_at.slice(0,10)));
-  (articles.data ?? []).forEach(a => add(`/articles/${a.slug}`, a.published_at?.slice(0,10) ?? null));
+  pages.filter(p => !publicationIssues(p, products).length && !p.product_slugs.some(slug => hidden.has(slug))).forEach(p => add(`/${p.kind === 'comparison' ? 'compare' : 'collections'}/${p.slug}`, p.updated_at.slice(0,10)));
+  articles.forEach(a => add(`/articles/${a.slug}`, a.published_at?.slice(0,10) ?? null));
   const escape = (s: string) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...paths].map(([path,lastmod]) => `<url><loc>${escape(`${SITE_URL}${path}`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`).join('')}</urlset>`;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
