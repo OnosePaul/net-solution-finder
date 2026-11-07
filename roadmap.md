@@ -1,8 +1,9 @@
 # Roadmap
 
-- [ ] Nov 7 redo recovery review: fresh checks of both selected Google properties, published guidance/sitemap/URLs and production performance; versioned evidence report, no site changes or publication
+- [x] Nov 7 redo recovery review: both selected Google properties freshly read; USB guidance positively confirmed live; 5,478 sitemap URLs unchanged, sampled destinations healthy; seven live Lighthouse runs succeeded; versioned report/evidence saved, no site edits/publication
+- [ ] Nov 7 redo remaining: cause/logs/current indexing totals/manual-security reports, exact duplicate identities, and controlled equivalent performance gate — provider reports/unit evidence unavailable; hosted preview 401 and high live LCP/CLS, no recovery verdict
 
-- [x] Nov 7 post-publication check: user reports all published at 07:06 UTC; live USB guidance/metadata and two batch product pages return 200/self-canonical, sitemap returns 5,478 URLs and robots directive intact. Exact deployment timestamp/source revision and indexing recovery remain unverified.
+- [x] Nov 7 post-publication check: user reports all published at 07:06 UTC; exact USB guidance/FAQ/metadata markers subsequently confirmed live in redo review; two batch product pages return 200/self-canonical, sitemap returns 5,478 URLs and robots directive intact. Exact deployment timestamp/source revision and indexing recovery remain unverified.
 
 - [x] Nov 7 recovery: source/history and live routing audited; decline confirmed in both properties, no Oct28 publish cause established
 - [x] Nov 7 recovery: both verified properties inspected; homepage indexed, representative category/product/guide/solution pages remain crawled-unindexed; API reads are stored copies, not live tests
