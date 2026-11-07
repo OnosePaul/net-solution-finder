@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Nov 7 post-publication check: user reports all published at 07:06 UTC; live USB guidance/metadata and two batch product pages return 200/self-canonical, sitemap returns 5,478 URLs and robots directive intact. Exact deployment timestamp/source revision and indexing recovery remain unverified.
+
 - [x] Nov 7 recovery: source/history and live routing audited; decline confirmed in both properties, no Oct28 publish cause established
 - [x] Nov 7 recovery: both verified properties inspected; homepage indexed, representative category/product/guide/solution pages remain crawled-unindexed; API reads are stored copies, not live tests
 - [ ] Nov 7 recovery: current indexing totals/reason examples, Manual Actions/Security Issues, true Google live tests, publish ledger and verified Googlebot logs — direct reports/access unavailable
