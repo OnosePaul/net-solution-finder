@@ -18,6 +18,32 @@ const DELIVERY = { h: 'Delivery and availability', p: 'Lagos: 1–2 working days
 
 /** Buyer guidance for SIM-based categories. Statements stay general where band use varies by operator and site. */
 export const cellularGuides: Record<string, Guide> = {
+  'usb-modems': {
+    heading: 'How to choose a USB modem in Nigeria',
+    intro: 'A cellular USB modem connects compatible equipment to a mobile network. Check the exact modem, SIM requirements and operating-system support; a USB WiFi adapter is a different device.',
+    description: 'Compare cellular USB modems in Nigeria by exact model, SIM requirements, operating-system support and price. Confirm network compatibility and availability before payment.',
+    decision: { heading: 'Match the modem to the device you use', steps: [
+      { h: 'One laptop', p: 'Confirm driver support for your exact Windows, macOS or Linux version and whether the modem needs software or presents a network interface. A USB plug alone does not establish compatibility.' },
+      { h: 'A router backup connection', p: 'Check the router manufacturer’s supported-modem list for the exact modem revision and firmware. Having a USB port does not mean a router supports cellular modems.' },
+      { h: 'Several phones or laptops', p: 'Check whether the exact USB modem has built-in hotspot functionality. Otherwise compare a MiFi or SIM router; ordinary USB modem connectivity does not automatically provide shared WiFi.' },
+    ], avoid: 'Do not confuse a cellular modem with a USB WiFi adapter, which connects to an existing WiFi network. “Unlocked” does not confirm supported bands, router compatibility or a working data plan.' },
+    table: { caption: 'USB modem and hotspot choices', head: ['Device', 'Connection', 'Before buying'], rows: [
+      ['Cellular USB modem', 'Mobile data for compatible USB-connected equipment', 'Exact bands, drivers, SIM lock and APN'],
+      ['USB WiFi adapter', 'An existing WiFi network; not a cellular connection', 'Operating system and WiFi standard'],
+      ['MiFi or SIM router', 'A shared mobile-data connection', 'Battery or power source, network support and ports'],
+    ] },
+    checks: [
+      { h: 'Test your Nigerian SIM at the intended location', p: 'Compare reception and congestion where you work, including busy evening hours. Confirm the exact regional modem’s bands, lock status, APN and plan with the intended operator; no generic 4G label guarantees service.' },
+      { h: 'Check power and heat', p: 'Follow the modem and host manufacturer’s USB power requirements. Keep ventilation clear and confirm any hub or extension is suitable; do not assume a phone charger provides a data connection.' }, DELIVERY,
+    ],
+    faqs: [
+      { q: 'Does every USB modem share internet over WiFi?', a: 'No. Some exact models include hotspot functionality, while others provide a connection only to compatible host equipment. Check the specification before buying; host-based sharing requires a supported operating system and setup.' },
+      { q: 'Will a USB modem work in my router?', a: 'Only when the router supports that exact modem and revision. Check the supported-device list, firmware and mobile-network settings; a USB port may serve storage or other functions instead.' },
+      { q: 'Can I use any Nigerian SIM?', a: 'Confirm the modem’s regional bands, lock status and the operator’s plan, APN and provisioning. Test coverage at the intended address before payment.' },
+    ],
+    links: [{ label: 'Portable MiFi hotspots', to: 'mifi' }, { label: 'Fixed 4G routers', to: '4g-routers' }, { label: '5G routers', to: '5g-routers' }],
+    ask: 'Hello WiFi Store, please help me choose a USB modem. My laptop or router model, operating system, mobile network and location are:',
+  },
   '4g-routers': {
     heading: 'How to choose a fixed 4G router in Nigeria',
     intro: 'Fixed 4G LTE routers share mobile internet over WiFi and Ethernet. Compare modem capability, wired ports and the exact regional model; choose a battery-powered MiFi instead for travel.',

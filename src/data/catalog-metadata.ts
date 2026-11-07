@@ -188,7 +188,7 @@ export const categories: Category[] = [
   c("wifi-routers", "WiFi Routers", "networking", "home", "router", "For fibre and wired internet connections"),
   c("mifi", "MiFi & Pocket WiFi", "networking", "home", "router", "Battery-powered internet you carry"),
   c("pocket-wifi", "Pocket WiFi", "networking", "home", "router", "Same range as MiFi — small, portable hotspots", "/mifi"),
-  c("usb-modems", "USB Modems", "networking", "home", "router", "Internet for one laptop, no WiFi sharing"),
+  c("usb-modems", "USB Modems", "networking", "home", "router", "Mobile internet for compatible USB-connected equipment"),
   c("mesh-wifi", "Mesh WiFi Systems", "networking", "home", "router", "Several units working as one network"),
   c("wifi-extenders", "WiFi Extenders", "networking", "home", "router", "Push WiFi into one or two weak rooms"),
   c("wifi-adapters", "WiFi & USB Adapters", "networking", "home", "basic", "Add or upgrade WiFi on a computer"),

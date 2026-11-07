@@ -1,11 +1,14 @@
 # Roadmap
 
-- [ ] Nov 7 recovery: investigate Oct 28 source/live routing and publication evidence; distinguish confirmed facts from unknown causes
-- [ ] Nov 7 recovery: fresh verified-property inspections and sitemap status; current Page Indexing export, Manual Actions/Security Issues require direct reports
-- [ ] Nov 7 recovery: verify ZTE/MikroTik identities before conditional redirects; audit historical 404 examples and canonical sitemap
-- [ ] Nov 7 recovery: validate four traction categories and preserve two-model evidence batch; no catalogue expansion
-- [ ] Nov 7 recovery: repeated production home/MiFi/compare Lighthouse and footer traces; equivalent preview comparison before approval
-- [ ] Nov 7 recovery: finish change register with validation, production status and blockers; no publication
+- [x] Nov 7 recovery: source/history and live routing audited; decline confirmed in both properties, no Oct28 publish cause established
+- [x] Nov 7 recovery: both verified properties inspected; homepage indexed, representative category/product/guide/solution pages remain crawled-unindexed; API reads are stored copies, not live tests
+- [ ] Nov 7 recovery: current indexing totals/reason examples, Manual Actions/Security Issues, true Google live tests, publish ledger and verified Googlebot logs — direct reports/access unavailable
+- [x] Nov 7 recovery: all 5,478 unique production sitemap URLs checked, 200/self-canonical/indexable; preview preserves count and paths, pagination/fail-closed source reads tested
+- [ ] Nov 7 recovery: conditional ZTE/MikroTik redirects and historical 20 404 decisions — exact old ZTE revision/MikroTik package identity and URL-level 404 export missing; no merge performed
+- [x] Nov 7 recovery: four traction categories audited, targeted USB guidance corrected in preview, two-model batch verified already live; 4,985 commercial identities preserved
+- [x] Nov 7 recovery: 18 repeated live-browser observations expose intermittent footer enter/leave shift entries; full Lighthouse attempts aborted, no performance cause or regression verdict
+- [ ] Nov 7 recovery: successful repeated Lighthouse and equivalent hosted-preview comparison — Lighthouse ERR_ABORTED and hosted preview HTTP401; performance/publication gate remains blocked
+- [x] Nov 7 recovery: change register, evidence and remaining blockers saved for review; no publication
 
 - [x] Uploaded Nov 6 coverage export inspected: Chart ends Oct 23 (3,976 indexed / 1,347 unindexed), reasons reconciled; not evidence of post-collapse totals
 
