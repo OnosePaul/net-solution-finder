@@ -1,7 +1,7 @@
 # Roadmap
 
 - [ ] Nov 7 recovery: investigate Oct 28 source/live routing and publication evidence; distinguish confirmed facts from unknown causes
-- [ ] Nov 7 recovery: fresh verified-property inspections and sitemap status; current Page Indexing export, Manual Actions/Security Issues require direct reports
+- [ ] Nov 7 recovery: inspect both user-selected verified properties (https://wifistore.ng/ and sc-domain:wifistore.ng), fresh inspections and sitemap status; current Page Indexing export, Manual Actions/Security Issues require direct reports
 - [ ] Nov 7 recovery: verify ZTE/MikroTik identities before conditional redirects; audit historical 404 examples and canonical sitemap
 - [ ] Nov 7 recovery: validate four traction categories and preserve two-model evidence batch; no catalogue expansion
 - [ ] Nov 7 recovery: repeated production home/MiFi/compare Lighthouse and footer traces; equivalent preview comparison before approval
