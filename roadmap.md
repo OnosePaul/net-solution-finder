@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Nov 7 redo recovery review: fresh checks of both selected Google properties, published guidance/sitemap/URLs and production performance; versioned evidence report, no site changes or publication
+
 - [x] Nov 7 post-publication check: user reports all published at 07:06 UTC; live USB guidance/metadata and two batch product pages return 200/self-canonical, sitemap returns 5,478 URLs and robots directive intact. Exact deployment timestamp/source revision and indexing recovery remain unverified.
 
 - [x] Nov 7 recovery: source/history and live routing audited; decline confirmed in both properties, no Oct28 publish cause established
