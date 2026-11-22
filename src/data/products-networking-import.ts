@@ -265,9 +265,9 @@ export const networkingImportProducts: Product[] = networkingImportRows.map((row
     inBox: ["Exact contents and included accessories are confirmed for this model before payment"],
     tags: [...p.tags, ...(/Omada/i.test(name) ? ["omada", "business"] : [])],
     faqs: verified ? [
-      { q: `What speeds does ${p.brand} ${p.model} support?`, a: "It supports 10.31 Gbps and 25.78 Gbps on compatible network ports." },
-      { q: `What fibre works with ${p.brand} ${p.model}?`, a: "Use compatible multimode fibre with duplex LC/UPC connectors. Maximum reach depends on the fibre grade and link speed." },
-      { q: `Will ${p.brand} ${p.model} work with my switch?`, a: "Check that the switch supports the required SFP+/SFP28 interface and module compatibility before ordering." },
+      { q: `What are the key specifications of ${p.brand} ${p.model}?`, a: verified.specs.slice(0, 5).map(spec => `${spec.label}: ${spec.value}`).join("; ") + "." },
+      { q: `What is ${p.brand} ${p.model} best used for?`, a: verified.useCase ?? verified.overview },
+      { q: `What should I check before buying ${p.brand} ${p.model}?`, a: verified.beforeYouBuy.join(" ") },
     ] : [
       { q: `What is ${p.brand} ${p.model} used for?`, a: purpose },
       { q: `What should I check before buying ${p.brand} ${p.model}?`, a: [...checks, ...extra].join(" ") },
