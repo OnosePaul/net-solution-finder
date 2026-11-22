@@ -21,6 +21,46 @@ const guidance: Record<string, { kind: string; purpose: string; checks: string[]
 // TP-Link SM6110-SR V1/V1.20: https://www.tp-link.com/us/business-networking/omada-accessory-module-cable/sm6110-sr/v1.20/
 // Reviewed 2026-11-22. Variant-specific dimensions are intentionally omitted.
 const manufacturerVerified: Record<string, { name: string; overview: string; specs: Product["specs"]; beforeYouBuy: string[]; problemSolved?: string; whoFor?: string; useCase?: string; benefit?: string; bestFor?: string[]; notIdealFor?: string[] }> = {
+  // Reference: https://www.tp-link.com/uk/home-networking/wifi-router/archer-c24/
+  "tp-link-c24": {
+    name: "TP-Link Archer C24 AC750 Dual-Band Wi-Fi Router",
+    benefit: "Share a wired internet connection over basic dual-band Wi-Fi in a small home.",
+    overview: "The TP-Link Archer C24 is an AC750 dual-band Wi-Fi 5 router with theoretical wireless link rates up to 433 Mbps on 5 GHz and 300 Mbps on 2.4 GHz. Its WAN and LAN interfaces are Fast Ethernet, so it is not suitable for internet plans requiring Gigabit wired throughput.",
+    problemSolved: "Provide basic 2.4 GHz and 5 GHz wireless access from an existing Ethernet internet connection.",
+    whoFor: "Small households with modest broadband speeds and a limited number of devices.",
+    useCase: "Connect an existing modem or ONT to the WAN port and configure the Wi-Fi network.",
+    bestFor: ["Basic dual-band home Wi-Fi", "Modest broadband plans"],
+    notIdealFor: ["Internet connections above 100 Mbps", "Wi-Fi 6 or Gigabit Ethernet requirements"],
+    specs: [{ label: "Model", value: "Archer C24" }, { label: "Wireless class", value: "AC750 (Wi-Fi 5)" }, { label: "Wireless link rates", value: "5 GHz up to 433 Mbps; 2.4 GHz up to 300 Mbps" }, { label: "WAN", value: "1 × 10/100 Mbps" }, { label: "LAN", value: "4 × 10/100 Mbps" }],
+    beforeYouBuy: ["The wired ports are limited to 100 Mbps; wireless link rates do not indicate internet throughput.", "Requires an existing internet connection; this is not a cellular SIM router."],
+  },
+  // Reference: https://www.tp-link.com/uk/home-networking/dsl-modem-router/td-w9960/
+  "tp-link-td-w9960": {
+    name: "TP-Link TD-W9960 300 Mbps Wireless N VDSL/ADSL Modem Router",
+    benefit: "Connect a compatible DSL telephone line and share the connection over 2.4 GHz Wi-Fi.",
+    overview: "The TP-Link TD-W9960 combines a VDSL2/ADSL2+ modem with a 2.4 GHz 802.11n wireless router. Its theoretical wireless link rate is up to 300 Mbps. It is intended for compatible DSL broadband services, not fibre ONTs or mobile SIM internet.",
+    problemSolved: "Replace separate DSL modem and Wi-Fi router equipment on supported telephone-line broadband.",
+    whoFor: "Homes and small offices with compatible ADSL or VDSL service.",
+    useCase: "Connect the provider's DSL line to the DSL port and configure the required service credentials.",
+    bestFor: ["Compatible ADSL/VDSL connections", "Basic 2.4 GHz wireless coverage"],
+    notIdealFor: ["5 GHz or Wi-Fi 6 requirements", "SIM-based 4G/5G connectivity"],
+    specs: [{ label: "Model", value: "TD-W9960" }, { label: "Broadband interface", value: "VDSL2 / ADSL2+ DSL" }, { label: "Wi-Fi", value: "2.4 GHz 802.11b/g/n" }, { label: "Maximum Wi-Fi link rate", value: "300 Mbps" }],
+    beforeYouBuy: ["Confirm your provider uses supported DSL technology and supplies the necessary configuration details.", "This is not a fibre-optic modem or a cellular router."],
+  },
+  // Reference: https://www.tp-link.com/uk/business-networking/desktop-access-point/tl-wa1201/
+  "tp-link-tl-wa1201": {
+    name: "TP-Link TL-WA1201 AC1200 Gigabit Wireless Access Point",
+    benefit: "Add dual-band wireless coverage to an existing wired network.",
+    overview: "The TP-Link TL-WA1201 is an AC1200 dual-band wireless access point with theoretical link rates up to 867 Mbps on 5 GHz and 300 Mbps on 2.4 GHz, plus a Gigabit Ethernet port. It supports multiple operating modes including access point and range extender. It does not include an internet subscription or cellular modem.",
+    problemSolved: "Provide wireless access where a wired network is available but Wi-Fi coverage is insufficient.",
+    whoFor: "Homes and small offices expanding an existing Ethernet network.",
+    useCase: "Connect the Gigabit Ethernet port to a router or switch and configure access point mode.",
+    bestFor: ["Adding dual-band Wi-Fi to Ethernet", "Flexible access point placement"],
+    notIdealFor: ["Replacing a broadband modem", "Wi-Fi 6-only network requirements"],
+    specs: [{ label: "Model", value: "TL-WA1201" }, { label: "Wi-Fi", value: "802.11ac/n/a/b/g (AC1200)" }, { label: "Wireless link rates", value: "5 GHz up to 867 Mbps; 2.4 GHz up to 300 Mbps" }, { label: "Ethernet", value: "1 × Gigabit RJ45" }],
+    beforeYouBuy: ["An access point requires an existing network connection; confirm operating mode and power accessories for the supplied hardware version.", "The quoted wireless speeds are link rates, not guaranteed internet speeds."],
+  },
+
   // Source: https://www.tp-link.com/uk/business-networking/ceiling-mount-ap/eap115/v4/
   "tp-link-eap115": {
     name: "TP-Link Omada EAP115 N300 2.4 GHz Ceiling Mount Access Point",
