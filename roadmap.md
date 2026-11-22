@@ -1,5 +1,10 @@
 # Roadmap
 
+- [x] Nov 22 final pre-production audit: production/local HTML and sitemap parity, 558 internal destination checks plus two Product images, seven actual query mappings, nine pages/five portable records, 18 viewport checks and live/preview cart/WhatsApp/compare; 26 tests passed; report/evidence saved, no app edits or publication
+- [x] Nov 22 final Search Console diagnosis: both selected verified properties compared for rolling Aug22–Nov21 versus May22–Aug21; prior history absent and final data ends Nov19; Oct28 collapse persists, homepage indexed/eight targets crawled-unindexed, both sitemaps 5478 URLs without errors; no cause or recovery claim
+- [ ] Nov 22 final deployment gates: reproducible production-mode candidate/live Lighthouse comparison (live document ERR_ABORTED, hosted preview login-protected), verified last-good production release, conditional MiFi operator/revision evidence; live MiFi field LCP p75 9.062s with 32 readings
+- [ ] Nov 22 external audit evidence: current Merchant Center/Page indexing/manual-security reports and Googlebot/deployment logs, exact Bread/Unicron manuals, unit/revision/warranty/photo evidence — unavailable; report records residual FAQ-schema and punctuation inaccuracies; publication remains explicitly on hold
+
 - [x] Nov 22 targeted nine-page update: original content/schema/links captured; exact Synology/UK DrayTek documentation checked; homepage retained as explicitly requested, not claimed as a confirmed screenshot row
 - [x] Nov 22 supplied editorial audit: corrected five model-number-derived MiFi port claims and summaries; records/categories/prices preserved
 - [x] Nov 22 targeted nine-page update: unique editorial content/metadata and 32 contextual links; internal inverter verification flags; all 4,985 commercial records identical
