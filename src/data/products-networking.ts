@@ -113,6 +113,19 @@ function specsFromName(name: string) {
   if (/gigabit/i.test(name)) s.push({ label: "Ethernet", value: "Gigabit" });
   if (/10G|10-Gigabit|multi-gig/i.test(name)) s.push({ label: "Uplink", value: "10G / multi-gig" });
   if (/poe/i.test(name)) s.push({ label: "PoE", value: "Yes" });
+  // Only extract optical details explicitly present in the supplier's product name.
+  if (/\b(?:SFP\+|SFP|QSFP\+|QSFP28)\b/i.test(name)) {
+    const format = name.match(/\b(?:QSFP28|QSFP\+|SFP\+|SFP)\b/i);
+    if (format) s.push({ label: "Transceiver format", value: format[0].toUpperCase() });
+  }
+  const opticalSpeed = name.match(/\b(\d+(?:\.\d+)?)\s*(Gbit\/s|Gbps|Mbit\/s|Mbps)\b/i);
+  if (opticalSpeed && /transceiver|SFP|QSFP|media converter/i.test(name)) {
+    s.push({ label: "Listed data rate", value: `${opticalSpeed[1]} ${opticalSpeed[2]}` });
+  }
+  const wavelength = name.match(/\b(\d{3,4})\s*nm\b/i);
+  if (wavelength && /transceiver|SFP|QSFP|media converter/i.test(name)) {
+    s.push({ label: "Wavelength", value: `${wavelength[1]} nm` });
+  }
   if (/rack/i.test(name)) s.push({ label: "Form factor", value: "Rack-mount" });
   return s;
 }
