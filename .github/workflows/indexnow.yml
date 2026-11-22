@@ -1,0 +1,28 @@
+name: Notify IndexNow
+
+on:
+  schedule:
+    - cron: '20 5 * * *'
+  workflow_dispatch:
+    inputs:
+      submit_all:
+        description: 'Submit all sitemap URLs once (use only after a major site change)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Notify participating search engines
+        env:
+          INDEXNOW_ALL: ${{ inputs.submit_all || false }}
+        run: node scripts/submit-indexnow.mjs
