@@ -20,6 +20,6 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Verify manufacturer-enriched product
-        run: bun test src/data/products-networking-import.test.ts src/data/products-networking-import-batch-two.test.ts
+        run: bun test src/data/products-networking-import.test.ts src/data/products-networking-import-batch-two.test.ts src/data/products-networking-import-batch-three.test.ts
       - name: Build application
         run: bun run build
