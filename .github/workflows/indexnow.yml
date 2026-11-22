@@ -1,6 +1,13 @@
 name: Notify IndexNow
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/data/**'
+      - 'src/routes/product.$slug.tsx'
+      - 'src/components/page-bits.tsx'
+      - 'src/routes/sitemap[.]xml.tsx'
   schedule:
     - cron: '20 5 * * *'
   workflow_dispatch:
@@ -24,5 +31,5 @@ jobs:
           node-version: '22'
       - name: Notify participating search engines
         env:
-          INDEXNOW_ALL: ${{ inputs.submit_all || false }}
+          INDEXNOW_ALL: ${{ github.event_name == 'push' || inputs.submit_all == true }}
         run: node scripts/submit-indexnow.mjs
