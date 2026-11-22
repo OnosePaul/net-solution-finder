@@ -142,7 +142,7 @@ function ProductPage() {
               <Button size="lg" asChild><Link to="/business-enquiries">Request a quotation</Link></Button>
             ) : (<>
               <Button size="lg" disabled={!available || !inStock} onClick={() => addToCart(false)}><ShoppingCart /> Add to cart</Button>
-              <Button size="lg" className="bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90" onClick={() => setOrderConfirmation("buy")}>Buy now</Button>
+              <Button size="lg" className="bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90" disabled={hidden || !available || !inStock} onClick={() => setOrderConfirmation("buy")}>Buy now</Button>
             </>)}
             <WaButton size="lg" place="product" message={productEnquiry(p, SITE_URL)}>Ask a specialist</WaButton>
             <Button size="lg" variant="outline" asChild><Link to="/compare" search={{ a: p.slug }}>Compare</Link></Button>
@@ -187,11 +187,11 @@ function ProductPage() {
             <p className="mt-2 text-muted-foreground"><strong className="text-foreground">Recommended use:</strong> {p.useCase}</p>
           </Section>
 
-          <Section title={isReviewedPower ? 'Load, battery and installation requirements' : 'Coverage, users and compatibility'}>
+          <Section title={isReviewedPower ? 'Load, battery and installation requirements' : ['media-converters', 'sfp-modules', 'network-switches', 'managed-switches', 'poe-switches'].includes(p.category) ? 'Connections and compatibility' : 'Coverage, users and compatibility'}>
             <dl className="grid gap-3 sm:grid-cols-2">
               {([["Realistic users", p.users], [isReviewedPower ? "Connected circuits" : "Expected coverage", p.coverage], ["Supported networks / systems", p.supportedNetworks.join(", ")], ["Works with", p.compatibleWith.join(", ")], ["Power input", p.voltage], ["Power backup", p.powerBackup]] as const).filter(([, v]) => v && v.trim() && v.trim() !== "—").map(([k, v]) => <Fact key={k} k={k} v={v} />)}
             </dl>
-            <p className="mt-3 text-xs text-muted-foreground">{isReviewedPower ? 'Apparent power (VA) is not continuous watts. Confirm the exact inverter ratings and installation design; battery energy, load and losses determine backup duration.' : editorial && p.category === 'nas-storage' ? 'File-transfer performance depends on drives, network links, settings and concurrent workloads. No measured throughput is claimed.' : p.category === 'sfp-modules' ? 'Optical link reach depends on compatible modules, fibre grade and link speed; confirm host-port support before purchase.' : "Speeds and ranges are estimates. Your internet provider's signal, walls, interference and installation all affect real results."}</p>
+            <p className="mt-3 text-xs text-muted-foreground">{isReviewedPower ? 'Apparent power (VA) is not continuous watts. Confirm the exact inverter ratings and installation design; battery energy, load and losses determine backup duration.' : editorial && p.category === 'nas-storage' ? 'File-transfer performance depends on drives, network links, settings and concurrent workloads. No measured throughput is claimed.' : p.category === 'sfp-modules' ? 'Optical link reach depends on compatible modules, fibre grade and link speed; confirm host-port support before purchase.' : p.category === 'media-converters' ? 'Confirm copper speed, fibre mode, wavelength, connector type and the far-end device before installation.' : ['network-switches', 'managed-switches', 'poe-switches'].includes(p.category) ? 'Confirm port speeds, uplink compatibility and the total PoE budget where applicable.' : "Speeds and ranges are estimates. Your internet provider's signal, walls, interference and installation all affect real results."}</p>
           </Section>
 
           <Section title="Technical specifications">
