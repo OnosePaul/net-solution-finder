@@ -69,7 +69,7 @@ export const networkingImportProducts: Product[] = networkingImportRows.map((row
     warranty: "Warranty period and coverage for the exact model must be confirmed before payment",
     benefit: verified ? `${p.brand} ${p.model}: 10G/25G multimode optical uplink for compatible network equipment.` : `${p.brand} ${p.model}: ${purpose}`,
     overview: verified?.overview ?? (row[7]?.trim() || `${name}. ${purpose} Confirm the exact hardware revision, region, configuration and included parts before ordering.`),
-    ...(g ? { problemSolved: g.purpose, whoFor: "Owners and installers of compatible equipment.", bestFor: ["Compatible installations", "Model-matched upgrades"], notIdealFor: ["Use without checking host-device compatibility"], installation: g.install, useCase: `${p.brand} ${p.model} for compatible ${g.kind} installations.` } : {}),
+    ...(g ? { problemSolved: verified ? "Connect compatible 10G/25G network equipment over short-distance multimode fibre." : g.purpose, whoFor: "Owners and installers of compatible equipment.", bestFor: ["Compatible installations", "Model-matched upgrades"], notIdealFor: ["Use without checking host-device compatibility"], installation: g.install, useCase: `${p.brand} ${p.model} for compatible ${g.kind} installations.` } : {}),
     beforeYouBuy: verified?.beforeYouBuy ?? [...checks, ...extra],
     specs: verified?.specs ?? p.specs.map((spec) => spec.label === "Type" ? { ...spec, value: kind } : spec),
     voltage: "", users: "", coverage: "", powerBackup: "",
