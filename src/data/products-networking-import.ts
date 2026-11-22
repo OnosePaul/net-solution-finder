@@ -20,9 +20,11 @@ const guidance: Record<string, { kind: string; purpose: string; checks: string[]
 // Manufacturer-verified facts; source retained internally, not shown as an outbound product link.
 // TP-Link SM6110-SR V1/V1.20: https://www.tp-link.com/us/business-networking/omada-accessory-module-cable/sm6110-sr/v1.20/
 // Reviewed 2026-11-22. Variant-specific dimensions are intentionally omitted.
-const manufacturerVerified: Record<string, { name: string; overview: string; specs: Product["specs"]; beforeYouBuy: string[]; problemSolved?: string; whoFor?: string; useCase?: string; benefit?: string }> = {
+const manufacturerVerified: Record<string, { name: string; overview: string; specs: Product["specs"]; beforeYouBuy: string[]; problemSolved?: string; whoFor?: string; useCase?: string; benefit?: string; bestFor?: string[]; notIdealFor?: string[] }> = {
   // Manufacturer sources: https://www.planet.com.tw/en/support/catalogue-download/2024-guide-fiber-optic-network-solutions
   "planet-ft-802s15": {
+    bestFor: ["100 Mbps copper-to-fibre links", "Single-mode fibre runs up to 15 km"],
+    notIdealFor: ["Gigabit Ethernet or multimode fibre links"],
     benefit: "Extend a 100 Mbps copper Ethernet connection over single-mode fibre for links up to 15 km with compatible equipment.",
     problemSolved: "Bridge a 10/100 Mbps RJ45 Ethernet connection to a 100BASE-FX single-mode fibre link.",
     whoFor: "Network installers connecting compatible Fast Ethernet equipment across buildings or longer fibre runs.",
@@ -42,6 +44,8 @@ const manufacturerVerified: Record<string, { name: string; overview: string; spe
   },
   // Manufacturer sources: https://www.zyxel.com/global/en/products/switch/gs1900-series
   "zyxel-gs1900-10hp": {
+    bestFor: ["PoE+ access points, cameras and phones", "Managed Gigabit networks within a 77 W PoE budget"],
+    notIdealFor: ["PoE installations exceeding the 77 W shared budget"],
     benefit: "Connect and power compatible PoE+ devices through eight Gigabit ports, with two SFP uplinks and a shared 77 W PoE budget.",
     problemSolved: "Power compatible network devices and manage their Gigabit connections from one smart switch.",
     whoFor: "Small-business network administrators deploying PoE access points, cameras or IP phones.",
@@ -62,6 +66,8 @@ const manufacturerVerified: Record<string, { name: string; overview: string; spe
   },
   // Manufacturer source: https://www.tp-link.com/uk/home-networking/3g-4g-router/archer-mr500/
   "tp-link-archer-mr500": {
+    bestFor: ["Homes and offices with compatible 4G LTE coverage", "Sharing a mobile-data SIM over Wi-Fi and Ethernet"],
+    notIdealFor: ["Locations without supported LTE bands or adequate mobile coverage"],
     benefit: "Share a compatible 4G+ Cat6 SIM data connection over dual-band Wi-Fi and Gigabit Ethernet.",
     problemSolved: "Provide internet access over a compatible 4G mobile network where fixed broadband is unavailable or unsuitable.",
     whoFor: "Homes and small offices using a compatible mobile-data SIM for internet access.",
@@ -82,6 +88,8 @@ const manufacturerVerified: Record<string, { name: string; overview: string; spe
     beforeYouBuy: ["Check the router variant's supported LTE bands against your mobile operator before purchase.", "LTE and Wi-Fi link rates are theoretical; actual internet speeds depend on coverage, congestion and signal conditions."],
   },
   "tp-link-sm6110-sr": {
+    bestFor: ["Compatible 10G/25G short-range fibre uplinks", "Multimode LC network connections"],
+    notIdealFor: ["Single-mode fibre or incompatible SFP host ports"],
     name: "TP-Link Omada SM6110-SR 10G/25G SFP28 Multimode Optical Transceiver",
     overview: "The TP-Link Omada SM6110-SR is a short-range 850 nm multimode optical transceiver for compatible 10G and 25G network ports. It uses a duplex LC/UPC connection, supports digital diagnostic monitoring and is hot-swappable. Supported reach depends on the fibre grade and link speed.",
     specs: [
@@ -129,7 +137,7 @@ export const networkingImportProducts: Product[] = networkingImportRows.map((row
     warranty: "Warranty period and coverage for the exact model must be confirmed before payment",
     benefit: verified?.benefit ?? (verified ? `${p.brand} ${p.model}: 10G/25G multimode optical uplink for compatible network equipment.` : `${p.brand} ${p.model}: ${purpose}`),
     overview: verified?.overview ?? (row[7]?.trim() || `${name}. ${purpose} Confirm the exact hardware revision, region, configuration and included parts before ordering.`),
-    ...(g ? { problemSolved: verified?.problemSolved ?? (verified ? "Connect compatible 10G/25G network equipment over short-distance multimode fibre." : g.purpose), whoFor: verified?.whoFor ?? (verified ? "Network engineers and IT teams upgrading compatible switches or servers with 10G/25G short-range fibre links." : "Owners and installers of compatible equipment."), bestFor: ["Compatible installations", "Model-matched upgrades"], notIdealFor: ["Use without checking host-device compatibility"], installation: g.install, useCase: verified?.useCase ?? (verified ? "Use a matched pair of compatible 850 nm multimode transceivers to link SFP+/SFP28 network ports over duplex LC fibre within the supported distance for the selected speed and fibre grade." : `${p.brand} ${p.model} for compatible ${g.kind} installations.`) } : {}),
+    ...(g ? { problemSolved: verified?.problemSolved ?? (verified ? "Connect compatible 10G/25G network equipment over short-distance multimode fibre." : g.purpose), whoFor: verified?.whoFor ?? (verified ? "Network engineers and IT teams upgrading compatible switches or servers with 10G/25G short-range fibre links." : "Owners and installers of compatible equipment."), bestFor: verified?.bestFor ?? ["Compatible installations", "Model-matched upgrades"], notIdealFor: verified?.notIdealFor ?? ["Use without checking host-device compatibility"], installation: g.install, useCase: verified?.useCase ?? (verified ? "Use a matched pair of compatible 850 nm multimode transceivers to link SFP+/SFP28 network ports over duplex LC fibre within the supported distance for the selected speed and fibre grade." : `${p.brand} ${p.model} for compatible ${g.kind} installations.`) } : {}),
     beforeYouBuy: verified?.beforeYouBuy ?? [...checks, ...extra],
     specs: verified?.specs ?? p.specs.map((spec) => spec.label === "Type" ? { ...spec, value: kind } : spec),
     voltage: "", users: "", coverage: "", powerBackup: "",
