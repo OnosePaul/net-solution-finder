@@ -20,7 +20,67 @@ const guidance: Record<string, { kind: string; purpose: string; checks: string[]
 // Manufacturer-verified facts; source retained internally, not shown as an outbound product link.
 // TP-Link SM6110-SR V1/V1.20: https://www.tp-link.com/us/business-networking/omada-accessory-module-cable/sm6110-sr/v1.20/
 // Reviewed 2026-11-22. Variant-specific dimensions are intentionally omitted.
-const manufacturerVerified: Record<string, { name: string; overview: string; specs: Product["specs"]; beforeYouBuy: string[] }> = {
+const manufacturerVerified: Record<string, { name: string; overview: string; specs: Product["specs"]; beforeYouBuy: string[]; problemSolved?: string; whoFor?: string; useCase?: string; benefit?: string }> = {
+  // Manufacturer sources: https://www.planet.com.tw/en/support/catalogue-download/2024-guide-fiber-optic-network-solutions
+  "planet-ft-802s15": {
+    benefit: "Extend a 100 Mbps copper Ethernet connection over single-mode fibre for links up to 15 km with compatible equipment.",
+    problemSolved: "Bridge a 10/100 Mbps RJ45 Ethernet connection to a 100BASE-FX single-mode fibre link.",
+    whoFor: "Network installers connecting compatible Fast Ethernet equipment across buildings or longer fibre runs.",
+    useCase: "Convert 10/100BASE-TX copper Ethernet to a 1310 nm, SC-connected 100BASE-FX single-mode fibre link.",
+    name: "PLANET FT-802S15 10/100BASE-TX to 100BASE-FX Single-Mode Media Converter",
+    overview: "The PLANET FT-802S15 converts a 10/100 Mbps copper Ethernet connection to a 100BASE-FX single-mode fibre connection. Its 1310 nm SC optical interface supports links up to 15 km with suitable fibre and equipment.",
+    specs: [
+      { label: "Brand", value: "PLANET" }, { label: "Model", value: "FT-802S15" },
+      { label: "Type", value: "Ethernet-to-fibre media converter" },
+      { label: "Copper port", value: "1 × 10/100BASE-TX RJ45" },
+      { label: "Optical interface", value: "100BASE-FX single-mode SC" },
+      { label: "Wavelength", value: "1310 nm" },
+      { label: "Maximum fibre distance", value: "15 km" },
+      { label: "Dimensions", value: "94 × 70 × 26 mm" },
+    ],
+    beforeYouBuy: ["Confirm that the far-end fibre device supports 100BASE-FX single-mode optics at 1310 nm.", "Match fibre connectors and link budget before installation."],
+  },
+  // Manufacturer sources: https://www.zyxel.com/global/en/products/switch/gs1900-series
+  "zyxel-gs1900-10hp": {
+    benefit: "Connect and power compatible PoE+ devices through eight Gigabit ports, with two SFP uplinks and a shared 77 W PoE budget.",
+    problemSolved: "Power compatible network devices and manage their Gigabit connections from one smart switch.",
+    whoFor: "Small-business network administrators deploying PoE access points, cameras or IP phones.",
+    useCase: "Connect up to eight compatible PoE+ devices, keeping combined draw within 77 W, and use supported Gigabit SFP modules for uplinks.",
+    name: "Zyxel GS1900-10HP 8-Port Gigabit Smart Managed PoE+ Switch with 2 SFP Uplinks",
+    overview: "The Zyxel GS1900-10HP provides eight Gigabit Ethernet PoE+ ports and two Gigabit SFP uplinks. Its 77 W total PoE budget is designed for compatible access points, IP cameras and VoIP phones. Smart management supports network segmentation and traffic prioritisation.",
+    specs: [
+      { label: "Brand", value: "Zyxel" }, { label: "Model", value: "GS1900-10HP" },
+      { label: "Type", value: "Smart managed PoE+ switch" },
+      { label: "Copper ports", value: "8 × Gigabit Ethernet" },
+      { label: "Fibre uplinks", value: "2 × 100/1000 Mbps SFP" },
+      { label: "PoE standard", value: "IEEE 802.3at PoE+" },
+      { label: "PoE budget", value: "77 W total" },
+      { label: "Switching capacity", value: "20 Gbps" },
+      { label: "Forwarding rate", value: "14.88 Mpps" },
+    ],
+    beforeYouBuy: ["Add the power requirements of all connected PoE devices; the combined demand must fit the 77 W budget.", "Confirm SFP module compatibility and required uplink speeds before ordering."],
+  },
+  // Manufacturer source: https://www.tp-link.com/uk/home-networking/3g-4g-router/archer-mr500/
+  "tp-link-archer-mr500": {
+    benefit: "Share a compatible 4G+ Cat6 SIM data connection over dual-band Wi-Fi and Gigabit Ethernet.",
+    problemSolved: "Provide internet access over a compatible 4G mobile network where fixed broadband is unavailable or unsuitable.",
+    whoFor: "Homes and small offices using a compatible mobile-data SIM for internet access.",
+    useCase: "Insert a supported nano SIM and distribute 4G+ connectivity to local Wi-Fi and wired devices; actual speeds depend on network conditions.",
+    name: "TP-Link Archer MR500 4G+ Cat6 AC1200 Dual-Band Gigabit Router",
+    overview: "The TP-Link Archer MR500 shares a compatible 4G+ Cat6 mobile-data connection over dual-band Wi-Fi and Gigabit Ethernet. It supports up to 300 Mbps LTE download and 50 Mbps upload under suitable network conditions, with one Gigabit LAN/WAN port and three Gigabit LAN ports.",
+    specs: [
+      { label: "Brand", value: "TP-Link" }, { label: "Model", value: "Archer MR500" },
+      { label: "Type", value: "4G+ Cat6 Wi-Fi router" },
+      { label: "LTE category", value: "Cat6, up to 300 Mbps down / 50 Mbps up" },
+      { label: "Wi-Fi bands", value: "2.4 GHz and 5 GHz" },
+      { label: "Wi-Fi link rates", value: "300 Mbps at 2.4 GHz; 867 Mbps at 5 GHz" },
+      { label: "Ethernet ports", value: "1 × Gigabit LAN/WAN; 3 × Gigabit LAN" },
+      { label: "SIM slot", value: "Nano SIM" },
+      { label: "LTE antennas", value: "2 detachable external antennas" },
+      { label: "Dimensions", value: "202 × 141 × 33.6 mm" },
+    ],
+    beforeYouBuy: ["Check the router variant's supported LTE bands against your mobile operator before purchase.", "LTE and Wi-Fi link rates are theoretical; actual internet speeds depend on coverage, congestion and signal conditions."],
+  },
   "tp-link-sm6110-sr": {
     name: "TP-Link Omada SM6110-SR 10G/25G SFP28 Multimode Optical Transceiver",
     overview: "The TP-Link Omada SM6110-SR is a short-range 850 nm multimode optical transceiver for compatible 10G and 25G network ports. It uses a duplex LC/UPC connection, supports digital diagnostic monitoring and is hot-swappable. Supported reach depends on the fibre grade and link speed.",
@@ -67,9 +127,9 @@ export const networkingImportProducts: Product[] = networkingImportRows.map((row
     countries: [],
     delivery: "Delivery location, cost and lead time are confirmed before payment",
     warranty: "Warranty period and coverage for the exact model must be confirmed before payment",
-    benefit: verified ? `${p.brand} ${p.model}: 10G/25G multimode optical uplink for compatible network equipment.` : `${p.brand} ${p.model}: ${purpose}`,
+    benefit: verified?.benefit ?? (verified ? `${p.brand} ${p.model}: 10G/25G multimode optical uplink for compatible network equipment.` : `${p.brand} ${p.model}: ${purpose}`),
     overview: verified?.overview ?? (row[7]?.trim() || `${name}. ${purpose} Confirm the exact hardware revision, region, configuration and included parts before ordering.`),
-    ...(g ? { problemSolved: verified ? "Connect compatible 10G/25G network equipment over short-distance multimode fibre." : g.purpose, whoFor: verified ? "Network engineers and IT teams upgrading compatible switches or servers with 10G/25G short-range fibre links." : "Owners and installers of compatible equipment.", bestFor: ["Compatible installations", "Model-matched upgrades"], notIdealFor: ["Use without checking host-device compatibility"], installation: g.install, useCase: verified ? "Use a matched pair of compatible 850 nm multimode transceivers to link SFP+/SFP28 network ports over duplex LC fibre within the supported distance for the selected speed and fibre grade." : `${p.brand} ${p.model} for compatible ${g.kind} installations.` } : {}),
+    ...(g ? { problemSolved: verified?.problemSolved ?? (verified ? "Connect compatible 10G/25G network equipment over short-distance multimode fibre." : g.purpose), whoFor: verified?.whoFor ?? (verified ? "Network engineers and IT teams upgrading compatible switches or servers with 10G/25G short-range fibre links." : "Owners and installers of compatible equipment."), bestFor: ["Compatible installations", "Model-matched upgrades"], notIdealFor: ["Use without checking host-device compatibility"], installation: g.install, useCase: verified?.useCase ?? (verified ? "Use a matched pair of compatible 850 nm multimode transceivers to link SFP+/SFP28 network ports over duplex LC fibre within the supported distance for the selected speed and fibre grade." : `${p.brand} ${p.model} for compatible ${g.kind} installations.`) } : {}),
     beforeYouBuy: verified?.beforeYouBuy ?? [...checks, ...extra],
     specs: verified?.specs ?? p.specs.map((spec) => spec.label === "Type" ? { ...spec, value: kind } : spec),
     voltage: "", users: "", coverage: "", powerBackup: "",
