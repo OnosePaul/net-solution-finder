@@ -1,4 +1,4 @@
-name: Notify IndexNow
+name: Search engine discovery checks and IndexNow
 
 on:
   push:
@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify Google sitemap discovery signals
+        run: node scripts/check-google-discovery.mjs
       - name: Notify participating search engines
         env:
           INDEXNOW_ALL: ${{ github.event_name == 'push' || inputs.submit_all == true }}
