@@ -18,6 +18,7 @@ import storeLogo from "@/assets/performance/store-mark.webp.asset.json";
 import { isSpeedTestHost } from "@/lib/speed-provider";
 import { speedHead } from '@/lib/speed-head';
 import { SpeedTestBanner } from "@/components/speed-test-banner";
+import { targetedPages } from '@/data/targeted-page-content';
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestHost } from "@tanstack/react-start/server";
 
@@ -33,8 +34,8 @@ export const Route = createFileRoute("/")({
   notFoundComponent: () => <div className="container-page py-10">WiFi Store page not found.</div>,
   head: () => isSpeedTestHost(currentHost()) ? speedHead() : (() => {
     const head = pageHead(
-    "WiFi Store — Internet, security and power solutions across Africa",
-    "Shop routers, WiFi, CCTV, solar and backup power for homes, businesses and remote sites, with installation and honest advice. Nigeria first.",
+    targetedPages['/']?.title ?? 'WiFi Store Nigeria',
+    targetedPages['/']?.description ?? '',
     "/",
     );
     return { ...head, links: [...head.links, { rel: 'preload', as: 'image', href: heroMedia.src, imageSrcSet: heroMedia.srcSet, imageSizes: heroMedia.sizes, fetchPriority: 'high' }] };
@@ -106,11 +107,12 @@ function Hero() {
         <div>
           <p className="eyebrow text-signal">Internet · Security · Power · Installation</p>
           <h1 className="mt-4 font-display text-4xl leading-[1.02] font-extrabold md:text-6xl">
-            Find the right internet, security and <span className="text-signal-gradient">power solution.</span>
+            WiFi Store Nigeria — Internet, CCTV & <span className="text-signal-gradient">Solar</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-ink-muted">
-            Shop routers, WiFi devices, CCTV, solar systems and professional networking equipment for homes, businesses and remote sites across Africa.
+            {targetedPages['/']?.intro}
           </p>
+          <p className="mt-3 max-w-xl text-sm text-ink-muted">For mobile data, start with <Link to="/$category" params={{ category: 'mifi' }} className="underline">MiFi</Link> or a <Link to="/$category" params={{ category: '5g-routers' }} className="underline">5G router</Link>. For weak rooms, compare <Link to="/$category" params={{ category: 'mesh-wifi' }} className="underline">mesh WiFi</Link>. Camera storage and solar loads need their own installation plan.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="bg-signal text-signal-foreground hover:bg-signal/90"><Link to="/find-my-solution">Find My Solution <ArrowRight /></Link></Button>
             <Button asChild size="lg" variant="outline" className="border-ink-foreground/30 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"><Link to="/shop">Shop Products</Link></Button>

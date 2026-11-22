@@ -17,6 +17,8 @@ import { trackEvent } from "@/lib/analytics";
 import { ExtenderBuyingGuide, extenderDescription, extenderIntro } from '@/components/extender-buying-guide';
 import { SITE_URL } from '@/components/page-bits';
 import { CellularBuyingGuide, cellularGuides } from '@/components/cellular-buying-guide';
+import { targetedPages } from '@/data/targeted-page-content';
+import { EditorialBuyingContent } from '@/components/editorial-buying-content';
 
 const categoryQuery = (slug: string, page: number) => queryOptions({ queryKey: ['category-products', slug, page], queryFn: async () => {
   const category = categoryBySlug(slug);
@@ -38,16 +40,17 @@ export const Route = createFileRoute("/$category")({
     const c = loaderData.category;
     const d = departmentById(c.dept);
     const extender = c.slug === 'wifi-extenders';
+    const editorial = targetedPages[`/${c.slug}`];
     const path = `/${c.slug}${loaderData.page > 1 ? `?page=${loaderData.page}` : ""}`;
-    const title = extender ? `Buy WiFi Extenders in Nigeria | TP-Link, Tenda | WiFi Store${loaderData.page > 1 ? ` — Page ${loaderData.page}` : ''}` : `${c.name} in Nigeria${loaderData.page > 1 ? ` — Page ${loaderData.page}` : ""} | WiFi Store`;
+    const title = editorial || c.slug === 'mifi' ? `${editorial?.title ?? 'MiFi Prices in Nigeria | 4G & 5G Pocket WiFi'}${loaderData.page > 1 ? ` — Page ${loaderData.page}` : ''}` : extender ? `Buy WiFi Extenders in Nigeria | TP-Link, Tenda | WiFi Store${loaderData.page > 1 ? ` — Page ${loaderData.page}` : ''}` : `${c.name} in Nigeria${loaderData.page > 1 ? ` — Page ${loaderData.page}` : ""} | WiFi Store`;
     const cell = cellularGuides[c.slug];
-    const description = extender ? extenderDescription : cell ? cell.description : `${c.tagline}. Prices in naira, honest limits on every product, and installation in Lagos.`;
+    const description = editorial?.description ?? (extender ? extenderDescription : cell ? cell.description : `${c.tagline}. Prices in naira, honest limits on every product, and installation in Lagos.`);
     const base = pageHead(title, description, path);
     const items = paginate(loaderData.all.filter((p) => !isHidden(p)), loaderData.page).items;
     return {
       ...base,
       scripts: [breadcrumbLd([{ name: "Home", path: "/" }, { name: d.name, path: `/${d.slug}` }, { name: c.name, path: `/${c.slug}` }]), ...(items.length ? [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: extender ? 'Buy WiFi Extenders & Repeaters in Nigeria' : `${c.name} in Nigeria`, description, url: `${SITE_URL}${path}`, mainEntity: { '@type': 'ItemList', itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: (loaderData.page - 1) * 24 + i + 1, name: p.name, url: `${SITE_URL}/product/${p.slug}` })) } }) }] : []),
-        ...(cell ? [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: cell.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) }] : [])],
+        ...(cell && c.slug !== 'mifi' ? [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: cell.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) }] : [])],
     };
   },
   component: CategoryPage,
@@ -59,6 +62,7 @@ function CategoryPage() {
   const { data: { category, all } } = useSuspenseQuery(categoryQuery(params.category, search.page ?? 1));
   const { page } = Route.useSearch();
   const dept = departmentById(category.dept);
+  const editorial = targetedPages[`/${category.slug}`];
 
   const facets = filterFacets[category.facets];
   const [active, setActive] = useState<string[]>([]);
@@ -92,9 +96,9 @@ function CategoryPage() {
         <Link to={deptRoute[dept.slug]} className="hover:text-foreground">{dept.name}</Link> /{" "}
         <span className="text-foreground">{category.name}</span>
       </nav>
-      <h1 className="mt-3 font-display text-3xl font-bold md:text-4xl">{category.slug === 'wifi-extenders' ? 'Buy WiFi Extenders & Repeaters in Nigeria' : category.name}</h1>
-      <p className="mt-2 max-w-2xl text-muted-foreground">{category.slug === 'wifi-extenders' ? extenderIntro : cellularGuides[category.slug]?.intro ?? `${category.tagline}.`}</p>
-      {!cellularGuides[category.slug] && <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Choose by exact model, connected equipment and installation requirements. Compare power input, interfaces and compatibility; confirm regional variants and current availability before ordering.</p>}
+      <h1 className="mt-3 font-display text-3xl font-bold md:text-4xl">{editorial?.h1 ?? (category.slug === 'mifi' ? '4G & 5G MiFi Prices in Nigeria' : category.slug === 'wifi-extenders' ? 'Buy WiFi Extenders & Repeaters in Nigeria' : category.name)}</h1>
+      <p className="mt-2 max-w-2xl text-muted-foreground">{editorial?.intro ?? (category.slug === 'wifi-extenders' ? extenderIntro : cellularGuides[category.slug]?.intro ?? `${category.tagline}.`)}</p>
+      {!editorial && !cellularGuides[category.slug] && <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Choose by exact model, connected equipment and installation requirements. Compare power input, interfaces and compatibility; confirm regional variants and current availability before ordering.</p>}
       <Button asChild variant="link" className="px-0"><Link to="/compare">Compare products</Link></Button>
       <SafetyNotices dept={category.dept} className="mt-5 max-w-3xl" />
 
@@ -165,6 +169,7 @@ function CategoryPage() {
       )}
       {category.slug === 'wifi-extenders' && <ExtenderBuyingGuide products={all} />}
       <CellularBuyingGuide slug={category.slug} products={all} />
+      {editorial && <EditorialBuyingContent content={editorial} />}
     </div>
   );
 }

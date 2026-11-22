@@ -1,5 +1,11 @@
 # Roadmap
 
+- [x] Nov 22 targeted nine-page update: original content/schema/links captured; exact Synology/UK DrayTek documentation checked; homepage retained as explicitly requested, not claimed as a confirmed screenshot row
+- [x] Nov 22 supplied editorial audit: corrected five model-number-derived MiFi port claims and summaries; records/categories/prices preserved
+- [x] Nov 22 targeted nine-page update: unique editorial content/metadata and 32 contextual links; internal inverter verification flags; all 4,985 commercial records identical
+- [x] Nov 22 targeted nine-page QA: 24 tests, 18 desktop/mobile checks, cart readback, WhatsApp confirmation/cancel and two-product comparison passed; 20 newly added destinations resolve, nine canonicals/indexability unchanged; report and evidence saved; no publication
+- [ ] Nov 22 verification gaps: exact Bread/Unicron manuals/nameplates, confirmed supplied box contents, DrayTek unit/regulatory settings — manufacturer/unit evidence unavailable; supplied follow-up contains audit text but not the replacement introductions
+
 - [x] Nov 7 redo recovery review: both selected Google properties freshly read; USB guidance positively confirmed live; 5,478 sitemap URLs unchanged, sampled destinations healthy; seven live Lighthouse runs succeeded; versioned report/evidence saved, no site edits/publication
 - [ ] Nov 7 redo remaining: cause/logs/current indexing totals/manual-security reports, exact duplicate identities, and controlled equivalent performance gate — provider reports/unit evidence unavailable; hosted preview 401 and high live LCP/CLS, no recovery verdict
 

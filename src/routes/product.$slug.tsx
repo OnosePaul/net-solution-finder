@@ -24,6 +24,8 @@ import { trackEvent } from "@/lib/analytics";
 import { useOverridesVersion } from "@/lib/overrides";
 import { whatsappLink } from "@/lib/whatsapp";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
+import { targetedProductMeta } from '@/data/targeted-page-content';
+import { EditorialLinks } from '@/components/editorial-buying-content';
 
 const productQuery = (slug: string) => queryOptions({ queryKey: ['product-detail', slug], queryFn: async () => { const data = await productDetail({ data: { slug } }); if (!data) throw notFound(); return data; } });
 
@@ -37,17 +39,18 @@ export const Route = createFileRoute("/product/$slug")({
     const c = categoryBySlug(p.category);
     if (!c) return { meta: [{ title: 'Unavailable | WiFi Store' }, { name: 'robots', content: 'noindex' }] };
     const price = p.discountPrice ?? p.price;
-    const base = pageHead(`${p.name}${!p.quoteOnly && price > 0 ? ' — Price in Nigeria' : ` — ${c.name}`} | WiFi Store`, `${p.benefit} ${p.whoFor}`, `/product/${p.slug}`, "product", p.image);
+    const editorial = targetedProductMeta[p.slug];
+    const base = pageHead(editorial?.title ?? `${p.name}${!p.quoteOnly && price > 0 ? ' — Price in Nigeria' : ` — ${c.name}`} | WiFi Store`, editorial?.description ?? `${p.benefit} ${p.whoFor}`, `/product/${p.slug}`, "product", p.image);
     if (loaderData.hidden) base.meta.push({ name: 'robots', content: 'noindex' });
     const scripts = [
       {
         type: "application/ld+json",
         children: JSON.stringify(productStructuredData(p, price, c.name, `${SITE_URL}/product/${p.slug}`, loaderData.evidence)),
       },
-      breadcrumbLd([{ name: "Home", path: "/" }, { name: c.name, path: `/${c.slug}` }, { name: p.name, path: `/product/${p.slug}` }]),
+      breadcrumbLd([{ name: "Home", path: "/" }, ...(editorial ? [{ name: departmentById(c.dept).name, path: `/${departmentById(c.dept).slug}` }] : []), { name: c.name, path: `/${c.slug}` }, { name: p.name, path: `/product/${p.slug}` }]),
     ];
     const faqs = productQuestions(p, price, loaderData.evidence);
-    if (faqs.length) scripts.push({
+    if (faqs.length && !editorial) scripts.push({
       type: "application/ld+json",
       children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }),
     });
@@ -67,6 +70,8 @@ function ProductPage() {
   const { slug } = Route.useParams();
   const { data: { product: p, evidence, hidden, brand, required, recommended, alternatives, related } } = useSuspenseQuery(productQuery(slug));
   const category = categoryBySlug(p.category);
+  const editorial = targetedProductMeta[p.slug];
+  const isReviewedPower = !!editorial && category?.dept === 'power';
   const { add } = useCart();
   const { country } = useCountry();
   const navigate = useNavigate();
@@ -182,11 +187,11 @@ function ProductPage() {
             <p className="mt-2 text-muted-foreground"><strong className="text-foreground">Recommended use:</strong> {p.useCase}</p>
           </Section>
 
-          <Section title="Coverage, users and compatibility">
+          <Section title={isReviewedPower ? 'Load, battery and installation requirements' : 'Coverage, users and compatibility'}>
             <dl className="grid gap-3 sm:grid-cols-2">
-              {([["Realistic users", p.users], ["Expected coverage", p.coverage], ["Supported networks / systems", p.supportedNetworks.join(", ")], ["Works with", p.compatibleWith.join(", ")], ["Power input", p.voltage], ["Power backup", p.powerBackup]] as const).filter(([, v]) => v && v.trim() && v.trim() !== "—").map(([k, v]) => <Fact key={k} k={k} v={v} />)}
+              {([["Realistic users", p.users], [isReviewedPower ? "Connected circuits" : "Expected coverage", p.coverage], ["Supported networks / systems", p.supportedNetworks.join(", ")], ["Works with", p.compatibleWith.join(", ")], ["Power input", p.voltage], ["Power backup", p.powerBackup]] as const).filter(([, v]) => v && v.trim() && v.trim() !== "—").map(([k, v]) => <Fact key={k} k={k} v={v} />)}
             </dl>
-            <p className="mt-3 text-xs text-muted-foreground">Speeds and ranges are estimates. Your internet provider's signal, walls, interference and installation all affect real results.</p>
+            <p className="mt-3 text-xs text-muted-foreground">{isReviewedPower ? 'Apparent power (VA) is not continuous watts. Confirm the exact inverter ratings and installation design; battery energy, load and losses determine backup duration.' : editorial && p.category === 'nas-storage' ? 'File-transfer performance depends on drives, network links, settings and concurrent workloads. No measured throughput is claimed.' : "Speeds and ranges are estimates. Your internet provider's signal, walls, interference and installation all affect real results."}</p>
           </Section>
 
           <Section title="Technical specifications">
@@ -213,13 +218,15 @@ function ProductPage() {
             {p.inBox.some((i) => /where supplied|as supplied|^Unit$/.test(i)) && <p className="mt-2 text-xs text-muted-foreground">Box contents vary by hardware revision and region. Ask us to confirm the exact contents for this model before payment.</p>}
           </Section>
 
+          {editorial && <Section title="Related equipment and planning"><EditorialLinks links={editorial.links} />{editorial.sources.length > 0 && <p className="mt-4 text-xs text-muted-foreground">Manufacturer documentation: {editorial.sources.map((url, i) => <span key={url}>{i > 0 ? ' · ' : ''}<a href={url} target="_blank" rel="noreferrer" className="underline">{i === 0 ? `${p.brand} model datasheet` : 'Current compatibility information'}</a></span>)}. These are manufacturer references, not WiFi Store benchmark results.</p>}</Section>}
+
           <Section title="Installation">
             <p className="flex items-start gap-2 text-sm"><Wrench className="mt-0.5 size-4 shrink-0" /> {installCopy[p.installation]}</p>
             <Link to="/installation-services" className="mt-2 inline-block text-sm font-medium underline underline-offset-4">See installation services</Link>
           </Section>
 
           <Section title="Delivery and warranty">
-            <p className="text-sm">{p.delivery}. Warranty: {p.warranty}. Payment is by bank transfer, confirmed on WhatsApp.</p>
+            <p className="text-sm">{editorial ? p.delivery.replace(/[.\s]+$/, '') : p.delivery}. Warranty: {p.warranty}. Payment is by bank transfer, confirmed on WhatsApp.</p>
             <Link to="/refund-policy" className="mt-2 inline-block text-sm underline">Return, refund & exchange policy</Link>
           </Section>
 

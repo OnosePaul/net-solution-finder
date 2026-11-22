@@ -10,6 +10,8 @@ import { brandProducts } from "@/lib/catalogue-views.functions";
 import { categoryBySlug } from "@/data/catalog-metadata";
 import { countryByCode } from "@/data/countries";
 import { solutions } from "@/data/solutions";
+import { targetedPages } from '@/data/targeted-page-content';
+import { EditorialBuyingContent } from '@/components/editorial-buying-content';
 
 const brandQuery = (slug: string, page: number) => queryOptions({ queryKey: ['brand-products', slug, page], queryFn: async () => {
   const data = await brandProducts({ data: { slug } });
@@ -26,7 +28,8 @@ export const Route = createFileRoute("/brands/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Brand not found | WiFi Store" }, { name: "robots", content: "noindex" }] };
     const b = loaderData.brand;
-    const base = pageHead(`${b.name} in Nigeria${loaderData.page > 1 ? ` — Page ${loaderData.page}` : ""} | WiFi Store`, `${b.intro.slice(0, 150)}`, `/brands/${b.slug}${loaderData.page > 1 ? `?page=${loaderData.page}` : ""}`);
+    const editorial = targetedPages[`/brands/${b.slug}`];
+    const base = pageHead(editorial ? `${editorial.title}${loaderData.page > 1 ? ` — Page ${loaderData.page}` : ''}` : `${b.name} in Nigeria${loaderData.page > 1 ? ` — Page ${loaderData.page}` : ""} | WiFi Store`, editorial?.description ?? `${b.intro.slice(0, 150)}`, `/brands/${b.slug}${loaderData.page > 1 ? `?page=${loaderData.page}` : ""}`);
     return { ...base, scripts: [breadcrumbLd([{ name: "Home", path: "/" }, { name: "Brands", path: "/brands" }, { name: b.name, path: `/brands/${b.slug}` }])] };
   },
   component: Page,
@@ -38,6 +41,7 @@ function Page() {
   const { data: { brand: b, items, tier } } = useSuspenseQuery(brandQuery(slug, search.page ?? 1));
   const { page } = Route.useSearch();
   const paged = paginate(items, page ?? 1);
+  const editorial = targetedPages[`/brands/${b.slug}`];
 
   const cats = b.categories.map(categoryBySlug).filter((c) => !!c);
   const sols = b.solutions.map((s) => solutions.find((x) => x.slug === s)).filter((s) => !!s);
@@ -46,9 +50,9 @@ function Page() {
     <div className="container-page py-10">
       <Crumbs items={[{ label: "Brands", to: "/brands" }, { label: b.name }]} />
       <p className="eyebrow mt-4 text-muted-foreground">{tier.name}</p>
-      <h1 className="mt-1 font-display text-3xl font-bold md:text-5xl">{b.name}</h1>
+      <h1 className="mt-1 font-display text-3xl font-bold md:text-5xl">{editorial?.h1 ?? b.name}</h1>
       <p className="mt-2 text-lg">{b.positioning}</p>
-      <p className="mt-3 max-w-3xl text-muted-foreground">{b.intro}</p>
+      <p className="mt-3 max-w-3xl text-muted-foreground">{editorial?.intro ?? b.intro}</p>
       <div className="mt-5 flex flex-wrap gap-2">
         <WaButton place="brand" message={`Hello WiFi Store, I'd like advice on ${b.name} products.`}>Ask about {b.name}</WaButton>
         <Button asChild variant="outline"><Link to="/business-enquiries">Request a quote</Link></Button>
@@ -78,6 +82,8 @@ function Page() {
       )}
 
       <CataloguePagination current={paged.current} pages={paged.pages} />
+      {editorial && <EditorialBuyingContent content={editorial} />}
+      {b.slug === 'zte' && <div className="mt-6"><h2 className="font-display text-xl font-semibold">Explore individual ZTE models</h2><ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-sm">{items.filter(p => ['mifi', '4g-routers', '5g-routers'].includes(p.category)).slice(0, 6).map(p => <li key={p.slug}><Link to="/product/$slug" params={{ slug: p.slug }} className="underline">{p.name}</Link></li>)}</ul></div>}
       {sols.length > 0 && (
         <>
           <h2 className="mt-10 font-display text-2xl font-bold">Related solutions</h2>

@@ -82,26 +82,28 @@ export const cellularGuides: Record<string, Guide> = {
       ],
       avoid: 'Do not choose by “unlocked”, “5G WiFi” or battery hours alone. Unlocked describes the SIM restriction; 5 GHz WiFi is the local wireless band and is not proof of a 5G cellular modem. Confirm the exact cellular specification.',
     },
-    intro: 'Portable 4G and 5G MiFi hotspots share one SIM connection with phones and laptops. Compare network support, battery, connected-device limits and price before you buy.',
-    description: 'Buy MiFi and pocket WiFi in Nigeria: compare 4G and 5G hotspots from Huawei, ZTE, TP-Link and Tenda by network support, battery and price. Delivery across Nigeria.',
+    intro: 'A MiFi shares a mobile-data connection with nearby phones and laptops. Compare 4G, 4G+ and 5G pocket hotspots by exact cellular model, battery and charging requirements—not just the WiFi speed label. Check your Nigerian SIM and intended location before choosing.',
+    description: 'Compare 4G and 5G MiFi prices in Nigeria. Check battery, regional bands, SIM lock and charging requirements before choosing a pocket hotspot for work or travel.',
     table: { caption: 'MiFi types compared', head: ['Type', 'Best for', 'What to check'], rows: [
-      ['4G LTE pocket MiFi', 'Daily commuting, a phone and a laptop, areas with good 4G', 'Supported LTE bands (Band 3 / 1800 MHz is widely used in Nigeria), battery size, SIM lock'],
+      ['4G LTE pocket MiFi', 'Daily commuting, a phone and a laptop, areas with good 4G', 'Exact regional LTE bands, battery size, charging and SIM lock'],
       ['4G+ (LTE-Advanced) MiFi', 'Busier areas where your network offers carrier aggregation', 'LTE category and whether your network supports aggregation where you use it'],
-      ['5G mobile hotspot', 'Places with confirmed 5G coverage from your network', '5G band n78 (3.5 GHz) support, heat and battery drain, 5G plan cost'],
+      ['5G mobile hotspot', 'Places with confirmed compatible 5G service from your network', 'Regional 5G bands/modes, heat, battery use and operator plan'],
     ] },
     checks: [
-      { h: 'Test the signal first', p: 'Check coverage where you will actually use the MiFi, indoors and at busy hours. A MiFi cannot create signal that is not there; in weak areas an outdoor router with an antenna is the better choice.' },
+      { h: 'Test the signal first', p: 'Check coverage where you will actually use the MiFi, indoors and at busy hours. A hotspot cannot create mobile coverage. If reception improves outside, ask for an assessment before selecting outdoor equipment or an antenna; connector and band compatibility must be checked.' },
       { h: 'Battery and connected devices', p: 'Manufacturer battery hours are measured under ideal conditions. Runtime drops with more connected devices, 5G use and weak signal. The maximum user count is a technical limit, not a recommendation.' },
       { h: 'SIM lock and network', p: 'Some MiFi units are locked to one network. Confirm the exact model works with your SIM before payment.' },
       DELIVERY,
     ],
     faqs: [
       { q: 'Which MiFi works with MTN, Airtel, Glo and 9mobile?', a: 'Compare the exact regional model’s bands with your network at the locations you use. Unlock status alone is insufficient: confirm the SIM plan, APN and network provisioning before payment.' },
-      { q: 'How many devices can connect to a MiFi?', a: 'Each model lists a maximum, often 10 to 32 devices, but speed is shared. For more than a few heavy users, a 4G/5G router on mains power usually gives a steadier connection.' },
-      { q: 'Is a 5G MiFi worth it?', a: 'Only where your network has 5G coverage at your location. Outside 5G areas a 5G MiFi falls back to 4G, so test coverage before paying extra.' },
-      { q: 'Can I use a MiFi while it charges?', a: 'Most models can, but continuous charging adds heat. For all-day home or office use, a mains-powered 4G or 5G router is more suitable.' },
+      { q: 'How many devices can connect to a MiFi?', a: 'Check the exact model’s supported connection count. That is not a guarantee of capacity for simultaneous video calls or downloads: all devices share the mobile link. Compare a fixed SIM router for a permanent workspace.' },
+      { q: 'Is a 5G MiFi worth it?', a: 'Compare the price premium against compatible 5G coverage and plan access at your actual location. Verify the unit’s 4G fallback bands as well. Owning a 5G hotspot does not guarantee a 5G connection.' },
+      { q: 'Can I use a MiFi while it charges?', a: 'Follow the exact manufacturer’s instructions for charging, heat and continuous use. Confirm connector and power requirements; a pocket hotspot is not automatically designed as an always-on office gateway.' },
+      { q: 'Does 5 GHz WiFi mean the hotspot supports 5G mobile data?', a: 'No. 5 GHz is a local WiFi frequency band. A hotspot needs a documented 5G cellular modem and compatible bands, service and SIM settings to connect to 5G mobile data.' },
+      { q: 'Does every portable hotspot have Ethernet ports?', a: 'No. Check the exact model’s port diagram and revision. USB charging is not automatically Ethernet or USB tethering, and a specification from a fixed router should not be copied onto a pocket hotspot.' },
     ],
-    links: [{ label: '4G routers', to: '4g-routers' }, { label: '5G routers', to: '5g-routers' }, { label: 'Power banks', to: 'power-banks' }],
+    links: [{ label: '4G routers', to: '4g-routers' }, { label: '5G routers', to: '5g-routers' }, { label: 'Power banks—match charging requirements', to: 'power-banks' }],
     ask: 'Hello WiFi Store, please help me choose a MiFi. My network and city are:',
   },
   '5g-routers': {
@@ -162,6 +164,7 @@ export function CellularBuyingGuide({ slug, products }: { slug: string; products
     <h2 className="mt-8 font-display text-2xl font-bold">Questions buyers ask</h2>
     <div className="mt-3 divide-y border-y">{g.faqs.map(f => <details key={f.q} open className="py-4"><summary className="cursor-pointer font-semibold">{f.q}</summary><p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{f.a}</p></details>)}</div>
     <div className="mt-6 flex flex-wrap gap-3">
+      {slug === 'mifi' && <><Button asChild variant="outline"><Link to="/brands/$slug" params={{ slug: 'zte' }}>ZTE hotspots and routers</Link></Button><Button asChild variant="outline"><Link to="/brands/$slug" params={{ slug: 'huawei' }}>Huawei alternatives</Link></Button></>}
       {g.links.map(l => <Button key={l.to} asChild variant="outline"><Link to="/$category" params={{ category: l.to }}>{l.label}</Link></Button>)}
       <Button asChild variant="outline"><Link to="/guides/$slug" params={{ slug: 'unlimited-internet-nigeria' }}>Unlimited internet guide</Link></Button>
       <WaButton place={`${slug}_category_advice`} message={g.ask}>Ask which model fits</WaButton>

@@ -1,4 +1,6 @@
 import type { Product } from './catalog-metadata';
+import { applyTargetedProductContent, targetedProductContent } from './targeted-product-content';
+import { applyMifiPortCorrection, mifiPortCorrections } from './targeted-mifi-corrections';
 
 export const priorityProductSources: Record<string, string[]> = {
   'fortinet-fortigate-90g-next-generation-firewall-ngfw': ['https://www.fortinet.com/resources/data-sheets/fortigate-90g-series'],
@@ -7,6 +9,8 @@ export const priorityProductSources: Record<string, string[]> = {
 
 /** Small impression-led batch; never change a price, SKU, URL or unverified photo. */
 export function applyPriorityProductContent(p: Product): Product {
+  if (targetedProductContent[p.slug]) return applyTargetedProductContent(p);
+  if (mifiPortCorrections[p.slug]) return applyMifiPortCorrection(p);
   if (p.slug === 'fortinet-fortigate-90g-next-generation-firewall-ngfw') return {
     ...p, model: 'FortiGate 90G',
     benefit: 'Fortinet FortiGate 90G combines next-generation firewall functions and SD-WAN for a managed branch or distributed enterprise network.',
