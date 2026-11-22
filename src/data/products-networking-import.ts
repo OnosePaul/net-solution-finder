@@ -21,6 +21,46 @@ const guidance: Record<string, { kind: string; purpose: string; checks: string[]
 // TP-Link SM6110-SR V1/V1.20: https://www.tp-link.com/us/business-networking/omada-accessory-module-cable/sm6110-sr/v1.20/
 // Reviewed 2026-11-22. Variant-specific dimensions are intentionally omitted.
 const manufacturerVerified: Record<string, { name: string; overview: string; specs: Product["specs"]; beforeYouBuy: string[]; problemSolved?: string; whoFor?: string; useCase?: string; benefit?: string; bestFor?: string[]; notIdealFor?: string[] }> = {
+  // Sources: https://www.tp-link.com/uk/home-networking/range-extender/re500x/v1/
+  "tp-link-re500x": {
+    name: "TP-Link RE500X AX1500 Wi-Fi 6 Range Extender",
+    benefit: "Extend an existing Wi-Fi network into rooms with weak coverage, or create a wireless access point from a wired connection.",
+    overview: "The TP-Link RE500X is an AX1500 dual-band Wi-Fi 6 range extender with a Gigabit Ethernet port. It supports range-extender and access-point modes, and can form a OneMesh network with a compatible TP-Link router. Wireless link rates are up to 1200 Mbps on 5 GHz and 300 Mbps on 2.4 GHz; these are not internet speed guarantees.",
+    problemSolved: "Improve usable Wi-Fi coverage where an existing router's signal is weak.",
+    whoFor: "Homes and small offices extending a compatible existing Wi-Fi network.",
+    useCase: "Place within reliable range of the main router, or connect Ethernet and select access-point mode for wired backhaul.",
+    bestFor: ["Extending Wi-Fi 6 coverage", "Adding Wi-Fi through a wired Gigabit connection"],
+    notIdealFor: ["Locations with no usable source Wi-Fi signal in extender mode", "Replacing a modem or internet subscription"],
+    specs: [{ label: "Model", value: "RE500X" }, { label: "Wi-Fi", value: "Wi-Fi 6 (802.11ax), AX1500" }, { label: "Bands and link rates", value: "2.4 GHz up to 300 Mbps; 5 GHz up to 1200 Mbps" }, { label: "Ethernet", value: "1 × Gigabit port" }, { label: "Modes", value: "Range extender / access point" }, { label: "Antennas", value: "2 internal" }, { label: "Maximum power consumption", value: "10 W" }],
+    beforeYouBuy: ["A range extender needs a usable signal from the existing router at its installation point.", "OneMesh requires a compatible TP-Link OneMesh router; confirm the regional hardware version before ordering."],
+  },
+  // Source: https://www.tp-link.com/sg/business-networking/outdoor-radio/cpe605/
+  "tp-link-cpe605": {
+    name: "TP-Link Pharos CPE605 5 GHz 150 Mbps 23 dBi Outdoor CPE",
+    benefit: "Build a directional outdoor wireless link between compatible network sites with a 23 dBi antenna.",
+    overview: "The TP-Link CPE605 is a 5 GHz outdoor CPE with a built-in 23 dBi directional antenna, up to 150 Mbps wireless link rate and one 10/100 Mbps Ethernet port. Its IP65-rated enclosure and passive PoE input suit planned outdoor installations. Actual throughput and reach depend on alignment, interference, line of sight and local regulations.",
+    problemSolved: "Carry a network connection wirelessly between suitable outdoor locations without laying a cable across the entire route.",
+    whoFor: "Network installers designing line-of-sight point-to-point or compatible point-to-multipoint outdoor links.",
+    useCase: "Mount and align the CPE toward a compatible remote radio, supply the specified passive PoE and configure the 5 GHz link.",
+    bestFor: ["Directional 5 GHz outdoor links", "Line-of-sight building-to-building connectivity"],
+    notIdealFor: ["Indoor omnidirectional Wi-Fi coverage", "Gigabit wired uplinks or obstructed radio paths"],
+    specs: [{ label: "Model", value: "CPE605" }, { label: "Wireless standard", value: "IEEE 802.11a/n" }, { label: "Band", value: "5.15–5.85 GHz (regional restrictions apply)" }, { label: "Wireless link rate", value: "Up to 150 Mbps" }, { label: "Antenna", value: "23 dBi directional" }, { label: "Ethernet", value: "1 × 10/100 Mbps shielded RJ45" }, { label: "Power", value: "16–27 V DC passive PoE" }, { label: "Enclosure", value: "IP65" }],
+    beforeYouBuy: ["Requires a compatible remote radio and clear, aligned outdoor path; one unit does not create a complete link.", "Check permitted frequencies, passive PoE compatibility, mounting hardware and lightning protection before installation."],
+  },
+  // Source: https://mikrotik.com/product/S-85DLC05D-180
+  "mikrotik-s-85dlc05d": {
+    name: "MikroTik S-85DLC05D 1.25G 850 nm Multimode SFP Transceiver",
+    benefit: "Connect compatible 1G SFP network ports over multimode fibre at distances up to 550 metres.",
+    overview: "The MikroTik S-85DLC05D is a 1.25 Gbps SFP optical transceiver for 850 nm multimode fibre with a duplex LC/UPC connector and digital diagnostic monitoring. It supports links up to 550 m with suitable fibre and compatible host equipment.",
+    problemSolved: "Provide a fibre uplink between compatible network devices with 1G SFP cages.",
+    whoFor: "Network engineers connecting compatible switches and routers over multimode fibre.",
+    useCase: "Install in a compatible 1G SFP port and connect duplex LC multimode fibre to a matching optical transceiver.",
+    bestFor: ["1G multimode fibre uplinks", "Short-to-medium building or campus fibre runs"],
+    notIdealFor: ["Single-mode fibre or 10G-only optics", "Hosts without a compatible SFP cage"],
+    specs: [{ label: "Model", value: "S-85DLC05D" }, { label: "Form factor", value: "SFP" }, { label: "Data rate", value: "1.25 Gbps" }, { label: "Fibre", value: "Multimode" }, { label: "Wavelength", value: "850 nm" }, { label: "Connector", value: "Duplex LC/UPC" }, { label: "Maximum distance", value: "550 m" }, { label: "Diagnostics", value: "DDM" }],
+    beforeYouBuy: ["Match both ends of the fibre link for wavelength, multimode fibre, connector and optical budget.", "Confirm the host accepts this 1G SFP module; it is not the newer 2.5G HS-85DLC05D."],
+  },
+
   // Manufacturer sources: https://www.planet.com.tw/en/support/catalogue-download/2024-guide-fiber-optic-network-solutions
   "planet-ft-802s15": {
     bestFor: ["100 Mbps copper-to-fibre links", "Single-mode fibre runs up to 15 km"],
@@ -138,6 +178,7 @@ export const networkingImportProducts: Product[] = networkingImportRows.map((row
     benefit: verified?.benefit ?? (verified ? `${p.brand} ${p.model}: 10G/25G multimode optical uplink for compatible network equipment.` : `${p.brand} ${p.model}: ${purpose}`),
     overview: verified?.overview ?? (row[7]?.trim() || `${name}. ${purpose} Confirm the exact hardware revision, region, configuration and included parts before ordering.`),
     ...(g ? { problemSolved: verified?.problemSolved ?? (verified ? "Connect compatible 10G/25G network equipment over short-distance multimode fibre." : g.purpose), whoFor: verified?.whoFor ?? (verified ? "Network engineers and IT teams upgrading compatible switches or servers with 10G/25G short-range fibre links." : "Owners and installers of compatible equipment."), bestFor: verified?.bestFor ?? ["Compatible installations", "Model-matched upgrades"], notIdealFor: verified?.notIdealFor ?? ["Use without checking host-device compatibility"], installation: g.install, useCase: verified?.useCase ?? (verified ? "Use a matched pair of compatible 850 nm multimode transceivers to link SFP+/SFP28 network ports over duplex LC fibre within the supported distance for the selected speed and fibre grade." : `${p.brand} ${p.model} for compatible ${g.kind} installations.`) } : {}),
+    ...(verified && !g ? { problemSolved: verified.problemSolved, whoFor: verified.whoFor, useCase: verified.useCase, bestFor: verified.bestFor, notIdealFor: verified.notIdealFor } : {}),
     beforeYouBuy: verified?.beforeYouBuy ?? [...checks, ...extra],
     specs: verified?.specs ?? p.specs.map((spec) => spec.label === "Type" ? { ...spec, value: kind } : spec),
     voltage: "", users: "", coverage: "", powerBackup: "",
