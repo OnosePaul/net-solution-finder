@@ -131,7 +131,7 @@ export const networkingImportProducts: Product[] = networkingImportRows.map((row
   return {
     ...base, name: verified?.name ?? name,
     sku: `WS-NET-${p.slug.toUpperCase()}`,
-    ...(p.slug === "planet-ft-802s15" ? { image: "https://media.stockinthechannel.com/pic/PuyhPjydh0CLsmg2IKrbYA.c-r.jpg" } : networkingImportImages[p.slug] ? { image: networkingImportImages[p.slug] } : {}),
+    ...(networkingImportImages[p.slug] ? { image: networkingImportImages[p.slug] } : {}),
     countries: [],
     delivery: "Delivery location, cost and lead time are confirmed before payment",
     warranty: "Warranty period and coverage for the exact model must be confirmed before payment",
