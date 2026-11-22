@@ -21,6 +21,46 @@ const guidance: Record<string, { kind: string; purpose: string; checks: string[]
 // TP-Link SM6110-SR V1/V1.20: https://www.tp-link.com/us/business-networking/omada-accessory-module-cable/sm6110-sr/v1.20/
 // Reviewed 2026-11-22. Variant-specific dimensions are intentionally omitted.
 const manufacturerVerified: Record<string, { name: string; overview: string; specs: Product["specs"]; beforeYouBuy: string[]; problemSolved?: string; whoFor?: string; useCase?: string; benefit?: string; bestFor?: string[]; notIdealFor?: string[] }> = {
+  // Source: https://www.tp-link.com/uk/business-networking/ceiling-mount-ap/eap115/v4/
+  "tp-link-eap115": {
+    name: "TP-Link Omada EAP115 N300 2.4 GHz Ceiling Mount Access Point",
+    benefit: "Add managed 2.4 GHz Wi-Fi coverage to a wired network with flexible wall or ceiling installation.",
+    overview: "The TP-Link EAP115 is a 2.4 GHz Wireless N access point with a theoretical wireless link rate up to 300 Mbps and one 10/100 Mbps Ethernet port. It supports IEEE 802.3af PoE or an external 9 V DC supply, plus Omada management for compatible deployments. It does not support 5 GHz or Gigabit Ethernet.",
+    problemSolved: "Provide managed wireless access in rooms served by an existing Ethernet network.",
+    whoFor: "Small offices, hospitality venues and installers expanding basic 2.4 GHz coverage.",
+    useCase: "Mount on a ceiling or wall, connect its Fast Ethernet port to the existing network and supply compatible 802.3af PoE.",
+    bestFor: ["Managed 2.4 GHz Wi-Fi coverage", "Basic ceiling-mounted wireless access"],
+    notIdealFor: ["5 GHz or Wi-Fi 6 deployments", "Gigabit Ethernet uplinks or high-throughput applications"],
+    specs: [{ label: "Model", value: "EAP115" }, { label: "Wi-Fi standard", value: "802.11b/g/n (2.4 GHz only)" }, { label: "Maximum Wi-Fi link rate", value: "300 Mbps" }, { label: "Ethernet", value: "1 × 10/100 Mbps RJ45" }, { label: "Power", value: "IEEE 802.3af PoE or 9 V / 0.6 A DC" }, { label: "Mounting", value: "Ceiling / wall" }],
+    beforeYouBuy: ["This is a single-band 2.4 GHz access point, not a dual-band or Wi-Fi 6 model.", "Confirm hardware revision, PoE supply and controller compatibility before installation."],
+  },
+  // Source: https://static.tp-link.com/upload/product-overview/2026/202605/20260526/TL-SG1210MP%28UN%29%202.0_Datasheet.pdf
+  "tp-link-tl-sg1210mp": {
+    name: "TP-Link TL-SG1210MP 10-Port Gigabit Unmanaged Switch with 8 PoE+ Ports",
+    benefit: "Connect and power up to eight compatible PoE devices using one unmanaged Gigabit switch.",
+    overview: "The TP-Link TL-SG1210MP is an unmanaged Gigabit switch with eight IEEE 802.3af/at PoE+ ports and two additional Gigabit uplink ports. Its shared PoE budget is 123 W on the documented hardware version. It is plug-and-play rather than a managed VLAN switch.",
+    problemSolved: "Supply network connectivity and electrical power to compatible cameras, access points and IP phones over Ethernet.",
+    whoFor: "Installers and small businesses deploying several PoE devices without managed-switch configuration.",
+    useCase: "Connect up to eight compliant PoE devices, keep their combined draw within the switch's shared power budget and use uplink ports for the existing LAN.",
+    bestFor: ["Small PoE camera and access-point installations", "Plug-and-play Gigabit switching"],
+    notIdealFor: ["Managed VLAN configuration", "PoE loads exceeding the shared 123 W budget"],
+    specs: [{ label: "Model", value: "TL-SG1210MP" }, { label: "Type", value: "Unmanaged Gigabit PoE+ switch" }, { label: "Ethernet", value: "10 × Gigabit RJ45" }, { label: "PoE ports", value: "8 × IEEE 802.3af/at" }, { label: "Total PoE budget", value: "123 W (documented V2 hardware)" }],
+    beforeYouBuy: ["Confirm the supplied hardware revision and its PoE budget.", "Calculate total power demand across all PoE devices; this switch is unmanaged."],
+  },
+  // Source: https://mikrotik.com/product/crs309_1g_8s_in
+  "mikrotik-crs309-1g-8s": {
+    name: "MikroTik CRS309-1G-8S+IN 8-Port 10G SFP+ Managed Switch",
+    benefit: "Aggregate up to eight compatible 10G SFP+ fibre or copper links in a compact managed switch.",
+    overview: "The MikroTik CRS309-1G-8S+IN has eight 10G SFP+ cages and one Gigabit Ethernet management port that also accepts PoE input. It supports dual boot between RouterOS and SwOS, with passive cooling and a maximum device power consumption of 23 W. PoE is an input power option, not eight PoE output ports.",
+    problemSolved: "Provide multiple high-speed SFP+ network uplinks for compatible switches, servers and other equipment.",
+    whoFor: "Network engineers building managed 10G aggregation or distribution links.",
+    useCase: "Install compatible SFP+ transceivers or DAC cables, configure switching under RouterOS or SwOS and power using a supported DC or PoE input.",
+    bestFor: ["Eight-port 10G SFP+ aggregation", "Managed fibre or DAC switching"],
+    notIdealFor: ["Powering PoE cameras or access points", "Connecting eight RJ45 Ethernet devices without suitable SFP+ modules"],
+    specs: [{ label: "Model", value: "CRS309-1G-8S+IN" }, { label: "SFP+ ports", value: "8 × 10G" }, { label: "Ethernet", value: "1 × Gigabit RJ45 (PoE input)" }, { label: "Operating systems", value: "RouterOS / SwOS dual boot" }, { label: "PoE", value: "802.3af/at input, not PoE output" }, { label: "Maximum power consumption", value: "23 W" }, { label: "Dimensions", value: "272 × 191 × 44 mm" }],
+    beforeYouBuy: ["Confirm compatible SFP+ modules or DACs for the intended 10G links.", "This device has PoE input only; do not purchase it to supply power to PoE devices."],
+  },
+
   // Sources: https://www.tp-link.com/uk/home-networking/range-extender/re500x/v1/
   "tp-link-re500x": {
     name: "TP-Link RE500X AX1500 Wi-Fi 6 Range Extender",
