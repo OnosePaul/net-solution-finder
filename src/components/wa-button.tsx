@@ -24,7 +24,7 @@ export function FloatingWhatsApp() {
       rel="noreferrer"
       onClick={() => trackEvent("whatsapp_clicked", { place: "floating" })}
       aria-label="Chat on WhatsApp"
-      className="fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-lift transition-transform hover:scale-105"
+      className="fixed right-4 bottom-20 sm:bottom-6 z-40 grid size-12 sm:size-14 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-lift transition-transform hover:scale-105"
     >
       <MessageCircle className="size-6" />
     </a>
