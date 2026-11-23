@@ -1,6 +1,6 @@
 # WiFiStore.ng — Product Catalogue Improvement SOP
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Scope:** Imported product listings, technical specifications, product imagery, SEO content and mobile product-page quality.
 
 ## 1. Core rules
@@ -72,6 +72,22 @@ All content must match the actual product category.
 **Never use an unverified external image URL as a permanent replacement.**
 
 If a suitable image is unavailable, retain the existing image and record the issue for later resolution.
+
+### 5.1 Uploading an actual product image through GitHub's Git API
+
+Use this when the exact-model photograph is available locally but the GitHub connector cannot upload binary files through its normal text-file operations. This workflow was validated for the Paxvision SC001AW in PR #16.
+
+1. Confirm the photograph belongs to the exact model and that its use is authorised. Keep the original intact.
+2. Resize/crop without altering the product identity, export a web-optimised WebP, and inspect the output. Aim for the 100–200 KB target where practical; do not sacrifice legibility merely to meet a size target.
+3. Base64-encode the **actual WebP file bytes** (not the file path, a data URL, or the text of a preview). Check that decoding reproduces a valid WebP and record the expected file size or checksum.
+4. On a feature branch, call GitHub's **Create Blob** API with `encoding: "base64"` and the complete encoded image. Record the returned blob SHA. Never truncate the encoded payload or substitute a placeholder.
+5. Read the current branch commit and its tree SHA. Call **Create Tree** with `base_tree_sha` and a blob entry such as `{ path: "public/products/<model>.webp", mode: "100644", type: "blob", sha: "<blob SHA>" }`.
+6. Call **Create Commit** with the new tree SHA and the current branch commit as its parent; then **Update Ref** for that feature branch using its expected previous head SHA. Do not force-push.
+7. Update the product catalogue record to point to `/products/<model>.webp`. Commit the reference change on the same branch. Check the actual product component's image field conventions first.
+8. Confirm the GitHub tree contains the asset and the product record points to the same path. Run the build on the **latest** branch head, review the pull request, and merge only after checks pass.
+9. After deployment, inspect the **public-domain** product URL on mobile and desktop; verify the real photograph, model, title, price, SKU and purchase flow. A Lovable preview or successful merge alone is insufficient.
+
+**Important:** This is a fallback for binary uploads, not a reason to replace existing working asset-upload methods. If a blob was created but the image is missing or corrupt, stop before merging and recheck the original file bytes, base64 completeness, blob/tree SHA and catalogue path. Do not publish a placeholder or silently use another model's image.
 
 ## 6. Product-page quality assurance
 
