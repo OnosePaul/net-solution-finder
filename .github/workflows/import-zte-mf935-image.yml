@@ -1,0 +1,34 @@
+name: Import ZTE MF935 manufacturer image
+on:
+  push:
+    branches: [feat/zte-mf935-official-image]
+    paths:
+      - .github/workflows/import-zte-mf935-image.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Fetch exact-model manufacturer photo
+        run: |
+          set -euo pipefail
+          mkdir -p public/products
+          curl --fail --location --retry 3 --max-time 40 \
+            'https://www.ztedevices.com/content/dam/zte-devices/global/products/mobileinternet/4g-mbb/mf935/sp-pics/03.png' \
+            --output public/products/zte-mf935-official.png
+          file public/products/zte-mf935-official.png | grep -q 'PNG image data'
+          test "$(wc -c < public/products/zte-mf935-official.png)" -gt 10000
+      - name: Commit photo to feature branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/products/zte-mf935-official.png
+          if ! git diff --cached --quiet; then
+            git commit -m 'feat(catalog): add manufacturer ZTE MF935 image'
+            git push
+          fi
