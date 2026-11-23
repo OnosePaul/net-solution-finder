@@ -1,0 +1,40 @@
+name: Import Paxvision SC001AW optimized image
+on:
+  push:
+    branches: [fix/paxvision-sc001aw-image-v2]
+    paths:
+      - .github/workflows/import-paxvision-sc001aw-image.yml
+permissions:
+  contents: write
+jobs:
+  import-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download and validate optimized product photo
+        run: |
+          set -euo pipefail
+          mkdir -p public/products
+          curl --fail --location --retry 3 --max-time 60 \
+            'https://drive.google.com/uc?export=download&id=1_L4Yfsc3VjtYILXUmOsGvqATXwHneLfQ' \
+            --output public/products/paxvision-sc001aw-v2.webp
+          file public/products/paxvision-sc001aw-v2.webp | grep -q 'Web/P image'
+          test "$(wc -c < public/products/paxvision-sc001aw-v2.webp)" -eq 85264
+          python3 - <<'PY'
+          from pathlib import Path
+          b = Path('public/products/paxvision-sc001aw-v2.webp').read_bytes()
+          assert b[:4] == b'RIFF' and b[8:12] == b'WEBP'
+          assert int.from_bytes(b[4:8], 'little') + 8 == len(b)
+          PY
+      - name: Commit image to feature branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/products/paxvision-sc001aw-v2.webp
+          if ! git diff --cached --quiet; then
+            git commit -m 'fix(catalog): Add optimized Paxvision camera image'
+            git push
+          fi
