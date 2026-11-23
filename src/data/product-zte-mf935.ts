@@ -7,6 +7,7 @@ export const zteMf935: Product = {
   name: "ZTE MF935 4G LTE Pocket MiFi — 150Mbps",
   brand: "ZTE", model: "MF935", sku: "WS-ZTE-MF935",
   category: "mifi", price: 30000,
+  image: "/products/zte-mf935-official.png",
   warranty: "Confirm warranty terms before payment",
   delivery: "Delivery estimate confirmed at checkout", countries: ["NG"],
   benefit: "Unlocked 4G pocket MiFi for up to eight Wi-Fi devices, with an MTN nano-SIM included.",
