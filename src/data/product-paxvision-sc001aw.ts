@@ -6,6 +6,7 @@ export const paxvisionSc001aw: Product = {
   name: "Paxvision SC001AW 8MP WiFi Smart Camera — V380 Pro",
   brand: "Paxvision", model: "SC001AW", sku: "WS-PAX-SC001AW",
   category: "wifi-cameras", price: 25000,
+  image: "/products/paxvision-sc001aw.webp",
   warranty: "Confirm warranty terms before payment",
   delivery: "Delivery estimate confirmed at checkout", countries: ["NG"],
   benefit: "2.4GHz Wi-Fi security camera with V380 Pro remote viewing and advertised 8MP resolution.",
