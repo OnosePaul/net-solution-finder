@@ -1,4 +1,5 @@
 import { sampleProducts } from "./products";
+import { zteMf935 } from "./product-zte-mf935";
 import { connectivityProducts } from "./products-connectivity";
 import { sheetProducts } from "./products-sheet";
 import { networkingProducts } from "./products-networking";
@@ -61,7 +62,7 @@ const duplicateSlugs = new Set([
   "netgear-d7800-nighthawk-x4s-ac2600-simultaneous-dual-band",
 ]);
 
-const productRows: Product[] = [...sampleProducts, ...connectivityProducts]
+const productRows: Product[] = [...sampleProducts, ...connectivityProducts, zteMf935]
   .map((p): Product => {
     const price = sheetPriceBySlug[p.slug];
     if (price == null) return p;
