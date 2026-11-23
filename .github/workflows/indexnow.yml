@@ -1,6 +1,12 @@
-name: Search engine discovery checks and IndexNow
+name: Search engine discovery and IndexNow
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/indexnow.yml'
+      - 'scripts/*indexnow*'
+      - 'scripts/check-google-discovery.mjs'
   push:
     branches: [main]
     paths:
@@ -11,17 +17,26 @@ on:
   schedule:
     - cron: '20 5 * * *'
   workflow_dispatch:
-    inputs:
-      submit_all:
-        description: 'Submit all sitemap URLs once (use only after a major site change)'
-        type: boolean
-        default: false
 
 permissions:
   contents: read
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate indexing scripts
+        run: |
+          node --check scripts/check-google-discovery.mjs
+          node --check scripts/submit-indexnow.mjs
   notify:
+    if: github.event_name != 'pull_request'
+    needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -29,9 +44,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify Google sitemap discovery signals
+      - name: Check production sitemap and robots
         run: node scripts/check-google-discovery.mjs
-      - name: Notify participating search engines
+      - name: Notify IndexNow
         env:
-          INDEXNOW_ALL: ${{ github.event_name == 'push' || inputs.submit_all == true }}
+          INDEXNOW_ALL: ${{ github.event_name == 'push' }}
         run: node scripts/submit-indexnow.mjs
