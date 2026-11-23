@@ -9,8 +9,8 @@ export const zteMf935: Product = {
   category: "mifi", price: 30000,
   warranty: "Confirm warranty terms before payment",
   delivery: "Delivery estimate confirmed at checkout", countries: ["NG"],
-  benefit: "Carry one 4G data connection and share it over Wi-Fi with up to eight devices.",
-  overview: "The ZTE MF935 is a pocket-sized, battery-powered mobile hotspot for connecting a phone, laptop or tablet when fixed broadband is unavailable. Use a compatible activated nano-SIM with a data plan, turn on the hotspot and connect your devices to its 2.4GHz Wi-Fi network. This unit is network-unlocked and includes an MTN nano-SIM that must be registered before use. Its LTE Cat 4 rating describes a theoretical network maximum, not a guaranteed Nigerian mobile-data speed.",
+  benefit: "Unlocked 4G pocket MiFi for up to eight Wi-Fi devices, with an MTN nano-SIM included.",
+  overview: "The ZTE MF935 is a pocket-sized, battery-powered mobile hotspot for connecting a phone, laptop or tablet when fixed broadband is unavailable. This network-unlocked unit works with compatible Nigerian mobile-network SIMs, including MTN, Airtel, Glo and 9mobile. An MTN nano-SIM is included: register and activate it, then purchase a data plan before using it. Alternatively, insert your own registered, active nano-SIM. Its LTE Cat 4 rating describes a theoretical network maximum, not a guaranteed Nigerian mobile-data speed.",
   problemSolved: "Share a mobile-data plan with several devices without using your phone as a hotspot.",
   whoFor: "Students, travellers, remote workers and small groups who need portable 4G internet.",
   bestFor: ["Internet on the move", "A laptop and phone sharing one SIM connection", "Short-term backup connectivity"],
@@ -21,13 +21,13 @@ export const zteMf935: Product = {
     "An MTN nano-SIM is included but must be registered and activated before use; an active data plan is required. No bonus data is promised.",
     "Battery runtime depends on signal strength, usage and battery condition."
   ],
-  users: "Up to 8 connected Wi-Fi devices",
+  users: "Up to 8 simultaneous Wi-Fi devices",
   coverage: "Personal, short-range Wi-Fi hotspot; not a whole-home router",
   powerBackup: "Removable 2,000mAh battery; charge using Micro-USB",
   supportedNetworks: ["Network-unlocked: accepts compatible MTN, Airtel, Glo and 9mobile SIMs; service depends on network coverage and LTE bands"],
   compatibleWith: ["Wi-Fi-enabled smartphones", "Tablets", "Laptops"],
   voltage: "Micro-USB charging",
-  requiredAccessories: ["Activated nano-SIM and compatible data plan"],
+  requiredAccessories: ["Registered, activated nano-SIM (included MTN SIM can be used after registration)", "Active mobile data plan"],
   recommendedAccessories: [],
   installation: "not needed",
   labels: ["Portable"],
@@ -48,11 +48,12 @@ export const zteMf935: Product = {
   alternatives: [],
   faqs: [
     { q: "Is the ZTE MF935 a 5G MiFi?", a: "No. It is a 4G LTE Cat 4 hotspot, with theoretical downloads up to 150Mbps." },
-    { q: "How many devices can use the MF935 at once?", a: "The published specification supports up to eight connected Wi-Fi devices." },
-    { q: "Does it work with every Nigerian SIM?", a: "This unit is network-unlocked and accepts compatible SIMs from Nigerian operators. Service still depends on local coverage, data-plan activation and frequency-band compatibility." },
+    { q: "How many devices can use the MF935 at once?", a: "Up to eight phones, laptops or other Wi-Fi devices can connect at the same time." },
+    { q: "Can I use MTN, Airtel, Glo or 9mobile?", a: "Yes. This unit is network-unlocked for compatible SIMs from those operators. Actual connectivity depends on coverage, network bands and an active data plan." },
+    { q: "Is an MTN SIM included, and can I use it immediately?", a: "An MTN nano-SIM is included, but it must first be registered and activated. You will also need an active data plan. You may instead use your own registered nano-SIM." },
     { q: "Does the MF935 need electricity all the time?", a: "No. It uses a removable 2,000mAh battery, although runtime varies with signal, traffic and battery condition." }
   ],
   relatedGuides: [],
-  tags: ["zte", "mf935", "mifi", "pocket-wifi", "4g", "lte", "sim", "portable", "users-8"],
+  tags: ["zte", "mf935", "mifi", "pocket-wifi", "4g", "lte", "sim", "unlocked", "mtn", "airtel", "glo", "9mobile", "portable", "users-8"],
   icon: "mifi", accent: 1
 };
