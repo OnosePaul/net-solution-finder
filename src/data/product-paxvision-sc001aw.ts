@@ -19,7 +19,8 @@ export const paxvisionSc001aw: Product = {
     "The box claims 8MP, but actual recorded resolution has not been independently tested.",
     "The box specifies DC 12V power; confirm the power adapter is included.",
     "Cloud storage may require a separate subscription; TF/microSD card inclusion and capacity are unconfirmed.",
-    "Confirm app availability and privacy settings before connecting the camera to your network."
+    "Confirm app availability and privacy settings before connecting the camera to your network.",
+    "For QR-code pairing, generate the code in V380 Pro, show it to the camera from approximately 15–30cm away, and wait for the network-connected and camera-ready voice prompts."
   ],
   users: "Multiple viewers and sharing limits are not confirmed",
   coverage: "Camera field of view and wireless range depend on placement and Wi-Fi signal",
@@ -30,6 +31,8 @@ export const paxvisionSc001aw: Product = {
   requiredAccessories: ["DC 12V power source", "2.4GHz Wi-Fi connection", "Compatible smartphone with V380 Pro app"],
   recommendedAccessories: ["Compatible microSD/TF card if local recording is required"],
   installation: "recommended",
+  // Manual V3.2, page 9: QR pairing and voice confirmations.
+
   labels: ["Supports remote monitoring"],
   useCase: "Wi-Fi monitoring for rooms, homes and small premises.",
   specs: [
@@ -48,6 +51,7 @@ export const paxvisionSc001aw: Product = {
   faqs: [
     { q: "Does this camera work with 5GHz Wi-Fi?", a: "The packaging lists only 2.4GHz 802.11b/g/n Wi-Fi. Use a compatible 2.4GHz network." },
     { q: "Which phone app does it use?", a: "The packaging identifies V380 Pro for remote viewing." },
+    { q: "How do I pair the camera using V380 Pro?", a: "During setup, let V380 Pro generate the pairing QR code. Hold the phone about 15–30cm from the camera lens so it can scan the code. Wait for the network configuration and successful connection voice prompts before completing setup. Follow the app instructions for the initial steps." },
     { q: "Is the SC001AW really 8MP?", a: "8MP is printed on the box, but actual recorded resolution has not been independently verified." },
     { q: "Can it record to a memory card?", a: "TF/microSD storage is advertised on the box. Check card compatibility and whether a card is included before ordering." },
     { q: "Does cloud recording cost extra?", a: "Cloud storage is advertised, but subscription availability and pricing have not been confirmed." }
