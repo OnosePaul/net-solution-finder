@@ -59,6 +59,7 @@ import { Route as IndustriesSlugRouteImport } from './routes/industries.$slug'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as SolutionsIndexRouteImport } from './routes/solutions.index'
 import { Route as SolutionsSlugRouteImport } from './routes/solutions.$slug'
+import { Route as AdminProductEditSlugRouteImport } from './routes/admin.product-edit.$slug'
 import { Route as ApiPublicSpeedContextRouteImport } from './routes/api/public/speed/context'
 import { Route as ApiPublicSpeedMeasureRouteImport } from './routes/api/public/speed/measure'
 import { Route as ApiPublicSpeedReadingsRouteImport } from './routes/api/public/speed/readings'
@@ -313,6 +314,11 @@ const SolutionsSlugRoute = SolutionsSlugRouteImport.update({
   path: '/solutions/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminProductEditSlugRoute = AdminProductEditSlugRouteImport.update({
+  id: '/product-edit/$slug',
+  path: '/product-edit/$slug',
+  getParentRoute: () => AdminRoute,
+} as any)
 const ApiPublicSpeedContextRoute = ApiPublicSpeedContextRouteImport.update({
   id: '/api/public/speed/context',
   path: '/api/public/speed/context',
@@ -380,6 +386,7 @@ export interface FileRoutesByFullPath {
   '/guides/': typeof GuidesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
+  '/admin/product-edit/$slug': typeof AdminProductEditSlugRoute
   '/api/public/speed/context': typeof ApiPublicSpeedContextRoute
   '/api/public/speed/measure': typeof ApiPublicSpeedMeasureRoute
   '/api/public/speed/readings': typeof ApiPublicSpeedReadingsRoute
@@ -432,6 +439,7 @@ export interface FileRoutesByTo {
   '/guides': typeof GuidesIndexRoute
   '/industries': typeof IndustriesIndexRoute
   '/solutions': typeof SolutionsIndexRoute
+  '/admin/product-edit/$slug': typeof AdminProductEditSlugRoute
   '/api/public/speed/context': typeof ApiPublicSpeedContextRoute
   '/api/public/speed/measure': typeof ApiPublicSpeedMeasureRoute
   '/api/public/speed/readings': typeof ApiPublicSpeedReadingsRoute
@@ -488,6 +496,7 @@ export interface FileRoutesById {
   '/guides/': typeof GuidesIndexRoute
   '/industries/': typeof IndustriesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
+  '/admin/product-edit/$slug': typeof AdminProductEditSlugRoute
   '/api/public/speed/context': typeof ApiPublicSpeedContextRoute
   '/api/public/speed/measure': typeof ApiPublicSpeedMeasureRoute
   '/api/public/speed/readings': typeof ApiPublicSpeedReadingsRoute
@@ -545,6 +554,7 @@ export interface FileRouteTypes {
     | '/guides/'
     | '/industries/'
     | '/solutions/'
+    | '/admin/product-edit/$slug'
     | '/api/public/speed/context'
     | '/api/public/speed/measure'
     | '/api/public/speed/readings'
@@ -597,6 +607,7 @@ export interface FileRouteTypes {
     | '/guides'
     | '/industries'
     | '/solutions'
+    | '/admin/product-edit/$slug'
     | '/api/public/speed/context'
     | '/api/public/speed/measure'
     | '/api/public/speed/readings'
@@ -652,6 +663,7 @@ export interface FileRouteTypes {
     | '/guides/'
     | '/industries/'
     | '/solutions/'
+    | '/admin/product-edit/$slug'
     | '/api/public/speed/context'
     | '/api/public/speed/measure'
     | '/api/public/speed/readings'
@@ -1053,6 +1065,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolutionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/product-edit/$slug': {
+      id: '/admin/product-edit/$slug'
+      path: '/product-edit/$slug'
+      fullPath: '/admin/product-edit/$slug'
+      preLoaderRoute: typeof AdminProductEditSlugRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/api/public/speed/context': {
       id: '/api/public/speed/context'
       path: '/api/public/speed/context'
@@ -1086,6 +1105,7 @@ interface AdminRouteChildren {
   AdminSpeedTestsRoute: typeof AdminSpeedTestsRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  AdminProductEditSlugRoute: typeof AdminProductEditSlugRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
@@ -1097,6 +1117,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminSpeedTestsRoute: AdminSpeedTestsRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
+  AdminProductEditSlugRoute: AdminProductEditSlugRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)

@@ -51,11 +51,12 @@ export const cartPrices = createServerFn({ method: 'GET' })
 export const productDetail = createServerFn({ method: 'GET' })
   .inputValidator(z.object({ slug: z.string().max(180) }))
   .handler(async ({ data }) => {
-    const [{ productBySlug, productsInCategory }, { readPublicCatalogueState }, { withPrice }, { brandForProduct }] = await Promise.all([import('@/data/catalog'), import('./catalogue-state.server'), import('./seo-quality'), import('@/data/brands')]);
-    const p = productBySlug(data.slug);
-    if (!p) return null;
+    const [{ productBySlug, productsInCategory }, { readPublicCatalogueState }, { withPrice }, { brandForProduct }, { applyContent }] = await Promise.all([import('@/data/catalog'), import('./catalogue-state.server'), import('./seo-quality'), import('@/data/brands'), import('./product-content')]);
+    const base = productBySlug(data.slug);
+    if (!base) return null;
     const state = await readPublicCatalogueState();
-    const override = state.overrides.find(o => o.slug === p.slug);
+    const override = state.overrides.find(o => o.slug === base.slug);
+    const p = applyContent(base, override?.content);
     const find = (slugs: string[]) => slugs.flatMap(slug => {
       const product = productBySlug(slug), edit = state.overrides.find(o => o.slug === slug);
       return product && !edit?.hidden ? [cardData(withPrice(product, edit?.price))] : [];

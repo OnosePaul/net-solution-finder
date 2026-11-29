@@ -301,6 +301,7 @@ export type Database = {
       }
       product_overrides: {
         Row: {
+          content: Json
           hidden: boolean
           note: string | null
           price: number | null
@@ -308,6 +309,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          content?: Json
           hidden?: boolean
           note?: string | null
           price?: number | null
@@ -315,6 +317,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          content?: Json
           hidden?: boolean
           note?: string | null
           price?: number | null

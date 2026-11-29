@@ -33,7 +33,8 @@ function ProductsAdmin() {
   const save = async (p: Product, price: string, hidden: boolean) => {
     const value = price.trim() === "" ? null : Math.round(Number(price) / 1000) * 1000;
     if (value != null && (!Number.isFinite(value) || value < 1000)) { toast.error("Enter a price of at least ₦1,000"); return; }
-    if (value == null && !hidden) {
+    const hasContent = Object.keys((bySlug.get(p.slug)?.content as object | null) ?? {}).length > 0;
+    if (value == null && !hidden && !hasContent) {
       await supabase.from("product_overrides").delete().eq("slug", p.slug);
       removeOverride(p.slug);
     } else {
@@ -48,7 +49,7 @@ function ProductsAdmin() {
   return (
     <div>
       <h1 className="font-display text-2xl font-bold">Products & prices</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Change a price or hide a product — it updates on the store right away. Prices round to the nearest ₦1,000. Clear the price box to go back to the standard price.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Change a price, hide a product, or use Edit page to rewrite any section of its product page — it updates on the store right away. Prices round to the nearest ₦1,000. Clear the price box to go back to the standard price.</p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Input placeholder="Search name, brand, model…" value={text} onChange={(e) => { setText(e.target.value); setPage(0); }} className="h-9 w-64 bg-background" />
         <select value={cat} onChange={(e) => { setCat(e.target.value); setPage(0); }} className="h-9 max-w-56 rounded-md border bg-background px-3 text-sm">
@@ -85,7 +86,7 @@ function Row({ p, o, onSave }: { p: Product; o?: { price: number | null; hidden:
       <td className="p-3 tabular-nums">{p.quoteOnly ? "On quotation" : formatNaira(p.discountPrice ?? p.price)}</td>
       <td className="p-3"><Input type="number" value={price} placeholder="—" onChange={(e) => setPrice(e.target.value)} className="h-8 w-32 bg-background" /></td>
       <td className="p-3"><input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} className="size-4" aria-label={`Hide ${p.name}`} /></td>
-      <td className="p-3"><Button size="sm" disabled={!dirty} onClick={() => onSave(p, price, hidden)}>Save</Button></td>
+      <td className="p-3 whitespace-nowrap"><Button size="sm" variant="outline" asChild className="mr-2"><Link to="/admin/product-edit/$slug" params={{ slug: p.slug }}>Edit page</Link></Button><Button size="sm" disabled={!dirty} onClick={() => onSave(p, price, hidden)}>Save</Button></td>
     </tr>
   );
 }
