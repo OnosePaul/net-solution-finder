@@ -11,11 +11,12 @@ for (const [slug, price, label, value] of cases) {
   test(`priority-brand enrichment preserves identifiers and includes verified guidance: ${slug}`, () => {
     const p = networkingImportProducts.find(item => item.slug === slug);
     expect(p).toBeDefined();
-    expect(p!.slug).toBe(slug);
-    expect(p!.sku).toBe(`WS-NET-${slug.toUpperCase()}`);
-    expect(p!.price).toBe(price);
-    expect(p!.specs).toContainEqual({ label, value });
-    expect(p!.bestFor?.length).toBeGreaterThan(0);
-    expect(p!.notIdealFor?.length).toBeGreaterThan(0);
+    if (!p) throw new Error(`Missing product: ${slug}`);
+    expect(p.slug).toBe(slug);
+    expect(p.sku).toBe(`WS-NET-${slug.toUpperCase()}`);
+    expect(p.price).toBe(price);
+    expect(p.specs).toContainEqual({ label, value });
+    expect(p.bestFor?.length).toBeGreaterThan(0);
+    expect(p.notIdealFor?.length).toBeGreaterThan(0);
   });
 }

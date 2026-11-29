@@ -11,6 +11,8 @@
 
 ## Project rules
 
+- TypeScript includes only `bun-types/test` for Bun test APIs, not Bun runtime globals, so test declarations cannot alter browser/Worker fetch signatures.
+
 - Performance: same-site variable fonts and responsive hero media retain existing branding; the speed-test component is outside route modules so store visits do not eagerly load its interactive code.
 - Global RPC bearer attachment uses `lazyAttachAuth` in `src/start.ts`, intentionally replacing the generated eager attacher with equivalent session/header behavior; keep CSRF and authentication intact while loading the account SDK only on use.
 

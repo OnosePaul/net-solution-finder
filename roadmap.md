@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Nov29 preview repair: isolate official bun-types/test declarations from runtime globals; guard missing products/specs in six networking tests; 17 tests/95 assertions pass and latest preview build OK; no catalogue/content/publication changes
+
 - [x] Nov 29 uploaded recovery brief, Phase 0: reused Nov22 evidence; small live Googlebot-UA sample confirms initial HTML, self-canonicals and 5,480 unique sitemap URLs; four repurposed product identities traced to Sep27 source commit, not proven Oct28 deployment; report and proposed recovery workbook prepared; no app changes/publication
 - [ ] Nov 29 investigation gates: property selection for fresh per-site Google reads; current Page Indexing/Manual Actions/Security Issues/Crawl Stats exports and Oct19–31 verified Googlebot/CDN/release ledger requested; fixes, URL migration, top25 rewrite and external account work held pending evidence/report review
 
