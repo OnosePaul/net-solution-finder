@@ -1,9 +1,12 @@
 # Roadmap
 
+- [x] Nov29 requested evidence exports: selected verified sc-domain:wifistore.ng; requested Jul29 2025–Nov28 2026 final daily history, received 63 rows Sep26–Nov27; Oct28 break confirmed; exported 30 original catalogue identities reconciled with Nov1 sitemap and 989 deduplicated partial weekly request samples; bot identity not exposed; no app changes/publication
+- [ ] Nov29 requested exports blocked: Page indexing/exclusion reasons, Manual actions, Security issues and Crawl stats require direct Google reports; September-to-now verified Googlebot/CDN logs require provider UA/IP/bot-verification fields; earlier performance history and deployed old-name snapshots unavailable
+
 - [x] Nov29 preview repair: isolate official bun-types/test declarations from runtime globals; guard missing products/specs in six networking tests; 17 tests/95 assertions pass and latest preview build OK; no catalogue/content/publication changes
 
 - [x] Nov 29 uploaded recovery brief, Phase 0: reused Nov22 evidence; small live Googlebot-UA sample confirms initial HTML, self-canonicals and 5,480 unique sitemap URLs; four repurposed product identities traced to Sep27 source commit, not proven Oct28 deployment; report and proposed recovery workbook prepared; no app changes/publication
-- [ ] Nov 29 investigation gates: property selection for fresh per-site Google reads; current Page Indexing/Manual Actions/Security Issues/Crawl Stats exports and Oct19–31 verified Googlebot/CDN/release ledger requested; fixes, URL migration, top25 rewrite and external account work held pending evidence/report review
+- [ ] Nov 29 investigation gates: current Page Indexing/Manual Actions/Security Issues/Crawl Stats exports and verified Googlebot/CDN/release ledger requested; Domain-property selection/performance export completed; fixes, URL migration, top25 rewrite and external account work held pending evidence/report review
 
 - [x] Nov 22 final pre-production audit: production/local HTML and sitemap parity, 558 internal destination checks plus two Product images, seven actual query mappings, nine pages/five portable records, 18 viewport checks and live/preview cart/WhatsApp/compare; 26 tests passed; report/evidence saved, no app edits or publication
 - [x] Nov 22 final Search Console diagnosis: both selected verified properties compared for rolling Aug22–Nov21 versus May22–Aug21; prior history absent and final data ends Nov19; Oct28 collapse persists, homepage indexed/eight targets crawled-unindexed, both sitemaps 5478 URLs without errors; no cause or recovery claim
