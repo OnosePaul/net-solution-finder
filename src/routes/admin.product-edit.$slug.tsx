@@ -16,7 +16,7 @@ export const Route = createFileRoute("/admin/product-edit/$slug")({
 });
 
 const TEXTS: [keyof Product, string, boolean][] = [
-  ["name", "Product name (page heading)", false], ["image", "Photo URL", false], ["videoUrl", "Video URL", false],
+  ["name", "Product name (page heading)", false], ["image", "Photo URL (filled in when you upload)", false], ["videoUrl", "Video URL", false],
   ["benefit", "Headline benefit", true], ["overview", "Overview", true], ["problemSolved", "Problem it solves", true],
   ["whoFor", "Who it's for", true], ["useCase", "Typical use", true], ["users", "Users supported", false],
   ["coverage", "Coverage", false], ["powerBackup", "Power backup", false], ["voltage", "Voltage / power input", false],
@@ -43,6 +43,18 @@ function EditProduct() {
   const q = useQuery({ queryKey: ["admin", "override", slug], queryFn: async () => (await supabase.from("product_overrides").select("*").eq("slug", slug).maybeSingle()).data });
   const [d, setD] = useState<Draft | null>(null);
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const upload = async (file: File) => {
+    if (!file.type.startsWith("image/") || file.size > 10 * 1024 * 1024) { toast.error("Choose an image under 10 MB"); return; }
+    setUploading(true);
+    const ext = (file.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+    const path = `${slug.replace(/[^a-z0-9-]/gi, "")}/${Date.now()}.${ext}`;
+    const { error } = await supabase.storage.from("product-images").upload(path, file, { contentType: file.type });
+    setUploading(false);
+    if (error) { toast.error("Upload failed. Please try again."); return; }
+    setD((cur) => cur && { ...cur, image: `/api/public/product-image/${path}` });
+    toast.success("Photo uploaded — click Save changes to put it on the page");
+  };
   useEffect(() => { if (base && !q.isLoading) setD(toDraft(applyContent(base, q.data?.content))); }, [base, q.isLoading, q.data]);
 
   if (!base) return <p>Product not found. <Link to="/admin/products" className="underline">Back to products</Link></p>;
@@ -76,6 +88,17 @@ function EditProduct() {
       <p className="mt-1 text-sm text-muted-foreground">{base.brand} · {base.model} · <Link to="/product/$slug" params={{ slug }} target="_blank" className="underline">View page</Link>. Price and hiding are changed on the products list.</p>
 
       <Section title="Main details">
+        <div className="space-y-2 text-sm">
+          <span className="font-medium">Product photo</span>
+          <div className="flex flex-wrap items-center gap-3">
+            {d["image"] ? <img src={String(d["image"])} alt="" className="size-24 rounded-lg border object-contain" /> : <div className="grid size-24 place-items-center rounded-lg border text-xs text-muted-foreground">No photo</div>}
+            <label className="cursor-pointer rounded-md border px-3 py-2 font-medium hover:bg-muted">
+              {uploading ? "Uploading…" : "Upload photo"}
+              <input type="file" accept="image/*" className="sr-only" disabled={uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void upload(f); }} />
+            </label>
+          </div>
+          <p className="text-xs text-muted-foreground">JPG, PNG or WebP up to 10 MB. Click Save changes afterwards.</p>
+        </div>
         {TEXTS.map(([k, label, long]) => <Field key={k} label={label}>{long ? <Textarea rows={3} value={String(d[k])} onChange={(e) => set(k, e.target.value)} /> : <Input value={String(d[k])} onChange={(e) => set(k, e.target.value)} />}</Field>)}
         <Field label="Installation">
           <select value={String(d["installation"])} onChange={(e) => set("installation", e.target.value)} className="h-9 w-full rounded-md border bg-background px-3 text-sm">{INSTALLATION.map((v) => <option key={v} value={v}>{v}</option>)}</select>

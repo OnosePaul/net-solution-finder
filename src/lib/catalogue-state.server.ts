@@ -1,5 +1,5 @@
 import type { Database } from '@/integrations/supabase/types';
-async function publicCatalogueClient() {
+export async function publicCatalogueClient() {
   const { createClient } = await import('@supabase/supabase-js');
   const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
   const url = process.env['SUPABASE_URL'];

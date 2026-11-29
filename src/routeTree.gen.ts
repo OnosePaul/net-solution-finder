@@ -60,6 +60,7 @@ import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as SolutionsIndexRouteImport } from './routes/solutions.index'
 import { Route as SolutionsSlugRouteImport } from './routes/solutions.$slug'
 import { Route as AdminProductEditSlugRouteImport } from './routes/admin.product-edit.$slug'
+import { Route as ApiPublicProductImageSplatRouteImport } from './routes/api/public/product-image/$'
 import { Route as ApiPublicSpeedContextRouteImport } from './routes/api/public/speed/context'
 import { Route as ApiPublicSpeedMeasureRouteImport } from './routes/api/public/speed/measure'
 import { Route as ApiPublicSpeedReadingsRouteImport } from './routes/api/public/speed/readings'
@@ -319,6 +320,12 @@ const AdminProductEditSlugRoute = AdminProductEditSlugRouteImport.update({
   path: '/product-edit/$slug',
   getParentRoute: () => AdminRoute,
 } as any)
+const ApiPublicProductImageSplatRoute =
+  ApiPublicProductImageSplatRouteImport.update({
+    id: '/api/public/product-image/$',
+    path: '/api/public/product-image/$',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicSpeedContextRoute = ApiPublicSpeedContextRouteImport.update({
   id: '/api/public/speed/context',
   path: '/api/public/speed/context',
@@ -387,6 +394,7 @@ export interface FileRoutesByFullPath {
   '/industries/': typeof IndustriesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
   '/admin/product-edit/$slug': typeof AdminProductEditSlugRoute
+  '/api/public/product-image/$': typeof ApiPublicProductImageSplatRoute
   '/api/public/speed/context': typeof ApiPublicSpeedContextRoute
   '/api/public/speed/measure': typeof ApiPublicSpeedMeasureRoute
   '/api/public/speed/readings': typeof ApiPublicSpeedReadingsRoute
@@ -440,6 +448,7 @@ export interface FileRoutesByTo {
   '/industries': typeof IndustriesIndexRoute
   '/solutions': typeof SolutionsIndexRoute
   '/admin/product-edit/$slug': typeof AdminProductEditSlugRoute
+  '/api/public/product-image/$': typeof ApiPublicProductImageSplatRoute
   '/api/public/speed/context': typeof ApiPublicSpeedContextRoute
   '/api/public/speed/measure': typeof ApiPublicSpeedMeasureRoute
   '/api/public/speed/readings': typeof ApiPublicSpeedReadingsRoute
@@ -497,6 +506,7 @@ export interface FileRoutesById {
   '/industries/': typeof IndustriesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
   '/admin/product-edit/$slug': typeof AdminProductEditSlugRoute
+  '/api/public/product-image/$': typeof ApiPublicProductImageSplatRoute
   '/api/public/speed/context': typeof ApiPublicSpeedContextRoute
   '/api/public/speed/measure': typeof ApiPublicSpeedMeasureRoute
   '/api/public/speed/readings': typeof ApiPublicSpeedReadingsRoute
@@ -555,6 +565,7 @@ export interface FileRouteTypes {
     | '/industries/'
     | '/solutions/'
     | '/admin/product-edit/$slug'
+    | '/api/public/product-image/$'
     | '/api/public/speed/context'
     | '/api/public/speed/measure'
     | '/api/public/speed/readings'
@@ -608,6 +619,7 @@ export interface FileRouteTypes {
     | '/industries'
     | '/solutions'
     | '/admin/product-edit/$slug'
+    | '/api/public/product-image/$'
     | '/api/public/speed/context'
     | '/api/public/speed/measure'
     | '/api/public/speed/readings'
@@ -664,6 +676,7 @@ export interface FileRouteTypes {
     | '/industries/'
     | '/solutions/'
     | '/admin/product-edit/$slug'
+    | '/api/public/product-image/$'
     | '/api/public/speed/context'
     | '/api/public/speed/measure'
     | '/api/public/speed/readings'
@@ -708,6 +721,7 @@ export interface RootRouteChildren {
   GuidesIndexRoute: typeof GuidesIndexRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
   SolutionsIndexRoute: typeof SolutionsIndexRoute
+  ApiPublicProductImageSplatRoute: typeof ApiPublicProductImageSplatRoute
   ApiPublicSpeedContextRoute: typeof ApiPublicSpeedContextRoute
   ApiPublicSpeedMeasureRoute: typeof ApiPublicSpeedMeasureRoute
   ApiPublicSpeedReadingsRoute: typeof ApiPublicSpeedReadingsRoute
@@ -1072,6 +1086,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminProductEditSlugRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/api/public/product-image/$': {
+      id: '/api/public/product-image/$'
+      path: '/api/public/product-image/$'
+      fullPath: '/api/public/product-image/$'
+      preLoaderRoute: typeof ApiPublicProductImageSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/speed/context': {
       id: '/api/public/speed/context'
       path: '/api/public/speed/context'
@@ -1188,6 +1209,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesIndexRoute: GuidesIndexRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
   SolutionsIndexRoute: SolutionsIndexRoute,
+  ApiPublicProductImageSplatRoute: ApiPublicProductImageSplatRoute,
   ApiPublicSpeedContextRoute: ApiPublicSpeedContextRoute,
   ApiPublicSpeedMeasureRoute: ApiPublicSpeedMeasureRoute,
   ApiPublicSpeedReadingsRoute: ApiPublicSpeedReadingsRoute,
