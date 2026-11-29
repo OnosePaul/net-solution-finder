@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Nov 29 uploaded recovery brief, Phase 0: reused Nov22 evidence; small live Googlebot-UA sample confirms initial HTML, self-canonicals and 5,480 unique sitemap URLs; four repurposed product identities traced to Sep27 source commit, not proven Oct28 deployment; report and proposed recovery workbook prepared; no app changes/publication
+- [ ] Nov 29 investigation gates: property selection for fresh per-site Google reads; current Page Indexing/Manual Actions/Security Issues/Crawl Stats exports and Oct19–31 verified Googlebot/CDN/release ledger requested; fixes, URL migration, top25 rewrite and external account work held pending evidence/report review
+
 - [x] Nov 22 final pre-production audit: production/local HTML and sitemap parity, 558 internal destination checks plus two Product images, seven actual query mappings, nine pages/five portable records, 18 viewport checks and live/preview cart/WhatsApp/compare; 26 tests passed; report/evidence saved, no app edits or publication
 - [x] Nov 22 final Search Console diagnosis: both selected verified properties compared for rolling Aug22–Nov21 versus May22–Aug21; prior history absent and final data ends Nov19; Oct28 collapse persists, homepage indexed/eight targets crawled-unindexed, both sitemaps 5478 URLs without errors; no cause or recovery claim
 - [ ] Nov 22 final deployment gates: reproducible production-mode candidate/live Lighthouse comparison (live document ERR_ABORTED, hosted preview login-protected), verified last-good production release, conditional MiFi operator/revision evidence; live MiFi field LCP p75 9.062s with 32 readings
