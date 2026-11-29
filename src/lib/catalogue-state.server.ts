@@ -18,7 +18,7 @@ export async function publicCatalogueClient() {
 
 export async function readPublicOverrides() {
   const client = await publicCatalogueClient();
-  const { data, error } = await client.from('product_overrides').select('slug,price,hidden,note,content');
+  const { data, error } = await client.from('product_overrides').select('slug,price,hidden,content');
   if (error) throw new Error('Catalogue updates could not be loaded. Please retry.');
   return { overrides: data ?? [] };
 }
@@ -26,7 +26,7 @@ export async function readPublicOverrides() {
 export async function readPublicCatalogueState() {
   const client = await publicCatalogueClient();
   const [overrides, evidence, pages] = await Promise.all([
-    client.from('product_overrides').select('slug,price,hidden,note,content'),
+    client.from('product_overrides').select('slug,price,hidden,content'),
     client.from('product_evidence').select('*'),
     client.from('seo_pages').select('*').eq('status', 'published'),
   ]);

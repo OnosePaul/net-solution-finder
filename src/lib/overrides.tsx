@@ -26,8 +26,8 @@ export function OverridesProvider({ children }: { children: ReactNode }) {
     let active = true;
     bump = () => setV((x) => x + 1);
     void import('@/integrations/supabase/client').then(async ({ supabase }) => {
-      const { data } = await supabase.from("product_overrides").select("slug, price, hidden, note");
-      if (active && data) applyOverrides(data as Override[], true);
+      const { data } = await supabase.from("product_overrides").select("slug, price, hidden");
+      if (active && data) applyOverrides(data.map((r) => ({ ...r, note: null })) as Override[], true);
     }).catch(() => { /* Preserve server-loaded prices if refresh fails. */ });
     return () => { active = false; bump = null; };
   }, []);
