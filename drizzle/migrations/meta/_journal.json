@@ -92,6 +92,13 @@
       "when": 1795983145129,
       "tag": "0012_tighten_public_access",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797342495756,
+      "tag": "0013_admin_staff_email_picker",
+      "breakpoints": true
     }
   ]
 }

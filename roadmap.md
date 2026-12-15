@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Dec 15: let admins search registered account emails, select a person and add staff access; verify permissions and the signed-in flow.
+
 - [x] Nov29 requested evidence exports: selected verified sc-domain:wifistore.ng; requested Jul29 2025–Nov28 2026 final daily history, received 63 rows Sep26–Nov27; Oct28 break confirmed; exported 30 original catalogue identities reconciled with Nov1 sitemap and 989 deduplicated partial weekly request samples; bot identity not exposed; no app changes/publication
 - [ ] Nov29 requested exports blocked: Page indexing/exclusion reasons, Manual actions, Security issues and Crawl stats require direct Google reports; September-to-now verified Googlebot/CDN logs require provider UA/IP/bot-verification fields; earlier performance history and deployed old-name snapshots unavailable
 

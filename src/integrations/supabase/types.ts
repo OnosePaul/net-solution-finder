@@ -21,6 +21,7 @@ export type Database = {
           state: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           message?: string | null
           name: string
@@ -44,10 +45,11 @@ export type Database = {
           created_at: string
           error: string | null
           id: string
-          messages: Json
+          messages: NonNullable<Json>
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_hash: string
           adviser?: string
@@ -56,7 +58,7 @@ export type Database = {
           created_at?: string
           error?: string | null
           id?: string
-          messages?: Json
+          messages?: NonNullable<Json>
           status?: string
           updated_at?: string
         }
@@ -68,7 +70,7 @@ export type Database = {
           created_at?: string
           error?: string | null
           id?: string
-          messages?: Json
+          messages?: NonNullable<Json>
           status?: string
           updated_at?: string
         }
@@ -86,6 +88,7 @@ export type Database = {
           platform: string
           question: string
         }
+        ComputedFields: never
         Insert: {
           accurate?: boolean
           appeared?: boolean
@@ -122,6 +125,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -155,6 +159,7 @@ export type Database = {
           page_type: string
           path: string
         }
+        ComputedFields: never
         Insert: {
           channel: string
           created_at?: string
@@ -182,7 +187,7 @@ export type Database = {
           confirmed_revenue: number
           country: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           email: string | null
           estimated_value: number | null
           follow_up_at: string | null
@@ -199,6 +204,7 @@ export type Database = {
           status: Database["public"]["Enums"]["lead_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           budget?: string | null
@@ -207,7 +213,7 @@ export type Database = {
           confirmed_revenue?: number
           country?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           email?: string | null
           estimated_value?: number | null
           follow_up_at?: string | null
@@ -232,7 +238,7 @@ export type Database = {
           confirmed_revenue?: number
           country?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           email?: string | null
           estimated_value?: number | null
           follow_up_at?: string | null
@@ -267,6 +273,7 @@ export type Database = {
           updated_at: string
           verified_on: string | null
         }
+        ComputedFields: never
         Insert: {
           conditions?: string
           fulfilment?: string
@@ -301,15 +308,16 @@ export type Database = {
       }
       product_overrides: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           hidden: boolean
           note: string | null
           price: number | null
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           hidden?: boolean
           note?: string | null
           price?: number | null
@@ -317,7 +325,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           hidden?: boolean
           note?: string | null
           price?: number | null
@@ -346,6 +354,7 @@ export type Database = {
           updated_at: string
           verified_on: string | null
         }
+        ComputedFields: never
         Insert: {
           conditions?: string
           description?: string
@@ -406,6 +415,7 @@ export type Database = {
           provider_source: string | null
           upload: number
         }
+        ComputedFields: never
         Insert: {
           area?: string
           asn?: number | null
@@ -452,6 +462,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -469,7 +480,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      claim_first_admin: { Args: never; Returns: boolean }
+      claim_first_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -479,10 +490,17 @@ export type Database = {
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       list_staff: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string
           role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }[]
+      }
+      search_staff_accounts: {
+        Args: { _search: string }
+        Returns: {
+          email: string
           user_id: string
         }[]
       }
