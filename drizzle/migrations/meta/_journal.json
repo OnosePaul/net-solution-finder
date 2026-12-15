@@ -99,6 +99,13 @@
       "when": 1797342495756,
       "tag": "0013_admin_staff_email_picker",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797344469110,
+      "tag": "0014_product_edit_history",
+      "breakpoints": true
     }
   ]
 }

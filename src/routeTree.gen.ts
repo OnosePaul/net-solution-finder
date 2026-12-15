@@ -40,6 +40,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAiConversationsRouteImport } from './routes/admin.ai-conversations'
 import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
+import { Route as AdminProductHistoryRouteImport } from './routes/admin.product-history'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminSeoRouteImport } from './routes/admin.seo'
 import { Route as AdminSpeedTestsRouteImport } from './routes/admin.speed-tests'
@@ -221,6 +222,11 @@ const AdminOrdersRoute = AdminOrdersRouteImport.update({
   path: '/orders',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminProductHistoryRoute = AdminProductHistoryRouteImport.update({
+  id: '/product-history',
+  path: '/product-history',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminProductsRoute = AdminProductsRouteImport.update({
   id: '/products',
   path: '/products',
@@ -379,6 +385,7 @@ export interface FileRoutesByFullPath {
   '/admin/ai-conversations': typeof AdminAiConversationsRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/admin/product-history': typeof AdminProductHistoryRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/seo': typeof AdminSeoRoute
   '/admin/speed-tests': typeof AdminSpeedTestsRoute
@@ -434,6 +441,7 @@ export interface FileRoutesByTo {
   '/admin/ai-conversations': typeof AdminAiConversationsRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/admin/product-history': typeof AdminProductHistoryRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/seo': typeof AdminSeoRoute
   '/admin/speed-tests': typeof AdminSpeedTestsRoute
@@ -493,6 +501,7 @@ export interface FileRoutesById {
   '/admin/ai-conversations': typeof AdminAiConversationsRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/orders': typeof AdminOrdersRoute
+  '/admin/product-history': typeof AdminProductHistoryRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/seo': typeof AdminSeoRoute
   '/admin/speed-tests': typeof AdminSpeedTestsRoute
@@ -553,6 +562,7 @@ export interface FileRouteTypes {
     | '/admin/ai-conversations'
     | '/admin/articles'
     | '/admin/orders'
+    | '/admin/product-history'
     | '/admin/products'
     | '/admin/seo'
     | '/admin/speed-tests'
@@ -608,6 +618,7 @@ export interface FileRouteTypes {
     | '/admin/ai-conversations'
     | '/admin/articles'
     | '/admin/orders'
+    | '/admin/product-history'
     | '/admin/products'
     | '/admin/seo'
     | '/admin/speed-tests'
@@ -666,6 +677,7 @@ export interface FileRouteTypes {
     | '/admin/ai-conversations'
     | '/admin/articles'
     | '/admin/orders'
+    | '/admin/product-history'
     | '/admin/products'
     | '/admin/seo'
     | '/admin/speed-tests'
@@ -959,6 +971,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminOrdersRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/product-history': {
+      id: '/admin/product-history'
+      path: '/product-history'
+      fullPath: '/admin/product-history'
+      preLoaderRoute: typeof AdminProductHistoryRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/products': {
       id: '/admin/products'
       path: '/products'
@@ -1141,6 +1160,7 @@ interface AdminRouteChildren {
   AdminAiConversationsRoute: typeof AdminAiConversationsRoute
   AdminArticlesRoute: typeof AdminArticlesRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
+  AdminProductHistoryRoute: typeof AdminProductHistoryRoute
   AdminProductsRoute: typeof AdminProductsRoute
   AdminSeoRoute: typeof AdminSeoRoute
   AdminSpeedTestsRoute: typeof AdminSpeedTestsRoute
@@ -1153,6 +1173,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAiConversationsRoute: AdminAiConversationsRoute,
   AdminArticlesRoute: AdminArticlesRoute,
   AdminOrdersRoute: AdminOrdersRoute,
+  AdminProductHistoryRoute: AdminProductHistoryRoute,
   AdminProductsRoute: AdminProductsRoute,
   AdminSeoRoute: AdminSeoRoute,
   AdminSpeedTestsRoute: AdminSpeedTestsRoute,

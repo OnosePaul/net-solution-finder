@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Dec 15: admin-only product change history (product, time, before/after per field, staff email) recorded automatically on every product save.
+
 - [x] Dec 15: admin-only email invitations with selected roles and public password setup added; eight tests pass, signed-out/non-admin RPC rejection and desktop/mobile failure/password screens verified. No real email sent or inbox/password-save check; publish before inviting staff through the canonical link.
 
 - [x] Dec 15: admins can search registered account emails, select a person and add staff access; database admin gate verified, four tests passed, real signed-in add/readback/remove and mobile layout checked; temporary roles removed, not published.

@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { Activity, ExternalLink, FileText, Gauge, LayoutDashboard, LogOut, Menu, MessageSquare, Package, ShoppingBag, Users } from "lucide-react";
+import { Activity, ExternalLink, FileText, Gauge, History, LayoutDashboard, LogOut, Menu, MessageSquare, Package, ShoppingBag, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminContext } from "@/lib/admin-context";
@@ -17,6 +17,7 @@ const NAV = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/admin/orders", label: "Orders & enquiries", icon: ShoppingBag },
   { to: "/admin/products", label: "Products & prices", icon: Package },
+  { to: "/admin/product-history", label: "Product changes", icon: History, adminOnly: true },
   { to: "/admin/articles", label: "Articles", icon: FileText },
   { to: "/admin/ai-conversations", label: "AI conversations", icon: MessageSquare },
   { to: "/admin/seo", label: "SEO & AI discovery", icon: Activity },

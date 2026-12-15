@@ -257,6 +257,37 @@ export type Database = {
         }
         Relationships: []
       }
+      product_edit_log: {
+        Row: {
+          action: string
+          changes: NonNullable<Json>
+          created_at: string
+          id: string
+          slug: string
+          staff_email: string | null
+          staff_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          changes?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          slug: string
+          staff_email?: string | null
+          staff_id?: string | null
+        }
+        Update: {
+          action?: string
+          changes?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          slug?: string
+          staff_email?: string | null
+          staff_id?: string | null
+        }
+        Relationships: []
+      }
       product_evidence: {
         Row: {
           conditions: string
