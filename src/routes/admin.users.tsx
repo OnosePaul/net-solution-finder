@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdmin } from "@/lib/admin-context";
 import { staffAccessError, staffAccessRequest, type StaffRole } from "@/lib/staff-access";
+import { inviteStaff } from "@/lib/staff-invitations.functions";
 
 export const Route = createFileRoute("/admin/users")({
   head: () => ({ meta: [{ title: 'Staff & roles | WiFi Store staff' }, { name: 'description', content: 'Manage staff access and roles.' }, { property: 'og:title', content: 'Staff & roles | WiFi Store staff' }, { property: 'og:description', content: 'Manage staff access and roles.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }),
@@ -21,6 +23,10 @@ function UsersAdmin() {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [role, setRole] = useState<StaffRole>("sales");
   const [busy, setBusy] = useState(false);
+  const [inviteEmail, setInviteEmail] = useState("");
+  const [inviteRole, setInviteRole] = useState<StaffRole>("sales");
+  const [inviteMessage, setInviteMessage] = useState("");
+  const sendInvitation = useServerFn(inviteStaff);
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(search.trim()), 250);
     return () => clearTimeout(timer);
@@ -57,7 +63,26 @@ function UsersAdmin() {
     <div className="max-w-3xl">
       <h1 className="font-display text-2xl font-bold">Staff & roles</h1>
       <p className="mt-1 text-sm text-muted-foreground"><strong>Admin</strong> can do everything, including managing staff and deleting. <strong>Sales</strong> can handle orders, prices, articles and speed tests, but can't delete or manage staff.</p>
+      <form className="mt-6 space-y-4 rounded-lg border bg-card p-4" onSubmit={async (event) => {
+        event.preventDefault(); if (busy) return; setBusy(true); setInviteMessage("");
+        try {
+          const result = await sendInvitation({ data: { email: inviteEmail, role: inviteRole } });
+          setInviteMessage(result.message);
+          if (result.ok) { setInviteEmail(""); await q.refetch(); }
+        } catch { setInviteMessage("Could not send the invitation. Please try again."); }
+        finally { setBusy(false); }
+      }}>
+        <h2 className="font-display text-lg font-semibold">Register new staff</h2>
+        <p className="text-sm text-muted-foreground">Enter their email and assign a role. They will receive an invitation to set their own password.</p>
+        <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_8rem_auto] sm:items-end">
+          <div className="min-w-0"><label htmlFor="invite-email" className="mb-2 block text-sm font-medium">Invitation email</label><Input id="invite-email" type="email" required maxLength={254} disabled={busy} value={inviteEmail} onChange={(event) => setInviteEmail(event.target.value)} /></div>
+          <div><label htmlFor="invite-role" className="mb-2 block text-sm font-medium">Invitation role</label><select id="invite-role" className="h-10 w-full rounded-md border bg-background px-3 text-sm" disabled={busy} value={inviteRole} onChange={(event) => { if (event.target.value === "admin" || event.target.value === "sales") setInviteRole(event.target.value); }}><option value="sales">Sales</option><option value="admin">Admin</option></select></div>
+          <Button type="submit" disabled={busy || !inviteEmail}>{busy ? "Saving…" : "Send invitation"}</Button>
+        </div>
+        {inviteMessage && <p role="status" className="text-sm">{inviteMessage}</p>}
+      </form>
       <form className="mt-6 space-y-4 border-b pb-6" onSubmit={(e) => { e.preventDefault(); if (email) void change(email, role, true); }}>
+        <h2 className="font-display text-lg font-semibold">Add existing staff</h2>
         <div>
           <label htmlFor="staff-search" className="mb-2 block text-sm font-medium">Search account emails</label>
           <Input id="staff-search" type="search" placeholder="Search by email" value={search} disabled={busy} onChange={(e) => { setSearch(e.target.value); setEmail(""); }} />

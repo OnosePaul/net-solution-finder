@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Dec 15: admin-only email invitations with selected roles and public password setup added; eight tests pass, signed-out/non-admin RPC rejection and desktop/mobile failure/password screens verified. No real email sent or inbox/password-save check; publish before inviting staff through the canonical link.
+
 - [x] Dec 15: admins can search registered account emails, select a person and add staff access; database admin gate verified, four tests passed, real signed-in add/readback/remove and mobile layout checked; temporary roles removed, not published.
 
 - [x] Nov29 requested evidence exports: selected verified sc-domain:wifistore.ng; requested Jul29 2025–Nov28 2026 final daily history, received 63 rows Sep26–Nov27; Oct28 break confirmed; exported 30 original catalogue identities reconciled with Nov1 sitemap and 989 deduplicated partial weekly request samples; bot identity not exposed; no app changes/publication
