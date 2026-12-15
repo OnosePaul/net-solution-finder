@@ -68,8 +68,8 @@ function ProductsAdmin() {
       </div>
       <div className="mt-4 overflow-x-auto rounded-xl border bg-card">
         <table className="w-full text-sm">
-          <thead><tr className="border-b text-left"><th className="p-3">Product</th><th className="p-3">Standard price</th><th className="p-3">Dashboard price (₦)</th><th className="p-3">Hidden</th><th className="p-3" /></tr></thead>
-          <tbody>{shown.map((p) => <Row key={p.slug} p={p} o={bySlug.get(p.slug)} onSave={save} />)}</tbody>
+          <thead><tr className="border-b text-left"><th className="p-3 w-14">#</th><th className="p-3">Product</th><th className="p-3">Standard price</th><th className="p-3">Dashboard price (₦)</th><th className="p-3">Hidden</th><th className="p-3" /></tr></thead>
+          <tbody>{shown.map((p, i) => <Row key={p.slug} p={p} o={bySlug.get(p.slug)} index={page * PAGE + i + 1} onSave={save} />)}</tbody>
         </table>
       </div>
       <div className="mt-3 flex items-center gap-2 text-sm">
@@ -81,12 +81,13 @@ function ProductsAdmin() {
   );
 }
 
-function Row({ p, o, onSave }: { p: Product; o?: { price: number | null; hidden: boolean } | undefined; onSave: (p: Product, price: string, hidden: boolean) => void }) {
+function Row({ p, o, index, onSave }: { p: Product; o?: { price: number | null; hidden: boolean } | undefined; index: number; onSave: (p: Product, price: string, hidden: boolean) => void }) {
   const [price, setPrice] = useState(o?.price != null ? String(o.price) : "");
   const [hidden, setHidden] = useState(o?.hidden ?? false);
   const dirty = price !== (o?.price != null ? String(o.price) : "") || hidden !== (o?.hidden ?? false);
   return (
     <tr className="border-b">
+      <td className="p-3 tabular-nums text-muted-foreground">{index}</td>
       <td className="p-3"><Link to="/product/$slug" params={{ slug: p.slug }} target="_blank" className="font-medium hover:underline">{p.name}</Link><br /><span className="text-muted-foreground">{p.brand} · {p.model}</span></td>
       <td className="p-3 tabular-nums">{p.quoteOnly ? "On quotation" : formatNaira(p.discountPrice ?? p.price)}</td>
       <td className="p-3"><Input aria-label={`Price for ${p.name}`} type="number" value={price} placeholder="—" onChange={(e) => setPrice(e.target.value)} className="h-8 w-32 bg-background" /></td>
