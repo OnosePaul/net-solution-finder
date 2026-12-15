@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { categories, formatNaira, products, type Product } from "@/data/catalog";
 import { applyOverrides, removeOverride } from "@/lib/overrides";
+import { parseProductPrice } from "@/lib/product-price-edit";
 
 export const Route = createFileRoute("/admin/products")({
   head: () => ({ meta: [{ title: 'Products & prices | WiFi Store staff' }, { name: 'description', content: 'Manage catalogue price and visibility overrides.' }, { property: 'og:title', content: 'Products & prices | WiFi Store staff' }, { property: 'og:description', content: 'Manage catalogue price and visibility overrides.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }),
@@ -31,11 +32,13 @@ function ProductsAdmin() {
   const shown = list.slice(page * PAGE, page * PAGE + PAGE);
 
   const save = async (p: Product, price: string, hidden: boolean) => {
-    const value = price.trim() === "" ? null : Math.round(Number(price) / 1000) * 1000;
-    if (value != null && (!Number.isFinite(value) || value < 1000)) { toast.error("Enter a price of at least ₦1,000"); return; }
+    let value: number | null;
+    try { value = parseProductPrice(price); }
+    catch (error) { toast.error(error instanceof Error ? error.message : "Enter a valid price"); return; }
     const hasContent = Object.keys((bySlug.get(p.slug)?.content as object | null) ?? {}).length > 0;
     if (value == null && !hidden && !hasContent) {
-      await supabase.from("product_overrides").delete().eq("slug", p.slug);
+      const { error } = await supabase.from("product_overrides").delete().eq("slug", p.slug);
+      if (error) { toast.error("Could not save. Please try again."); return; }
       removeOverride(p.slug);
     } else {
       const { error } = await supabase.from("product_overrides").upsert({ slug: p.slug, price: value, hidden });
@@ -44,6 +47,8 @@ function ProductsAdmin() {
     }
     toast.success(`${p.name} saved`);
     void qc.invalidateQueries({ queryKey: ["admin", "overrides"] });
+    void qc.invalidateQueries({ queryKey: ["admin", "override", p.slug] });
+    void qc.invalidateQueries({ queryKey: ["product-detail", p.slug] });
   };
 
   return (
@@ -84,7 +89,7 @@ function Row({ p, o, onSave }: { p: Product; o?: { price: number | null; hidden:
     <tr className="border-b">
       <td className="p-3"><Link to="/product/$slug" params={{ slug: p.slug }} target="_blank" className="font-medium hover:underline">{p.name}</Link><br /><span className="text-muted-foreground">{p.brand} · {p.model}</span></td>
       <td className="p-3 tabular-nums">{p.quoteOnly ? "On quotation" : formatNaira(p.discountPrice ?? p.price)}</td>
-      <td className="p-3"><Input type="number" value={price} placeholder="—" onChange={(e) => setPrice(e.target.value)} className="h-8 w-32 bg-background" /></td>
+      <td className="p-3"><Input aria-label={`Price for ${p.name}`} type="number" value={price} placeholder="—" onChange={(e) => setPrice(e.target.value)} className="h-8 w-32 bg-background" /></td>
       <td className="p-3"><input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} className="size-4" aria-label={`Hide ${p.name}`} /></td>
       <td className="p-3 whitespace-nowrap"><Button size="sm" variant="outline" asChild className="mr-2"><Link to="/admin/product-edit/$slug" params={{ slug: p.slug }}>Edit page</Link></Button><Button size="sm" disabled={!dirty} onClick={() => onSave(p, price, hidden)}>Save</Button></td>
     </tr>

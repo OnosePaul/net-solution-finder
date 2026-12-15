@@ -7,8 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
-import { productBySlug, type Product } from "@/data/catalog";
+import { productBySlug, formatNaira, type Product } from "@/data/catalog";
 import { applyContent, INSTALLATION, sanitizeContent } from "@/lib/product-content";
+import { parseProductPrice } from "@/lib/product-price-edit";
 
 export const Route = createFileRoute("/admin/product-edit/$slug")({
   head: () => ({ meta: [{ title: "Edit product page | WiFi Store staff" }, { name: "robots", content: "noindex" }] }),
@@ -40,8 +41,13 @@ function EditProduct() {
   const { slug } = Route.useParams();
   const qc = useQueryClient();
   const base = productBySlug(slug);
-  const q = useQuery({ queryKey: ["admin", "override", slug], queryFn: async () => (await supabase.from("product_overrides").select("*").eq("slug", slug).maybeSingle()).data });
+  const q = useQuery({ queryKey: ["admin", "override", slug], queryFn: async () => {
+    const { data, error } = await supabase.from("product_overrides").select("*").eq("slug", slug).maybeSingle();
+    if (error) throw error;
+    return data;
+  } });
   const [d, setD] = useState<Draft | null>(null);
+  const [price, setPrice] = useState("");
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
   const upload = async (file: File) => {
@@ -56,19 +62,27 @@ function EditProduct() {
     toast.success("Photo uploaded — click Save changes to put it on the page");
   };
   useEffect(() => { if (base && !q.isLoading) setD(toDraft(applyContent(base, q.data?.content))); }, [base, q.isLoading, q.data]);
+  useEffect(() => { if (!q.isLoading) setPrice(q.data?.price != null ? String(q.data.price) : ""); }, [q.isLoading, q.data]);
 
   if (!base) return <p>Product not found. <Link to="/admin/products" className="underline">Back to products</Link></p>;
+  if (q.isError) return <div><p>Could not load the saved product details and price.</p><Button onClick={() => void q.refetch()}>Try again</Button></div>;
   if (!d) return <p className="text-sm text-muted-foreground">Loading…</p>;
   const set = (k: string, v: unknown) => setD({ ...d, [k]: v });
 
-  const persist = async (content: Record<string, unknown>) => {
+  const persist = async (content: Record<string, unknown>, savePrice = false) => {
+    let value: number | null = null;
+    if (savePrice) {
+      try { value = parseProductPrice(price); }
+      catch (error) { toast.error(error instanceof Error ? error.message : "Enter a valid price"); return; }
+    }
     setBusy(true);
-    const { error } = await supabase.from("product_overrides").upsert({ slug, content: content as never });
+    const { error } = await supabase.from("product_overrides").upsert({ slug, content: content as never, ...(savePrice ? { price: value } : {}) });
     setBusy(false);
     if (error) { toast.error("Could not save. Please try again."); return; }
     toast.success("Product page saved — it shows on the store now");
     void qc.invalidateQueries({ queryKey: ["admin"] });
     void qc.invalidateQueries({ queryKey: ["product-detail", slug] });
+    void qc.invalidateQueries({ queryKey: ["catalogue"] });
   };
   const save = () => {
     const original = toDraft(base), changed: Record<string, unknown> = {};
@@ -77,7 +91,7 @@ function EditProduct() {
     if (d["installation"] !== original["installation"]) changed["installation"] = d["installation"];
     if (JSON.stringify(d.specs) !== JSON.stringify(original.specs)) changed["specs"] = d.specs;
     if (JSON.stringify(d.faqs) !== JSON.stringify(original.faqs)) changed["faqs"] = d.faqs;
-    void persist(sanitizeContent(changed));
+    void persist(sanitizeContent(changed), true);
   };
   const reset = async () => { if (confirm("Remove all page edits and go back to the standard content?")) { await persist({}); setD(toDraft(base)); } };
 
@@ -85,7 +99,13 @@ function EditProduct() {
     <div className="max-w-3xl">
       <Link to="/admin/products" className="text-sm text-muted-foreground hover:underline">← Products & prices</Link>
       <h1 className="mt-2 font-display text-2xl font-bold">Edit product page</h1>
-      <p className="mt-1 text-sm text-muted-foreground">{base.brand} · {base.model} · <Link to="/product/$slug" params={{ slug }} target="_blank" className="underline">View page</Link>. Price and hiding are changed on the products list.</p>
+      <p className="mt-1 text-sm text-muted-foreground">{base.brand} · {base.model} · <Link to="/product/$slug" params={{ slug }} target="_blank" className="underline">View page</Link>. Admin and Sales can save product details and prices here. Hiding is changed on the products list.</p>
+
+      <Section title="Price">
+        <p className="text-sm text-muted-foreground">Standard price: {base.quoteOnly ? "On quotation" : formatNaira(base.discountPrice ?? base.price)}</p>
+        <Field label="Dashboard price (₦)"><Input type="number" min="1000" step="1000" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="Use standard price" /></Field>
+        <p className="text-xs text-muted-foreground">Prices round to the nearest ₦1,000. Leave blank to use the standard price. Save changes applies the price and page details together. Reset to standard content leaves the saved price unchanged.</p>
+      </Section>
 
       <Section title="Main details">
         <div className="space-y-2 text-sm">
