@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Dec 15: products & prices list keeps its # column counting the rows currently shown; Product changes page shows no numbers, per your answers; 36 tests pass, build OK, signed-in preview checked; not published.
+
 - [x] Dec 15: admin-only product change history (product, time, before/after per field, staff email) recorded automatically on every product save.
 
 - [x] Dec 15: admin-only email invitations with selected roles and public password setup added; eight tests pass, signed-out/non-admin RPC rejection and desktop/mobile failure/password screens verified. No real email sent or inbox/password-save check; publish before inviting staff through the canonical link.
