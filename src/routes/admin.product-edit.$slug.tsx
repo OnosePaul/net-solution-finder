@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { mergedIntoProduct } from "@/data/product-redirects";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -44,7 +45,11 @@ function EditProduct() {
   const q = useQuery({ queryKey: ["admin", "override", slug], queryFn: async () => {
     const { data, error } = await supabase.from("product_overrides").select("*").eq("slug", slug).maybeSingle();
     if (error) throw error;
-    return data;
+    if (data || !mergedIntoProduct(slug).length) return data;
+    // A renamed page starts from the page edits saved under its old address.
+    const old = await supabase.from("product_overrides").select("*").in("slug", mergedIntoProduct(slug)).not("content", "is", null).limit(1).maybeSingle();
+    if (old.error) throw old.error;
+    return old.data ? { ...old.data, slug, price: null, hidden: false } : null;
   } });
   const [d, setD] = useState<Draft | null>(null);
   const [price, setPrice] = useState("");

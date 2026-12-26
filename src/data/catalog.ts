@@ -40,7 +40,7 @@ const suppliedAccessPointSlugs = new Set([
   "mikrotik-cap-ac", "mikrotik-cap-xl-ac", "tp-link-omada-eap225", "tp-link-eap225-outdoor",
   "ubiquiti-uap-ac-lr", "ubiquiti-u6-pro", "ubiquiti-u7-pro", "ubiquiti-nanostation-5ac-loco",
   "ubiquiti-uap-ac-lite", "ubiquiti-u6-mesh", "ubiquiti-u6", "ubiquiti-u7-outdoor",
-  "ubiquiti-uap-ac-pro", "nodewave-ceiling-ap-6", "ubiquiti-u6-lr",
+  "ubiquiti-uap-ac-pro", "ubiquiti-u6-lite", "ubiquiti-u6-lr",
 ]);
 
 /** Repeat listings of the same brand + model imported from different sheets — one page kept per item. */

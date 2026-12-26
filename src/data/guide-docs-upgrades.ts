@@ -36,10 +36,10 @@ export const upgradedGuides: GuideDoc[] = [
       { id: "users", h: "How many users can a home 4G router handle?", p: ["Box figures such as '32 users' are a connection limit, not a comfortable number. For several people streaming or on video calls, the network speed runs out before the router does. For more rooms, add mesh; for power cuts, add a router mini UPS."] },
     ],
     products: [
-      { slug: "hexanet-4g-router-a12", why: "4G+ Cat6 router for homes with moderate signal" },
+      { slug: "tp-link-archer-mr600", why: "4G+ Cat6 router for homes with moderate signal" },
       { slug: "tenda-4g09", why: "Budget 4G router with dual-band WiFi" },
       { slug: "huawei-b311-221", why: "Compact 4G router for light home use" },
-      { slug: "voltkeep-router-mini-ups", why: "Keeps a router running through short power cuts" },
+      { slug: "wgp-mini-ups-103", why: "Keeps a router running through short power cuts" },
     ],
     faqs: [
       { q: "Is a 4G router better than a MiFi?", a: "For home use, usually yes: better antennas, more comfortable for several users and LAN ports. A MiFi is better when you need to carry the connection." },
@@ -71,11 +71,11 @@ export const upgradedGuides: GuideDoc[] = [
       { id: "ap", h: "What about offices?", p: ["Ceiling access points on cable, powered by a PoE switch, handle more users and are easier to manage centrally. This needs planning and installation."] },
     ],
     products: [
-      { slug: "roam-extender-ac1200", why: "Extender for a single weak room" },
-      { slug: "nodewave-mesh-3pack", why: "Mesh system for multi-room homes" },
+      { slug: "tp-link-re315", why: "Extender for a single weak room" },
+      { slug: "tp-link-deco-x20-3-pack", why: "Mesh system for multi-room homes" },
       { slug: "tenda-mw6-3pack", why: "Budget mesh for smaller homes" },
       { slug: "tp-link-omada-eap225", why: "Ceiling access point for offices" },
-      { slug: "nodewave-poe-switch-8", why: "Powers access points over the network cable" },
+      { slug: "tp-link-tl-sg1008p", why: "Powers access points over the network cable" },
     ],
     faqs: [
       { q: "Does extending WiFi make my internet faster?", a: "No. It spreads the speed you already have to more places. If the speed test is slow next to the router, the issue is the internet connection." },
@@ -106,10 +106,10 @@ export const upgradedGuides: GuideDoc[] = [
       { id: "power", h: "How do I keep WiFi on during power cuts?", p: ["Put the router and every node on a UPS or inverter circuit. A mini UPS suits a single router; several nodes are better served from an inverter."] },
     ],
     products: [
-      { slug: "nodewave-mesh-3pack", why: "3-node mesh for multi-floor homes" },
+      { slug: "tp-link-deco-x20-3-pack", why: "3-node mesh for multi-floor homes" },
       { slug: "mercusys-halo-h30g-3pack", why: "Budget 3-pack mesh" },
-      { slug: "nodewave-ceiling-ap-6", why: "Cabled access point for very large homes" },
-      { slug: "voltkeep-router-mini-ups", why: "Backup power for the main router" },
+      { slug: "ubiquiti-u6-lite", why: "Cabled access point for very large homes" },
+      { slug: "wgp-mini-ups-103", why: "Backup power for the main router" },
     ],
     faqs: [
       { q: "Will a 3-pack cover my whole house?", a: "It depends on layout and materials. We will not promise full coverage without seeing the house or a floor plan." },
@@ -142,10 +142,10 @@ export const upgradedGuides: GuideDoc[] = [
       { id: "privacy", h: "What are the privacy rules?", p: ["Point cameras at your own property, display a CCTV notice where appropriate, and restrict who can view recordings. Footage of people is personal data under Nigerian data-protection rules."] },
     ],
     products: [
-      { slug: "clearsight-ip-dome-4mp", why: "4MP dome for porches and indoor areas" },
+      { slug: "hikvision-ds-2cd1143g2-i", why: "4MP dome for porches and indoor areas" },
       { slug: "hikvision-colorvu-bullet-4mp", why: "Colour night-vision bullet for gates" },
       { slug: "dahua-wizsense-bullet-4mp", why: "Bullet camera with smart motion detection" },
-      { slug: "clearsight-nvr-8-poe", why: "8-channel PoE recorder for up to 8 cameras" },
+      { slug: "hikvision-ds-7608ni-q1-8p", why: "8-channel PoE recorder for up to 8 cameras" },
     ],
     faqs: [
       { q: "Do cameras work during power cuts?", a: "Only if the cameras, recorder and router have backup power. Plan a UPS or inverter as part of the system." },
@@ -177,9 +177,9 @@ export const upgradedGuides: GuideDoc[] = [
       { id: "survey", h: "Why is a site survey needed?", p: ["Panel placement, cable runs, existing loads and real equipment draw all change the design. We never guarantee runtime without one."] },
     ],
     products: [
-      { slug: "sunvolt-inverter-2-5kva", why: "Hybrid inverter for CCTV and household loads" },
-      { slug: "sunvolt-lithium-24v-100ah", why: "24V lithium battery bank" },
-      { slug: "powerpod-station-500", why: "Plug-in power station for small systems" },
+      { slug: "must-pv1800-vpm-3kw", why: "Hybrid inverter for CCTV and household loads" },
+      { slug: "felicity-lpbf24100", why: "24V lithium battery bank" },
+      { slug: "ecoflow-river-2-pro", why: "Plug-in power station for small systems" },
     ],
     faqs: [
       { q: "Can you guarantee runtime?", a: "No — only estimate it. A site survey confirms actual performance." },
@@ -211,9 +211,9 @@ export const upgradedGuides: GuideDoc[] = [
       { id: "dc", h: "Can I avoid inverter losses?", p: ["Some kits can run from DC with a suitable converter, which can be more efficient. Use only adapters rated for your kit and installed correctly."] },
     ],
     products: [
-      { slug: "powerpod-station-500", why: "Portable power station for outages" },
+      { slug: "ecoflow-river-2-pro", why: "Portable power station for outages" },
       { slug: "bluetti-eb3a", why: "Smaller power station for Starlink Mini" },
-      { slug: "sunvolt-inverter-2-5kva", why: "Hybrid inverter for solar-backed setups" },
+      { slug: "must-pv1800-vpm-3kw", why: "Hybrid inverter for solar-backed setups" },
       { slug: "starlink-mini-standard-wifi-kit-mini", why: "Lower-power Starlink kit" },
     ],
     faqs: [

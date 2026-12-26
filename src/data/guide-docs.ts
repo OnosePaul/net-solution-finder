@@ -63,9 +63,9 @@ export const guideDocs: GuideDoc[] = [
     ],
     products: [
       { slug: "tp-link-archer-nx200", why: "5G router with a SIM slot for homes with good 5G signal" },
-      { slug: "hexanet-4g-router-a12", why: "4G+ router for addresses without 5G" },
+      { slug: "tp-link-archer-mr600", why: "4G+ router for addresses without 5G" },
       { slug: "nodewave-dual-wan-router-b2", why: "Multi-WAN router for automatic failover between two connections" },
-      { slug: "voltkeep-router-mini-ups", why: "Keeps a small router running through short power cuts" },
+      { slug: "wgp-mini-ups-103", why: "Keeps a small router running through short power cuts" },
       { slug: "starlink-gen-3-standard-kit", why: "For addresses where mobile signal is too weak" },
     ],
     faqs: [
@@ -148,7 +148,7 @@ export const guideDocs: GuideDoc[] = [
     ],
     products: [
       { slug: "tp-link-archer-nx200", why: "Unlocked 5G router, so you can switch to the best plan on another network" },
-      { slug: "hexanet-4g-router-a12", why: "4G router for addresses without 5G" },
+      { slug: "tp-link-archer-mr600", why: "4G router for addresses without 5G" },
       { slug: "starlink-gen-3-standard-kit", why: "Option where mobile signal is weak" },
     ],
     faqs: [

@@ -26,11 +26,16 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
 import { targetedProductMeta } from '@/data/targeted-page-content';
 import { EditorialLinks } from '@/components/editorial-buying-content';
+import { productRedirectTarget } from '@/data/product-redirects';
 
 const productQuery = (slug: string) => queryOptions({ queryKey: ['product-detail', slug], queryFn: async () => { const data = await productDetail({ data: { slug } }); if (!data) throw notFound(); return data; } });
 
 export const Route = createFileRoute("/product/$slug")({
-  loader: ({ params, context }) => context.queryClient.ensureQueryData(productQuery(params.slug)),
+  loader: ({ params, context }) => {
+    const target = productRedirectTarget(params.slug);
+    if (target) throw redirect({ to: '/product/$slug', params: { slug: target }, statusCode: 301 });
+    return context.queryClient.ensureQueryData(productQuery(params.slug));
+  },
   errorComponent: () => <div role="alert" className="container-page py-10">Product could not be loaded. Please refresh.</div>,
   notFoundComponent: () => <div className="container-page py-10">Product not found.</div>,
   head: ({ loaderData }) => {

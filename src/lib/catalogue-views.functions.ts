@@ -1,5 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
+import { mergedIntoProduct } from '@/data/product-redirects';
 import { cardData, HOME_PRODUCT_SLUGS, visibleSelection } from './catalogue-selection';
 
 export const homeProducts = createServerFn({ method: 'GET' }).handler(async () => {
@@ -56,7 +57,9 @@ export const productDetail = createServerFn({ method: 'GET' })
     if (!base) return null;
     const state = await readPublicCatalogueState();
     const override = state.overrides.find(o => o.slug === base.slug);
-    const p = applyContent(base, override?.content);
+    // A merged listing keeps staff page edits saved under its old address until the kept page has its own.
+    const inherited = override?.content ? undefined : state.overrides.find(o => o.content && mergedIntoProduct(base.slug).includes(o.slug));
+    const p = applyContent(base, override?.content ?? inherited?.content);
     const find = (slugs: string[]) => slugs.flatMap(slug => {
       const product = productBySlug(slug), edit = state.overrides.find(o => o.slug === slug);
       return product && !edit?.hidden ? [cardData(withPrice(product, edit?.price))] : [];

@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Dec 26: 25 invented-name product addresses renamed to real brand+model with server 301s (56 redirects checked incl. 31 older merged/renamed addresses); links, canonicals, structured data and sitemap follow; all 4,987 prices/SKUs/photos/copy identical before and after; not published.
+- [ ] Dec 26: owner decision needed on three same-product pairs left untouched (Archer AX23, ER605, Huawei E3372/E3372h); after publishing, staff photo edits saved under old addresses are inherited in code, not yet moved.
+
 - [x] Dec 15: products & prices list keeps its # column counting the rows currently shown; Product changes page shows no numbers, per your answers; 36 tests pass, build OK, signed-in preview checked; not published.
 
 - [x] Dec 15: admin-only product change history (product, time, before/after per field, staff email) recorded automatically on every product save.

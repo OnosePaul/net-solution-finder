@@ -34,7 +34,7 @@ const make = (brand: string, slug: string, name: string, model: string, d: D): P
   tags: d.tags, icon: d.icon, accent: d.accent ?? 1,
 });
 
-const UPS = ["voltkeep-router-mini-ups", "linkline-cat6-5m"];
+const UPS = ["wgp-mini-ups-103", "cat6-utp-patch-cable-5m"];
 const SPEED = "Real speed depends on your network signal and data plan, not the device maximum.";
 const OMADA_CTRL = "Best managed with an Omada controller (free software, app, or OC200 hardware).";
 const UNIFI_CTRL = "Needs a UniFi controller: a UniFi gateway, CloudKey or self-hosted Network app.";

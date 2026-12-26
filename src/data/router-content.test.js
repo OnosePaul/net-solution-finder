@@ -14,9 +14,9 @@ test('editorial improvements cannot overwrite inventory identity, prices, photos
 });
 
 test('all seven existing router URLs and sell prices are retained', () => {
-  const prices = { 'tp-link-archer-mr200': 87000, 'tp-link-archer-mr400': 26000, 'hexanet-4g-router-a12': 162000, 'huawei-b311': 31000, 'huawei-b311-221': 31000, 'huawei-b535': 63000, 'huawei-b535-232': 63000 };
+  const prices = { 'tp-link-archer-mr200': 87000, 'tp-link-archer-mr400': 26000, 'tp-link-archer-mr600': 162000, 'huawei-b311': 31000, 'huawei-b311-221': 31000, 'huawei-b535': 63000, 'huawei-b535-232': 63000 };
   for (const [slug, price] of Object.entries(prices)) expect(productBySlug(slug)?.price).toBe(price);
-  expect(productBySlug('tp-link-archer-mr600')).toBeUndefined();
+  expect(productBySlug('hexanet-4g-router-a12')).toBeUndefined();
 });
 
 test('no new duplicate slugs or invalid alternative references are introduced', () => {

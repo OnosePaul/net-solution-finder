@@ -7,7 +7,7 @@ const drilldownSlugs = [
   "tenda-ac21",
   "tenda-tx2-pro",
   "mikrotik-hap-lite",
-  "nodewave-poe-switch-8",
+  "tp-link-tl-sg1008p",
   "tp-link-sg108pe",
   "tenda-teg1105p",
   "zte-mc888-5g-router",

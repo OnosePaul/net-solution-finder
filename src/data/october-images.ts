@@ -320,5 +320,5 @@ export const octoberImages: Record<string, string> = {
   "d-link-ac1200-wi-fi-router-dir-822": photo156.url,
   "cisco-sfp-10g-sr-10gbase-sr-sfp-transceiver": photo157.url,
   "apc-sua5000rmi5u-smart-ups-rackmount-uninterruptible-power-supply-4000w-5000va": photo158.url,
-  "powerpod-station-500": photo159.url,
+  "ecoflow-river-2-pro": photo159.url,
 };

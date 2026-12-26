@@ -1,3 +1,4 @@
+import { stableProductKey } from "./product-redirects";
 // Deterministic per-product copy derivation.
 //
 // The imported catalogue ranges share one templated sentence per category for
@@ -428,9 +429,9 @@ export function deriveCopyPlan(
       setOverview,
       setWho,
       setByb,
-      benefitVariant: isDupBenefit ? benefitRanks.rank(p.slug) : hash(p.slug),
-      whoVariant: whoRanks.inGroup(p.slug) ? whoRanks.rank(p.slug) : hash(p.slug + ":w"),
-      bybVariant: bybRanks.inGroup(p.slug) ? bybRanks.rank(p.slug) : hash(p.slug + ":b"),
+      benefitVariant: isDupBenefit ? benefitRanks.rank(p.slug) : hash(stableProductKey(p.slug)),
+      whoVariant: whoRanks.inGroup(p.slug) ? whoRanks.rank(p.slug) : hash(stableProductKey(p.slug) + ":w"),
+      bybVariant: bybRanks.inGroup(p.slug) ? bybRanks.rank(p.slug) : hash(stableProductKey(p.slug) + ":b"),
     });
     plan.set(p.slug, fields);
   }
@@ -456,7 +457,7 @@ function resolveCollisions(plan: Map<string, CopyPlanEntry>, list: CopySource[])
     if (fields.benefit) {
       let ben = fields.benefit;
       while (seenBenefit.has(ben)) {
-        const alt = identity(displayNameOf(p), nounOf(p), hash(slug + ben.length) + 1);
+        const alt = identity(displayNameOf(p), nounOf(p), hash(stableProductKey(slug) + ben.length) + 1);
         ben = ben.includes(alt) ? `${ben} Reference ${p.sku ?? slug}.` : alt;
       }
       fields.benefit = ben;

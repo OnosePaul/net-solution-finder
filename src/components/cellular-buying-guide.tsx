@@ -151,7 +151,7 @@ export function CellularBuyingGuide({ slug, products }: { slug: string; products
     {priced.length > 0 && <p className="mt-3 text-sm">Listed prices range from {formatNaira(Math.min(...priced))} to {formatNaira(Math.max(...priced))}. Confirm the exact model, availability and final price before payment.</p>}
     <h3 className="mt-8 font-display text-xl font-bold">{g.decision.heading}</h3>
     <ol className="mt-4 grid list-decimal gap-5 pl-5 text-sm md:grid-cols-3 md:gap-8">{g.decision.steps.map(s => <li key={s.h}><h4 className="font-semibold">{s.h}</h4><p className="mt-2 leading-relaxed text-muted-foreground">{s.p}</p></li>)}</ol>
-    {slug === '4g-routers' && <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">{['tp-link-archer-mr200', 'tp-link-archer-mr400', 'hexanet-4g-router-a12'].filter(model => products.some(p => p.slug === model)).map(model => <Link key={model} to="/product/$slug" params={{ slug: model }} className="underline">{products.find(p => p.slug === model)?.name}</Link>)}</p>}
+    {slug === '4g-routers' && <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">{['tp-link-archer-mr200', 'tp-link-archer-mr400', 'tp-link-archer-mr600'].filter(model => products.some(p => p.slug === model)).map(model => <Link key={model} to="/product/$slug" params={{ slug: model }} className="underline">{products.find(p => p.slug === model)?.name}</Link>)}</p>}
     <p className="mt-5 max-w-3xl border-l-2 border-primary pl-4 text-sm leading-relaxed">{g.decision.avoid}</p>
     <div tabIndex={0} role="region" aria-label={g.table.caption} className="mt-5 overflow-x-auto focus-visible:outline-2 focus-visible:outline-ring">
       <table className="w-full min-w-[620px] text-left text-sm">

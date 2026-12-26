@@ -68,27 +68,27 @@ function StoreHomePage() {
           { t: "Weak WiFi in some rooms", d: "Mesh or an extender, depending on the house", to: "/mesh-wifi" },
           { t: "Internet when fibre isn't available", d: "4G and 5G routers with a SIM", to: "/4g-routers" },
           { t: "Internet on the move", d: "MiFi and pocket WiFi", to: "/mifi" },
-        ]} products={pick(["nodewave-mesh-3pack", "hexanet-4g-router-a12", "roam-pocket-mifi-m3"])} />
+        ]} products={pick(["tp-link-deco-x20-3-pack", "tp-link-archer-mr600", "huawei-e5576-320"])} />
         <SolutionBand icon={Building2} eyebrow="For businesses" title="Business solutions" items={[
           { t: "Office WiFi for many staff", d: "Ceiling access points on PoE", to: "/access-points" },
           { t: "Stay online when a line fails", d: "Dual-WAN routers with failover", to: "/business-routers" },
           { t: "Connect two buildings", d: "Outdoor wireless bridges", to: "/outdoor-access-points" },
-        ]} products={pick(["nodewave-ceiling-ap-6", "nodewave-dual-wan-router-b2", "nodewave-poe-switch-8"])} />
+        ]} products={pick(["ubiquiti-u6-lite", "nodewave-dual-wan-router-b2", "tp-link-tl-sg1008p"])} />
         <SolutionBand icon={Cctv} eyebrow="Security" title="Security solutions" items={[
           { t: "Watch my shop or home remotely", d: "WiFi and IP cameras", to: "/cctv-cameras" },
           { t: "CCTV with no electricity", d: "4G solar camera kits", to: "/solar-cctv" },
           { t: "Staff attendance and doors", d: "Biometric and access control", to: "/biometric-attendance" },
-        ]} products={pick(["clearsight-wifi-bullet-3mp", "clearsight-4g-solar-cam", "clearsight-nvr-8-poe"])} />
+        ]} products={pick(["ezviz-c3tn", "ezviz-eb8-4g", "hikvision-ds-7608ni-q1-8p"])} />
         <SolutionBand icon={Sun} eyebrow="Power" title="Solar and backup solutions" items={[
           { t: "Keep the router on in outages", d: "12V mini UPS", to: "/router-ups" },
           { t: "Power Starlink off-grid", d: "Portable power stations", to: "/portable-power-stations" },
           { t: "Home or office solar", d: "Hybrid inverters, lithium, panels", to: "/hybrid-inverters" },
-        ]} products={pick(["voltkeep-router-mini-ups", "powerpod-station-500", "sunvolt-hybrid-inverter-3-5kva"])} note="Actual solar performance depends on sunlight, load, battery condition, temperature, cable losses and installation quality." />
+        ]} products={pick(["wgp-mini-ups-103", "ecoflow-river-2-pro", "felicity-ivem3524"])} note="Actual solar performance depends on sunlight, load, battery condition, temperature, cable losses and installation quality." />
         <Industries />
         <section>
           <SectionHead eyebrow="Popular" title="Popular products" action={<Link to="/shop" className="text-sm font-medium underline underline-offset-4">Shop all</Link>} />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {pick(["hexanet-5g-home-router", "nodewave-mesh-3pack", "clearsight-ip-dome-4mp", "powerpod-station-500", "roam-pocket-mifi-m3", "idgate-fingerprint-f20", "sunvolt-lithium-24v-100ah", "nodewave-ceiling-ap-6"]).map((p) => <ProductCard key={p.slug} product={p} />)}
+            {pick(["hexanet-5g-home-router", "tp-link-deco-x20-3-pack", "hikvision-ds-2cd1143g2-i", "ecoflow-river-2-pro", "huawei-e5576-320", "zkteco-mb20", "felicity-lpbf24100", "ubiquiti-u6-lite"]).map((p) => <ProductCard key={p.slug} product={p} />)}
           </div>
         </section>
         <Installation />
