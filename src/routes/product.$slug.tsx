@@ -96,6 +96,7 @@ function ProductPage() {
 
   if (!category) return null;
   const dept = departmentById(category.dept);
+  const coverageRows = ([["Realistic users", p.users], [["inverters", "hybrid-inverters"].includes(p.category) ? "Estimated running time" : "Expected coverage", p.coverage], ["Supported networks / systems", p.supportedNetworks.join(", ")], ["Works with", p.compatibleWith.join(", ")], ["Power input", p.voltage], ["Power backup", p.powerBackup]] as const).filter(([, v]) => v && v.trim() && v.trim() !== "—");
 
   const addToCart = (go: boolean) => {
     add(p.slug, 1, install);
@@ -180,29 +181,29 @@ function ProductPage() {
             <Box title="Best for" items={p.bestFor} icon="yes" />
             <Box title="Not ideal for" items={p.notIdealFor} icon="no" />
           </div>
-          <div className="mt-4 rounded-lg border border-warning/50 bg-warning/10 p-4">
+          {p.beforeYouBuy.length > 0 && <div className="mt-4 rounded-lg border border-warning/50 bg-warning/10 p-4">
             <h2 className="flex items-center gap-2 font-display font-semibold"><CircleAlert className="size-4 text-warning" /> Before you buy</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{p.beforeYouBuy.map((b) => <li key={b}>{b}</li>)}</ul>
-          </div>
+          </div>}
         </div>
       </div>
 
       <div className="mt-12 grid gap-8 lg:grid-cols-3">
         <div className="space-y-8 lg:col-span-2">
-          <Section title="What problem does this solve?">
-            <p>{p.problemSolved}</p>
-            <p className="mt-2 text-muted-foreground"><strong className="text-foreground">Who it's for:</strong> {p.whoFor}</p>
-            <p className="mt-2 text-muted-foreground"><strong className="text-foreground">Recommended use:</strong> {p.useCase}</p>
-          </Section>
+          {(p.problemSolved || p.whoFor || p.useCase) && <Section title="What problem does this solve?">
+            {p.problemSolved && <p>{p.problemSolved}</p>}
+            {p.whoFor && <p className="mt-2 text-muted-foreground"><strong className="text-foreground">Who it's for:</strong> {p.whoFor}</p>}
+            {p.useCase && <p className="mt-2 text-muted-foreground"><strong className="text-foreground">Recommended use:</strong> {p.useCase}</p>}
+          </Section>}
 
-          <Section title={isReviewedPower ? 'Load, battery and installation requirements' : ['media-converters', 'sfp-modules', 'network-switches', 'managed-switches', 'poe-switches'].includes(p.category) ? 'Connections and compatibility' : 'Coverage, users and compatibility'}>
+          {coverageRows.length > 0 && <Section title={isReviewedPower ? 'Load, battery and installation requirements' : ['media-converters', 'sfp-modules', 'network-switches', 'managed-switches', 'poe-switches'].includes(p.category) ? 'Connections and compatibility' : 'Coverage, users and compatibility'}>
             <dl className="grid gap-3 sm:grid-cols-2">
-              {([["Realistic users", p.users], [isReviewedPower ? "Connected circuits" : "Expected coverage", p.coverage], ["Supported networks / systems", p.supportedNetworks.join(", ")], ["Works with", p.compatibleWith.join(", ")], ["Power input", p.voltage], ["Power backup", p.powerBackup]] as const).filter(([, v]) => v && v.trim() && v.trim() !== "—").map(([k, v]) => <Fact key={k} k={k} v={v} />)}
+              {coverageRows.map(([k, v]) => <Fact key={k} k={k} v={v} />)}
             </dl>
             <p className="mt-3 text-xs text-muted-foreground">{isReviewedPower ? 'Apparent power (VA) is not continuous watts. Confirm the exact inverter ratings and installation design; battery energy, load and losses determine backup duration.' : editorial && p.category === 'nas-storage' ? 'File-transfer performance depends on drives, network links, settings and concurrent workloads. No measured throughput is claimed.' : p.category === 'sfp-modules' ? 'Optical link reach depends on compatible modules, fibre grade and link speed; confirm host-port support before purchase.' : p.category === 'media-converters' ? 'Confirm copper speed, fibre mode, wavelength, connector type and the far-end device before installation.' : ['network-switches', 'managed-switches', 'poe-switches'].includes(p.category) ? 'Confirm port speeds, uplink compatibility and the total PoE budget where applicable.' : "Speeds and ranges are estimates. Your internet provider's signal, walls, interference and installation all affect real results."}</p>
-          </Section>
+          </Section>}
 
-          <Section title="Technical specifications">
+          {(p.specs.length > 0 || p.warranty) && <Section title="Technical specifications">
             <p className="mb-3 text-sm text-muted-foreground">Confirm the exact hardware revision, regional variant and required accessories before payment.</p>
             <table className="w-full text-sm">
               <tbody>
@@ -212,19 +213,19 @@ function ProductPage() {
                     <td className="py-2">{s.value}</td>
                   </tr>
                 ))}
-                <tr><th className="py-2 pr-3 text-left font-medium text-muted-foreground">Warranty</th><td className="py-2">{p.warranty}</td></tr>
+                {p.warranty && !p.specs.some((row) => row.label.toLowerCase() === "warranty") && <tr><th className="py-2 pr-3 text-left font-medium text-muted-foreground">Warranty</th><td className="py-2">{p.warranty}</td></tr>}
               </tbody>
             </table>
-          </Section>
+          </Section>}
 
           {['4g-routers', '5g-routers', 'mifi'].includes(p.category) && <Section title="Mobile internet buying guidance"><p className="text-sm"><Link to="/$category" params={{ category: p.category }} className="underline">Compare {category.name.toLowerCase()} and their connection requirements</Link></p><p className="mt-2 text-sm"><Link to="/guides/$slug" params={{ slug: 'unlimited-internet-nigeria' }} className="underline">Understand Nigerian internet plans, data caps and speed limits</Link></p></Section>}
 
           {verifiedEvidence(evidence) && evidence && <Section title="Sources and verification"><p className="text-sm">{evidence.source_kind === 'original_test' ? 'WiFi Store test evidence' : 'Manufacturer specification source'}: <a href={evidence.specification_source} target="_blank" rel="noreferrer" className="underline">{p.brand} {p.model}</a>. Reviewed by {evidence.reviewer} on {evidence.verified_on}.</p>{evidence.conditions && <p className="mt-2 text-sm text-muted-foreground">{evidence.conditions}</p>}</Section>}
 
-          <Section title="What is included">
+          {p.inBox.length > 0 && <Section title="What is included">
             <ul className="list-disc pl-5 text-sm">{p.inBox.map((i) => <li key={i}>{i}</li>)}</ul>
-            {p.inBox.some((i) => /where supplied|as supplied|^Unit$/.test(i)) && <p className="mt-2 text-xs text-muted-foreground">Box contents vary by hardware revision and region. Ask us to confirm the exact contents for this model before payment.</p>}
-          </Section>
+
+          </Section>}
 
           {editorial && <Section title="Related equipment and planning"><EditorialLinks links={editorial.links} />{editorial.sources.length > 0 && <p className="mt-4 text-xs text-muted-foreground">Manufacturer documentation: {editorial.sources.map((url, i) => <span key={url}>{i > 0 ? ' · ' : ''}<a href={url} target="_blank" rel="noreferrer" className="underline">{i === 0 ? `${p.brand} model datasheet` : 'Current compatibility information'}</a></span>)}. These are manufacturer references, not WiFi Store benchmark results.</p>}</Section>}
 
@@ -310,6 +311,7 @@ function Fact({ k, v }: { k: string; v: string }) {
   return <div className="rounded-lg border bg-card p-3"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="mt-0.5 text-sm font-medium">{v}</dd></div>;
 }
 function Box({ title, items, icon }: { title: string; items: string[]; icon: "yes" | "no" }) {
+  if (!items.length) return null;
   return (
     <div className="rounded-lg border bg-card p-4">
       <h2 className="font-display font-semibold">{title}</h2>

@@ -85,7 +85,8 @@ export function productStructuredData(p: Product, price: number, category: strin
   const shippingDetails = shippingEstimates();
   return {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, model: p.model, sku: p.sku,
-    brand: { '@type': 'Brand', name: p.brand }, description: p.benefit, category, url,
+    brand: { '@type': 'Brand', name: p.brand }, description: [p.benefit, p.overview].filter(Boolean).join(' '), category, url,
+    additionalProperty: [...p.specs, ...(!p.specs.some((s) => s.label.toLowerCase() === 'warranty') && p.warranty ? [{ label: 'Warranty', value: p.warranty }] : []), ...([{ label: 'Best for', value: p.bestFor.join(' | ') }, { label: 'Not ideal for', value: p.notIdealFor.join(' | ') }, { label: 'Before you buy', value: p.beforeYouBuy.join(' | ') }, { label: 'Problem solved', value: p.problemSolved }, { label: "Who it's for", value: p.whoFor }, { label: 'Recommended use', value: p.useCase }, { label: 'Realistic users', value: p.users }, { label: ['inverters', 'hybrid-inverters'].includes(p.category) ? 'Estimated running time' : 'Expected coverage', value: p.coverage }, { label: 'Power input', value: p.voltage }, { label: 'What is included', value: p.inBox.join(' | ') }])].filter((s) => s.value?.trim() && s.value.trim() !== '—').map((s) => ({ '@type': 'PropertyValue', name: s.label, value: s.value })),
     ...(image ? { image: [image] } : {}),
     ...(verifiedEvidence(e) && e?.mpn ? { mpn: e.mpn } : {}),
     ...(verifiedEvidence(e) && e?.gtin && /^(\d{8}|\d{12}|\d{13}|\d{14})$/.test(e.gtin) ? { gtin: e.gtin } : {}),

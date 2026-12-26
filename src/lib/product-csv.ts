@@ -3,14 +3,15 @@ import { mergedIntoProduct, stableProductKey } from '@/data/product-redirects';
 import { parseProductPrice } from './product-price-edit';
 
 /** Staff product CSV: one row per product, matched on the permanent product ID. */
-export const CSV_COLUMNS = ['id', 'name', 'brand', 'category', 'slug', 'sku', 'price', 'show_price', 'description', 'image_url', 'stock_status', 'noindex', 'redirect_to'] as const;
+export const CONTENT_COLUMNS = { best_for: 'bestFor', not_ideal_for: 'notIdealFor', before_you_buy: 'beforeYouBuy', problem_solved: 'problemSolved', who_its_for: 'whoFor', recommended_use: 'useCase', realistic_users: 'users', expected_coverage: 'coverage', power_input: 'voltage', specifications: 'specs', whats_included: 'inBox' } as const;
+export const CSV_COLUMNS = ['id', 'name', 'brand', 'category', 'slug', 'sku', 'price', 'show_price', 'description', 'image_url', 'stock_status', 'noindex', 'redirect_to', ...Object.keys(CONTENT_COLUMNS) as (keyof typeof CONTENT_COLUMNS)[]] as const;
 export type CsvColumn = (typeof CSV_COLUMNS)[number];
 /** Identity columns come from the catalogue files; an import can read them but never change them. */
 export const READ_ONLY_COLUMNS: readonly CsvColumn[] = ['brand', 'category', 'slug', 'sku'];
 export const STOCK_STATUSES = ['in_stock', 'out_of_stock', 'on_request'] as const;
 const SITE = 'https://wifistore.ng';
 
-export type CsvProduct = Pick<Product, 'slug' | 'name' | 'brand' | 'category' | 'sku' | 'price' | 'discountPrice' | 'quoteOnly' | 'overview' | 'image'>;
+export type CsvProduct = Pick<Product, 'slug' | 'name' | 'brand' | 'category' | 'sku' | 'price' | 'discountPrice' | 'quoteOnly' | 'overview' | 'image'> & Partial<Pick<Product, (typeof CONTENT_COLUMNS)[keyof typeof CONTENT_COLUMNS]>>;
 export type SavedEdit = { slug: string; price: number | null; hidden: boolean; note: string | null; content: unknown; show_price: boolean; noindex: boolean; redirect_to: string | null; stock_status: string | null };
 export type ImportChange = { id: string; slug: string; name: string; fields: { column: CsvColumn; before: string; after: string }[]; next: SavedEdit };
 export type ImportError = { line: number; id: string; message: string };
@@ -58,8 +59,13 @@ export function savedContent(slug: string, edits: ReadonlyMap<string, SavedEdit>
 /** What the store currently uses for each column. */
 export function currentValues(p: CsvProduct, edit: SavedEdit | undefined, content: Record<string, unknown>): Record<CsvColumn, string> {
   const price = edit?.price ?? standardPrice(p);
+  const extra = Object.fromEntries(Object.entries(CONTENT_COLUMNS).map(([column, key]) => {
+    const value = content[key] ?? p[key];
+    const encoded = Array.isArray(value) ? value.map((item) => typeof item === 'string' ? item : `${item.label}: ${item.value}`).join(' | ') : typeof value === 'string' ? value : '';
+    return [column, encoded || 'n/a'];
+  })) as Record<keyof typeof CONTENT_COLUMNS, string>;
   return {
-    id: productId(p.slug), name: text(content['name']) ?? p.name, brand: p.brand, category: p.category, slug: p.slug, sku: p.sku,
+    ...extra, id: productId(p.slug), name: text(content['name']) ?? p.name, brand: p.brand, category: p.category, slug: p.slug, sku: p.sku,
     price: price > 0 ? String(price) : '', show_price: String(edit?.show_price ?? true),
     description: text(content['overview']) ?? p.overview ?? '', image_url: absolute(text(content['image']) ?? p.image ?? ''),
     stock_status: edit?.stock_status ?? '', noindex: String(edit?.noindex ?? false), redirect_to: edit?.redirect_to ?? '',
@@ -123,6 +129,23 @@ export function planImport(csv: string, products: readonly CsvProduct[], edits: 
       try {
         // A cell that already matches the store is left alone, so old values are never re-checked or rewritten.
         if (c === 'id' || v === before[c]) continue;
+        if (c in CONTENT_COLUMNS) {
+          if (!v) continue;
+          const key = CONTENT_COLUMNS[c as keyof typeof CONTENT_COLUMNS];
+          const hidden = v.toLowerCase() === 'n/a';
+          if (c === 'specifications') {
+            const rows = hidden ? [] : v.split(' | ').map((item) => {
+              const colon = item.indexOf(':');
+              const label = item.slice(0, colon).trim(), value = item.slice(colon + 1).trim();
+              if (colon < 1 || !value) throw new Error('must use Label: Value for each item');
+              return { label, value };
+            });
+            const existing = (inherited['specs'] ?? p.specs ?? []) as { label: string; value: string }[];
+            content[key] = [...rows.filter((r) => r.label.toLowerCase() !== 'warranty' && r.value.toLowerCase() !== 'n/a' && r.label.toLowerCase() !== 'n/a'), ...existing.filter((r) => r.label.toLowerCase() === 'warranty')];
+          } else if (['bestFor', 'notIdealFor', 'beforeYouBuy', 'inBox'].includes(key)) content[key] = hidden ? [] : v.split(' | ').filter((item) => item.trim().toLowerCase() !== 'n/a');
+          else content[key] = hidden ? 'n/a' : v;
+          continue;
+        }
         if (READ_ONLY_COLUMNS.includes(c)) { if (v && v !== before[c]) throw new Error('cannot be changed by import'); }
         else if (c === 'name') { if (v.length > 200) throw new Error('is longer than 200 characters'); page('name', v, p.name); }
         else if (c === 'description') { if (v.length > 5000) throw new Error('is longer than 5,000 characters'); page('overview', v, p.overview ?? ''); }

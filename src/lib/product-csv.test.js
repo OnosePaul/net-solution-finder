@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import { exportCsv, parseCsv, planImport, productId, toCsv } from './product-csv';
+import { CSV_COLUMNS, exportCsv, parseCsv, planImport, productId, toCsv } from './product-csv';
+import { productStructuredData } from './seo-quality';
+import { applyContent } from './product-content';
 import { resolveRedirect } from './product-flags';
 
 const products = [
@@ -18,9 +20,9 @@ describe('product CSV', () => {
 
   test('exports every product with the defaults: price shown, indexed, no redirect', () => {
     const rows = parseCsv(exportCsv(products, none));
-    expect(rows[0]).toEqual(['id', 'name', 'brand', 'category', 'slug', 'sku', 'price', 'show_price', 'description', 'image_url', 'stock_status', 'noindex', 'redirect_to']);
+    expect(rows[0]).toEqual([...CSV_COLUMNS]);
     expect(rows).toHaveLength(4);
-    expect(rows[1]).toEqual(['router-a', 'Router A', 'Acme', '4g-routers', 'router-a', 'WS-A', '50000', 'true', 'Standard text', 'https://wifistore.ng/img/a.webp', '', 'false', '']);
+    expect(rows[1].slice(0, 13)).toEqual(['router-a', 'Router A', 'Acme', '4g-routers', 'router-a', 'WS-A', '50000', 'true', 'Standard text', 'https://wifistore.ng/img/a.webp', '', 'false', '']);
     expect(rows[2][6]).toBe('');
     expect(rows[3][6]).toBe('80000');
   });
@@ -90,4 +92,42 @@ describe('product CSV', () => {
     expect(resolveRedirect('a', [{ slug: 'a', redirect_to: 'gone' }], exists)).toBeUndefined();
     expect(resolveRedirect('a', [], exists)).toBeUndefined();
   });
+});
+
+
+describe('CSV page content rules', () => {
+  const p = { ...products[0], bestFor: ['Home', 'Office'], notIdealFor: ['Large sites'], beforeYouBuy: ['Check signal'], problemSolved: 'Signal gaps', whoFor: 'Families', useCase: 'Home use', users: '10', coverage: 'Two rooms', voltage: '12V', specs: [{ label: 'Ports', value: '4' }, { label: 'Warranty', value: 'One year' }], inBox: ['Router'] };
+  test('empty and missing content columns preserve content', () => {
+    expect(planImport(csv(['id', 'best_for', 'problem_solved'], [p.slug, '', '']), [p], none).changes).toEqual([]);
+  });
+  test('lists use pipe separators, n/a hides rows, and included items have no defaults', () => {
+    const plan = planImport(csv(['id', 'best_for', 'who_its_for', 'whats_included'], [p.slug, 'Small office | Home', 'n/a', 'Exact item | Custom cable']), [p], none);
+    expect(plan.changes[0].next.content).toEqual({ bestFor: ['Small office', 'Home'], whoFor: 'n/a', inBox: ['Exact item', 'Custom cable'] });
+    expect(applyContent(p, plan.changes[0].next.content).whoFor).toBe('');
+    const hidden = planImport(csv(['id', 'best_for', 'whats_included'], [p.slug, 'n/a', 'n/a']), [p], none);
+    expect(applyContent(p, hidden.changes[0].next.content).inBox).toEqual([]);
+    expect(applyContent(p, hidden.changes[0].next.content).bestFor).toEqual([]);
+  });
+  test('specifications replace rows, preserve Warranty and reject malformed items', () => {
+    const plan = planImport(csv(['id', 'specifications'], [p.slug, 'Ports: 8 | Warranty: Changed | Input: 12V']), [p], none);
+    expect(plan.changes[0].next.content.specs).toEqual([{ label: 'Ports', value: '8' }, { label: 'Input', value: '12V' }, { label: 'Warranty', value: 'One year' }]);
+    expect(planImport(csv(['id', 'specifications'], [p.slug, 'Bad item']), [p], none).errors).toHaveLength(1);
+  });
+  test('content backup restores the original visible values', () => {
+    const plan = planImport(csv(['id', 'best_for', 'problem_solved', 'specifications', 'whats_included'], [p.slug, 'n/a', 'Changed', 'Ports: 8', 'Custom cable']), [p], none);
+    const saved = new Map([[p.slug, plan.changes[0].next]]);
+    const restored = planImport(plan.backupCsv, [p], saved);
+    expect(applyContent(p, restored.changes[0].next.content)).toEqual(p);
+  });
+});
+
+
+test('inverters use Estimated running time in visible-content structured data', () => {
+  for (const category of ['inverters', 'hybrid-inverters']) {
+    const p = { ...products[0], category, model: 'A', benefit: 'A benefit', countries: [], specs: [], warranty: 'One year', bestFor: [], notIdealFor: [], beforeYouBuy: [], problemSolved: '', whoFor: '', useCase: '', users: '', coverage: '2 hours at the stated load', voltage: '', inBox: [] };
+    const data = productStructuredData(p, 50000, category, 'https://wifistore.ng/product/router-a');
+    expect(data.additionalProperty.find((r) => r.name === 'Estimated running time')?.value).toBe('2 hours at the stated load');
+    expect(data.additionalProperty.some((r) => r.name === 'Expected coverage')).toBe(false);
+    expect(data.additionalProperty.some((r) => r.name === 'What is included')).toBe(false);
+  }
 });

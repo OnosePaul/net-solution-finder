@@ -117,9 +117,10 @@ function ProductImport() {
         <h2 className="font-display text-lg font-semibold">2. Import</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
           <li>Only the rows and columns in your file are updated. Delete the rows and columns you do not want to touch. Products are never added or deleted.</li>
-          <li>You can change: name, price, show_price, description, image_url, stock_status, noindex and redirect_to. Brand, category, slug and sku are for reference only.</li>
+          <li>You can change: name, price, show_price, description, image_url, stock_status, noindex, redirect_to and all the content columns listed above. Brand, category, slug and sku are for reference only.</li>
           <li><strong>show_price</strong> false shows “Request price” and stops online ordering. <strong>noindex</strong> true asks search engines not to list the page. <strong>redirect_to</strong> takes the address (slug) of another product and sends visitors there.</li>
           <li>An empty name, price, description or image_url returns that value to the standard one. stock_status can be in_stock, out_of_stock, on_request or empty.</li>
+          <li>For content columns, empty or missing cells keep the current content; n/a hides the row. Separate list items with " | ". Specifications use "Label: Value | Label: Value" and keep the existing Warranty row. Included items appear exactly as entered.</li>
           <li>Nothing is saved until you press Confirm. A backup of the old values is saved first.</li>
         </ul>
         <input ref={input} id="import-file" type="file" accept=".csv,text/csv" className="sr-only" onChange={(e) => void choose(e.target.files?.[0])} />

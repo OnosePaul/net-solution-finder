@@ -156,3 +156,4 @@
 - [ ] Show "Request price" (and drop the price from structured data) for products without a supplier-confirmed price — 631 identified, waiting for owner approval
 - [ ] General-model vs specific-variant pages listed for review (no merges) — waiting for owner decisions
 - [x] Staff product CSV export/import with preview, backup, and show_price / noindex / redirect_to behaviour on the store
+- [x] Extended 11 CSV content fields with empty/n/a, exact included items and Warranty preservation; matching visible sections and structured data; 30 tests pass; single-product Export/Confirm/backup/restore checked, original values restored; not published.

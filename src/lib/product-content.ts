@@ -14,7 +14,7 @@ const list = (v: unknown) => (Array.isArray(v) ? v.map((x) => str(x, 500)).filte
 export function sanitizeContent(raw: unknown): ProductContent {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
   const r = raw as Record<string, unknown>, out: Record<string, unknown> = {};
-  for (const k of TEXT_FIELDS) { const v = str(r[k]); if (v) out[k] = v; }
+  for (const k of TEXT_FIELDS) { const v = str(r[k]); if (v) out[k] = v.toLowerCase() === 'n/a' ? '' : v; }
   for (const k of LIST_FIELDS) { const v = list(r[k]); if (v) out[k] = v; }
   if (typeof r['installation'] === 'string' && (INSTALLATION as readonly string[]).includes(r['installation'])) out['installation'] = r['installation'];
   if (Array.isArray(r['specs'])) out['specs'] = r['specs'].flatMap((s) => { const label = str(s?.label, 200), value = str(s?.value, 1000); return label && value ? [{ label, value }] : []; }).slice(0, 80);
