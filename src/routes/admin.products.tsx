@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { readAllRows } from "@/lib/paged-read";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -18,7 +19,7 @@ const PAGE = 50;
 
 function ProductsAdmin() {
   const qc = useQueryClient();
-  const q = useQuery({ queryKey: ["admin", "overrides"], queryFn: async () => (await supabase.from("product_overrides").select("*")).data ?? [] });
+  const q = useQuery({ queryKey: ["admin", "overrides"], queryFn: () => readAllRows((from, to) => supabase.from("product_overrides").select("*", { count: "exact" }).order("slug").range(from, to)) });
   const bySlug = useMemo(() => new Map((q.data ?? []).map((o) => [o.slug, o])), [q.data]);
   const [text, setText] = useState("");
   const [cat, setCat] = useState("all");

@@ -26,8 +26,10 @@ export function OverridesProvider({ children }: { children: ReactNode }) {
     let active = true;
     bump = () => setV((x) => x + 1);
     void import('@/integrations/supabase/client').then(async ({ supabase }) => {
-      const { data } = await supabase.from("product_overrides").select("slug, price, hidden, show_price, redirect_to");
-      if (active && data) applyOverrides(data.map((r) => ({ ...r, note: null })) as Override[], true);
+      const { readAllRows } = await import('./paged-read');
+      // Paged: a single read stops at 1,000 rows and would drop newer saved prices.
+      const data = await readAllRows((from, to) => supabase.from("product_overrides").select("slug, price, hidden, show_price, redirect_to", { count: "exact" }).order("slug").range(from, to));
+      if (active) applyOverrides(data.map((r) => ({ ...r, note: null })) as Override[], true);
     }).catch(() => { /* Preserve server-loaded prices if refresh fails. */ });
     return () => { active = false; bump = null; };
   }, []);

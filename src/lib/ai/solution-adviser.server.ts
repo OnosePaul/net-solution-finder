@@ -105,8 +105,9 @@ export async function handleSolutionChat(request: Request) {
         },
       },
     });
-    const overrides = await publicClient.from("product_overrides").select("slug,price,hidden,show_price,redirect_to");
-    if (overrides.error) throw new Error("Current catalogue prices could not be checked.");
+    const { readAllRows } = await import("../paged-read");
+    const overrideRows = await readAllRows((from, to) => publicClient.from("product_overrides").select("slug,price,hidden,show_price,redirect_to", { count: "exact" }).order("slug").range(from, to)).catch(() => { throw new Error("Current catalogue prices could not be checked."); });
+    const overrides = { data: overrideRows };
     const items = products.map((p) => {
       const o = overrides.data?.find((x) => x.slug === p.slug);
       return o?.show_price === false

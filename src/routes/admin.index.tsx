@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { readAllRows } from "@/lib/paged-read";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
@@ -21,7 +22,7 @@ function Dashboard() {
   const leads = useQuery({ queryKey: ["admin", "leads"], queryFn: async () => (await supabase.from("leads").select("*").order("created_at", { ascending: false }).limit(500)).data ?? [] });
   const speed = useQuery({ queryKey: ["admin", "speed"], queryFn: async () => (await supabase.from("speed_readings").select("*").order("created_at", { ascending: false }).limit(500)).data ?? [] });
   const articles = useQuery({ queryKey: ["admin", "articles"], queryFn: async () => (await supabase.from("articles").select("*").order("updated_at", { ascending: false })).data ?? [] });
-  const overrides = useQuery({ queryKey: ["admin", "overrides"], queryFn: async () => (await supabase.from("product_overrides").select("*")).data ?? [] });
+  const overrides = useQuery({ queryKey: ["admin", "overrides"], queryFn: () => readAllRows((from, to) => supabase.from("product_overrides").select("*", { count: "exact" }).order("slug").range(from, to)) });
 
   const L = leads.data ?? [];
   const today = new Date().toISOString().slice(0, 10);
