@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Override = { slug: string; price: number | null; hidden: boolean; note: string | null };
+export type Override = { slug: string; price: number | null; hidden: boolean; note: string | null; show_price?: boolean; redirect_to?: string | null };
 
 /** Staff edits from the dashboard, applied on top of the catalogue files. */
 const overrideMap = new Map<string, Override>();
@@ -26,7 +26,7 @@ export function OverridesProvider({ children }: { children: ReactNode }) {
     let active = true;
     bump = () => setV((x) => x + 1);
     void import('@/integrations/supabase/client').then(async ({ supabase }) => {
-      const { data } = await supabase.from("product_overrides").select("slug, price, hidden");
+      const { data } = await supabase.from("product_overrides").select("slug, price, hidden, show_price, redirect_to");
       if (active && data) applyOverrides(data.map((r) => ({ ...r, note: null })) as Override[], true);
     }).catch(() => { /* Preserve server-loaded prices if refresh fails. */ });
     return () => { active = false; bump = null; };

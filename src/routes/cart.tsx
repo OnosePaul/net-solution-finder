@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DeviceTile } from "@/components/device-tile";
-import { effectivePrice, formatNaira } from "@/lib/product-pricing";
+import { effectivePrice, formatNaira, isPriceHidden } from "@/lib/product-pricing";
 import { INSTALLATION_FEE, useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/cart")({
@@ -47,7 +47,7 @@ function CartPage() {
                     {product.name}
                   </Link>
                   <p className="text-sm text-muted-foreground">
-                    {formatNaira(effectivePrice(product))} each
+                    {isPriceHidden(product) ? "Price on request — remove this item to check out, then ask us for its price on WhatsApp." : `${formatNaira(effectivePrice(product))} each`}
                   </p>
                   {product.installation !== "not needed" && (
                     <label className="mt-2 flex items-center gap-2 text-sm">
@@ -76,7 +76,7 @@ function CartPage() {
                   </div>
                 </div>
                 <span className="font-display font-semibold">
-                  {formatNaira(effectivePrice(product) * line.qty)}
+                  {isPriceHidden(product) ? "Request price" : formatNaira(effectivePrice(product) * line.qty)}
                 </span>
               </li>
             );

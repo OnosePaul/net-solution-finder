@@ -69,7 +69,7 @@ function Checkout() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (submitting.current || cart.resolving || cart.resolutionError || !cart.lines.length) return;
+    if (submitting.current || cart.resolving || cart.resolutionError || !cart.lines.length || cart.blocked.length) return;
     submitting.current = true;
     setSaving(true);
     setSaveFailed(false);
@@ -114,6 +114,25 @@ function Checkout() {
               <Link to="/shop">Continue shopping</Link>
             </Button>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (cart.blocked.length > 0) {
+    return (
+      <div className="container-page py-16">
+        <div role="alert" className="mx-auto max-w-xl rounded-2xl border bg-card p-8 shadow-card">
+          <h1 className="font-display text-2xl font-bold">Some items need a price request</h1>
+          <p className="mt-2 text-muted-foreground">These items cannot be ordered online because their price is on request. Remove them to continue, then ask us for their price on WhatsApp.</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {cart.blocked.map((p) => (
+              <li key={p.slug} className="flex items-center justify-between gap-3">
+                <Link to="/product/$slug" params={{ slug: p.slug }} className="min-w-0 underline">{p.name}</Link>
+                <Button size="sm" variant="outline" className="shrink-0" onClick={() => cart.remove(p.slug)}>Remove</Button>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     );

@@ -54,7 +54,7 @@ function ProductsAdmin() {
   return (
     <div>
       <h1 className="font-display text-2xl font-bold">Products & prices</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Change a price, hide a product, or use Edit page to rewrite any section of its product page — it updates on the store right away. Prices round to the nearest ₦1,000. Clear the price box to go back to the standard price.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Change a price, hide a product, or use Edit page to rewrite any section of its product page — it updates on the store right away. Prices round to the nearest ₦1,000. Clear the price box to go back to the standard price. To change many products at once, use <Link to="/admin/product-import" className="underline">Import & export</Link>.</p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Input placeholder="Search name, brand, model…" value={text} onChange={(e) => { setText(e.target.value); setPage(0); }} className="h-9 w-64 bg-background" />
         <select value={cat} onChange={(e) => { setCat(e.target.value); setPage(0); }} className="h-9 max-w-56 rounded-md border bg-background px-3 text-sm">

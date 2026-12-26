@@ -155,3 +155,4 @@
 - [x] robots.txt: Disallow /compare? under every user-agent group
 - [ ] Show "Request price" (and drop the price from structured data) for products without a supplier-confirmed price — 631 identified, waiting for owner approval
 - [ ] General-model vs specific-variant pages listed for review (no merges) — waiting for owner decisions
+- [x] Staff product CSV export/import with preview, backup, and show_price / noindex / redirect_to behaviour on the store

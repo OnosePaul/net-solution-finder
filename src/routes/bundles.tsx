@@ -4,6 +4,7 @@ import { Crumbs, pageHead } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
 import { bundles } from "@/data/bundles";
 import { productBySlug, effectivePrice, formatNaira, type Product } from "@/data/catalog";
+import { priceLabel } from "@/lib/product-pricing";
 import { useCart } from "@/lib/cart";
 import { trackEvent } from "@/lib/analytics";
 
@@ -28,7 +29,7 @@ function Page() {
             <article key={b.slug} className="flex flex-col rounded-xl border bg-card p-6">
               <h2 className="font-display text-xl font-bold">{b.name}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{b.solves}</p>
-              <ul className="mt-4 space-y-1.5 text-sm">{items.map((p) => <li key={p.slug} className="flex justify-between gap-3"><span>{p.name}</span><span>{formatNaira(effectivePrice(p))}</span></li>)}</ul>
+              <ul className="mt-4 space-y-1.5 text-sm">{items.map((p) => <li key={p.slug} className="flex justify-between gap-3"><span>{p.name}</span><span>{priceLabel(p)}</span></li>)}</ul>
               {b.optional.length > 0 && <p className="mt-2 text-xs text-muted-foreground">Optional: {b.optional.map((s) => productBySlug(s)?.name).join(", ")}</p>}
               <div className="mt-4 border-t pt-3 text-sm">
                 <div className="flex justify-between"><span>Individually</span><span className="line-through">{formatNaira(total)}</span></div>

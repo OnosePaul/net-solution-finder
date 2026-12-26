@@ -2,7 +2,7 @@
 export type EditChange = { field: string; before: unknown; after: unknown };
 
 const LABELS: Record<string, string> = {
-  price: 'Dashboard price', hidden: 'Visibility', note: 'Staff note',
+  price: 'Dashboard price', hidden: 'Visibility', note: 'Staff note', show_price: 'Price display', noindex: 'Search engines', redirect_to: 'Redirect', stock_status: 'Stock status',
   name: 'Product name', image: 'Photo', videoUrl: 'Video link', overview: 'Overview', benefit: 'Main benefit',
   problemSolved: 'Problem solved', whoFor: 'Who it is for', useCase: 'Use case', users: 'Users', coverage: 'Coverage',
   powerBackup: 'Power backup', voltage: 'Voltage', warranty: 'Warranty', delivery: 'Delivery', installation: 'Installation',
@@ -24,6 +24,9 @@ const text = (v: unknown) => (typeof v === 'string' ? v : v == null ? '' : Strin
 export function formatValue(field: string, value: unknown): string {
   const k = key(field);
   if (k === 'hidden') return value === true ? 'Hidden from the store' : 'Shown on the store';
+  if (k === 'show_price') return value === false ? 'Request price' : 'Price shown';
+  if (k === 'noindex') return value === true ? 'Asked not to index' : 'Can be indexed';
+  if (k === 'redirect_to' || k === 'stock_status') return typeof value === 'string' && value ? value : 'None';
   if (k === 'price') return typeof value === 'number' ? `₦${value.toLocaleString('en-NG')}` : 'Standard price';
   if (value == null || value === '') return k === 'note' ? 'None' : 'Original';
   if (Array.isArray(value)) {

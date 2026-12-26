@@ -105,11 +105,13 @@ export async function handleSolutionChat(request: Request) {
         },
       },
     });
-    const overrides = await publicClient.from("product_overrides").select("slug,price,hidden");
+    const overrides = await publicClient.from("product_overrides").select("slug,price,hidden,show_price,redirect_to");
     if (overrides.error) throw new Error("Current catalogue prices could not be checked.");
     const items = products.map((p) => {
       const o = overrides.data?.find((x) => x.slug === p.slug);
-      return { ...p, price: o?.price ?? p.discountPrice ?? p.price, hidden: o?.hidden };
+      return o?.show_price === false
+        ? { ...p, price: 0, quoteOnly: true, hidden: o.hidden || !!o.redirect_to }
+        : { ...p, price: o?.price ?? p.discountPrice ?? p.price, hidden: o ? o.hidden || !!o.redirect_to : undefined };
     });
     const searchedProducts = new Map<string, AdviserProduct>();
     const tools = {

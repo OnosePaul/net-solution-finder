@@ -73,6 +73,8 @@ export type Product = {
   discountPrice?: number;
   /** enterprise/project items: no retail checkout, sold by quotation */
   quoteOnly?: boolean;
+  /** Staff switched the price off: the page shows "Request price" and cannot be bought online. */
+  priceHidden?: boolean;
   difficulty?: Difficulty;
   /** Verified quantity when known; omitted when availability must be confirmed. */
   stock?: number;

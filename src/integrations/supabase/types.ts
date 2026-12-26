@@ -337,30 +337,76 @@ export type Database = {
         }
         Relationships: []
       }
+      product_import_backups: {
+        Row: {
+          change_count: number
+          created_at: string
+          csv: string
+          file_name: string
+          id: string
+          product_count: number
+          staff_email: string | null
+          staff_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          change_count?: number
+          created_at?: string
+          csv: string
+          file_name?: string
+          id?: string
+          product_count?: number
+          staff_email?: string | null
+          staff_id?: string
+        }
+        Update: {
+          change_count?: number
+          created_at?: string
+          csv?: string
+          file_name?: string
+          id?: string
+          product_count?: number
+          staff_email?: string | null
+          staff_id?: string
+        }
+        Relationships: []
+      }
       product_overrides: {
         Row: {
           content: NonNullable<Json>
           hidden: boolean
+          noindex: boolean
           note: string | null
           price: number | null
+          redirect_to: string | null
+          show_price: boolean
           slug: string
+          stock_status: string | null
           updated_at: string
         }
         ComputedFields: never
         Insert: {
           content?: NonNullable<Json>
           hidden?: boolean
+          noindex?: boolean
           note?: string | null
           price?: number | null
+          redirect_to?: string | null
+          show_price?: boolean
           slug: string
+          stock_status?: string | null
           updated_at?: string
         }
         Update: {
           content?: NonNullable<Json>
           hidden?: boolean
+          noindex?: boolean
           note?: string | null
           price?: number | null
+          redirect_to?: string | null
+          show_price?: boolean
           slug?: string
+          stock_status?: string | null
           updated_at?: string
         }
         Relationships: []

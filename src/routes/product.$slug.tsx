@@ -16,7 +16,7 @@ import { availability, productQuestions, productStructuredData, verifiedEvidence
 import {
   categoryBySlug, departmentById, deptRoute, type Product,
 } from "@/data/catalog-metadata";
-import { effectivePrice, formatNaira, isHidden } from "@/lib/product-pricing";
+import { effectivePrice, formatNaira, isHidden, isPriceHidden } from "@/lib/product-pricing";
 
 import { INSTALLATION_FEE, useCart } from "@/lib/cart";
 import { useCountry } from "@/lib/country";
@@ -28,7 +28,7 @@ import { targetedProductMeta } from '@/data/targeted-page-content';
 import { EditorialLinks } from '@/components/editorial-buying-content';
 import { productRedirectTarget } from '@/data/product-redirects';
 
-const productQuery = (slug: string) => queryOptions({ queryKey: ['product-detail', slug], queryFn: async () => { const data = await productDetail({ data: { slug } }); if (!data) throw notFound(); return data; } });
+const productQuery = (slug: string) => queryOptions({ queryKey: ['product-detail', slug], queryFn: async () => { const data = await productDetail({ data: { slug } }); if (!data) throw notFound(); if ('redirectTo' in data) throw redirect({ to: '/product/$slug', params: { slug: data.redirectTo }, statusCode: 301 }); return data; } });
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params, context }) => {
@@ -46,7 +46,7 @@ export const Route = createFileRoute("/product/$slug")({
     const price = p.discountPrice ?? p.price;
     const editorial = targetedProductMeta[p.slug];
     const base = pageHead(editorial?.title ?? `${p.name}${!p.quoteOnly && price > 0 ? ' — Price in Nigeria' : ` — ${c.name}`} | WiFi Store`, editorial?.description ?? `${p.benefit} ${p.whoFor}`, `/product/${p.slug}`, "product", p.image);
-    if (loaderData.hidden) base.meta.push({ name: 'robots', content: 'noindex' });
+    if (loaderData.hidden || loaderData.noindex) base.meta.push({ name: 'robots', content: 'noindex' });
     const scripts = [
       {
         type: "application/ld+json",
@@ -83,6 +83,7 @@ function ProductPage() {
   const [install, setInstall] = useState(p.installation === "required");
   const [orderConfirmation, setOrderConfirmation] = useState<"buy" | "reserve" | null>(null);
   useOverridesVersion();
+  const priceHidden = isPriceHidden(p);
   const available = p.countries.includes(country.code) && !isHidden(p) && !hidden;
   const faqs = productQuestions(p, effectivePrice(p), evidence);
   const status = availability(p, evidence, country.code);
@@ -126,14 +127,14 @@ function ProductPage() {
 
           {p.difficulty && <p className="mt-3 text-sm"><strong>Setup difficulty:</strong> {p.difficulty}</p>}
           <div className="mt-5 flex items-baseline gap-3">
-            <span className="font-display text-3xl font-bold">{p.quoteOnly ? "Price on quotation" : formatNaira(effectivePrice(p))}</span>
-            {p.discountPrice != null && <span className="text-muted-foreground line-through">{formatNaira(p.price)}</span>}
+            <span className="font-display text-3xl font-bold">{priceHidden ? "Request price" : p.quoteOnly ? "Price on quotation" : formatNaira(effectivePrice(p))}</span>
+            {p.discountPrice != null && !priceHidden && <span className="text-muted-foreground line-through">{formatNaira(p.price)}</span>}
           </div>
           <p className={`mt-1 text-sm font-medium ${available && inStock ? "text-success-text" : "text-warning"}`}>
             {hidden ? 'Not currently offered — ask about alternatives' : `${status} · Stock, delivery and installation in ${country.name} are confirmed before payment.`}
           </p>
 
-          {p.installation !== "not needed" && available && !p.quoteOnly && (
+          {p.installation !== "not needed" && available && !p.quoteOnly && !priceHidden && (
             <label className="mt-4 flex items-start gap-3 rounded-lg border bg-card p-3 text-sm">
               <input type="checkbox" checked={install} disabled={p.installation === "required"} onChange={(e) => setInstall(e.target.checked)} className="mt-0.5 size-4 accent-foreground" />
               <span><strong>Add installation in Lagos</strong> (+{formatNaira(INSTALLATION_FEE)} estimate). {installCopy[p.installation]} Final cost is confirmed after we see the site.</span>
@@ -143,7 +144,9 @@ function ProductPage() {
           {!hidden && country.code === "NG" && <p className="mt-3 flex items-start gap-2 text-sm font-medium text-success-text"><Store className="mt-0.5 size-4 shrink-0" /> Ikeja store pickup — confirm availability before travelling</p>}
 
           <div className="mt-4 flex flex-wrap gap-2">
-            {p.quoteOnly ? (
+            {priceHidden ? (
+              <Button size="lg" asChild className="bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90"><a href={whatsappLink(`Hello WiFi Store, please send me the price for ${p.name} (${p.model}). ${SITE_URL}/product/${p.slug}`)} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_clicked", { place: "product_request_price" })}>Request price</a></Button>
+            ) : p.quoteOnly ? (
               <Button size="lg" asChild><Link to="/business-enquiries">Request a quotation</Link></Button>
             ) : (<>
               <Button size="lg" disabled={!available || !inStock} onClick={() => addToCart(false)}><ShoppingCart /> Add to cart</Button>

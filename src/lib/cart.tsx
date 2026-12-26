@@ -1,7 +1,7 @@
 import { useOverridesVersion } from "@/lib/overrides";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { effectivePrice } from "@/lib/product-pricing";
+import { effectivePrice, isPriceHidden } from "@/lib/product-pricing";
 import { useQuery } from "@tanstack/react-query";
 import { cartPrices } from "@/lib/catalogue-views.functions";
 import type { CartProductData } from '@/lib/catalogue-selection';
@@ -17,6 +17,8 @@ type CartValue = {
   resolving: boolean;
   resolutionError: boolean;
   products: CartProductData[];
+  /** Items whose price is on request: they cannot be ordered online and block checkout until removed. */
+  blocked: CartProductData[];
   add: (slug: string, qty?: number, installation?: boolean) => void;
   setQty: (slug: string, qty: number) => void;
   toggleInstallation: (slug: string) => void;
@@ -88,7 +90,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     let count = 0;
     for (const line of lines) {
       const product = prices.data?.find(p => p.slug === line.slug);
-      if (!product) continue;
+      if (!product || isPriceHidden(product)) continue;
       subtotal += effectivePrice(product) * line.qty;
       if (line.installation) installationTotal += INSTALLATION_FEE;
       count += line.qty;
@@ -99,6 +101,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       resolving: slugs.length > 0 && prices.isPending,
       resolutionError: prices.isError,
       products: prices.data ?? [],
+      blocked: (prices.data ?? []).filter(p => isPriceHidden(p) && lines.some(l => l.slug === p.slug)),
       subtotal,
       installationTotal,
       total: subtotal + installationTotal,

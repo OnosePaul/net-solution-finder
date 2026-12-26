@@ -20,7 +20,7 @@ export const Route = createFileRoute('/sitemap.xml')({ server: { handlers: { GET
   let sources;
   try {
     sources = await Promise.all([
-      readSitemapPages((from, to) => client.from('product_overrides').select('slug,hidden').order('slug').range(from, to)),
+      readSitemapPages((from, to) => client.from('product_overrides').select('slug,hidden,noindex,redirect_to').order('slug').range(from, to)),
       readSitemapPages((from, to) => client.from('seo_pages').select('*').eq('status','published').order('slug').range(from, to)),
       readSitemapPages((from, to) => client.from('articles').select('slug,published_at').eq('status','published').order('slug').range(from, to)),
     ]);
@@ -28,12 +28,14 @@ export const Route = createFileRoute('/sitemap.xml')({ server: { handlers: { GET
     return new Response('Sitemap temporarily unavailable', { status: 503 });
   }
   const [overrides, pages, articles] = sources;
-  const hidden = new Set(overrides.filter(o => o.hidden).map(o => o.slug));
+  const hidden = new Set(overrides.filter(o => o.hidden || o.redirect_to).map(o => o.slug));
+  // Pages marked noindex stay live but are left out of the sitemap.
+  const unlisted = new Set(overrides.filter(o => o.noindex).map(o => o.slug));
   const paths = new Map<string, string | null>();
   const add = (path: string, modified: string | null = null) => paths.set(path, modified ?? historicalSitemapDates[path] ?? null);
   ['/', '/shop', '/brands', '/solutions', '/industries', '/guides', '/articles', '/bundles', '/business-enquiries', '/contact', '/about', '/refund-policy', '/find-my-solution', '/cctv-builder', '/solar-calculator', '/installation-services', '/internet-networking', '/security-surveillance', '/solar-backup-power'].forEach(p => add(p));
   categories.filter(c => !c.canonical).forEach(c => add(`/${c.slug}`));
-  products.filter(p => !hidden.has(p.slug)).forEach(p => add(`/product/${p.slug}`));
+  products.filter(p => !hidden.has(p.slug) && !unlisted.has(p.slug)).forEach(p => add(`/product/${p.slug}`));
   brands.filter(b => productsForBrand(b).some(p => !hidden.has(p.slug))).forEach(b => add(`/brands/${b.slug}`));
   guides.forEach(g => { const d = guideDocs.find(x => x.slug === g.slug && isGuideIndexable(x)); add(`/guides/${g.slug}`, d?.updated ?? null); });
   guideDocs.filter(g => isGuideIndexable(g) && !g.upgrades).forEach(g => add(`/guides/${g.slug}`, g.updated));

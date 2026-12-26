@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { DeviceTile } from "@/components/device-tile";
 import { categoryBySlug, type Product } from "@/data/catalog-metadata";
-import { effectivePrice, formatNaira, isHidden } from "@/lib/product-pricing";
+import { formatNaira, isHidden, isPriceHidden, priceLabel } from "@/lib/product-pricing";
 import { useOverridesVersion } from "@/lib/overrides";
 import type { ProductCardData } from '@/lib/catalogue-selection';
 import { productCardSummary } from '@/lib/product-card-summary';
@@ -22,8 +22,8 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         <h3 className="font-display text-base leading-snug font-semibold">{product.name}</h3>
         <p className="line-clamp-2 text-sm text-muted-foreground">{productCardSummary(product)}</p>
         <div className="mt-auto flex items-baseline gap-2 pt-2">
-          <span className="font-display text-lg font-bold">{product.quoteOnly || effectivePrice(product) <= 0 ? "Price on quotation" : formatNaira(effectivePrice(product))}</span>
-          {product.discountPrice != null && (
+          <span className="font-display text-lg font-bold">{priceLabel(product)}</span>
+          {product.discountPrice != null && !isPriceHidden(product) && (
             <span className="text-sm text-muted-foreground line-through">{formatNaira(product.price)}</span>
           )}
         </div>

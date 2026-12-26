@@ -16,20 +16,24 @@ export async function publicCatalogueClient() {
   return client;
 }
 
+const COLUMNS = 'slug,price,hidden,content,show_price,noindex,redirect_to';
+/** A redirected product leaves every listing, exactly like a hidden one. */
+const listed = <T extends { hidden: boolean; redirect_to: string | null }>(rows: T[] | null) => (rows ?? []).map(o => ({ ...o, hidden: o.hidden || !!o.redirect_to }));
+
 export async function readPublicOverrides() {
   const client = await publicCatalogueClient();
-  const { data, error } = await client.from('product_overrides').select('slug,price,hidden,content');
+  const { data, error } = await client.from('product_overrides').select(COLUMNS);
   if (error) throw new Error('Catalogue updates could not be loaded. Please retry.');
-  return { overrides: data ?? [] };
+  return { overrides: listed(data) };
 }
 
 export async function readPublicCatalogueState() {
   const client = await publicCatalogueClient();
   const [overrides, evidence, pages] = await Promise.all([
-    client.from('product_overrides').select('slug,price,hidden,content'),
+    client.from('product_overrides').select(COLUMNS),
     client.from('product_evidence').select('*'),
     client.from('seo_pages').select('*').eq('status', 'published'),
   ]);
   if (overrides.error || evidence.error || pages.error) throw new Error('Catalogue updates could not be loaded. Please retry.');
-  return { overrides: overrides.data ?? [], evidence: evidence.data ?? [], pages: pages.data ?? [] };
+  return { overrides: listed(overrides.data), evidence: evidence.data ?? [], pages: pages.data ?? [] };
 }

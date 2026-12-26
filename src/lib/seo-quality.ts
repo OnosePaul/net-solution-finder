@@ -10,6 +10,12 @@ export function withPrice(p: Product, price?: number | null): Product {
   const { discountPrice: _discount, ...rest } = p;
   return { ...rest, price };
 }
+/** Applies a staff price, or removes the price altogether when staff switched it off. */
+export function withEdit(p: Product, edit?: { price?: number | null; show_price?: boolean | null } | null): Product {
+  if (edit?.show_price !== false) return withPrice(p, edit?.price);
+  const { discountPrice: _discount, ...rest } = p;
+  return { ...rest, price: 0, quoteOnly: true, priceHidden: true };
+}
 export function pageNumber(value: unknown) {
   const n = Number(value);
   return Number.isInteger(n) && n > 0 && n <= 10000 ? n : 1;
