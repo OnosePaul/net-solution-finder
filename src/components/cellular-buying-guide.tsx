@@ -52,7 +52,7 @@ export const cellularGuides: Record<string, Guide> = {
       { h: 'A desk or small shop', p: 'A fixed indoor SIM router suits a permanent workstation. MR200 offers AC750 local WiFi; MR400 offers AC1200. Both have a published 150 Mbps LTE download ceiling, not a promised internet speed.' },
       { h: '4G+ and wired Gigabit devices', p: 'MR600 adds Cat6 carrier aggregation and Gigabit Ethernet. Confirm the supported aggregation combinations and whether your operator provides them locally. Higher WiFi rates alone do not upgrade the cellular modem.' },
       { h: 'Weak indoor reception or power cuts', p: 'Compare reception near a safe window with the intended working area. Select an antenna only after checking frequency and connector; outdoor equipment needs an explicit weather rating. Size backup power from the adaptor and actual load.' },
-    ], avoid: 'A generic B311 or B535 family name does not identify a regional variant. Ask for the label before relying on a suffix-specific band list. No model name alone guarantees MTN, Airtel, Glo or 9mobile compatibility.' },
+    ], avoid: 'A generic B311 or B535 family name does not identify a regional variant. Ask for the label before relying on a band list for one regional variant. No model name alone guarantees MTN, Airtel, Glo or 9mobile compatibility.' },
     table: { caption: 'Recorded TP-Link router differences', head: ['Model', 'Cellular modem', 'Local connections'], rows: [
       ['Archer MR200', '4G LTE, up to 150 Mbps theoretical download', 'AC750 WiFi; 10/100 Mbps Ethernet'],
       ['Archer MR400', '4G LTE, up to 150 Mbps theoretical download', 'AC1200 WiFi; 10/100 Mbps Ethernet'],

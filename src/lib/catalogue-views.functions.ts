@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { mergedIntoProduct } from '@/data/product-redirects';
 import { resolveRedirect } from './product-flags';
 import { cardData, HOME_PRODUCT_SLUGS, visibleSelection } from './catalogue-selection';
+import { withImportedBlurb, withImportedCopy } from './customer-copy';
 
 export const homeProducts = createServerFn({ method: 'GET' }).handler(async () => {
   const [{ productBySlug }, { readPublicOverrides }, { withEdit }] = await Promise.all([import('@/data/catalog'), import('./catalogue-state.server'), import('./seo-quality')]);
@@ -10,7 +11,7 @@ export const homeProducts = createServerFn({ method: 'GET' }).handler(async () =
   return HOME_PRODUCT_SLUGS.flatMap(slug => {
     const product = productBySlug(slug);
     const override = state.overrides.find(o => o.slug === slug);
-    return !product || override?.hidden ? [] : [cardData(withEdit(product, override))];
+    return !product || override?.hidden ? [] : [cardData(withEdit(withImportedBlurb(product, override?.content), override))];
   });
 });
 
@@ -25,7 +26,7 @@ export const departmentProducts = createServerFn({ method: 'GET' })
     const selected = [...new Set(cats.filter(c => c.dept === data.id && !c.canonical).flatMap(c => productsInCategory(c.slug)))].slice(0, 8);
     const popular = selected.flatMap(p => {
       const edit = state.overrides.find(o => o.slug === p.slug);
-      return edit?.hidden ? [] : [cardData(withEdit(p, edit))];
+      return edit?.hidden ? [] : [cardData(withEdit(withImportedBlurb(p, edit?.content), edit))];
     });
     return { counts, popular };
   });
@@ -65,10 +66,10 @@ export const productDetail = createServerFn({ method: 'GET' })
     const filled = (c: unknown) => !!c && typeof c === 'object' && Object.keys(c).length > 0;
     // A merged listing keeps staff page edits saved under its old address until the kept page has its own.
     const inherited = filled(override?.content) ? undefined : state.overrides.find(o => filled(o.content) && mergedIntoProduct(base.slug).includes(o.slug));
-    const p = applyContent(base, inherited?.content ?? override?.content);
+    const p = withImportedCopy(applyContent(base, inherited?.content ?? override?.content), inherited?.content ?? override?.content);
     const find = (slugs: string[]) => slugs.flatMap(slug => {
       const product = productBySlug(slug), edit = state.overrides.find(o => o.slug === slug);
-      return product && !edit?.hidden ? [cardData(withEdit(product, edit))] : [];
+      return product && !edit?.hidden ? [cardData(withEdit(withImportedBlurb(product, edit?.content), edit))] : [];
     });
     const brand = brandForProduct(p);
     return { product: withEdit(p, override), evidence: state.evidence.find(e => e.slug === p.slug), hidden: override?.hidden === true, noindex: override?.noindex === true, brand: brand ? { slug: brand.slug } : null, required: find(p.requiredAccessories), recommended: find(p.recommendedAccessories), alternatives: find(p.alternatives), related: find(productsInCategory(p.category).filter(x => x.slug !== p.slug && !p.alternatives.includes(x.slug)).slice(0, 4).map(p => p.slug)) };
@@ -81,7 +82,7 @@ export const categoryProducts = createServerFn({ method: 'GET' })
     const state = await readPublicOverrides();
     return productsInCategory(data.slug).flatMap(p => {
       const edit = state.overrides.find(o => o.slug === p.slug);
-      return edit?.hidden ? [] : [withEdit(p, edit)];
+      return edit?.hidden ? [] : [withEdit(withImportedBlurb(p, edit?.content), edit)];
     });
   });
 
@@ -94,7 +95,7 @@ export const brandProducts = createServerFn({ method: 'GET' })
     const state = await readPublicOverrides();
     const items = productsForBrand(brand).flatMap(p => {
       const edit = state.overrides.find(o => o.slug === p.slug);
-      return edit?.hidden ? [] : [cardData(withEdit(p, edit))];
+      return edit?.hidden ? [] : [cardData(withEdit(withImportedBlurb(p, edit?.content), edit))];
     });
     return { brand, items, tier: tierInfo[brand.tier] };
   });

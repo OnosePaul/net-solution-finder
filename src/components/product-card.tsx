@@ -10,6 +10,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   useOverridesVersion();
   const category = categoryBySlug(product.category);
   if (isHidden(product)) return null;
+  const label = product.labels.find((l) => !(isPriceHidden(product) && l === 'Best budget option'));
   return (
     <Link
       to="/product/$slug"
@@ -27,8 +28,8 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             <span className="text-sm text-muted-foreground line-through">{formatNaira(product.price)}</span>
           )}
         </div>
-        {product.labels[0] && (
-          <span className="w-fit rounded-full bg-accent px-2 py-0.5 text-xs font-medium">{product.labels[0]}</span>
+        {label && (
+          <span className="w-fit rounded-full bg-accent px-2 py-0.5 text-xs font-medium">{label}</span>
         )}
       </div>
     </Link>

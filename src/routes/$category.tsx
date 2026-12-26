@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound, redirect, type SearchSchemaInput } fro
 import { useEffect, useMemo, useState } from "react";
 import { ProductCard } from "@/components/product-card";
 import { SafetyNotices } from "@/components/safety-notices";
+import { isSolarCategory } from "@/lib/customer-copy";
 import { Crumbs, breadcrumbLd, pageHead } from "@/components/page-bits";
 import { WaButton } from "@/components/wa-button";
 import {
@@ -100,7 +101,7 @@ function CategoryPage() {
       <p className="mt-2 max-w-2xl text-muted-foreground">{editorial?.intro ?? (category.slug === 'wifi-extenders' ? extenderIntro : cellularGuides[category.slug]?.intro ?? `${category.tagline}.`)}</p>
       {!editorial && !cellularGuides[category.slug] && <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Choose by exact model, connected equipment and installation requirements. Compare power input, interfaces and compatibility; confirm regional variants and current availability before ordering.</p>}
       <Button asChild variant="link" className="px-0"><Link to="/compare">Compare products</Link></Button>
-      <SafetyNotices dept={category.dept} className="mt-5 max-w-3xl" />
+      <SafetyNotices dept={category.dept} solar={isSolarCategory(category.slug)} className="mt-5 max-w-3xl" />
 
       {all.length === 0 ? (
         <div className="mt-8 max-w-2xl rounded-xl border bg-card p-8">

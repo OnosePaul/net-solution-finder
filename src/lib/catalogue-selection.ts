@@ -9,6 +9,6 @@ export const HOME_PRODUCT_SLUGS = ['tp-link-deco-x20-3-pack', 'tp-link-archer-mr
 export function visibleSelection<T extends { slug: string }>(items: T[], hidden: Set<string>, limit: number): T[] {
   return items.filter(p => !hidden.has(p.slug)).slice(0, limit);
 }
-export function cardData(p: Product): ProductCardData {
+export function cardData(p: Product & { summary?: string }): ProductCardData {
   return { slug: p.slug, name: p.name, brand: p.brand, category: p.category, benefit: p.benefit, summary: productCardSummary(p), price: p.price, ...(p.discountPrice == null ? {} : { discountPrice: p.discountPrice }), ...(p.quoteOnly == null ? {} : { quoteOnly: p.quoteOnly }), ...(p.priceHidden ? { priceHidden: true } : {}), labels: p.labels, icon: p.icon, accent: p.accent, ...(p.image ? { image: p.image } : {}) };
 }

@@ -27,6 +27,7 @@ import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, A
 import { targetedProductMeta } from '@/data/targeted-page-content';
 import { EditorialLinks } from '@/components/editorial-buying-content';
 import { productRedirectTarget } from '@/data/product-redirects';
+import { isSolar, isWifiOrSim, powerOnly, sentence, shortText } from '@/lib/customer-copy';
 
 const productQuery = (slug: string) => queryOptions({ queryKey: ['product-detail', slug], queryFn: async () => { const data = await productDetail({ data: { slug } }); if (!data) throw notFound(); if ('redirectTo' in data) throw redirect({ to: '/product/$slug', params: { slug: data.redirectTo }, statusCode: 301 }); return data; } });
 
@@ -45,7 +46,7 @@ export const Route = createFileRoute("/product/$slug")({
     if (!c) return { meta: [{ title: 'Unavailable | WiFi Store' }, { name: 'robots', content: 'noindex' }] };
     const price = p.discountPrice ?? p.price;
     const editorial = targetedProductMeta[p.slug];
-    const base = pageHead(editorial?.title ?? `${p.name}${!p.quoteOnly && price > 0 ? ' — Price in Nigeria' : ` — ${c.name}`} | WiFi Store`, editorial?.description ?? `${p.benefit} ${p.whoFor}`, `/product/${p.slug}`, "product", p.image);
+    const base = pageHead(editorial?.title ?? `${p.name}${!p.quoteOnly && price > 0 ? ' — Price in Nigeria' : ` — ${c.name}`} | WiFi Store`, p.importedIntro && p.overview ? shortText(p.overview) : editorial?.description ?? `${p.benefit} ${p.whoFor}`, `/product/${p.slug}`, "product", p.image);
     if (loaderData.hidden || loaderData.noindex) base.meta.push({ name: 'robots', content: 'noindex' });
     const scripts = [
       {
@@ -84,6 +85,7 @@ function ProductPage() {
   const [orderConfirmation, setOrderConfirmation] = useState<"buy" | "reserve" | null>(null);
   useOverridesVersion();
   const priceHidden = isPriceHidden(p);
+  const labels = p.labels.filter((l) => !(priceHidden && l === 'Best budget option'));
   const available = p.countries.includes(country.code) && !isHidden(p) && !hidden;
   const faqs = productQuestions(p, effectivePrice(p), evidence);
   const status = availability(p, evidence, country.code);
@@ -97,6 +99,13 @@ function ProductPage() {
   if (!category) return null;
   const dept = departmentById(category.dept);
   const coverageRows = ([["Realistic users", p.users], [["inverters", "hybrid-inverters"].includes(p.category) ? "Estimated running time" : "Expected coverage", p.coverage], ["Supported networks / systems", p.supportedNetworks.join(", ")], ["Works with", p.compatibleWith.join(", ")], ["Power input", p.voltage], ["Power backup", p.powerBackup]] as const).filter(([, v]) => v && v.trim() && v.trim() !== "—");
+  const coverageNote = powerOnly(coverageRows) && !isReviewedPower ? ''
+    : isReviewedPower ? 'Apparent power (VA) is not continuous watts. Confirm the exact inverter ratings and installation design; battery energy, load and losses determine backup duration.'
+    : editorial && p.category === 'nas-storage' ? 'File-transfer performance depends on drives, network links, settings and concurrent workloads. No measured throughput is claimed.'
+    : p.category === 'sfp-modules' ? 'Optical link reach depends on compatible modules, fibre grade and link speed; confirm host-port support before purchase.'
+    : p.category === 'media-converters' ? 'Confirm copper speed, fibre mode, wavelength, connector type and the far-end device before installation.'
+    : ['network-switches', 'managed-switches', 'poe-switches'].includes(p.category) ? 'Confirm port speeds, uplink compatibility and the total PoE budget where applicable.'
+    : isWifiOrSim(p) ? "Speeds and ranges are estimates. Your internet provider's signal, walls, interference and installation all affect real results." : '';
 
   const addToCart = (go: boolean) => {
     add(p.slug, 1, install);
@@ -118,11 +127,13 @@ function ProductPage() {
         <div>
           <p className="eyebrow text-muted-foreground">{brand ? <Link to="/brands/$slug" params={{ slug: brand.slug }} className="underline">{p.brand}</Link> : p.brand} · {p.model} · SKU {p.sku}</p>
           <h1 className="mt-2 font-display text-3xl font-bold md:text-4xl">{p.name}</h1>
-          <p className="mt-3 text-lg">{p.benefit}</p>
-          {p.overview && p.overview !== p.benefit && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.overview}</p>}
-          {p.labels.length > 0 && (
+          {p.importedIntro && p.overview ? <p className="mt-3 text-lg leading-relaxed">{p.overview}</p> : <>
+            <p className="mt-3 text-lg">{p.benefit}</p>
+            {p.overview && p.overview !== p.benefit && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.overview}</p>}
+          </>}
+          {labels.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
-              {p.labels.map((l) => <span key={l} className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium">{l}</span>)}
+              {labels.map((l) => <span key={l} className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium">{l}</span>)}
             </div>
           )}
 
@@ -175,7 +186,7 @@ function ProductPage() {
             </div>
           )}
 
-          <SafetyNotices dept={category.dept} className="mt-5" />
+          <SafetyNotices dept={category.dept} solar={isSolar(p)} className="mt-5" />
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Box title="Best for" items={p.bestFor} icon="yes" />
@@ -196,11 +207,11 @@ function ProductPage() {
             {p.useCase && <p className="mt-2 text-muted-foreground"><strong className="text-foreground">Recommended use:</strong> {p.useCase}</p>}
           </Section>}
 
-          {coverageRows.length > 0 && <Section title={isReviewedPower ? 'Load, battery and installation requirements' : ['media-converters', 'sfp-modules', 'network-switches', 'managed-switches', 'poe-switches'].includes(p.category) ? 'Connections and compatibility' : 'Coverage, users and compatibility'}>
+          {coverageRows.length > 0 && <Section title={powerOnly(coverageRows) ? 'Power' : isReviewedPower ? 'Load, battery and installation requirements' : ['media-converters', 'sfp-modules', 'network-switches', 'managed-switches', 'poe-switches'].includes(p.category) ? 'Connections and compatibility' : 'Coverage, users and compatibility'}>
             <dl className="grid gap-3 sm:grid-cols-2">
               {coverageRows.map(([k, v]) => <Fact key={k} k={k} v={v} />)}
             </dl>
-            <p className="mt-3 text-xs text-muted-foreground">{isReviewedPower ? 'Apparent power (VA) is not continuous watts. Confirm the exact inverter ratings and installation design; battery energy, load and losses determine backup duration.' : editorial && p.category === 'nas-storage' ? 'File-transfer performance depends on drives, network links, settings and concurrent workloads. No measured throughput is claimed.' : p.category === 'sfp-modules' ? 'Optical link reach depends on compatible modules, fibre grade and link speed; confirm host-port support before purchase.' : p.category === 'media-converters' ? 'Confirm copper speed, fibre mode, wavelength, connector type and the far-end device before installation.' : ['network-switches', 'managed-switches', 'poe-switches'].includes(p.category) ? 'Confirm port speeds, uplink compatibility and the total PoE budget where applicable.' : "Speeds and ranges are estimates. Your internet provider's signal, walls, interference and installation all affect real results."}</p>
+            {coverageNote && <p className="mt-3 text-xs text-muted-foreground">{coverageNote}</p>}
           </Section>}
 
           {(p.specs.length > 0 || p.warranty) && <Section title="Technical specifications">
@@ -235,7 +246,7 @@ function ProductPage() {
           </Section>
 
           <Section title="Delivery and warranty">
-            <p className="text-sm">{editorial ? p.delivery.replace(/[.\s]+$/, '') : p.delivery}. Warranty: {p.warranty}. Payment is by bank transfer, confirmed on WhatsApp.</p>
+            <p className="text-sm">{sentence(p.delivery)}{p.warranty ? ` Warranty: ${sentence(p.warranty)}` : ''} Payment is by bank transfer, confirmed on WhatsApp.</p>
             <Link to="/refund-policy" className="mt-2 inline-block text-sm underline">Return, refund & exchange policy</Link>
           </Section>
 

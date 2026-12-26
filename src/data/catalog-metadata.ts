@@ -75,6 +75,8 @@ export type Product = {
   quoteOnly?: boolean;
   /** Staff switched the price off: the page shows "Request price" and cannot be bought online. */
   priceHidden?: boolean;
+  /** Set when staff imported a description: the intro shows it in place of the generated one-liner. */
+  importedIntro?: boolean;
   difficulty?: Difficulty;
   /** Verified quantity when known; omitted when availability must be confirmed. */
   stock?: number;

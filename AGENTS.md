@@ -69,4 +69,5 @@
 - Staff product photos: private `product-images` bucket (public buckets blocked), served via `/api/public/product-image/$`; staff-only uploads.
 - Product edit history comes only from the `product_overrides` trigger into `product_edit_log` (admin read, `/admin/product-history`); every product save path must write `product_overrides`.
 - Renamed/merged product slugs live in `product-redirects.ts`; the product loader throws a real 301, renames keep `stableProductKey` copy seeding and inherit old-slug staff edits; same-product pairs go to the owner, never auto-merged.
-- Staff CSV import (`/admin/product-import`, `product-csv.ts`) matches on `productId`, writes only `product_overrides` after a `product_import_backups` copy; `show_price`/`noindex`/`redirect_to` apply via `withEdit`, `resolveRedirect`, sitemap.
+- Staff CSV import (`product-csv.ts`) matches `productId`, writes only `product_overrides` after a backup copy; flags apply via `withEdit`, `resolveRedirect`, sitemap.
+- `customer-copy.ts` cleans generated product text and applies imported descriptions; a test bans internal phrasing.

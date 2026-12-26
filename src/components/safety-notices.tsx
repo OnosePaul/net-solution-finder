@@ -1,8 +1,10 @@
 import { TriangleAlert } from "lucide-react";
-import { departmentById, type DepartmentId } from "@/data/catalog-metadata";
+import { departmentById, SOLAR_DISCLAIMER, type DepartmentId } from "@/data/catalog-metadata";
 
-export function SafetyNotices({ dept, className = "" }: { dept: DepartmentId; className?: string }) {
-  const notices = departmentById(dept).notices;
+/** `solar` set: the solar note shows only when true (a product or category that is, or is not, solar). */
+export function SafetyNotices({ dept, className = "", solar }: { dept: DepartmentId; className?: string; solar?: boolean }) {
+  const base = departmentById(dept).notices;
+  const notices = solar === undefined ? base : [...base.filter((n) => n !== SOLAR_DISCLAIMER), ...(solar ? [SOLAR_DISCLAIMER] : [])];
   if (!notices.length) return null;
   return (
     <div role="note" className={`space-y-1.5 rounded-lg border border-warning/50 bg-warning/10 p-4 text-sm ${className}`}>
