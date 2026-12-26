@@ -1,16 +1,21 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /compare?
 
 User-agent: Bingbot
 Allow: /
+Disallow: /compare?
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /compare?
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /compare?
 
 User-agent: *
 Allow: /
+Disallow: /compare?
 
 Sitemap: https://wifistore.ng/sitemap.xml

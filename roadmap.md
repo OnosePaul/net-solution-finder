@@ -151,3 +151,7 @@
 
 - [x] Storage items on request: Synology DS923+ repriced to ₦1,300,000, Seagate IronWolf 8TB added at ₦600,000, Samsung T5 2TB portable SSD added at ₦250,000; drive-specific buying guidance added so bare drives are not described as diskless NAS units, Samsung brand page covers cameras and portable storage
 - [ ] 512GB internal drive at ₦150,000 — blocked on the brand and model from the business
+
+- [x] robots.txt: Disallow /compare? under every user-agent group
+- [ ] Show "Request price" (and drop the price from structured data) for products without a supplier-confirmed price — 631 identified, waiting for owner approval
+- [ ] General-model vs specific-variant pages listed for review (no merges) — waiting for owner decisions
